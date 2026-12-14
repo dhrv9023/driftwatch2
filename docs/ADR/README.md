@@ -1,0 +1,29 @@
+# Architecture Decision Records
+
+An **Accepted** ADR overrides docs/roadmap.md (CLAUDE.md). A **Proposed** ADR does not override anything until the project owner accepts it.
+
+Each ADR records: context, decision, alternatives rejected, consequences. Amendments to the roadmap also record the reason, impact, migration path and affected phase gates.
+
+| ADR | Title | Status | Origin |
+|---|---|---|---|
+| [0001](0001-live-llm-detectors.md) | Live LLM detectors before the failure benchmark | Accepted | Amendment A1 |
+| [0002](0002-basic-alert-model-before-phase-7.md) | Basic alert model ahead of Phase 7 | Accepted | Amendment A2 |
+| [0003](0003-classical-ml-scenarios-to-phase-8.md) | Classical-ML benchmark scenarios move to Phase 8 | Accepted | Amendment A3 |
+| [0004](0004-redis-aof-durability-and-no-trim-of-unprocessed.md) | Redis AOF, loss window, no trimming of unprocessed entries | Accepted | Amendment A4 |
+| [0005](0005-release-gate-aa-repeats-uncertainty.md) | Release gate: A/A test, repeat runs, uncertainty | Accepted | Amendment A5 |
+| [0006](0006-judge-minimum-accuracy-and-advisory-status.md) | Judge minimum accuracy fixed before held-out testing; advisory below it | Accepted | Amendment A6 |
+| [0007](0007-release-scoping-v1-v1.1-v1.2.md) | Release scoping v1 / v1.1 / v1.2 | Accepted | Amendment A7 |
+| [0008](0008-docker-compose-from-phase-2.md) | Docker Compose from Phase 2 | Accepted | Amendment A8 |
+| [0009](0009-stack-and-service-topology.md) | Stack and service topology | Proposed | Phase 0 |
+| [0010](0010-local-first-inference-and-provider-boundary.md) | Local-first inference and provider boundary | Proposed | Phase 0 |
+| [0011](0011-two-machine-development-model.md) | Two-machine development model | Proposed | Phase 0 |
+| [0012](0012-repository-hygiene-and-pending-actions.md) | Repository hygiene and pending actions | Proposed (actions pending) | Phase 0 |
+| [0013](0013-defer-frontend-toolchain-to-phase-10a.md) | Defer frontend toolchain to Phase 10A | Proposed | Phase 0 (delegated) |
+| [0014](0014-sample-use-cases.md) | Sample use cases | Proposed | Phase 0 (delegated) |
+
+## Conventions
+
+- File name: `NNNN-short-title.md`. Numbers are never reused.
+- Statuses: Proposed, Accepted, Superseded (with a link to the replacing ADR), Rejected.
+- Numeric parameters that are not yet decided are written `TBD (Phase N)` and are never given placeholder values.
+- The roadmap file on disk is `docs/roadmap.md`; the references in CLAUDE.md say `docs/ROADMAP.md` (see ADR-0012).
