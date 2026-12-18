@@ -1,0 +1,40 @@
+# Secrets and local environment (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node (introduced in Phase 10A, ADR-0013)
+node_modules/
+
+# Local data and logs
+*.log
+.ollama/
+
+# Local service data (Redis AOF/RDB, PostgreSQL data directories)
+*.rdb
+appendonlydir/
+pgdata/
+
+# Editor and OS
+.idea/
+.DS_Store
+Thumbs.db

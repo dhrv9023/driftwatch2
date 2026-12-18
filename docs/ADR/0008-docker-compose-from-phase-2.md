@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (amendment A8, approved by the project owner 2026-12-14)
 - **Date:** 2026-12-14
-- **Overrides:** docs/roadmap.md Phase 11 §C (Compose first appears at the end)
+- **Overrides:** docs/ROADMAP.md Phase 11 §C (Compose first appears at the end)
 - **Affected phases:** 2 (primary), 3, 4, 6A, 8, 10A, 11A-C
 
 ## Context (reason for the amendment)

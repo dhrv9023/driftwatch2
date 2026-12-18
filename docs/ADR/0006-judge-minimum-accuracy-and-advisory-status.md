@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (amendment A6, approved by the project owner 2026-12-14)
 - **Date:** 2026-12-14
-- **Overrides:** docs/roadmap.md Phase 5 §D, Phase 6 §C
+- **Overrides:** docs/ROADMAP.md Phase 5 §D, Phase 6 §C
 - **Affected phases:** 5 (primary), 6, 6A, 10A
 
 ## Context (reason for the amendment)

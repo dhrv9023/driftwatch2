@@ -1,8 +1,8 @@
 # ADR-0013: Defer the Node/React toolchain to Phase 10A
 
-- **Status:** Proposed (the project owner delegated this choice: "your choice whatever works fine")
-- **Date:** 2026-12-14
-- **Would override, only if accepted (until then the roadmap governs):** docs/roadmap.md Phase 1 acceptance ("Backend and frontend build from a clean checkout") and §5 minimum CI check 7 (frontend lint/type/build/test) until Phase 10A
+- **Status:** Accepted, 2026-12-18. The project owner delegated this choice ("your choice whatever works fine") and approved it in conversation on that date.
+- **Date:** 2026-12-14 (written); 2026-12-18 (accepted)
+- **Overrides:** docs/ROADMAP.md Phase 1 acceptance ("Backend and frontend build from a clean checkout") and §5 minimum CI check 7 (frontend lint/type/build/test) until Phase 10A
 
 ## Context
 

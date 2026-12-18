@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-An **Accepted** ADR overrides docs/roadmap.md (CLAUDE.md). A **Proposed** ADR does not override anything until the project owner accepts it.
+An **Accepted** ADR overrides docs/ROADMAP.md (CLAUDE.md). A **Proposed** ADR does not override anything until the project owner accepts it.
 
 Each ADR records: context, decision, alternatives rejected, consequences. Amendments to the roadmap also record the reason, impact, migration path and affected phase gates.
 
@@ -14,16 +14,19 @@ Each ADR records: context, decision, alternatives rejected, consequences. Amendm
 | [0006](0006-judge-minimum-accuracy-and-advisory-status.md) | Judge minimum accuracy fixed before held-out testing; advisory below it | Accepted | Amendment A6 |
 | [0007](0007-release-scoping-v1-v1.1-v1.2.md) | Release scoping v1 / v1.1 / v1.2 | Accepted | Amendment A7 |
 | [0008](0008-docker-compose-from-phase-2.md) | Docker Compose from Phase 2 | Accepted | Amendment A8 |
-| [0009](0009-stack-and-service-topology.md) | Stack and service topology | Proposed | Phase 0 |
-| [0010](0010-local-first-inference-and-provider-boundary.md) | Local-first inference and provider boundary | Proposed | Phase 0 |
-| [0011](0011-two-machine-development-model.md) | Two-machine development model | Proposed | Phase 0 |
-| [0012](0012-repository-hygiene-and-pending-actions.md) | Repository hygiene and pending actions | Proposed (actions pending) | Phase 0 |
-| [0013](0013-defer-frontend-toolchain-to-phase-10a.md) | Defer frontend toolchain to Phase 10A | Proposed | Phase 0 (delegated) |
-| [0014](0014-sample-use-cases.md) | Sample use cases | Proposed | Phase 0 (delegated) |
+| [0009](0009-stack-and-service-topology.md) | Stack and service topology | Accepted | Phase 0 |
+| [0010](0010-local-first-inference-and-provider-boundary.md) | Local-first inference and provider boundary | Accepted | Phase 0 |
+| [0011](0011-two-machine-development-model.md) | Two-machine development model | Accepted | Phase 0 |
+| [0012](0012-repository-hygiene-and-repository-actions.md) | Repository hygiene and repository actions | Accepted (actions executed 2026-12-18) | Phase 0 |
+| [0013](0013-defer-frontend-toolchain-to-phase-10a.md) | Defer frontend toolchain to Phase 10A | Accepted | Phase 0 (delegated) |
+| [0014](0014-sample-use-cases.md) | Sample use cases | Accepted | Phase 0 (delegated) |
+| [0015](0015-postgresql-outage-does-not-consume-retry-budget.md) | A PostgreSQL outage must not consume the event retry budget | Accepted | Phase 0 follow-up (completion report section 10) |
+| [0016](0016-scope-decisions-from-phase-0-remediation.md) | Scope decisions recorded during Phase 0 remediation | Accepted | Phase 0 closing audit |
 
 ## Conventions
 
 - File name: `NNNN-short-title.md`. Numbers are never reused.
 - Statuses: Proposed, Accepted, Superseded (with a link to the replacing ADR), Rejected.
 - Numeric parameters that are not yet decided are written `TBD (Phase N)` and are never given placeholder values.
-- The roadmap file on disk is `docs/roadmap.md`; the references in CLAUDE.md say `docs/ROADMAP.md` (see ADR-0012).
+- The roadmap file is `docs/ROADMAP.md` and the standing rules file is `CLAUDE.md`. Both were renamed from lowercase on 2026-12-18 (ADR-0012).
+- Accepted ADRs 0001-0016 were approved by the project owner (0001-0008 as amendments A1-A8 on 2026-12-14; 0009-0016 in conversation on 2026-12-18). No ADR is Proposed.

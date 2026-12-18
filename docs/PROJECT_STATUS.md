@@ -1,25 +1,25 @@
 # DriftWatch: Project Status
 
-- **Last updated:** 2026-12-14
-- **Current phase:** Phase 0 (audit, feasibility, architecture freeze): **documentation drafted, awaiting project-owner approval**
+- **Last updated:** 2026-12-18
+- **Current phase:** Phase 0 (audit, feasibility, architecture freeze): **documentation complete; the project owner approved the Phase 0 documents as baseline v1.0 on 2026-12-18; ADRs 0001-0016 are Accepted**
 - **Next phase:** none authorised. Phase 1 must not start until Phase 0 is approved and Phase 1 is explicitly authorised.
 
 ## 1. Where the project really is
 
 | Fact | Evidence |
 |---|---|
-| The directory is not a Git repository | docs/BASELINE_REPORT.md §1 |
-| Only two files existed at audit time: `claude.md` and `docs/roadmap.md` | BASELINE_REPORT.md §1 |
+| At audit time the directory was not a Git repository. It now is: branch `main`, commits `50eae5e` and `ca6046a`; the ADR-0012 renames, `.gitattributes` and `.gitignore` are done and uncommitted | docs/BASELINE_REPORT.md §1, §8, §8.4 |
+| Only two files existed at audit time: `claude.md` and `docs/roadmap.md` (now `CLAUDE.md` and `docs/ROADMAP.md`, renamed 2026-12-18; committed content identical) | BASELINE_REPORT.md §1, §8.4 |
 | No code, manifests, tests, CI or deployment files exist | BASELINE_REPORT.md §1-2 |
 | Test and build baseline: **NOT RUN (nothing exists)** | BASELINE_REPORT.md §2 |
 | Office laptop cannot host the stack (7.9 GB RAM, no GPU, no WSL/Docker/Python/Node/Ollama) | BASELINE_REPORT.md §3 |
-| Home laptop (RTX 2050 4 GB, 16 GB RAM, 512 GB SSD) is the owner's statement, **UNVERIFIED** | DEVELOPMENT_ENVIRONMENT.md §3 |
+| Home laptop **VERIFIED 2026-12-18**: RTX 2050 4096 MiB, 15.2 GB RAM, Docker Desktop on WSL2, Ollama with `qwen2.5:3b`. Core profile plus a 3B model fits with 0.89 to 1.90 GB free RAM; the full stack is not measured. Docker-to-host-Ollama works on Windows | BASELINE_REPORT.md §8.2, §8.3; DEVELOPMENT_ENVIRONMENT.md §3 |
 
 ## 2. Release and phase status
 
 | Phase | Release | Status |
 |---|---|---|
-| 0 Audit and architecture freeze | v1 | Documents written; **pending owner approval** (P0-8) |
+| 0 Audit and architecture freeze | v1 | Documents complete; P0-8: **approved by the owner as baseline v1.0 on 2026-12-18** |
 | 1 Foundation and contracts | v1 | Not started |
 | 2 Database, ingestion, Compose base | v1 | Not started |
 | 3 Model gateway, sample RAG, OTel | v1 | Not started |
@@ -35,23 +35,27 @@
 
 ## 3. Decisions recorded
 
-Accepted (owner-approved amendments): ADR-0001 to ADR-0008 (A1-A8). Proposed, awaiting approval: ADR-0009 to ADR-0014. Index: docs/ADR/README.md.
+Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to ADR-0016 (approved by the owner in conversation, 2026-12-18; ADR-0011 amended the same day; ADR-0015: a PostgreSQL outage must not consume the retry budget; ADR-0016: scope decisions from the remediation). None is Proposed. Index: docs/ADR/README.md.
 
-## 4. Pending actions (none executed)
+## 4. Actions
 
-| Action | Why pending | Who |
+| Action | Status | Who |
 |---|---|---|
-| Rename `claude.md` to `CLAUDE.md` and `docs/roadmap.md` to `docs/ROADMAP.md`; `git init`; `.gitattributes`; `.gitignore` | Approved in the audit answers, then deferred by the documentation-only Phase 0 prompt (ADR-0012) | Owner to instruct; needs default branch name |
-| Create the GitHub repository and set Git identity | Claude cannot create the repository (GitHub connector failed to connect; `gh` absent); identity is the owner's | Owner |
-| Audit the home laptop and add its results | Home environment is UNVERIFIED | Owner runs commands in DEVELOPMENT_ENVIRONMENT.md §5 |
-| Confirm policy on installing software on the office laptop | UNVERIFIED | Owner |
+| Rename `claude.md` to `CLAUDE.md` and `docs/roadmap.md` to `docs/ROADMAP.md`; `.gitattributes`; `.gitignore` (ADR-0012) | **Done 2026-12-18; renames staged, new files intent-to-add or untracked, none committed** (BASELINE_REPORT.md §8.4) | Claude, on the owner's instruction |
+| Commit and push | Not done; only on the owner's request | Owner |
+| Create the GitHub repository and add the remote | Not done; Claude cannot create it (GitHub connector failed to connect; `gh` absent) | Owner |
+| Set Git identity | Home: set (VERIFIED). Office: unset at the 2026-12-18 re-probe | Owner |
+| Audit the home laptop | **Done 2026-12-18** (BASELINE_REPORT.md §8.2, §8.3) | Claude |
+| Docker licence applicability (plan is `personal`) | Open | Owner |
+| Decide ADR-0015 | **Done 2026-12-18: Accepted** | Owner |
+| Confirm policy on installing software on the office laptop | Open (UNVERIFIED) | Owner |
 
 ## 5. Open points needing the owner's confirmation
 
 1. ADR-0002: boundary of the "basic alert model".
 2. ADR-0003: which Phase 7 scenarios count as the "classical ML" set (assumed 7, 8, 10).
 3. Phase 7: add an LLM-side benign-change control or accept the gap (RISK_REGISTER R-12).
-4. ADR-0009, 0010, 0011, 0013, 0014: acceptance of the Proposed decisions.
+4. Closed 2026-12-18: ADR-0009 to ADR-0016 are Accepted; no ADR is Proposed.
 5. Repository visibility and default branch name.
 6. Who will label the judge validation set; whether a second annotator exists.
 
@@ -59,13 +63,13 @@ Accepted (owner-approved amendments): ADR-0001 to ADR-0008 (A1-A8). Proposed, aw
 
 | Item | Handling |
 |---|---|
-| CLAUDE.md names `docs/ROADMAP.md`; the file on disk is `docs/roadmap.md` | Documents use the on-disk name and note the difference; fix is ADR-0012 |
+| CLAUDE.md named `docs/ROADMAP.md`; the file on disk was `docs/roadmap.md` | Resolved 2026-12-18 by the ADR-0012 rename; documents now use `docs/ROADMAP.md` |
 | Roadmap text still describes the old phase order and criteria | Not edited (instruction). Accepted ADRs override it (CLAUDE.md); superseded text is listed in PHASE_GATES.md §5 |
-| Owner approved the rename and `git init`; Phase 0 prompt forbids config and non-documentation changes | Prompt treated as the later and more specific instruction; actions deferred (ADR-0012) |
+| Owner approved the rename and `git init`; the Phase 0 prompt forbade config and non-documentation changes | Resolved 2026-12-18: the owner's explicit later instruction authorised the ADR-0012 actions; executed, not committed |
 
 ## 7. Approval record
 
 | Item | Status |
 |---|---|
-| Phase 0 documents approved by the owner | **Not yet** |
-| Date / note | to be filled in by the owner |
+| Phase 0 documents approved by the owner | **Approved as baseline v1.0** (all Phase 0 documents and ADR-0001 to ADR-0016, as amended by the closing changes of 2026-12-18) |
+| Date / note | 2026-12-18; the approval was given by the owner in conversation, not in a separate signed record. Phase 1 is not authorised. Baseline v1.0 means: the state of these documents when the owner commits them; later changes are new versions |

@@ -1,8 +1,8 @@
 # ADR-0009: Stack and service topology
 
-- **Status:** Proposed (pending project-owner approval of Phase 0)
-- **Date:** 2026-12-14
-- **Source:** the stack is given by docs/roadmap.md §2; the rationale and rejected alternatives below are added here because CLAUDE.md requires a reason and a rejected alternative for every significant decision.
+- **Status:** Accepted, 2026-12-18. Approved by the project owner in conversation on that date.
+- **Date:** 2026-12-14 (written); 2026-12-18 (accepted)
+- **Source:** the stack is given by docs/ROADMAP.md §2; the rationale and rejected alternatives below are added here because CLAUDE.md requires a reason and a rejected alternative for every significant decision.
 
 ## Context
 

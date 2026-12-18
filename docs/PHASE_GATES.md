@@ -1,8 +1,8 @@
 # DriftWatch: Phase Gates
 
-- **Status:** Draft for project-owner approval (Phase 0)
-- **Date:** 2026-12-14
-- **Authority:** this file restates the gates of docs/roadmap.md with the amendments of accepted ADRs 0001-0008 applied. It does not override the roadmap on its own authority; only an accepted ADR does (CLAUDE.md). Proposed ADRs (0009-0014) override nothing. A gate that relies on a Proposed ADR is tagged `[pending ADR-00NN]`, and the roadmap governs that point until the ADR is accepted.
+- **Status:** Baseline v1.0, approved by the project owner on 2026-12-18 (Phase 0; PROJECT_STATUS.md section 7)
+- **Date:** 2026-12-18 (first written 2026-12-14)
+- **Authority:** this file restates the gates of docs/ROADMAP.md with the amendments of accepted ADRs 0001-0008 applied, and the decisions of accepted ADRs 0009-0016 (accepted by the project owner 2026-12-18). It does not override the roadmap on its own authority; only an accepted ADR does (CLAUDE.md).
 - **Numeric parameters:** none are invented. Every undecided value is `TBD (Phase N)` and is listed in section 6.
 
 ## 1. Gate protocol
@@ -11,8 +11,8 @@
 2. **Prompt sequence per phase** (roadmap §6): A reconnaissance and plan → B implementation → C independent validation (no code changes in the first pass) → D remediation with regression tests → E closeout report.
 3. **Verdicts:** PASS, PASS WITH LIMITATIONS, FAIL. A criterion that was skipped or not run is reported as `NOT RUN`, never as passed.
 4. **Every criterion has an ID** (`P2-3`) and is verified by a command, a test, or an inspected artifact.
-5. **TBD rule.** Every `TBD` is fixed and recorded (in the owner-approved phase plan from Prompt A, or in an ADR) before the implementation that depends on it starts, and before any result that depends on it is seen. A value that an accepted ADR says is chosen by measurement (for example the Redis fsync policy, ADR-0004) , and likewise the local models (P3-11) `[pending ADR-0010]`, is fixed by a recorded measurement step: its procedure and selection criterion are written before the measurement runs, and the chosen value is recorded before dependent implementation. Changing a recorded value later needs a new recorded decision, and earlier results are labelled as obtained under the old value.
-6. **Pending ADRs.** A gate tagged `[pending ADR-00NN]` is provisional. If the ADR is rejected, the gate reverts to the roadmap wording.
+5. **TBD rule.** Every `TBD` is fixed and recorded (in the owner-approved phase plan from Prompt A, or in an ADR) before the implementation that depends on it starts, and before any result that depends on it is seen. A value that an accepted ADR says is chosen by measurement (for example the Redis fsync policy, ADR-0004, and likewise the local models, P3-11 and ADR-0010), is fixed by a recorded measurement step: its procedure and selection criterion are written before the measurement runs, and the chosen value is recorded before dependent implementation. Changing a recorded value later needs a new recorded decision, and earlier results are labelled as obtained under the old value. This exception is recorded in ADR-0016 item 7.
+6. **ADR status.** ADR-0001 to ADR-0016 are Accepted; none is Proposed. A gate that cites an ADR relies on it as accepted. A later ADR that supersedes one changes the gates that cite it in the same change.
 
 ### 1.1 Evidence format
 
@@ -25,8 +25,8 @@ Each phase stores evidence under `docs/evidence/phase-<id>/` (created by that ph
 | Exit code and output file | path to captured output; real output only |
 | Result counts | passed / failed / skipped / not run |
 | Kind | `stub`, `fixture` or `live-model` |
-| Machine | `office`, `home` or `ci` (with hardware/OS fingerprint for `home`) `[pending ADR-0011]` |
-| Revision | Git commit hash (once a repository exists) |
+| Machine | `office`, `home` or `ci` (with hardware/OS fingerprint for `home`) (ADR-0011) |
+| Revision | Git commit hash |
 | Date | UTC |
 
 Required per-phase artifacts: `completion-report.md` (roadmap §5 format), command log, test report, environment fingerprint, and a list of `NOT RUN` items with reasons. Screenshots or recordings are captured by a human or by tooling and are never fabricated; they are labelled with who captured them.
@@ -47,38 +47,38 @@ Common to every gate: unit tests for new logic, documentation updated in the sam
 
 ### Phase 0: Repository audit, feasibility and architecture freeze (v1)
 
-**Objective:** an accurate baseline and an approved design. Documentation only.
+**Objective:** an accurate baseline and an approved design. Documentation only, apart from the two repository-hygiene files of ADR-0012 (`.gitattributes`, `.gitignore`).
 
 | ID | Acceptance criterion | Evidence |
 |---|---|---|
-| P0-1 | Existing repository, branches, commits and working changes are accounted for | docs/BASELINE_REPORT.md with audit commands and outputs (two files at audit time; a repository with one owner-made commit appeared afterwards, see BASELINE_REPORT.md section 8) |
+| P0-1 | Existing repository, branches, commits and working changes are accounted for | docs/BASELINE_REPORT.md: the audit-time record in section 1 (two files, not yet a repository, as recorded then); the repository on branch `main` with commits `50eae5e` and `ca6046a` in section 8; the state after the ADR-0012 actions in section 8.4 |
 | P0-2 | Required tools are confirmed installed or listed as setup blockers, for each machine | docs/DEVELOPMENT_ENVIRONMENT.md; home machine marked UNVERIFIED until audited |
-| P0-3 | No existing file was altered | SHA-256 of `claude.md` and `docs/roadmap.md` before and after, in BASELINE_REPORT.md |
-| P0-4 | Stack and service topology are documented with rejected alternatives | ARCHITECTURE.md, ADR-0009 (Proposed; the roadmap §2 stack governs until it is accepted) |
+| P0-3 | No existing file was altered | SHA-256 of `CLAUDE.md` (was `claude.md`) and `docs/ROADMAP.md` (was `docs/roadmap.md`) before and after, in BASELINE_REPORT.md sections 1, 7 and 8.4; the 2026-12-18 renames left the committed content identical |
+| P0-4 | Stack and service topology are documented with rejected alternatives | ARCHITECTURE.md, ADR-0009 (Accepted 2026-12-18) |
 | P0-5 | Every feature maps to exactly one primary phase | section 4 of this file |
 | P0-6 | Amendments A1-A8 are recorded as ADRs with reason, impact, migration path and affected gates | ADR-0001 to 0008 |
-| P0-7 | No code, schema or config was created | file listing in docs/evidence/phase-0/completion-report.md shows only documentation |
-| P0-8 | Project owner approval is recorded | PROJECT_STATUS.md (updated when the owner approves) |
+| P0-7 | No code, schema or application configuration was created; only the two repository-hygiene files of ADR-0012 | file listing in docs/evidence/phase-0/completion-report.md: documentation (`.md`) plus `.gitattributes` and `.gitignore` |
+| P0-8 | Project owner approval is recorded | PROJECT_STATUS.md section 7: **the owner approved the Phase 0 documents as baseline v1.0 on 2026-12-18; ADRs 0001-0016 are Accepted** |
 
-**Status:** documents written; P0-8 pending. **Do not build:** endpoints, schemas, UI, model integrations, dashboards.
+**Status:** documents written; P0-8: the owner approved them as baseline v1.0 on 2026-12-18; ADRs 0001-0016 Accepted. **Do not build:** endpoints, schemas, UI, model integrations, dashboards.
 
 ### Phase 1: Repository foundation, engineering standards and shared contracts (v1)
 
-Prerequisite actions (owner-approved at that time; ADR-0012 `[pending ADR-0012]`, Proposed): `git init`, case-only renames, `.gitattributes`, `.gitignore`, GitHub remote created by the owner.
+Prerequisite actions (ADR-0012, Accepted 2026-12-18): `git init` (done by the owner), case-only renames to `CLAUDE.md` and `docs/ROADMAP.md`, `.gitattributes` and `.gitignore` (done 2026-12-18, uncommitted; BASELINE_REPORT.md section 8.4). Still the owner's: the GitHub repository and remote, and Git identity on the office laptop.
 
 | ID | Acceptance criterion | Evidence |
 |---|---|---|
 | P1-1 | Clean install works from the documented instructions on the home machine and in CI | command log from a fresh checkout |
-| P1-2 | Backend builds; lint and type checks pass. `[pending ADR-0013]` The frontend build is deferred to 10A; **until ADR-0013 is accepted, the roadmap Phase 1 gate governs and also requires the frontend to build from a clean checkout and CI check 7** | lint/type output, exit codes |
+| P1-2 | Backend builds; lint and type checks pass. The frontend build is deferred to Phase 10A (ADR-0013, Accepted 2026-12-18, which replaces the roadmap's Phase 1 frontend build and CI check 7) | lint/type output, exit codes |
 | P1-3 | Unit tests pass, with counts reported | test report |
 | P1-4 | CI fails when a deliberately broken unit test is introduced, and when a lint violation is introduced | links or logs of the two failing runs on a throwaway branch |
 | P1-5 | Invalid event payloads are rejected by schema tests (missing required field, wrong type, unknown schema version, oversized attributes, content fields without capture setting) | contract test report |
-| P1-6 | The contract format is language-neutral and versioned (`schema_version`) | schema files and contract tests |
+| P1-6 | The contract format is language-neutral and versioned (`schema_version`). **The documented, versioned error-code list is part of the API contract and is finalised in this phase. A "stable error code" is an entry in that list; a code is not renamed or reused within a contract version, and dead-letter reasons use these codes. This is the only definition of the term** | schema files, error-code list and contract tests |
 | P1-7 | Typed settings validate on startup; **content capture defaults to off** | test for default; test for rejection of invalid settings |
 | P1-8 | Structured logging carries correlation IDs and redacts secrets | test that a secret-like value never appears in logs |
 | P1-9 | Secrets are not committed or printed by tests | secret-scan result; `.env.example` contains no real values |
 | P1-10 | Python version, package manager and lockfile are chosen and pinned | ADR and lockfile |
-| P1-11 | Health/readiness conventions are documented in an engineering guide (`CONTRIBUTING.md` or equivalent) | engineering guide |
+| P1-11 | Health/readiness conventions are documented in an engineering guide (`CONTRIBUTING.md` or equivalent). **Readiness has three states: *ready* (every dependency works); *degraded* (the service still performs its accept function, but a dependency that the accept path does not need is down, for example PostgreSQL for the ingestion API, ADR-0009 item 4); *not ready* (the service cannot perform its accept function, for example Redis unavailable). The HTTP status mapping of the three states is `TBD (Phase 1)`. This is the only definition of "degraded"** | engineering guide |
 | P1-12 | Migration discipline and local environment conventions are documented | engineering guide |
 
 **Do not build:** ingestion, queue consumers, RAG, evaluation, drift detection, any frontend.
@@ -90,10 +90,10 @@ Prerequisite actions (owner-approved at that time; ADR-0012 `[pending ADR-0012]`
 | P2-1 | One SDK call submits an event end-to-end and it appears exactly once in the logical PostgreSQL record set | integration test |
 | P2-2 | Re-delivery is idempotent (same `event_id` delivered repeatedly yields one row) | integration test with repeat count recorded |
 | P2-3 | The commit precedes the acknowledgement; kills after receive-before-commit and after commit-before-ack are both recovered | two fault-injection tests |
-| P2-4 | Failed events are retried per the documented policy, then dead-lettered with a reason. **A PostgreSQL outage does not consume the retry budget or dead-letter healthy messages** | tests; policy document |
+| P2-4 | Failed events are retried per the documented policy, then dead-lettered with a reason. **A PostgreSQL outage does not consume the retry budget or dead-letter healthy messages** ([ADR-0015](ADR/0015-postgresql-outage-does-not-consume-retry-budget.md), Accepted 2026-12-18). Tests: **(a)** PostgreSQL is stopped while the worker holds pending events, for longer than the retry budget would have allowed, then restarted: every accepted event is persisted exactly once, zero are dead-lettered, attempt counters are unchanged; **(b)** after recovery the backlog drains to zero pending and the reconciliation counts (accepted, persisted, dead-lettered, pending) balance; **(c)** a message that is invalid for a non-transient reason, sent before and during the outage, is dead-lettered with a recorded stable error code and is not counted as an outage casualty; **(d)** unit tests over the failure-classification table using the real driver exceptions (connection refused, timeout, constraint violation, schema failure) | tests (a) to (d); classification table; policy document |
 | P2-5 | Pending-entry recovery is tested | test |
-| P2-6 | API semantics distinguish accepted from processed; response codes are stable | contract tests |
-| P2-7 | All roadmap Phase 2 failure tests exist, each asserting its expected outcome. **Redis unavailable:** the API returns a retryable error and never reports "accepted"; readiness fails. **PostgreSQL unavailable:** the API still accepts into Redis; readiness reports degraded (the 503 of query endpoints is tested in Phase 4, P4-7, because Phase 2 has no query endpoint); entries stay pending without consuming the retry budget. **Worker killed before commit:** the entry is reclaimed and persisted once. **Killed after commit before ack:** redelivery is absorbed, one row. **Duplicate delivery:** one row. **Malformed event:** rejected at the API with a stable error code; one reaching the worker is dead-lettered as poison (a message that cannot succeed on retry for a non-infrastructure reason; an infrastructure outage is never poison, see ARCHITECTURE.md section 5). **Oversized batch:** rejected with a stable error code. **Exhausted retries:** dead-lettered with a reason | test list with results |
+| P2-6 | API semantics distinguish accepted from processed; response codes are stable (stable error code: see P1-6) | contract tests |
+| P2-7 | All roadmap Phase 2 failure tests exist, each asserting its expected outcome. **Redis unavailable:** the API returns a retryable error and never reports "accepted"; readiness fails. **PostgreSQL unavailable:** the API still accepts events into Redis and readiness reports *degraded* (P1-11); nothing more is asserted here (the retry-budget, drain and reconciliation behaviour is P2-4 (a) to (c); the 503 of query endpoints is tested in Phase 4, P4-7, because Phase 2 has no query endpoint). **Worker killed before commit:** the entry is reclaimed and persisted once. **Killed after commit before ack:** redelivery is absorbed, one row. **Duplicate delivery:** one row. **Malformed event:** rejected at the API with a stable error code (P1-6); one reaching the worker is dead-lettered as a poison message. **Oversized batch:** rejected with a stable error code. **Exhausted retries:** dead-lettered with a reason. *Definitions.* A **poison message** is as defined in ADR-0015 (it fails for a non-transient reason, cannot succeed on retry, and goes to the dead-letter stream with a recorded reason); a **stable error code** is as defined in P1-6. The retry count and backoff are `TBD (Phase 2)` | test list with results |
 | P2-8 | Compose starts Redis, PostgreSQL (pgvector-capable image), API and worker from clean, with health checks and applied migrations (ADR-0008) | `docker compose up` log on home machine and CI service-container run |
 | P2-9 | **Redis AOF is enabled on a named volume; the fsync policy and loss window are documented** (value TBD, Phase 2) | `CONFIG GET` output captured; documentation |
 | P2-10 | **Unprocessed entries are never trimmed**: with consumers stopped and the size guard exceeded, no unacknowledged entry is removed and the API pushes back | test |
@@ -103,6 +103,7 @@ Prerequisite actions (owner-approved at that time; ADR-0012 `[pending ADR-0012]`
 | P2-14 | SDK exposes delivery failures and counters; never drops silently; buffer (if any) shuts down safely; **a back-pressure response (ADR-0004) is treated as retryable and surfaced, not dropped** | SDK tests |
 | P2-15 | Integration tests need no paid service | CI run |
 | P2-16 | A runnable API/SDK usage example exists and is exercised by a test | example file, test |
+| P2-17 | **Home-machine re-measurement of the core profile** (ADR-0011 amendment): Redis, PostgreSQL, API and worker, with and without `qwen2.5:3b` loaded (the model installed on the home laptop, VERIFIED 2026-12-18; the Phase 3 model choice of P3-11 is not needed for this gate), using the procedure of BASELINE_REPORT.md section 8.3 written before the run. The pass criterion is `TBD (Phase 2)` and is recorded before the measurement. If it fails, ADR-0011 is revisited before Phase 3 starts | new BASELINE_REPORT.md section, labelled `home`, with commands and real output |
 
 **Do not build:** LLM judge, release gate, UI, classical ML.
 
@@ -117,7 +118,7 @@ Prerequisite actions (owner-approved at that time; ADR-0012 `[pending ADR-0012]`
 | P3-5 | Stub-based tests run with no model download (CI) | CI run |
 | P3-6 | **Content capture is off by default and on only for the sample app** (ADR-0001); redaction runs before persistence, logging and export; retention is configured (value TBD, Phase 3) | tests for default-off, enabled path and redaction |
 | P3-7 | Retrieval uses pgvector with explicit top-k and similarity configuration and versioned chunking | integration test |
-| P3-8 | Corpus, licence, stable source IDs, seeded questions with expected documents and reference answers are recorded `[pending ADR-0014]` (until accepted, the roadmap Phase 3 §B wording governs: a small, fixed collection with reproducible source IDs) | dataset files and licence record |
+| P3-8 | Corpus, licence, stable source IDs, seeded questions with expected documents and reference answers are recorded (ADR-0014, Accepted 2026-12-18: openly licensed technical documentation) | dataset files and licence record |
 | P3-9 | OTel SDK/exporter and GenAI convention versions are pinned; mapping is covered by contract tests | lockfile; tests |
 | P3-10 | Compose adds the sample app, collector and trace backend; the Ollama connectivity path from containers to the host is documented and verified on a clean home-machine setup | connectivity check output |
 | P3-11 | Model(s) chosen by measurement (memory, speed, structured-output ability) and recorded | measurement log |
@@ -134,10 +135,11 @@ Prerequisite actions (owner-approved at that time; ADR-0012 `[pending ADR-0012]`
 | P4-4 | Cost is reproducible from the saved pricing-catalog version; local Ollama provider spend reports zero while local compute is shown separately | tests |
 | P4-5 | Label-cardinality review passes: no request IDs, trace IDs, prompt text, user IDs or arbitrary exception text as labels | review checklist and test |
 | P4-6 | Stream length, consumer lag (backlog), oldest pending age and dead-letter count are visible (ADR-0004); operational alert rules exist for unavailability, queue growth, repeated worker failures and error spikes (thresholds TBD, Phase 4) | rule files; alert fire/clear test |
-| P4-7 | Request summary and time-series APIs exist with bounded query windows; with PostgreSQL unavailable they return a clear 503 and do not report empty data as healthy | API tests |
+| P4-7 | Request summary and time-series APIs exist with bounded query windows; with PostgreSQL unavailable they return a clear 503 and do not report empty data as healthy (this is where the query-endpoint 503 is tested; P2-7 does not assert it) | API tests |
 | P4-8 | Compose adds Prometheus, Grafana and any needed exporters (list TBD, Phase 4) | clean-start log |
-| P4-9 | **Request-detail API (F-45):** returns, for one request, usage and cost each labelled `measured`, `estimated` or `unknown`; latency; model, prompt and retrieval version labels as carried by the event contract (the immutable registry arrives in Phase 6 and is not required here); the trace link (or "unavailable"); and captured content only when capture was on, already redacted. Unknown id returns 404; bounded and versioned | API tests including capture-off and unknown-value cases |
+| P4-9 | **Request-detail API (F-45):** returns, for one request, usage and cost each labelled `measured`, `estimated` or `unknown`; latency; model, prompt and retrieval version labels as carried by the event contract (plain labels from the event contract, **not registry entries**; the immutable registry arrives in Phase 6 and is not required here); the trace link (or "unavailable"); and captured content only when capture was on, already redacted. Unknown id returns 404; bounded and versioned | API tests including capture-off and unknown-value cases |
 | P4-10 | Metric meanings and limitations are documented | documentation review |
+| P4-11 | **Home-machine re-measurement with the observability profile** (ADR-0011 amendment): the core profile plus Prometheus, Grafana and the trace backend, with and without a local model loaded, same procedure as P2-17. The pass criterion is `TBD (Phase 4)` and is recorded before the measurement. If it fails, ADR-0011 is revisited before Phase 5 starts | new BASELINE_REPORT.md section, labelled `home`, with commands and real output |
 
 **Do not build:** comparison dashboard, quality claims, live detectors.
 
@@ -223,7 +225,7 @@ Prerequisite actions (owner-approved at that time; ADR-0012 `[pending ADR-0012]`
 
 | ID | Acceptance criterion | Evidence |
 |---|---|---|
-| 10A-1 | Node toolchain pinned with lockfile; frontend lint, type, build and test run in CI `[pending ADR-0013]` (until accepted, the roadmap requires this from Phase 1); contract-to-TypeScript generation works | CI run |
+| 10A-1 | Node toolchain pinned with lockfile; frontend lint, type, build and test run in CI (ADR-0013, Accepted 2026-12-18); contract-to-TypeScript generation works | CI run |
 | 10A-2 | **Request detail** (consumes the P4-9 API): usage, cost, latency, model/prompt/retrieval versions, trace link, optional redacted content, measured/estimated/unknown shown distinctly | UI test |
 | 10A-3 | **Comparison** (consumes the P6-14 API): baseline versus candidate with paired deltas, uncertainty, A/A status, advisory-judge status and the gate decision | UI test |
 | 10A-4 | **Alerts:** read-only list with evidence references that open request detail | UI test |
@@ -363,7 +365,7 @@ Phase 0 documentation only; 1 no business logic or frontend; 2 no judge, gate, U
 | F-53 Remaining CLI commands (dataset validation, comparison, report export) | 10B | | v1.2 |
 | F-54 v1.2 packaging | 11C | | v1.2 |
 
-Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to F-44), 5 v1.2 features (F-50 to F-54), 52 in total; each appears once above. IDs are stable labels, not an ordering: the release is given by the Release column. F-45 to F-47 were added during Phase 0 remediation; F-48 and F-49 are unused.
+Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to F-44), 5 v1.2 features (F-50 to F-54), 52 in total; each appears once above. IDs are stable labels, not an ordering: the release is given by the Release column. F-45 to F-47 were added during Phase 0 remediation (ADR-0016); F-48 and F-49 are unused.
 
 ## 5. Roadmap statements superseded by accepted ADRs
 
@@ -376,25 +378,33 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 5 §D / Phase 6 §C (judge without bar) | ADR-0006 |
 | Phase 7 §B items 7, 8, 10 and time-to-detect wording | ADR-0003, ADR-0002 |
 | Phase 11 §C (Compose introduced last) | ADR-0008 |
-
-**Not yet superseded (Proposed ADRs override nothing):** roadmap Phase 1 frontend build and CI check 7 stay in force until ADR-0013 is accepted (see P1-2). The same applies to any gate tagged `[pending ADR-00NN]`.
+| Phase 1 frontend build and CI check 7 | ADR-0013 (moved to Phase 10A) |
+| Phase 3 §B corpus wording ("small, fixed collection") | ADR-0014 (openly licensed technical documentation) |
+| Phase 2 worker retry and dead-letter ("retry and backoff" as one counter for every failure) | ADR-0015 (a PostgreSQL outage does not consume the retry budget) |
+| Phase 10 CLI list (all v1.2); UI screens with no owning API; Phase 7 as the source of detector injection; gate-protocol timing of measured values | ADR-0016 (F-45, F-46, F-47, 6A-7, P8-8, 6A replay injection, rule 5 exception) |
 
 ## 6. TBD register (no values invented in Phase 0)
 
 | Parameter | Set in |
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1 |
+| HTTP status mapping of the readiness states ready / degraded / not ready (P1-11) | Phase 1 |
 | Event size, batch size, rate limits; retry count, backoff, pending-idle time; size guard for the stream | Phase 2 |
 | Redis fsync policy and resulting loss window; load level for the restart test | Phase 2 |
 | Worker async model; token configuration mechanism | Phase 2 |
+| Outage backoff and dependency probe interval; safeguard for a message-specific failure that surfaces as a connection-type error (ADR-0015) | Phase 2 |
+| Pass criterion of the core-profile re-measurement (P2-17, ADR-0011); the WSL memory cap, whether to set it and its value (proposal in BASELINE_REPORT.md section 8.3) | Phase 2 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
+| Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |
+| Pass criterion of the observability-profile re-measurement (P4-11, ADR-0011) | Phase 4 |
 | Judge accuracy metric(s), minimum values, minimum held-out size, interval rule; annotation guide; actual labelled counts | Phase 5 |
 | Accuracy metric and bar for each deterministic evaluator (P5-3); CLI framework and CLI exit-code values (P5-12) | Phase 5 |
 | Benchmark CLI exit-code values (P7-12) | Phase 7 |
 | Accessibility check tool; owner confirmation of WCAG 2.2 AA (10A-7) | Phase 10A |
 | A/A tolerance and repeats; N repeats; uncertainty method and level; minimum sample; policy thresholds; exit codes | Phase 6 |
 | Detector windows, baselines, methods, parameters, sample rate, severity levels; runner placement; alert fingerprint fields | Phase 6A |
+| Compose profile membership of the detector runner (ADR-0011 amendment, decided with a measurement) | Phase 6A |
 | Benchmark repeats, seeds, calibration/held-out split sizes, unit of analysis, severity grid; LLM-side benign-control decision | Phase 7 |
 | ML dataset design, drift thresholds, binning, correction method | Phase 8 |
 | Alert statuses, grouping and cooldown parameters | Phase 9 |

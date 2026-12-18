@@ -1,9 +1,9 @@
 # DriftWatch: Architecture
 
-- **Status:** Draft for project-owner approval (Phase 0). Nothing described here is implemented.
-- **Date:** 2026-12-14
-- **Authority:** docs/roadmap.md §2-3 as amended by accepted ADRs 0001-0008. This file does not override the roadmap on its own authority. Proposed ADRs 0009-0014 override nothing; every citation of one is tagged "Proposed" in this file, and the roadmap governs that point until the ADR is accepted.
-- **Rule:** no schema, config or code exists yet. Entities below are conceptual; the schemas are created in Phases 1-2.
+- **Status:** Baseline v1.0, approved by the project owner on 2026-12-18 (Phase 0). Nothing described here is implemented.
+- **Date:** 2026-12-18 (first written 2026-12-14)
+- **Authority:** docs/ROADMAP.md §2-3 as amended by accepted ADRs 0001-0016 (0009-0016 accepted by the project owner 2026-12-18). This file does not override the roadmap on its own authority.
+- **Rule:** no schema, application configuration or code exists yet (the only non-documentation files are the repository-hygiene files of ADR-0012). Entities below are conceptual; the schemas are created in Phases 1-2.
 
 ## 1. Service boundaries
 
@@ -11,11 +11,11 @@
 |---|---|---|---|---|
 | **Sample RAG app** | Generates realistic RAG requests over a fixed corpus; emits telemetry through the SDK. A customer-style workload, not DriftWatch core | Contain provider-specific branching; write to DriftWatch tables | 3 | v1 |
 | **Python SDK** | Builds validated event envelopes; sends batches; exposes delivery failures and counters | Contain database or queue logic; drop events silently | 2 | v1 |
-| **Ingestion API (FastAPI)** | Validates, checks the local project token, applies size/rate/batch limits, assigns `received_at`, appends to the stream. Returns "accepted", never "processed" | Run evaluation; depend on PostgreSQL in the accept path (ADR-0009, Proposed) | 2 | v1 |
+| **Ingestion API (FastAPI)** | Validates, checks the local project token, applies size/rate/batch limits, assigns `received_at`, appends to the stream. Returns "accepted", never "processed" | Run evaluation; depend on PostgreSQL in the accept path (ADR-0009) | 2 | v1 |
 | **Redis Streams** | Durable (AOF) at-least-once queue with a consumer group, dead-letter stream and back-pressure (ADR-0004) | Trim unprocessed entries | 2 | v1 |
-| **Worker** | Re-validates, normalises, persists transactionally, acknowledges only after commit, retries, reclaims pending entries, dead-letters poison messages | Acknowledge before commit; count infrastructure outages as poison | 2 | v1 |
+| **Worker** | Re-validates, normalises, persists transactionally, acknowledges only after commit, retries, reclaims pending entries, dead-letters poison messages | Acknowledge before commit; count infrastructure outages as poison (ADR-0015) | 2 | v1 |
 | **PostgreSQL (+pgvector)** | System of record: projects, versions, observations, evaluations, policies, decisions, detections, alerts, benchmark evidence; vectors for the sample RAG | Store raw content unless capture is on; store per-sample metrics that belong in Prometheus | 2 (3 for vectors) | v1 |
-| **Provider gateway** | `ModelProvider` interface: Ollama adapter, embeddings, deterministic stub; normalised errors and usage (ADR-0010, Proposed) | Be imported by core packages in an optional-provider form | 3 | v1 |
+| **Provider gateway** | `ModelProvider` interface: Ollama adapter, embeddings, deterministic stub; normalised errors and usage (ADR-0010) | Be imported by core packages in an optional-provider form | 3 | v1 |
 | **OTel Collector + trace backend** | Receive and export traces; the GenAI mapping sits behind an internal adapter | Carry raw content unless capture is on and redacted | 3 | v1 |
 | **Prometheus + Grafana** | Infrastructure and service health with bounded labels only | Hold request-level identifiers or content | 4 | v1 |
 | **Evaluation engine** | Dataset runner, deterministic evaluators, claim-level groundedness, optional judge with advisory flag | Treat judge output as ground truth | 5 | v1 |
@@ -125,7 +125,7 @@ Scenario definition (fault, injection point, seed, start/end, ground-truth label
 |---|---|---|---|---|---|
 | **Redis unavailable** | Cannot append: returns a retryable error (not "accepted"); health/readiness fails; metrics record the failure | Cannot read; retry connection with backoff; nothing lost from PostgreSQL | SDK retries within its policy, buffers only if bounded and safely shut down, exposes failures and counters; never silently drops | Existing PostgreSQL data stays queryable; no new data arrives, so detectors report `insufficient_data` rather than `ok` | On return, workers resume from the consumer group. Tests: Redis unavailable (P2); **Redis restart under load, clean and kill variants (P2, P11A)** |
 | **Redis restarted with data** | Accepts again after restart | Pending entries are reclaimed; entries within the documented loss window after a crash may be absent | SDK-side counters show sent versus acknowledged so gaps can be reconciled | Detectors recompute from PostgreSQL | AOF replay verified; reconciliation shows no loss outside the documented window |
-| **PostgreSQL unavailable** | **Still accepts** events into Redis (accept path does not touch PostgreSQL, ADR-0009, Proposed); query endpoints return a clear 503; readiness reports degraded | Cannot commit, therefore cannot acknowledge; entries stay pending. A database outage is classified as transient and **must not** consume the retry budget or dead-letter healthy messages (policy TBD, Phase 2) | Unaffected | Detectors, evaluation runs and the UI cannot read or write; they fail visibly, not as "healthy" | Backlog and oldest-pending-age alerts (thresholds TBD, Phase 4). Tests: PostgreSQL unavailable (P2); recovery drains backlog |
+| **PostgreSQL unavailable** | **Still accepts** events into Redis (accept path does not touch PostgreSQL, ADR-0009); query endpoints return a clear 503 (from Phase 4, P4-7); readiness reports degraded | Cannot commit, therefore cannot acknowledge; entries stay pending. A database outage is classified as transient and **must not** consume the retry budget or dead-letter healthy messages ([ADR-0015](ADR/0015-postgresql-outage-does-not-consume-retry-budget.md); values TBD, Phase 2) | Unaffected | Detectors, evaluation runs and the UI cannot read or write; they fail visibly, not as "healthy" | Backlog and oldest-pending-age alerts (thresholds TBD, Phase 4). Tests: PostgreSQL unavailable (P2-7); outage without budget loss, recovery drains the backlog and reconciliation balances (P2-4) |
 | **Worker down or killed** | Unaffected; stream grows and back-pressure applies only at the size guard | Killed before commit: entry stays pending and is reclaimed. Killed after commit, before ack: redelivery is absorbed by the unique `event_id` constraint | Unaffected | Data freshness decreases; detectors report `insufficient_data` if the window lacks data | Tests: kill after receive before commit; kill after commit before ack; pending recovery (P2) |
 | **Ollama unavailable, slow or model missing** | Unaffected (ingestion does not call models) | Unaffected | Sample app returns a normalised error (`unavailable`, `timeout`, `model_not_installed`); a telemetry event with `status=error` and a bounded `error_type` is still emitted | Evaluation runs mark affected cases **incomplete** (kept in denominators). Judge unavailable: deterministic evaluators continue, judge results are `unavailable`; the quality detector falls back to deterministic-only or reports `not_evaluable`; the gate fails closed if the policy requires judge metrics | Tests: provider failure, timeout, model-not-installed (P3); judge-off evaluation (P5) |
 | **OTel Collector or trace backend down** | Unaffected | Unaffected | Spans are dropped (best effort); app unaffected | Trace links show "unavailable", not an empty trace | Documented; no data-loss claim is made for traces |
@@ -144,13 +144,13 @@ Rules: UTC everywhere; foreign keys and unique constraints (notably `event_id`);
 
 ## 7. Compose topology by phase
 
-See ADR-0008 for the full table. Summary: Phase 2 starts with Redis, PostgreSQL, API and worker; later phases add the sample app, OTel, trace backend, Prometheus, Grafana, detector runner and web frontend. Ollama runs on the host by default. Heavier services use profiles to fit a 16 GB machine.
+See ADR-0008 for the full table. Summary: Phase 2 starts with Redis, PostgreSQL, API and worker; later phases add the sample app, OTel, trace backend, Prometheus, Grafana, detector runner and web frontend. Ollama runs on the host by default. Heavier services use profiles to fit a 16 GB machine: the default is the core profile (Redis, PostgreSQL, API, worker); Prometheus, Grafana, the trace backend and the frontend are optional profiles (ADR-0011 amendment, with measurements in BASELINE_REPORT.md section 8.3).
 
 ## 8. Environments
 
 | Environment | Role | What it may claim |
 |---|---|---|
-| Office laptop | Authoring | Nothing executed beyond Git/editor (ADR-0011, Proposed) |
+| Office laptop | Authoring | Nothing executed beyond Git/editor (ADR-0011) |
 | Home laptop | Compose stack, live models, validation, benchmarks, load tests | `stub`, `fixture` and `live-model` results, with hardware recorded |
 | Hosted CI | Lint, types, unit, contract, service-container integration, migrations, image builds | `stub` and `fixture` only; never live inference |
 
@@ -160,15 +160,14 @@ See ADR-0008 for the full table. Summary: Phase 2 starts with Redis, PostgreSQL,
 - Local project token, optional in development, no user management (roadmap Phase 2).
 - Transport between the SDK and the API is plain HTTP and is for local use only; no TLS is designed and the API is not to be exposed beyond the local machine. Exposed ports and CORS are reviewed in Phase 11A.
 - No secrets in the repository, logs or test output.
-- CORS and exposed ports reviewed in Phase 11A.
 
 ## 10. Known limitations of this design (Phase 0)
 
-- Hardware limits (4 GB VRAM, 16 GB RAM, UNVERIFIED) may restrict model quality and the load matrix.
+- Hardware limits (4096 MiB VRAM, 15.2 GB RAM, VERIFIED 2026-12-18, BASELINE_REPORT.md section 8.2) may restrict model quality and the load matrix; the measured headroom is in section 8.3.
 - Sampled live evaluation is an estimate.
 - v1 has no triage workflow and no benign-shift control (ADR-0003, ADR-0007).
 - GPU inference may be nondeterministic; the design relies on repeats and A/A tests instead of assuming determinism.
 
 ## 11. Decision index
 
-ADR-0001 to 0008 (accepted amendments) and 0009 to 0014 (proposed) are listed in docs/ADR/README.md.
+ADR-0001 to 0008 (accepted amendments), 0009 to 0016 (accepted 2026-12-18) are listed in docs/ADR/README.md.

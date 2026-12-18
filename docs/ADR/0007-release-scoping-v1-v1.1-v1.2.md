@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (amendment A7, approved by the project owner 2026-12-14)
 - **Date:** 2026-12-14
-- **Overrides:** docs/roadmap.md §0 v1 success criteria, §7 table, §8 done checklist, Phases 8-11 release assignment
+- **Overrides:** docs/ROADMAP.md §0 v1 success criteria, §7 table, §8 done checklist, Phases 8-11 release assignment
 - **Affected phases:** all; new phase labels 6A, 10A, 10B, 11A, 11B, 11C
 
 ## Context (reason for the amendment)
@@ -19,7 +19,7 @@ The roadmap's v1 includes every phase through 11. The project owner wants a cred
 
 Phase labels: the roadmap's phase numbers are preserved so existing references stay valid. New work uses suffix letters instead of renumbering. Phase 10 is split into 10A (v1 screens) and 10B (rest). Phase 11 is split into 11A, 11B and 11C (hardening, load test and demo per release).
 
-The v1 success criteria and the v1 "done" checklist are rewritten in docs/PRODUCT_REQUIREMENTS.md. Because accepted ADRs override the roadmap (CLAUDE.md), docs/roadmap.md is **not edited**.
+The v1 success criteria and the v1 "done" checklist are rewritten in docs/PRODUCT_REQUIREMENTS.md. Because accepted ADRs override the roadmap (CLAUDE.md), docs/ROADMAP.md is **not edited**.
 
 The three v1 screens are read-only with respect to alerts: request detail (usage, versions, trace link, optional redacted content), comparison (baseline against candidate with paired deltas, uncertainty and gate decision), alerts (list and evidence references).
 

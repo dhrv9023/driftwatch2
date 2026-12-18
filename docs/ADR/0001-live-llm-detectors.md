@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (amendment A1, approved by the project owner 2026-12-14)
 - **Date:** 2026-12-14
-- **Overrides:** docs/roadmap.md §2.2 "Detection engine", §7 dependency table, Phase 7 prerequisites
+- **Overrides:** docs/ROADMAP.md §2.2 "Detection engine", §7 dependency table, Phase 7 prerequisites
 - **Affected phases:** new Phase 6A (primary); Phases 3, 5, 7, 11A
 
 ## Context (reason for the amendment)

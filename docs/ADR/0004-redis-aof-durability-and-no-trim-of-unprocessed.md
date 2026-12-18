@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (amendment A4, approved by the project owner 2026-12-14)
 - **Date:** 2026-12-14
-- **Overrides:** docs/roadmap.md Phase 2 §C ("Define bounded retention/trim behavior", line 343)
+- **Overrides:** docs/ROADMAP.md Phase 2 §C ("Define bounded retention/trim behavior", line 343)
 - **Affected phases:** 2 (primary), 4, 11A
 
 ## Context (reason for the amendment)

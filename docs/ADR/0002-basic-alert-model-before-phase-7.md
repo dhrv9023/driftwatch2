@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (amendment A2, approved by the project owner 2026-12-14)
 - **Date:** 2026-12-14
-- **Overrides:** docs/roadmap.md §7 rows 7 and 9; Phase 9 scope
+- **Overrides:** docs/ROADMAP.md §7 rows 7 and 9; Phase 9 scope
 - **Affected phases:** Phase 6A (primary), 7, 9, 10A
 
 ## Context (reason for the amendment)

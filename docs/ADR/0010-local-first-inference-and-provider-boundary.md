@@ -1,18 +1,18 @@
 # ADR-0010: Local-first inference and the optional-provider boundary
 
-- **Status:** Proposed (pending project-owner approval of Phase 0)
-- **Date:** 2026-12-14
+- **Status:** Accepted, 2026-12-18. Approved by the project owner in conversation on that date.
+- **Date:** 2026-12-14 (written); 2026-12-18 (accepted)
 - **Source:** roadmap principles 1-2 and Phase 3 §A; CLAUDE.md "Local-first: no paid API may be required. Ollama is the default runtime."
 
 ## Context
 
-Every core workflow must run locally with no paid API. Model execution happens on the home machine (ADR-0011): an RTX 2050 with 4 GB VRAM and 16 GB RAM (user-stated, UNVERIFIED). The office laptop has no GPU and 7.9 GB RAM, so it cannot run models (verified in docs/BASELINE_REPORT.md).
+Every core workflow must run locally with no paid API. Model execution happens on the home machine (ADR-0011): an RTX 2050 with 4096 MiB VRAM and 15.2 GB RAM (VERIFIED 2026-12-18, docs/BASELINE_REPORT.md section 8.2). The office laptop has no GPU and 7.9 GB RAM, so it cannot run models (verified in docs/BASELINE_REPORT.md).
 
 ## Decision
 
 1. **Ollama is the default and only required runtime.** It runs on the host by default; a container profile is optional (Docker-to-host networking is a known risk, RISK_REGISTER R-06).
 2. A **minimal `ModelProvider` interface** covers: chat/generation, embeddings, model identity and capabilities, usage reporting and normalised timeout/error types (roadmap Phase 3 §A). The sample app and the judge depend only on this interface.
-3. A **deterministic stub provider** is part of the contract. CI and the office laptop use it; no test that claims to be "live" may use it.
+3. A **deterministic stub provider** is part of the contract. CI and the office laptop use it; no test that claims to be "live" may use it. The 2026-12-18 amendment of ADR-0011 makes it the default provider for day-to-day development.
 4. **Optional providers** are separate adapters, isolated, never imported by core packages, never required, and non-blocking in CI.
 5. Model identity records provider, tag and, where available, digest. A model without a recorded identity cannot be a baseline (roadmap Phase 6 §A).
 6. Results are labelled `stub`, `fixture` or `live-model` everywhere they are stored or reported (supports roadmap Phase 7 and 6 requirements).

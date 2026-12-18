@@ -1,0 +1,3 @@
+# Normalise line endings: text files are stored with LF in the repository.
+# Working-tree line endings follow each machine's core.autocrlf (Windows: true).
+* text=auto

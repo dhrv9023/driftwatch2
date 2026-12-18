@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (amendment A5, approved by the project owner 2026-12-14)
 - **Date:** 2026-12-14
-- **Overrides:** docs/roadmap.md Phase 6 §B-D and acceptance gate
+- **Overrides:** docs/ROADMAP.md Phase 6 §B-D and acceptance gate
 - **Affected phases:** 6 (primary), 5, 10A, 11A
 
 ## Context (reason for the amendment)

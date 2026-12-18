@@ -1,7 +1,7 @@
 # ADR-0014: Sample use cases (RAG workload now, classical-ML demo later)
 
-- **Status:** Proposed (the project owner delegated this choice: "i just want a good level resume project")
-- **Date:** 2026-12-14
+- **Status:** Accepted, 2026-12-18. The project owner delegated this choice ("i just want a good level resume project") and approved it in conversation on that date.
+- **Date:** 2026-12-14 (written); 2026-12-18 (accepted)
 - **Source:** roadmap Phase 0 workstream 7, Phase 3 §B, Phase 8 §A
 
 ## Context

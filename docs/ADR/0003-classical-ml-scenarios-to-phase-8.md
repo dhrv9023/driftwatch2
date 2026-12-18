@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (amendment A3, approved by the project owner 2026-12-14)
 - **Date:** 2026-12-14
-- **Overrides:** docs/roadmap.md Phase 7 §B items 7, 8, 10; §8 checklist item on benign input shift
+- **Overrides:** docs/ROADMAP.md Phase 7 §B items 7, 8, 10; §8 checklist item on benign input shift
 - **Affected phases:** 7, 8
 
 ## Context (reason for the amendment)
