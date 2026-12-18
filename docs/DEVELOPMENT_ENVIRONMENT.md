@@ -18,15 +18,15 @@
 | Item | Found | Needed for | Status |
 |---|---|---|---|
 | OS | Windows 11 Business 10.0.26200, 64-bit | all | OK |
-| Shells | PowerShell 5.1; Git Bash | all | OK |
+| Shells | Windows PowerShell 5.1 (`$PSVersionTable.PSVersion` = 5.1.26100.10248); GNU bash 5.3.20 (`bash --version`, x86_64-pc-cygwin, Git for Windows). Probed during Phase 0 remediation, recorded in BASELINE_REPORT.md section 8; office re-probe of all tools in section 8.1 | all | OK |
 | CPU / RAM | Intel i5-6440HQ, 4 cores / 4 threads; 7.9 GB total, 0.8 GB free at probe | all | Too small for the Compose stack plus a model |
 | GPU | Intel HD 530 (about 1 GB reported); no `nvidia-smi` | model runs | No CUDA; not used for models |
-| Disk | C: 149 GB (50 GB free); D: 82 GB (82 GB free) | images, models | Adequate for authoring |
+| Disk | C: 149 GiB (52.7 GiB free at 2026-12-18 re-probe); D: 82 GiB (82 GiB free) | images, models | Adequate for authoring |
 | Long paths | enabled | Phase 1+ | OK |
 | Git | 2.56.1.windows.2; `user.name`, `user.email`, `core.autocrlf` unset | Phase 1 | Usable; identity to be set by the owner |
 | Python | **not installed** (the `python`/`python3` entries are the Microsoft Store stub; `py` missing) | Phase 1 (optional on this machine) | Optional blocker |
 | Node / npm | not installed | Phase 10A | Not needed on this machine until then (and then optional) |
-| Docker / Compose, WSL | not installed; hypervisor not active; firmware virtualization enabled | Phase 2+ | **Not required on this machine** (ADR-0011) |
+| Docker / Compose, WSL | not installed; hypervisor not active; firmware virtualization enabled | Phase 2+ | **Not required on this machine** (ADR-0011, Proposed) |
 | PostgreSQL tools, Redis, Ollama | not installed; ports 5432, 6379, 11434 not listening; no Ollama models | Phase 2-3 | **Not required on this machine** |
 | `make`, `gh` | not installed | optional | Task runner chosen in Phase 1; `gh` optional |
 | winget | present | setup | Available |
@@ -82,7 +82,7 @@ Commands for tools that are absent will fail; record the real error text, do not
 ### 6.1 Both machines, before Phase 1
 1. Owner sets Git identity (`user.name`, `user.email`) on each machine. Claude does not set it.
 2. Owner creates the GitHub repository (visibility TBD) and adds the remote.
-3. Owner approves ADR-0012 actions (`git init`, case-only renames, `.gitattributes`, `.gitignore`).
+3. Owner decides ADR-0012 (Proposed) actions (`git init` is already done by the owner; remaining: case-only renames, `.gitattributes`, `.gitignore`).
 
 ### 6.2 Home laptop, Phase 1
 1. Run section 5 and record results.
@@ -103,7 +103,7 @@ Commands for tools that are absent will fail; record the real error text, do not
 4. Optional: an Ollama container profile if the NVIDIA container runtime works on this machine (UNVERIFIED).
 
 ### 6.5 Home laptop, Phase 10A (Node)
-Install the Node version pinned in Phase 10A; add its lockfile; add frontend CI checks (ADR-0013).
+Install the Node version pinned in Phase 10A; add its lockfile; add frontend CI checks (ADR-0013, Proposed; if rejected, this moves to Phase 1).
 
 ### 6.6 Hosted CI
 Workflows are created in Phase 1 and extended per phase. Repository visibility determines Actions billing treatment (roadmap line 1018); confirm current limits before relying on hosted minutes (UNVERIFIED).
@@ -112,7 +112,7 @@ Workflows are created in Phase 1 and extended per phase. Repository visibility d
 
 | ID | Blocker | Blocks | Owner action |
 |---|---|---|---|
-| B-1 | Git repository does not exist; identity unset | Phase 1 | Approve ADR-0012; create GitHub repo; set identity |
+| B-1 | A local repository now exists (branch `main`, one owner-made commit); Git identity, GitHub remote and the ADR-0012 renames and files are not done | Phase 1 | Decide ADR-0012 (Proposed); create GitHub repo; set identity |
 | B-2 | Home laptop software state unknown | Phase 1 onward | Run section 5 and share output |
 | B-3 | Python not installed on any audited machine (home UNVERIFIED) | Phase 1 | Install on home (and office if policy allows) |
 | B-4 | Docker, WSL2 and virtualization features not confirmed on home | Phase 2 | Confirm admin rights and licence terms; install |
@@ -121,7 +121,7 @@ Workflows are created in Phase 1 and extended per phase. Repository visibility d
 
 ## 8. Cross-machine rules
 
-- Every result states its machine and kind (ADR-0011).
+- Every result states its machine and kind (ADR-0011, Proposed).
 - Lockfiles and pinned image tags are the contract between machines.
 - Performance numbers are valid only for the machine that produced them and must publish its hardware.
 - No secrets, tokens or `.env` contents appear in this file, logs or evidence.

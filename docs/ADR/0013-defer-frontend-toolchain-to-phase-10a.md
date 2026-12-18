@@ -2,7 +2,7 @@
 
 - **Status:** Proposed (the project owner delegated this choice: "your choice whatever works fine")
 - **Date:** 2026-12-14
-- **Overrides:** docs/roadmap.md Phase 1 acceptance ("Backend and frontend build from a clean checkout") and §5 minimum CI check 7 (frontend lint/type/build/test) until Phase 10A
+- **Would override, only if accepted (until then the roadmap governs):** docs/roadmap.md Phase 1 acceptance ("Backend and frontend build from a clean checkout") and §5 minimum CI check 7 (frontend lint/type/build/test) until Phase 10A
 
 ## Context
 

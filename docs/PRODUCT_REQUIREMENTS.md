@@ -2,7 +2,7 @@
 
 - **Status:** Draft for project-owner approval (Phase 0)
 - **Date:** 2026-12-14
-- **Authority:** docs/roadmap.md as amended by accepted ADRs 0001-0008. Where this file and the roadmap differ, this file and the ADRs win (CLAUDE.md). The roadmap itself is not edited.
+- **Authority:** this file restates the requirements of docs/roadmap.md as amended by accepted ADRs 0001-0008. Under CLAUDE.md only an accepted ADR overrides the roadmap; this file does not override it on its own authority. Proposed ADRs (0009-0014) override nothing, and any requirement that depends on one is tagged `[pending ADR-00NN]`. The roadmap itself is not edited.
 
 ## 1. Product definition
 
@@ -20,7 +20,7 @@ DriftWatch is a local-first AI reliability, observability and evaluation platfor
 
 ## 3. Feature catalogue
 
-Feature IDs are stable. The **primary phase** of each feature is in docs/PHASE_GATES.md section 4 (exactly one per feature).
+Feature IDs are stable labels, not an ordering; the release is given by the section a feature is listed in. The **primary phase** of each feature is in docs/PHASE_GATES.md section 4 (exactly one per feature). F-45 to F-47 were added during Phase 0 remediation; F-48 and F-49 are unused. Totals: 42 v1, 5 v1.1, 5 v1.2 = 52.
 
 ### v1
 
@@ -36,7 +36,7 @@ Feature IDs are stable. The **primary phase** of each feature is in docs/PHASE_G
 | F-08 | Python SDK minimum viable release | Phase 2 §E |
 | F-09 | Docker Compose base stack (Redis, PostgreSQL, API, worker) | ADR-0008 |
 | F-10 | Provider interface, Ollama adapter, embedding adapter, deterministic stub | Phase 3 §A |
-| F-11 | Sample RAG application over a fixed corpus with pgvector | Phase 3 §B, ADR-0014 |
+| F-11 | Sample RAG application over a fixed corpus with pgvector | Phase 3 §B; corpus choice `[pending ADR-0014]` |
 | F-12 | OpenTelemetry instrumentation, collector and trace-to-request correlation | Phase 3 §C-D |
 | F-13 | Opt-in content capture with redaction and retention (enabled for the sample app) | §3.3, Phase 3, ADR-0001 |
 | F-14 | Prometheus metrics with bounded labels and operational alert rules | Phase 4 |
@@ -65,6 +65,9 @@ Feature IDs are stable. The **primary phase** of each feature is in docs/PHASE_G
 | F-37 | Reliability and security hardening pass | Phase 11 §A |
 | F-38 | Load test with published methodology and raw results | Phase 11 §B |
 | F-39 | One-command demo, seeded journey, README, limitations and demo recording | Phase 11 §C-E |
+| F-45 | Request-detail API (usage and cost labelled measured/estimated/unknown, versions, trace link, redacted content only if captured); consumed by the UI | Phase 4; needed by ADR-0007 screen F-34 |
+| F-46 | Comparison API (paired deltas, intervals, A/A status, repeat count, advisory-judge status, gate decision); consumed by the UI | Phase 6; needed by ADR-0007 screen F-35 |
+| F-47 | CLI foundation and `health` command; the v1 CLI is `health`, `eval run`, `release check` and `benchmark run` | Roadmap Phase 10 CLI list, v1 subset |
 
 ### v1.1
 
@@ -73,7 +76,7 @@ Feature IDs are stable. The **primary phase** of each feature is in docs/PHASE_G
 | F-40 | Reproducible classifier, reference profile and feature schema |
 | F-41 | PSI/KS monitoring with documented binning, smoothing and multiple-testing correction |
 | F-42 | Delayed-label ingestion and performance metrics with coverage |
-| F-43 | Classical-ML benchmark scenarios (moved by ADR-0003: input shift, benign shift, missing/delayed labels, plus Phase 8 §D scenarios) |
+| F-43 | Classical-ML benchmark scenarios (moved by ADR-0003: input shift, benign shift, missing/delayed labels, plus Phase 8 §D scenarios); ML detections create alerts in the Phase 6A alert model with typed non-request evidence |
 | F-44 | v1.1 packaging: Compose profile, docs and demo extension |
 
 ### v1.2
@@ -83,7 +86,7 @@ Feature IDs are stable. The **primary phase** of each feature is in docs/PHASE_G
 | F-50 | Alert lifecycle (acknowledge, resolve, reopen), grouping, cooldown, resolution notes |
 | F-51 | Evidence graph and investigation API (evidence, not causal claims) |
 | F-52 | Remaining UI screens (overview, requests list, evaluations, release gates, investigation, ML drift, settings) |
-| F-53 | Remaining CLI commands |
+| F-53 | Remaining CLI commands (dataset validation, comparison, report export; the v1 commands are F-47, F-25 and F-33) |
 | F-54 | v1.2 packaging and demo extension |
 
 ## 4. v1 success criteria (replaces roadmap §0 list)
@@ -93,10 +96,10 @@ Each criterion must be demonstrable with evidence defined in docs/PHASE_GATES.md
 1. A sample RAG application, using local Ollama, produces real requests and sends telemetry to DriftWatch. (F-10, F-11, F-08)
 2. Events flow FastAPI → Redis Streams → workers → PostgreSQL with retries, idempotency, AOF persistence, a documented loss window, no trimming of unprocessed entries, and a passing Redis-restart-under-load test. (F-05, F-06, F-07, F-09)
 3. The system exposes operational metrics to Prometheus with bounded labels and traces through OpenTelemetry. (F-12, F-14, F-15)
-4. Engineers can inspect latency, token usage, estimated provider cost, prompt/model versions and selected request evidence, with measured, estimated and unknown values distinguished. (F-16, F-17, F-34)
+4. Engineers can inspect latency, token usage, estimated provider cost, prompt/model versions and selected request evidence, with measured, estimated and unknown values distinguished. (F-16, F-17, F-34, F-45)
 5. RAG answers can be evaluated for groundedness against retrieved context. (F-19, F-20)
 6. The LLM judge is validated against a held-out human-labelled set with a minimum accuracy fixed before testing; below it, the judge is advisory and cannot block a release. (F-21, F-22)
-7. A fixed evaluation set compares a candidate with a baseline and returns a reproducible decision under a versioned policy; the gate has passed an A/A test, supports repeat runs and reports uncertainty on paired differences. (F-23 to F-26, F-35)
+7. A fixed evaluation set compares a candidate with a baseline and returns a reproducible decision under a versioned policy; the gate has passed an A/A test, supports repeat runs and reports uncertainty on paired differences. (F-23 to F-26, F-35, F-46)
 8. Live detectors for sampled quality, latency and token usage, with defined windows and baselines, raise alerts through the basic alert model. (F-27 to F-30, F-36)
 9. Failure-injection experiments report TP, FP, TN, FN, precision, recall, F1, specificity and time-to-detect (fault start to first alert), with synthetic, fixture and live-model results separated. (F-31 to F-33)
 10. Alerts link to relevant request IDs, trace IDs, prompt/model versions and detector evidence (basic linking; the evidence graph and investigation view are v1.2). (F-30, F-34, F-36)
@@ -150,5 +153,5 @@ Additionally out of v1 by ADR-0007: classical-ML monitoring, alert triage workfl
 1. The boundary of the "basic alert model" (ADR-0002).
 2. The classification of Phase 7 scenarios 7, 8, 10 as the classical-ML set (ADR-0003).
 3. Whether an LLM-side benign-change control should be added in Phase 7 (v1 currently has none).
-4. Repository visibility and default branch name (ADR-0012).
-5. Whether Python may be installed on the office laptop (ADR-0011).
+4. Repository visibility and default branch name (ADR-0012, Proposed).
+5. Whether Python may be installed on the office laptop (ADR-0011, Proposed).

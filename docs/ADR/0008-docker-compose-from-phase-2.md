@@ -33,7 +33,7 @@ The roadmap introduces Docker Compose only in Phase 11, yet Phase 2 already need
 ## Alternatives rejected
 
 - **Keep Compose for Phase 11 (roadmap as written).** Rejected: late integration risk.
-- **Run Redis and PostgreSQL natively on Windows.** Rejected: `redis-server` is absent on the office laptop (verified), and my understanding that Redis has no official native Windows build is UNVERIFIED; native services would also diverge from the Linux service containers used in CI.
+- **Run Redis and PostgreSQL natively on Windows.** Rejected: `redis-server` is absent on the office laptop (verified), and native services would diverge from the Linux service containers used in CI. (An earlier draft also said Redis has no official native Windows build. The official page, redis.io "Install Redis on Windows", does not say that: it describes native support through Memurai, a partner product, and WSL2 for Redis itself. The claim could not be verified, so it is not used as a reason.)
 - **Testcontainers only, no Compose until later.** Rejected as the sole approach: it does not exercise the multi-service demo topology. It may still be used inside tests (decided in Phase 2).
 
 ## Consequences

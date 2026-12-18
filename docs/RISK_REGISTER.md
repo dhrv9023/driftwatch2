@@ -1,7 +1,7 @@
 # DriftWatch: Risk Register
 
 - **Status:** Living document; first version at Phase 0 (2026-12-14)
-- **Scales:** Likelihood and impact are Low / Medium / High, judged qualitatively by the author. They are not measured probabilities.
+- **Scales:** Likelihood and impact are Low / Medium / High, with Low-Medium and Medium-High as intermediate ratings, judged qualitatively by the author. They are not measured probabilities. No other value is used.
 - **Labels:** `VERIFIED` (observed in the audit), `STATED` (owner's statement), `UNVERIFIED` (not checked).
 
 | ID | Risk | Evidence / label | Likelihood | Impact | Mitigation | Owner phase | Status |
@@ -19,12 +19,12 @@
 | R-11 | Live detectors are noisy or slow to fire; alert counts are inflated by duplicates | ADR-0001, 0002 | Medium | Medium | Declared windows, baselines, minimum samples; `insufficient_data` state; duplicate suppression; measure in Phase 7 | 6A, 7 | Open |
 | R-12 | v1 has no benign-shift control, so a detector that overreacts to harmless change is not measured | ADR-0003 consequence | Medium | Medium | Decide at Phase 7 planning whether to add an LLM-side benign-change control; state the gap in the README otherwise | 7 | Open |
 | R-13 | Scope growth: v1 now includes Phase 6A, three UI screens, load test and demo | ADR-0007 | High | High | Strict phase discipline; PHASE_GATES do-not-build lists; reassess after each closeout | all | Open |
-| R-14 | Late discovery of problems generating TypeScript types from the contracts | ADR-0013 | Medium | Low-Medium | Language-neutral contract from Phase 1; contract-to-TypeScript spike at the start of 10A | 1, 10A | Open |
+| R-14 | Late discovery of problems generating TypeScript types from the contracts | ADR-0013 (Proposed) | Medium | Low-Medium | Language-neutral contract from Phase 1; contract-to-TypeScript spike at the start of 10A | 1, 10A | Open |
 | R-15 | Hosted CI billing or minutes limits for private repositories; CI cannot run live models | Roadmap line 1018; UNVERIFIED limits | Medium | Medium | Decide visibility early; keep CI to stub/fixture checks; confirm current limits | 1 | Open |
 | R-16 | Case-sensitivity and line-ending differences between Windows and Linux/CI | `claude.md`/`roadmap.md` lowercase on disk; CRLF versus LF (VERIFIED) | Medium | Low-Medium | ADR-0012 actions; `.gitattributes` in Phase 1 | 1 | Pending owner action |
 | R-17 | Office laptop may be unable to run linters or tests locally, slowing feedback | VERIFIED no Python; policy UNVERIFIED | High | Low-Medium | CI as feedback loop; optional Python install if policy allows | 1 | Open |
 | R-18 | Model and image downloads are large; disk filling on the home machine | Free space unknown on home | Medium | Medium | Check free space before pulls; keep models on the larger drive; owner approves each pull | 3 | Open |
-| R-19 | Evidence gaps: screenshots and the demo recording cannot be produced by Claude | CLAUDE.md "never fabricate" | Certain | Low | Owner captures; evidence is labelled with who captured it | 4, 11A | Accepted |
+| R-19 | Evidence gaps: screenshots and the demo recording cannot be produced by Claude | CLAUDE.md "never fabricate" | High (will occur by construction) | Low | Owner captures; evidence is labelled with who captured it | 4, 11A | Accepted |
 | R-20 | Redis behaviour assumptions (WAITAOF, newer trimming options) depend on the pinned version | UNVERIFIED | Medium | Low-Medium | Verify against the pinned version in Phase 2 before relying on any feature | 2 | Open |
 | R-21 | Roadmap divergence: roadmap text still describes old order and criteria | Roadmap not edited by instruction | Medium | Medium | CLAUDE.md rule that accepted ADRs override; PHASE_GATES section 5 lists superseded text; owner may later request a roadmap edit | all | Accepted |
 | R-22 | Interpretation risk in amendments (A2 boundary, A3 scenario set) | ADR-0002, 0003 | Medium | Medium | Owner confirms listed assumptions before Phase 6A / 7 planning | 6A, 7 | Open |

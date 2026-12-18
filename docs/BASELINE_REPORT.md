@@ -114,3 +114,44 @@ Command: `find . -type f | sort` shows 24 files: the two original files plus 22 
 Command: set comparison of feature IDs between PRODUCT_REQUIREMENTS.md (catalogue) and PHASE_GATES.md section 4 (mapping): **49 IDs in each, each appearing once, sets identical.**
 
 This verifies consistency of the feature-to-phase table only. Whether each primary-phase assignment is the right one is a judgement for the owner to review.
+
+## 8. Addendum after the independent audit and remediation (2026-12-14)
+
+Sections 1-7 above are the record as written at the time and are not rewritten. This addendum records what changed afterwards.
+
+| Item | Command | Result |
+|---|---|---|
+| Shell versions (closes audit defect D14) | `$PSVersionTable.PSVersion`; `bash --version` | Windows PowerShell 5.1.26100.10248; GNU bash 5.3.20(1), x86_64-pc-cygwin |
+| Original files still unchanged | `Get-FileHash claude.md, docs\roadmap.md` (SHA-256) | `83FE02F8...6962` and `C1587CF4...FBB9`, equal to section 1 |
+| Feature IDs after remediation | regex set comparison of PRODUCT_REQUIREMENTS.md and PHASE_GATES.md section 4 | **52 IDs in each (was 49), no difference.** F-45, F-46 and F-47 were added; F-48 and F-49 are unused |
+| Gate IDs | regex over PHASE_GATES.md tables | 149 gate rows, no duplicate IDs |
+| File count | `(Get-ChildItem -Recurse -File).Count` (hidden files excluded) | 25 files: 24 as in section 7 plus `docs/evidence/phase-0/completion-report.md`; all `.md` |
+| Repository (new since section 1) | `git log`, `git status --short` | A repository now exists: branch `main`, one commit `50eae5e` "docs: Phase 0 baseline before remediation" (2026-12-14 15:46 +05:30), made by the owner, not by Claude. Section 1 ("not a git repository") was true at audit time. The remediation edits are uncommitted |
+
+Memory figures vary between probes (free RAM was 0.8 GB at audit time and 1.2 GB at re-check); total RAM (7.9 GB) was identical. Sizes reported as "GB" in this report are binary (GiB).
+
+### 8.1 Office-laptop re-probe (2026-12-18, read-only, nothing installed or pulled)
+
+Machine: `office` (Dell Latitude E5470). The home laptop was not reachable, so every home item stays UNVERIFIED. Commands are the set in DEVELOPMENT_ENVIRONMENT.md section 5 plus the checks named below.
+
+| Item | Command | Real result | Status |
+|---|---|---|---|
+| OS | `Win32_OperatingSystem` | Windows 11 Business 10.0.26200, 64-bit | PASS |
+| CPU | `Win32_Processor` | i5-6440HQ, 4 cores, 4 threads | PASS (weak) |
+| RAM | `Win32_OperatingSystem` | 7.9 GB total, 0.8 GB free | BLOCKED for stack plus model |
+| Disk | `Win32_LogicalDisk` | C: 160,231,845,888 B (149 GiB), 56,554,586,112 B free (52.7 GiB); D: 88,577,404,928 B, 87,926,472,704 B free | PASS for stack, tight for models |
+| GPU | `Win32_VideoController`; `nvidia-smi` | Intel HD Graphics 530, AdapterRAM 1073741824; `nvidia-smi` not recognised | BLOCKED (no NVIDIA, no CUDA) |
+| Git | `git --version`; `git config --global` | 2.56.1.windows.2; `user.name`, `user.email`, `core.autocrlf` unset | PASS; identity unset |
+| Python (B-3) | `python --version` | "Python was not found; run without arguments to install from the Microsoft Store"; `uv` absent | BLOCKED |
+| Virtualization (B-4) | `Win32_ComputerSystem.HypervisorPresent`; `VirtualizationFirmwareEnabled` | False; True | BLOCKED (hypervisor off) |
+| WSL (B-4) | `wsl --status` | "The Windows Subsystem for Linux is not installed" | BLOCKED |
+| Docker (B-4) | `docker --version` | not recognised | BLOCKED |
+| Ollama (B-5) | `ollama --version`; listening ports | not recognised; nothing on 11434 | BLOCKED |
+| Node (B-6) | `Get-Command node, npm` | both absent | BLOCKED (needed only from Phase 10A) |
+| Redis, PostgreSQL | `Get-Command redis-cli, psql`; ports 5432, 6379 | absent; not listening | BLOCKED |
+| Long paths | registry `LongPathsEnabled` | 1 | PASS |
+| B-2 home laptop | not run | not reachable from this machine | UNVERIFIED |
+
+Not run: `docker compose version`, `ollama list` (executables absent); Docker Desktop licence and Docker-to-host-Ollama networking (need software that is not installed).
+
+Conclusion: the planned stack plus a local model cannot run on this machine (about 0.8 GB free RAM, no NVIDIA GPU, no virtualization layer). Whether the home laptop can is not established; the stated 16 GB RAM and 4 GB VRAM make a small quantised model plus Compose tight but plausible, which is an estimate from stated figures, not a measurement.
