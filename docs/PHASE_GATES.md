@@ -417,4 +417,5 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | ML dataset design, drift thresholds, binning, correction method | Phase 8 |
 | Alert statuses, grouping and cooldown parameters | Phase 9 |
 | Load matrix, durations, worker counts | Phase 11A |
-| Repository visibility, default branch name | Phase 1: **decided 2026-12-20 by the owner**: private, `main` (ADR-0017 third addendum). GitHub still reported the repository as public on that date |
+| Repository visibility, default branch name | Phase 1: **decided 2026-12-20 by the owner**: public for now, `main` (ADR-0017, note of 2026-12-20) |
+| Decide history clean-up (rewrite, or a fresh public repository with squashed history) | **Deferred by owner decision 2026-12-20**: the exposure already exists and a rewrite would not recall copies |

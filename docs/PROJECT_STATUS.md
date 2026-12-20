@@ -58,7 +58,7 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 2. ADR-0003: which Phase 7 scenarios count as the "classical ML" set (assumed 7, 8, 10).
 3. Phase 7: add an LLM-side benign-change control or accept the gap (RISK_REGISTER R-12).
 4. Closed 2026-12-18: ADR-0009 to ADR-0016 are Accepted; no ADR is Proposed.
-5. Repository visibility: the owner decided **private** on 2026-12-20, but GitHub reported **public** on that date; the owner changes the setting. Default branch: `main`, decided.
+5. Repository visibility: decided 2026-12-20, **public** for now (replaces the earlier decision of the same day for private). Every push has been public from the first; earlier commits still hold author email addresses and the strings removed by the privacy scrub. History clean-up is deferred by owner decision. Default branch: `main`, decided. Accepted deviations: docs/CONTRACT.md instead of `contracts/README.md`; two ruff rules off for `scripts/`.
 6. Who will label the judge validation set; whether a second annotator exists.
 
 ## 6. Known contradictions and handling

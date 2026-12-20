@@ -14,7 +14,7 @@
 | GitHub CLI installed | **No** |
 | github.com and the gitleaks release page reachable | PASS |
 | No `.github` directory | PASS |
-| Repository is private, as the owner decided | **No: GitHub reports it as public** |
+| Repository visibility | GitHub reported **public**, while the decision at that time was private. The owner later decided public for now (see "After the push") |
 
 Paths: the plan names `.github/workflows/ci.yml`, `README.md` and `CONTRIBUTING.md`. It names no script; `scripts/verify_wheel.py` is the owner's path. `docs/CONTRACT.md` is used, as the owner's tasks name it, instead of the plan's `contracts/README.md`.
 
@@ -52,7 +52,9 @@ The Windows file was downloaded, matched this checksum, and `gitleaks.exe` was c
 - **Commits:** decisions `8be5bea`; the implementation is the commit that contains this section.
 - **Kind:** `fixture`. Format, lint, type, build, secret-scan and documentation results are static checks (ADR-0017 G8).
 
-### CI result: NOT RUN
+### CI result when this section was written: NOT RUN
+
+The result read later is under "After the push".
 
 Neither commit had been pushed when this was written. The owner decided that the repository is private, but GitHub reported it as public, so the push waits for the owner. No workflow run exists.
 
@@ -328,3 +330,50 @@ $ uv run --locked pytest -q
 362 passed in 2.30s
 [exit code 0]
 ```
+
+## After the push (2026-12-20)
+
+### Decision and push
+
+The owner decided that the repository stays public for now. Before the push, the 18 files added or changed in B3 and B4 were checked: 0 email addresses, user names, host names and token-like strings. 5 lines matched the pattern for a local absolute path: 4 real ones (the project folder, with no user name; 3 in this file, 1 in step-B3.md, which was already public) and 1 regular expression. The step stopped and reported this. Both commits were then found on origin at `d380b16`; the assistant did not push them. `main` stayed at `4f9d513`.
+
+### Run
+
+Read from GitHub's public API without a credential. Run `50631940101`, workflow `ci`, event `push`, commit `d380b16`, attempt 1: **success**, from 13:34:38Z to 13:35:13Z (35 s).
+<https://github.com/dhrv9023/driftwatch2/actions/runs/50631940101>
+
+| Job | Runner | Conclusion | Duration |
+|---|---|---|---|
+| `checks (linux)` | `ubuntu-26.04` | success | 15 s |
+| `checks (windows)` | `windows-2025` | success | 31 s |
+| `secret-scan (linux)` | `ubuntu-26.04` | success | 5 s |
+| `secret-scan (windows)` | `windows-2025` | success | 16 s |
+
+Every step of every job concluded `success`; no job failed and there were no annotations. **Job logs could not be read** (HTTP 403 without a login), so test counts, tool versions and scanned-commit counts from CI are NOT READ.
+
+### The three open questions
+
+| Question | Answer | Basis |
+|---|---|---|
+| Did the Windows checkout keep the JSON files LF, and did the format check pass? | The format check passed, as part of the successful `poe check` step. Line endings on the runner were **not observed** | Step conclusion. A local clone with `core.autocrlf=true` gave `w/lf` for all 6 JSON files and `w/crlf` for README.md |
+| Did Linux show a case-sensitivity or path failure? | No step failed on Linux, including tests, build and wheel check | Step conclusions |
+| How long did a run take, and how many commits did the scan cover? | 35 s. The number of commits was **not read**; 12 are reachable from the remote branches and tags | Run timestamps; `git rev-list --count --remotes=origin --tags` locally |
+
+### Gate rows after CI
+
+No gate is closed.
+
+| Gate | Now also shown | Still open |
+|---|---|---|
+| P1-1 | Fresh checkout, locked sync, checks and wheel check succeeded on both runners | Fresh clone following the documented instructions (B5) |
+| P1-2 | Lint, types, build and clean wheel install succeeded on both | Owner's closeout |
+| P1-3 | The test step succeeded on both | Counts from CI (in the logs) |
+| P1-4 | A passing baseline exists | The two failing runs (B5) |
+| P1-5, P1-6, P1-7, P1-8 | Their tests ran in the successful `poe check` on both | Owner's closeout |
+| P1-9 | Both scan jobs succeeded | Commit count from the log; fresh clone (B5) |
+| P1-10 | The locked sync succeeded with the pinned uv | Owner's closeout |
+| P1-11, P1-12 | Nothing: CI does not review documents | Owner's review |
+
+### Known gap added
+
+Evidence files show the project folder path in pytest output (step-B2.md to step-B4.md). Later evidence replaces it with `<repo>`.

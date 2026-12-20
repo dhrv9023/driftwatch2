@@ -323,3 +323,14 @@ Approved by the project owner in conversation on 2026-12-20, except the items ma
 - **Decision:** docs/CONTRACT.md is the reader documentation for P1-6. A test compares its tables with the schema and the registry.
 - **Reason:** a hand-written table drifts unless something checks it.
 - **Rejected:** the plan's `contracts/README.md` inside the package (less visible to a reader of the repository); a generated document (adds a generator for one page).
+
+## Note of 2026-12-20: repository visibility, deviations and history
+
+Decided by the project owner on 2026-12-20. The text above is unchanged; where it says that the repository is private, this note replaces it.
+
+- **Visibility:** the repository stays **public** for now. The default branch is `main`.
+- **Exposure, accepted by the owner:** every push has been public from the first one. Earlier commits, including author email addresses and the personal strings that the privacy scrub removed from the current files, are publicly readable, and no later step removes them.
+- **History clean-up:** deferred by owner decision. **Reason:** the exposure already exists and a rewrite would not recall copies. History is not rewritten now.
+- **D10:** its reason stands, because standard runners are free for public repositories.
+- **Accepted deviation from the Phase 1 plan:** the contract reader page is docs/CONTRACT.md, not `contracts/README.md`.
+- **Accepted deviation:** the ruff rules S603 and S607 (starting programs) are off for `scripts/` only.
