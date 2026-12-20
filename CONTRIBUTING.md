@@ -68,6 +68,7 @@ Accepted text is not rewritten. Add a dated addendum, or a new ADR that supersed
 - Do not add an exception to the secret scan to hide a finding.
 - Do not weaken an assertion to make a test pass.
 - Log identifiers and error codes, not content. Redaction recognises field names only.
+- Pass data as named fields, never inside the message text. `%`-style arguments and non-string messages are turned into text when a record is formatted, so they are cleaned first: dictionaries are redacted by key and other objects appear as their type name. Text that is already inside a message string is not recognised.
 
 ## Local environment
 

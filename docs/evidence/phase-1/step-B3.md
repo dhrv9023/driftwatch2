@@ -350,3 +350,7 @@ $ uv run --locked pytest -q
 357 passed in 2.20s
 [exit code 0]
 ```
+
+## Correction note (added 2026-12-20, after the independent audit)
+
+The "Recorded run" section says that the staged tree (`98c5a868…`) "is the tree that was then committed". That is wrong. The tree of the commit, `880e389`, is `3c0316b5…`. A committed tree that contains this file cannot be the tree that this file names. The text above is left as written. The recorded results were not re-run for this note.

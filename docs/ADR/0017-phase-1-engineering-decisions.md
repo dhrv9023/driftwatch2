@@ -370,3 +370,69 @@ Approved by the project owner in conversation on 2026-12-20. The text above is u
 - A clone over HTTPS without credentials into a new temporary folder, with temporary `UV_CACHE_DIR` and `UV_PYTHON_INSTALL_DIR`, following README.md and CONTRIBUTING.md as written. A documentation defect is recorded, not silently fixed.
 - **Reason:** shows that the instructions work without this machine's caches.
 - **Limit:** the same laptop and the same uv. Linux is covered only by CI.
+
+## Addendum of 2026-12-20 (fifth): remediation of the independent Phase 1 audit
+
+Decided by the project owner in conversation on 2026-12-20, except the items marked *implementation choice*. The text above is unchanged. F1 to F18 are the audit's finding numbers; R1 and R2 are items already required. Evidence is in docs/evidence/phase-1/step-D.md.
+
+### Contract 1.0 is unreleased until the Phase 1 closeout tag
+
+- **Decision:** corrections to contract 1.0 are allowed until that tag, and each is recorded. The version stays 1.0.
+- **Checked before the change:** the schema file exists only on `phase-1/foundation` and the two `ci-proof/*` branches. `main` and the only tag, `phase-0-complete`, do not contain it, and there is no GitHub release.
+- **Rejected:** publishing a 1.1 for a contract nobody has received. After the tag, D7 applies without exception.
+
+### A6. Bounds on identifiers (F5)
+
+- **Decision:** `citations` holds at most 256 entries. `source_id`, in `citations`, `retrieved_passages` and `documents`, contains no whitespace and no control characters and stays 1 to 128 characters. A breach is `invalid_value`.
+- **Reason:** identifiers are accepted while capture is off. Without these rules, an unlimited number of free-text identifiers could carry content.
+- **Limit:** this is a ceiling. It bounds what identifiers can carry (at most 256 times 128 characters in `citations`) and does not eliminate it. Phase 2 may set lower runtime limits. `retrieved_passages` and `documents` have no count limit; they are content, rejected while capture is off.
+- **Rejected:** accepting the risk and relying on the Phase 2 body-size limit (it bounds bytes, not this route around capture); a narrow identifier alphabet (would refuse file names and URLs that producers may use).
+- *Implementation choice:* the schema lists the excluded characters instead of using `\s`, because `\s` differs between regular-expression dialects (for example U+0085 and U+FEFF) and the schema is the language-neutral contract. The list is what `\s`, U+0000 to U+001F and U+007F exclude in the validator. The other C1 controls (U+0080 to U+009F except U+0085) and invisible format characters such as U+200B are still accepted.
+
+### L4. Redaction and logging (F1, F2, F4, F6, F15, F16)
+
+**Named tuples (F1).** An object with `_asdict` is redacted as a mapping, so its field names are judged. **Rejected:** logging its type name (safe, but loses ordinary structured data).
+
+**Arguments are cleaned before formatting (F2).** `%`-style arguments and non-string messages are turned into text when a record is formatted, so redaction by key must happen first. It now does, for structlog and standard-library records: mappings are redacted by key at any depth, strings, numbers and null are kept, and every other object becomes its type name. **Limit, unchanged:** text that is already inside a message string is not recognised. **Consequences:** a UUID, a path or an exception passed as an argument appears as its type name; a redacted value used with `%d` cannot be formatted and gives the safe record of F15. **Rejected:** forbidding `%` arguments by convention (third-party libraries use them).
+
+**Key names (F6).** Before matching, `-` counts as `_` and case is ignored. Substrings added: `passwd`, `pwd`, `passphrase`, `private_key`, `access_key`, `cookie`, `session_id`, `sessionid`, `bearer`, `dsn`, `connection_string`, `database_url`. Exact content keys added: `prompt`, `completion`, `messages`, `message_content`, `page_content`. The `token` rule is unchanged. **Deliberately not added:** `text`, `query`, `input`, `output`, `response`, because they name many ordinary debug fields. **Rejected:** adding them (over-redaction); value patterns (Phase 3).
+
+**`stack_info` (F4).** It stays removed. A test now asserts it.
+
+**Logging never raises (F15).** A format or conversion error (bad format string, argument mismatch, integer too long to convert) is caught by type, and a fixed record with the logger name, level and error type is written instead, with no argument text. **Rejected:** the earlier behaviour (structlog raised into the caller; the standard library wrote only to stderr); catching every exception (would hide programming errors).
+
+**Bounded output (F16).** `[cycle]` marks a container that contains itself along the current path. `_MAX_ITEMS` = 100 entries per container and `_MAX_NODES` = 10,000 values per record; the rest is replaced by `[truncated]`. **Rejected:** the depth limit alone (branching self-references grew exponentially).
+
+- *Implementation choice:* the depth limit of 10 also stays, so that deep data cannot exhaust the stack.
+- *Implementation choice:* the record's own `event`, `level`, `logger` and `timestamp` text is never truncated, and a traceback keeps its innermost 100 frames.
+
+### R1. Traceback frame paths
+
+- **Decision:** forward slashes only. A frame in an installed package is logged as `site-packages/<path>`, in the standard library as its module-relative path, in the project relative to the project root, and anywhere else as the file name.
+- *Implementation choice:* the project root is the nearest parent of the package that holds `uv.lock`; an installed wheel has none. **Rejected:** the working directory (a process started in a home folder would log paths below it).
+
+### Validator (F3, F7, F14)
+
+- **F3:** an integer too long for Python to convert is rejected as `invalid_value`, as before. Fixtures now cover it.
+- **F7:** `bytes` and `bytearray` follow the same UTF-8 and byte-order-mark rules. Any other non-string type raises `TypeError`. **Rejected:** letting `json.loads` guess the encoding of a `bytearray`.
+- **F14:** `validate_object` raises `ValueError` for a structure that contains itself or has a non-string key. **Rejected:** returning a registry code (no client can send such a value).
+- *Implementation choice:* the exception, `NotJsonError`, is also a `TypeError`, because an existing test and the earlier documentation promise `TypeError` for a non-string key.
+
+### F13. Added to this ADR's "Overrides"
+
+- docs/ROADMAP.md Phase 1 workstream 9: the **integration** test harness is deferred to Phase 2, the first phase with a service to test (owner approval; B1 decision that `tests/integration` is created only when a real test exists). The unit and contract harnesses are delivered. **Rejected:** an empty harness with placeholder tests (reports success while testing nothing).
+- The accepted header lines are not edited; this section extends them.
+
+### F12. `types-jsonschema`
+
+- **Decision:** `types-jsonschema==4.26.0.20261220`, a development dependency. It was on the dependency list the owner authorised for step B1.
+- **Reason:** type stubs, so that mypy strict can check how `jsonschema` is used.
+- **Rejected:** `ignore_missing_imports` (turns checking off for the whole library); `type: ignore` on each use (the same, line by line).
+
+### Other records
+
+- **F11, open:** section 2m and the G2 list of the approved Phase 1 plan cannot yet be checked against the repository, because the plan has not been supplied for committing.
+- **F17:** a change to an error code's description is deliberately unguarded by tests. **Reason:** wording may be improved without a contract change. **Rejected:** pinning descriptions by hash. The rule that a code's meaning does not change is kept by review.
+- **F18:** a name repeated in `.env` silently takes the last value. Accepted: it is the common convention.
+- **F18:** `cancel-in-progress` also applies to `main`. Accepted; CI is not changed.
+- **History clean-up:** decide before the repository is first linked from a resume or application, and no later than Phase 11A. History is not rewritten now.

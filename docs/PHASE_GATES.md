@@ -386,6 +386,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 1 workstream 5 (domain types for evaluations, alerts and release decisions) | ADR-0017 G3 (deferred to Phases 5, 6 and 6A) |
 | Phase 1 acceptance "Backend ... build from a clean checkout" (P1-2) | ADR-0017 G4 (`uv build --all-packages`, then clean install, import and a schema-in-wheel check) |
 | §3.1 citations listed among the opt-in content fields | ADR-0017 addendum A3 (citations carry identifiers only and are not content) |
+| Not a roadmap statement: the P1-11 phrase "The HTTP status mapping of the three states is `TBD (Phase 1)`" in section 2 of this file | ADR-0017 decision D12 (ready 200, degraded 200, not ready 503). Accepted 2026-12-20; the approval is recorded in the ADR's status line |
+| Phase 1 workstream 9, integration test harness | ADR-0017 fifth addendum (deferred to Phase 2) |
 
 ## 6. TBD register (no values invented in Phase 0)
 
@@ -401,6 +403,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Worker async model; token configuration mechanism | Phase 2 |
 | Outage backoff and dependency probe interval; safeguard for a message-specific failure that surfaces as a connection-type error (ADR-0015) | Phase 2 |
 | Pass criterion of the core-profile re-measurement (P2-17, ADR-0011); the WSL memory cap, whether to set it and its value (proposal in BASELINE_REPORT.md section 8.3) | Phase 2 |
+| Integration test harness, `tests/integration` (roadmap Phase 1 workstream 9; ADR-0017 fifth addendum) | Phase 2 |
+| Cap on the number of errors returned for one invalid payload, set together with the body-size limits (audit F18) | Phase 2 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |
@@ -418,4 +422,4 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Alert statuses, grouping and cooldown parameters | Phase 9 |
 | Load matrix, durations, worker counts | Phase 11A |
 | Repository visibility, default branch name | Phase 1: **decided 2026-12-20 by the owner**: public for now, `main` (ADR-0017, note of 2026-12-20) |
-| Decide history clean-up (rewrite, or a fresh public repository with squashed history) | **Deferred by owner decision 2026-12-20**: the exposure already exists and a rewrite would not recall copies |
+| Decide history clean-up (rewrite, or a fresh public repository with squashed history) | **Deferred by owner decision 2026-12-20**: the exposure already exists and a rewrite would not recall copies. Target: decide before the repository is first linked from a resume or application, and no later than Phase 11A |

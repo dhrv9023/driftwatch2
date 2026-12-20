@@ -377,3 +377,7 @@ No gate is closed.
 ### Known gap added
 
 Evidence files show the project folder path in pytest output (step-B2.md to step-B4.md). Later evidence replaces it with `<repo>`.
+
+## Correction note (added 2026-12-20, after the independent audit)
+
+"Known gap added" above names step-B2.md to step-B4.md as the files that show the project folder path. step-B1.md shows it too. The text above is left as written.
