@@ -407,6 +407,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Cap on the number of errors returned for one invalid payload, set together with the body-size limits (audit F18) | Phase 2 |
 | Cap on the length of each individual string in log output (ADR-0017 sixth addendum) | Phase 2 |
 | Exceptions raised by unusual caller objects during log formatting are not caught: handle them, or keep this documented boundary (ADR-0017 sixth addendum) | Phase 2 |
+| One character policy for identifier-like string fields (`source_id`, `provider_name`, `model_id`, `model_version`, `prompt_id`, `prompt_version`, `retrieval_config_version`), including whether to move from a blocklist to an allowlist by Unicode category, and how it is enforced for users of the schema alone. Reason: the `source_id` blocklist cannot exclude every look-alike blank character (for example variation selectors, U+034F, U+3164), and the other fields accept the characters `source_id` now refuses (ADR-0017 A7) | Phase 2 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |

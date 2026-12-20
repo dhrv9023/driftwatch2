@@ -99,7 +99,9 @@ Citations are accepted while content capture is off, so their size is bounded:
 
 Accented and non-Latin letters are accepted. The list does not cover every character that can look empty: variation selectors, U+034F and U+3164, for example, are accepted.
 
-The tag-character rule is **boundary-only**: the Python validator and the typed views enforce it, and the schema's pattern does not, because no pattern for characters above U+FFFF is read alike by all regular-expression dialects. Its error has a null `keyword`.
+The tag-character rule is **boundary-only**: the Python validator and the typed views enforce it, and the schema's pattern does not, because no pattern for characters above U+FFFF is read alike by all regular-expression dialects. Its error has a null `keyword`. A program that uses the schema alone therefore accepts tag characters in a `source_id`.
+
+The character rules above apply to `source_id` only. `provider_name`, `model_id`, `model_version`, `prompt_id`, `prompt_version` and `retrieval_config_version` accept characters that `source_id` refuses.
 
 This is a ceiling. It bounds what identifiers can carry and does not eliminate it: a producer can still put up to 256 short strings without spaces into one event. A later phase may set lower runtime limits. Version 1.0 was changed in place to add these rules, because it had not been released (ADR-0017, fifth and sixth addenda).
 

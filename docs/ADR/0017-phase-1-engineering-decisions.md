@@ -464,3 +464,121 @@ Decided by the project owner on 2026-12-20, except the items marked *implementat
 ### F11, still open
 
 The approved Phase 1 plan was requested for committing as docs/evidence/phase-1/phase-1-plan.md. The message that asked for it held only a placeholder, so no file was added, nothing was reconstructed, and section 2m and the G2 list remain unverifiable from the repository.
+
+## Addendum of 2026-12-20 (seventh): F11 closed by owner attestation
+
+The text above is unchanged.
+
+### F11: CLOSED BY OWNER ATTESTATION (not fixed)
+
+The original text of the approved Phase 1 plan could not be recovered. It has not been reconstructed, and no plan file exists in the repository.
+
+The owner attests, in these words (2026-12-20):
+
+> I confirm that the tracked file list and the 17 error codes in the registry are what I approved in the Phase 1 plan, and I could not recover the plan's original text.
+
+- **This is weaker than a committed plan.** Nothing in the repository lets a reader check the two lists below against what was approved. Any future disagreement is resolved by the owner.
+- **Rejected:** reconstructing the plan from the repository (it would agree with the repository by construction and prove nothing); leaving F11 open with no prospect of the text.
+- **Not covered:** the attestation speaks of the file list and the error codes only. The plan's other content, and its decisions, remain checkable only where this ADR or the step evidence records them.
+
+### Differences from the plan that the repository already records
+
+These were recorded while the plan was in use and stay as recorded:
+
+- `log_config.py` and `test_log_config.py` instead of the plan's logging names (second addendum; step-B3.md).
+- `docs/CONTRACT.md` instead of the plan's `contracts/README.md` (third addendum; step-B4.md).
+- `scripts/verify_wheel.py`, which the plan does not name (step-B4.md).
+- No CI caching, although the plan proposed it (third addendum).
+
+### The tracked file list at `ef76c60` (66 files)
+
+It includes documents from Phase 0 and files added after the plan was approved, such as step evidence.
+
+```text
+.env.example
+.gitattributes
+.github/workflows/ci.yml
+.gitignore
+.python-version
+CLAUDE.md
+CONTRIBUTING.md
+README.md
+docs/ADR/0001-live-llm-detectors.md
+docs/ADR/0002-basic-alert-model-before-phase-7.md
+docs/ADR/0003-classical-ml-scenarios-to-phase-8.md
+docs/ADR/0004-redis-aof-durability-and-no-trim-of-unprocessed.md
+docs/ADR/0005-release-gate-aa-repeats-uncertainty.md
+docs/ADR/0006-judge-minimum-accuracy-and-advisory-status.md
+docs/ADR/0007-release-scoping-v1-v1.1-v1.2.md
+docs/ADR/0008-docker-compose-from-phase-2.md
+docs/ADR/0009-stack-and-service-topology.md
+docs/ADR/0010-local-first-inference-and-provider-boundary.md
+docs/ADR/0011-two-machine-development-model.md
+docs/ADR/0012-repository-hygiene-and-repository-actions.md
+docs/ADR/0013-defer-frontend-toolchain-to-phase-10a.md
+docs/ADR/0014-sample-use-cases.md
+docs/ADR/0015-postgresql-outage-does-not-consume-retry-budget.md
+docs/ADR/0016-scope-decisions-from-phase-0-remediation.md
+docs/ADR/0017-phase-1-engineering-decisions.md
+docs/ADR/README.md
+docs/ARCHITECTURE.md
+docs/BASELINE_REPORT.md
+docs/CONTRACT.md
+docs/DEVELOPMENT_ENVIRONMENT.md
+docs/PHASE_GATES.md
+docs/PRODUCT_REQUIREMENTS.md
+docs/PROJECT_STATUS.md
+docs/RISK_REGISTER.md
+docs/ROADMAP.md
+docs/evidence/phase-0/completion-report.md
+docs/evidence/phase-1/environment.md
+docs/evidence/phase-1/step-B1.md
+docs/evidence/phase-1/step-B2.md
+docs/evidence/phase-1/step-B3.md
+docs/evidence/phase-1/step-B4.md
+docs/evidence/phase-1/step-B5.md
+docs/evidence/phase-1/step-D.md
+packages/core/pyproject.toml
+packages/core/src/driftwatch_core/__init__.py
+packages/core/src/driftwatch_core/contracts/errors/v1.json
+packages/core/src/driftwatch_core/contracts/events/1.0/event.schema.json
+packages/core/src/driftwatch_core/errors.py
+packages/core/src/driftwatch_core/events.py
+packages/core/src/driftwatch_core/log_config.py
+packages/core/src/driftwatch_core/py.typed
+packages/core/src/driftwatch_core/settings.py
+packages/core/src/driftwatch_core/validation.py
+pyproject.toml
+scripts/verify_wheel.py
+tests/contract/fixtures/base_event.json
+tests/contract/fixtures/boundary.json
+tests/contract/fixtures/invalid.json
+tests/contract/fixtures/valid.json
+tests/contract/test_contract_docs.py
+tests/contract/test_error_registry.py
+tests/contract/test_event_contract.py
+tests/unit/test_log_config.py
+tests/unit/test_settings.py
+tests/unit/test_smoke.py
+uv.lock
+```
+
+### The error codes in the registry at `ef76c60` (17)
+
+1. `malformed_json`
+2. `unsupported_schema_version`
+3. `missing_field`
+4. `invalid_type`
+5. `invalid_value`
+6. `unknown_field`
+7. `conditional_field_violation`
+8. `attributes_limit_exceeded`
+9. `content_capture_disabled`
+10. `payload_too_large`
+11. `batch_too_large`
+12. `rate_limited`
+13. `unauthorized`
+14. `queue_unavailable`
+15. `backpressure`
+16. `persistence_constraint_violation`
+17. `retries_exhausted`

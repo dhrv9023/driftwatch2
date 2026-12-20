@@ -3,7 +3,7 @@
 - **Last updated:** 2026-12-20
 - **Privacy scrub (2026-12-19):** personal and workplace identifiers (user name in paths and host name, laptop makes and models, cloud-storage name and workplace wording, another project's name suffix) were removed from the current files. Git history was **not** rewritten: earlier commits still contain them, and commit metadata still carries author details.
 - **Current phase:** Phase 1 (foundation and contracts), authorised one step at a time; steps **B1** (ADR-0017, workspace, toolchain), **B2** (event contract, error codes, validator, contract tests), **B3** (settings, logging, redaction), **B4** (CI workflow, secret scan, wheel check, README, CONTRIBUTING, contract documentation) and **B5** (split CI steps, failing-CI proofs, fresh-clone proof, gate matrix) are on branch `phase-1/foundation`. Phase 0 was approved as baseline v1.0 on 2026-12-18.
-- **Next step:** the owner's approval of the Phase 1 closeout (prompt E). Audit finding F11 is open.
+- **Next step:** independent re-validation (prompt E), then the closeout actions in section 4. Phase 1 build and remediation are done; no gate is closed. Audit finding F11 is closed by owner attestation, not fixed (ADR-0017, seventh addendum).
 
 ## 1. Where the project really is
 
@@ -11,7 +11,7 @@
 |---|---|
 | Git repository with a public GitHub remote; default branch `main` | ADR-0017, note of 2026-12-20 |
 | Phase 1 code, unit and contract tests and a CI workflow exist on `phase-1/foundation`; `main` holds the Phase 0 documents | docs/evidence/phase-1/ |
-| Steps B1 to B5 and the independent validation (prompt C) are done; remediation (prompt D) is done except finding F11 | docs/evidence/phase-1/step-D.md |
+| Steps B1 to B5 and the independent validation (prompt C) are done; remediation (prompt D) is done; F11 is closed by owner attestation; independent re-validation (prompt E) is pending | docs/evidence/phase-1/step-D.md |
 | Home laptop: execution and validation. Office laptop cannot host the stack | BASELINE_REPORT.md sections 3, 8.2 and 8.3 |
 
 ## 2. Release and phase status
@@ -19,7 +19,7 @@
 | Phase | Release | Status |
 |---|---|---|
 | 0 Audit and architecture freeze | v1 | Documents complete; P0-8: **approved by the owner as baseline v1.0 on 2026-12-18** |
-| 1 Foundation and contracts | v1 | Build steps B1 to B5 done (gate matrix in docs/evidence/phase-1/step-B5.md); validation and remediation done (F11 open); closeout open; no gate is closed |
+| 1 Foundation and contracts | v1 | Build steps B1 to B5 done (gate matrix in docs/evidence/phase-1/step-B5.md); remediation done; independent re-validation (prompt E) and closeout pending; no gate is closed |
 | 2 Database, ingestion, Compose base | v1 | Not started |
 | 3 Model gateway, sample RAG, OTel | v1 | Not started |
 | 4 Operational observability | v1 | Not started |
@@ -42,9 +42,14 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 |---|---|---|
 | **Required before Phase 1 closes:** remove absolute file paths from logged traceback frames (ADR-0017 third addendum) | Done in the remediation; closeout to confirm | Claude |
 | README.md gives no clone command or repository address (found in B5) | Done in the remediation ("Getting the code") | Claude |
-| Supply the approved Phase 1 plan so that it can be committed (audit F11) | Open | Owner |
-| Phase 1 closeout (prompt E), only on approval | Open | Owner |
-| Remove the `git switch phase-1/foundation` line in README.md, and the sentence below it, after Phase 1 is merged into `main` | Open: remove after the merge | Claude, on the owner's instruction |
+| Approved Phase 1 plan (audit F11) | Closed by owner attestation; the text could not be recovered | Owner |
+| Independent re-validation of Phase 1 (prompt E) | Pending | Owner |
+| Closeout: review gates P1-11 and P1-12 | Pending | Owner |
+| Closeout: merge Phase 1 into `main` | Pending | Owner |
+| Closeout: tag the closeout commit (contract 1.0 is released by that tag) | Pending | Owner |
+| Closeout: delete the two `ci-proof/*` branches | Pending | Owner |
+| Phase 2 precondition: repair the machine setup after the laptop reset | Pending | Owner |
+| Closeout: remove the `git switch phase-1/foundation` line in README.md, and the sentence below it, after Phase 1 is merged into `main` | Open: remove after the merge | Claude, on the owner's instruction |
 | Docker licence applicability (plan is `personal`) | Open | Owner |
 | Confirm policy on installing software on the office laptop | Open (UNVERIFIED) | Owner |
 

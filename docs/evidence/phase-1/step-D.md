@@ -445,3 +445,14 @@ New: the same comparison against `[keyword]`, where `keyword` is None for U+E000
 ### 7. Schema hash, second change
 
 Old: `3cf3bc03116e265aa8694011123d96e5a786adab949ad79733ea6bb76ef61e19`. New: `f65822faf2dbb4abb9adf7c9895dcdf057701ca35851090c7e9b06c1bef5727a`. The docstring records both earlier digests. The comparison is still exact equality of the whole file.
+
+## Added 2026-12-20: F11 and the last documentation items
+
+This updates the F11 entries above, which are kept as written. **No gate is closed.**
+
+- **F11: CLOSED BY OWNER ATTESTATION**, not fixed (ADR-0017, seventh addendum). The plan's text could not be recovered. This is weaker than a committed plan.
+- In the gate matrix, P1-6 noted that the code list's stated source is not in the repository. That is still true; the list now rests on the owner's attestation.
+- A Phase 2 TBD row was added for one character policy across identifier-like fields, and docs/CONTRACT.md states the current limits.
+- **CI test counts remain unread:** no job log was supplied.
+- The last run before this step, at `ef76c60`, was 50653466510: success.
+- Documents only: no code, schema, test, fixture, workflow or dependency changed.
