@@ -44,6 +44,7 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 | README.md gives no clone command or repository address (found in B5) | Done in the remediation ("Getting the code") | Claude |
 | Supply the approved Phase 1 plan so that it can be committed (audit F11) | Open | Owner |
 | Phase 1 closeout (prompt E), only on approval | Open | Owner |
+| Remove the `git switch phase-1/foundation` line in README.md, and the sentence below it, after Phase 1 is merged into `main` | Open: remove after the merge | Claude, on the owner's instruction |
 | Docker licence applicability (plan is `personal`) | Open | Owner |
 | Confirm policy on installing software on the office laptop | Open (UNVERIFIED) | Owner |
 

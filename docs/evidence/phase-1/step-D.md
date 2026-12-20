@@ -208,3 +208,62 @@ F5 | citations limit raised from 256
 7. **R2:** a third command, `git switch phase-1/foundation`, was added, because `main` has no README or code.
 8. Commit messages carry no `Co-Authored-By` line, because it contains an email address.
 9. The F2 limit statement entered CONTRIBUTING.md with the decisions commit, before the code.
+
+## Added 2026-12-20: every existing assertion or expectation changed by the remediation
+
+Found with `git diff c7f0b7c -- tests/`, by reading every removed or replaced line and every changed expected value. None was found to be weaker, so none was changed again.
+
+### 1. Failed log write (F15), tests/unit/test_log_config.py
+
+Old, in `test_a_record_that_cannot_be_written_does_not_print_its_arguments`:
+
+```python
+assert captured.out == ""
+assert captured.err == "log record could not be written: TypeError\n"
+```
+
+New, in the same test:
+
+```python
+assert canary not in captured.out + captured.err
+assert captured.err == ""
+assert json.loads(captured.out) == {
+    "event": "log_record_failed",
+    "level": "info",
+    "logger": "library",
+    "error_type": "TypeError",
+}
+```
+
+New test `test_a_failed_write_reports_only_the_error_type`, with a stream that fails:
+
+```python
+assert captured.out == ""
+assert captured.err == "log record could not be written: OSError\n"
+```
+
+- **Why:** F15 changed the behaviour: a format error now writes a fixed record instead of only a line on stderr.
+- **Why at least as strong:** the whole record is compared for equality, stderr must be empty and the argument must be in neither stream. The stderr path is still compared exactly, now for a real write failure.
+
+### 2. Denylist (F6), tests/unit/test_log_config.py
+
+`test_the_denylist_is_the_approved_one` compares two sets for equality, before and after. Old `REDACTED_KEYS` expectation: the old entries only. New: the same plus `prompt`, `completion`, `messages`, `message_content`, `page_content`. Old `REDACTED_KEY_PARTS`: `password`, `secret`, `token`, `api_key`, `apikey`, `authorization`, `credential`. New: the same plus `passwd`, `pwd`, `passphrase`, `private_key`, `access_key`, `bearer`, `cookie`, `session_id`, `sessionid`, `dsn`, `connection_string`, `database_url`.
+
+- **Why:** F6 added names. **Why at least as strong:** still an exact equality, and no entry was removed.
+
+### 3. Schema hash (F5), tests/contract/test_event_contract.py
+
+Old: `assert digest == "71d35a888892d63b6899096aea0c4a5510e08fd3d909f20c538d14ed4b77d8ed"`, docstring "Version 1.0 is never edited".
+New: `assert digest == "3cf3bc03116e265aa8694011123d96e5a786adab949ad79733ea6bb76ef61e19"`, docstring "A released version is never edited", with the earlier digest recorded.
+
+- **Why:** the schema was corrected before release (A6). **Why at least as strong:** still an exact equality of the whole file.
+
+### 4. Fixture helpers, tests/contract/test_event_contract.py
+
+`_event` and `_body` built one expression each. Both were extended with new keys (`citations`, `digits`, and `@@` in `member`); a fixture without them gives the same input as before. No assertion changed.
+
+### F14 error base classes
+
+No existing assertion was changed for F14. `test_non_string_key_is_a_programmer_error` still expects `TypeError`. The production class `NotJsonError` derives from both `ValueError` and `TypeError` so that it holds.
+
+The only other replaced test lines are import statements.

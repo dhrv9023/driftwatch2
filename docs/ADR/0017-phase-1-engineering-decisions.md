@@ -436,3 +436,31 @@ Decided by the project owner in conversation on 2026-12-20, except the items mar
 - **F18:** a name repeated in `.env` silently takes the last value. Accepted: it is the common convention.
 - **F18:** `cancel-in-progress` also applies to `main`. Accepted; CI is not changed.
 - **History clean-up:** decide before the repository is first linked from a resume or application, and no later than Phase 11A. History is not rewritten now.
+
+## Addendum of 2026-12-20 (sixth): identifier characters, and follow-ups to the remediation
+
+Decided by the project owner on 2026-12-20, except the items marked *implementation choice*. The text above is unchanged.
+
+### A7. Characters refused in `source_id` (follow-up to F5 and A6)
+
+- **Decision:** beyond whitespace, the C0 controls and DEL, a `source_id` refuses the C1 controls (U+0080 to U+009F); the space, line and paragraph separators U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F and U+3000; the invisible format and bidirectional characters U+00AD, U+180E, U+200B to U+200F, U+202A to U+202E, U+2060 to U+2064, U+2066 to U+206F and U+FEFF; and the tag characters U+E0000 to U+E007F. A breach is `invalid_value`. The length stays 1 to 128 code points.
+- **Reason:** identifiers are accepted while capture is off and are read by people. Invisible characters can hide text in them, reorder how they are displayed or make two different identifiers look the same.
+- **Rejected:** relying on A6 alone (leaves all of these accepted); an ASCII-only alphabet (refuses legitimate accented and non-Latin identifiers).
+- **Limit:** this is a list, not a definition of "invisible". Other code points that render as nothing, such as variation selectors, U+034F and U+3164, are still accepted.
+- The correction is to version 1.0, which is still unreleased (fifth addendum). Before the change it was checked again that neither `main` nor the only tag contains the schema and that there is no GitHub release.
+
+### Where the tag-character rule is enforced
+
+- *Implementation choice:* U+E0000 to U+E007F is a **boundary-only rule**, enforced by the Python validator and by the Pydantic view, not by the schema's `pattern`. Its issue has no `keyword`. Every other range is in the `pattern`.
+- **Reason:** these code points lie outside the Basic Multilingual Plane. A literal range works in Python and in an ECMA-262 engine using the `u` flag; without that flag ECMA-262 reads it as UTF-16 halves, forming an out-of-order range that is a syntax error. The `\u{E0000}` form is not supported by Python. JSON Schema does not require the `u` flag, so no single pattern is portable. This follows from the two specifications; no ECMA-262 engine was run (no Node toolchain).
+- **Rejected:** the literal range in the pattern (the whole schema would fail to load in some engines); a surrogate-pair pattern (matches nothing in Python).
+- **Consequence:** another language that uses the schema alone accepts tag characters and must add this rule. docs/CONTRACT.md says so.
+
+### Log output boundaries (Phase 2)
+
+- Individual strings in log output have no length limit.
+- An exception other than a format or conversion error, raised by an unusual caller object while a record is formatted (for example a mapping whose `items()` raises `RuntimeError`), is not caught and can reach the caller. **Reason:** catching every exception would hide programming errors (L4). Both are in the TBD register for Phase 2.
+
+### F11, still open
+
+The approved Phase 1 plan was requested for committing as docs/evidence/phase-1/phase-1-plan.md. The message that asked for it held only a placeholder, so no file was added, nothing was reconstructed, and section 2m and the G2 list remain unverifiable from the repository.

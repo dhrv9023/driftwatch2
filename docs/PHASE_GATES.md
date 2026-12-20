@@ -405,6 +405,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Pass criterion of the core-profile re-measurement (P2-17, ADR-0011); the WSL memory cap, whether to set it and its value (proposal in BASELINE_REPORT.md section 8.3) | Phase 2 |
 | Integration test harness, `tests/integration` (roadmap Phase 1 workstream 9; ADR-0017 fifth addendum) | Phase 2 |
 | Cap on the number of errors returned for one invalid payload, set together with the body-size limits (audit F18) | Phase 2 |
+| Cap on the length of each individual string in log output (ADR-0017 sixth addendum) | Phase 2 |
+| Exceptions raised by unusual caller objects during log formatting are not caught: handle them, or keep this documented boundary (ADR-0017 sixth addendum) | Phase 2 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |
