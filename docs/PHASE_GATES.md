@@ -396,6 +396,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Event size, batch size, rate limits; retry count, backoff, pending-idle time; size guard for the stream | Phase 2 |
 | String size limits for content fields. Together with the event and batch limits above they MUST be set before any HTTP endpoint exists (ADR-0017 addendum A3) | Phase 2 |
 | Explicit JSON nesting-depth cap, set together with the request body-size limit. Until then the threshold depends on the Python build (ADR-0017 second addendum) | Phase 2 |
+| Exception hook at the service entry point that sends uncaught exceptions through the redacting log pipeline (ADR-0017 third addendum) | Phase 2 |
 | Redis fsync policy and resulting loss window; load level for the restart test | Phase 2 |
 | Worker async model; token configuration mechanism | Phase 2 |
 | Outage backoff and dependency probe interval; safeguard for a message-specific failure that surfaces as a connection-type error (ADR-0015) | Phase 2 |
@@ -403,6 +404,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |
+| Whether logs show `input_tokens`, `output_tokens` and `total_tokens`: an exact-name, integer-only exemption from redaction (ADR-0017 third addendum) | Phase 4 |
 | Pass criterion of the observability-profile re-measurement (P4-11, ADR-0011) | Phase 4 |
 | Judge accuracy metric(s), minimum values, minimum held-out size, interval rule; annotation guide; actual labelled counts | Phase 5 |
 | Accuracy metric and bar for each deterministic evaluator (P5-3); CLI framework and CLI exit-code values (P5-12) | Phase 5 |
@@ -415,4 +417,4 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | ML dataset design, drift thresholds, binning, correction method | Phase 8 |
 | Alert statuses, grouping and cooldown parameters | Phase 9 |
 | Load matrix, durations, worker counts | Phase 11A |
-| Repository visibility, default branch name | Phase 1 (owner) |
+| Repository visibility, default branch name | Phase 1: **decided 2026-12-20 by the owner**: private, `main` (ADR-0017 third addendum). GitHub still reported the repository as public on that date |

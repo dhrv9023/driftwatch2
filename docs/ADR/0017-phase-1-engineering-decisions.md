@@ -260,3 +260,66 @@ Approved by the project owner in conversation on 2026-12-20, except the items ma
 ### Files
 
 The module is `log_config.py`, not the plan's `logging.py`, so it cannot be confused with the standard library (owner decision). `.env.example` moves from step B4 to B3.
+
+## Addendum of 2026-12-20 (third): answers on step B3, and CI for step B4
+
+Approved by the project owner in conversation on 2026-12-20, except the items marked *implementation choice*. The text above is unchanged. Verification evidence is in docs/evidence/phase-1/step-B4.md.
+
+### Answers on step B3
+
+- **Token counts stay redacted** in logs, as L2 says. Phase 4 decides whether to exempt exactly `input_tokens`, `output_tokens` and `total_tokens`, for integer values only, when usage logging is built (TBD register).
+- **Required remediation before Phase 1 closes:** log frames contain absolute file paths, which show local folder names. It is tracked in docs/PROJECT_STATUS.md and is not part of step B4.
+- Redaction by value pattern stays in Phase 3.
+- Uncaught exceptions, `print` and handlers that a library attaches itself are an accepted limitation. In Phase 2 the service entry point installs an exception hook that uses the redacting pipeline (TBD register).
+- Any undefined variable with the prefix `DRIFTWATCH_` stops startup. CI sets none.
+- The implementation choices of the second addendum are accepted. One was missing from it:
+  - **L2, nesting cut-off.** Data nested more than about 10 levels deep is logged as `<nested too deeply>`. **Reason:** it stops loops in self-referencing data and bounds the output. **Rejected:** tracking visited objects (stops loops but does not bound the output).
+
+### Repository
+
+- **Decision:** the repository is private and the default branch is `main`.
+- **Observed on 2026-12-20:** GitHub reported the repository as **public**. Changing it is the owner's action.
+- **Consequence for D10:** its reason "standard runners are free for public repositories" does not apply to a private repository, which uses the account's included minutes. The choice of runners does not change.
+
+### C1. One workflow, `ci`
+
+- **Decision:** it runs on every branch push, on pull requests and by hand. A newer run on the same ref cancels the older one.
+- **Reason:** work happens on phase branches before a pull request exists.
+- **Rejected:** `pull_request_target` (runs with the base repository's rights on code from a fork); running on `main` only (finds faults too late).
+
+### C2. Least privilege
+
+- **Decision:** `contents: read` is the only permission. No repository secret is used, and the checkout does not keep its token. Every job has a time limit.
+- **Reason:** these jobs only read code, so a compromised dependency finds nothing to use.
+- **Rejected:** the default token permissions (they depend on a repository setting outside this file).
+
+### C3. Two actions, pinned by commit
+
+- **Decision:** `actions/checkout` v7.0.1 (`3d3c42e5aac5ba805825da76410c181273ba90b1`) and `astral-sh/setup-uv` v10.4.2 (`36300bab3f61b84e19f32b6bd26b7897f3c7e951`). Both tags were verified upstream.
+- **Reason:** a tag can be moved; a commit cannot.
+- **Rejected:** version tags; more Marketplace actions (more third-party code in the pipeline).
+- **Consequence:** the pins are updated by hand. There is no Dependabot in Phase 1.
+
+### C4. Job `checks` on Linux and Windows
+
+- **Decision:** `ubuntu-26.04` and `windows-2025`, both listed as available by actions/runner-images. Each entry runs the locked sync, `poe check`, the build and the wheel check, without caching and without stopping the other entry.
+- **Reason:** a clean run each time is evidence for P1-1 and P1-2; the two systems fail for different reasons.
+- **Rejected:** caching (proposed in the plan; it saves little here and can hide a missing file), `fail-fast` (hides the second result).
+
+### C5. Job `secret-scan`
+
+- **Decision:** the gitleaks 8.30.1 release file is checked against a SHA-256 committed in the workflow. It then scans the full history and the working tree with the default rules. Any finding fails the job.
+- **Reason:** the job fails if the file changes, and a secret removed in a later commit is still found.
+- **Rejected:** comparing with the checksum file downloaded in the same job (whoever replaces one can replace both); an allowlist for findings (it hides them).
+
+### C6. The wheel check, `poe verify-wheel` (G4)
+
+- **Decision:** the built wheel is installed into a temporary environment with the versions of `uv.lock` as constraints. Every public module is imported, and the contract files are loaded and checked from the installed package.
+- **Reason:** tests run against the source tree and cannot show that the wheel is complete.
+- **Rejected:** listing the files in the wheel (does not show that it installs or imports).
+
+### C7. Documentation of the contract
+
+- **Decision:** docs/CONTRACT.md is the reader documentation for P1-6. A test compares its tables with the schema and the registry.
+- **Reason:** a hand-written table drifts unless something checks it.
+- **Rejected:** the plan's `contracts/README.md` inside the package (less visible to a reader of the repository); a generated document (adds a generator for one page).
