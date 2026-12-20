@@ -4,7 +4,7 @@
 - **Status:** Baseline v1.0, approved by the project owner on 2026-12-18. Each section is a dated record; where a later section supersedes an earlier row it says so, and the earlier text is not rewritten.
 - **Machine:** office laptop (see docs/DEVELOPMENT_ENVIRONMENT.md)
 - **Mode:** read-only audit; nothing was created, edited, installed, pulled or committed during the audit. Phase 0 documentation was written afterwards (section 6).
-- **Redaction:** the user profile path appears as `%USERPROFILE%`; the employer's cloud-storage folder name and any email address are omitted.
+- **Redaction:** the user profile path appears as `%USERPROFILE%`; the cloud-storage folder name and any email address are omitted.
 
 ## 1. Repository
 
@@ -63,7 +63,7 @@ No result in this report is a test result. Nothing is reported as passed.
 | Listening ports | `Get-NetTCPConnection -State Listen` filtered to 11434, 6379, 5432, 9090, 3000, 8000, 4317, 4318, 16686 | none |
 | `make`, `gh` | `Get-Command` | not found |
 | winget | `Get-Command winget` | present |
-| OneDrive | environment variables; project path check | a work OneDrive is configured on drive D:; the project path is not under it |
+| Cloud sync | environment variables; project path check | a cloud-sync folder is configured on drive D:; the project path is not under it |
 
 ### Not verified in this audit
 
@@ -135,7 +135,7 @@ Memory figures vary between probes (free RAM was 0.8 GB at audit time and 1.2 GB
 
 ### 8.1 Office-laptop re-probe (2026-12-18, read-only, nothing installed or pulled)
 
-Machine: `office` (Dell Latitude E5470). The home laptop was not reachable, so every home item stays UNVERIFIED. Commands are the set in DEVELOPMENT_ENVIRONMENT.md section 5 plus the checks named below.
+Machine: `office` (office laptop). The home laptop was not reachable, so every home item stays UNVERIFIED. Commands are the set in DEVELOPMENT_ENVIRONMENT.md section 5 plus the checks named below.
 
 | Item | Command | Real result | Status |
 |---|---|---|---|
@@ -161,7 +161,7 @@ Conclusion: the planned stack plus a local model cannot run on this machine (abo
 
 ### 8.2 Home-laptop probe (2026-12-18, read-only, nothing installed or pulled)
 
-Machine: `home` (host `DHRUV`, HP Victus Gaming Laptop 15-fb3xxx). Commands are the set in DEVELOPMENT_ENVIRONMENT.md section 5 plus the checks named below. The probing shell was elevated (`IsInRole(Administrator)` = True). Browser, editor and chat apps were running during every probe, so memory figures are "typical working state", not an idle machine. Sizes marked GiB are binary. Nothing was written to the repository except this section and the home rows of DEVELOPMENT_ENVIRONMENT.md. The Docker daemon was **not** started by this audit. **Superseded in part by section 8.3:** the Docker daemon, Docker-to-host-Ollama and B-2 rows below record the state before Docker was started, and section 8.3 measured them; the disk figure (C: 28.3 GiB free) was superseded by section 8.3 (C: 25.6 GiB, 2026-12-18). The rows below are left as recorded.
+Machine: `home` (home laptop). Commands are the set in DEVELOPMENT_ENVIRONMENT.md section 5 plus the checks named below. The probing shell was elevated (`IsInRole(Administrator)` = True). Browser, editor and chat apps were running during every probe, so memory figures are "typical working state", not an idle machine. Sizes marked GiB are binary. Nothing was written to the repository except this section and the home rows of DEVELOPMENT_ENVIRONMENT.md. The Docker daemon was **not** started by this audit. **Superseded in part by section 8.3:** the Docker daemon, Docker-to-host-Ollama and B-2 rows below record the state before Docker was started, and section 8.3 measured them; the disk figure (C: 28.3 GiB free) was superseded by section 8.3 (C: 25.6 GiB, 2026-12-18). The rows below are left as recorded.
 
 | Item | Command | Real result | Status |
 |---|---|---|---|
@@ -215,9 +215,9 @@ Not done: `docker ps`, `docker images`, any container run, `docker compose` anyt
 
 ### 8.3 Home-laptop Docker measurements (2026-12-18, authorised pulls only)
 
-Machine: `home` (host `DHRUV`). Authorised for this step: pull `redis`, `pgvector/pgvector` and one small image for the network test; run and remove throwaway containers; edit docs only. No Compose file, source file, `.wslconfig` or Docker setting was changed. Docker Desktop was **started by this audit** (it was stopped at the start of section 8.2); the daemon came up within 5 s.
+Machine: `home` (home laptop). Authorised for this step: pull `redis`, `pgvector/pgvector` and one small image for the network test; run and remove throwaway containers; edit docs only. No Compose file, source file, `.wslconfig` or Docker setting was changed. Docker Desktop was **started by this audit** (it was stopped at the start of section 8.2); the daemon came up within 5 s.
 
-**Baseline contaminant, not mine:** when the daemon started, five containers named `supabase_*_OFFICE` (images `public.ecr.aws/supabase/...`, restart policy `unless-stopped`) restarted by themselves. They belong to another project, were left running, and are included in every VM and host figure below. Their `docker stats` total is about 250 MiB (db 94, kong 112, inbucket 21, auth 11, rest 11). Free-RAM figures are therefore lower than a clean Docker start would give.
+**Baseline contaminant, not mine:** when the daemon started, five containers named `supabase_*_<project>` (images `public.ecr.aws/supabase/...`, restart policy `unless-stopped`) restarted by themselves. They belong to another project, were left running, and are included in every VM and host figure below. Their `docker stats` total is about 250 MiB (db 94, kong 112, inbucket 21, auth 11, rest 11). Free-RAM figures are therefore lower than a clean Docker start would give.
 
 **Images pulled** (pinned by tag; digests from `docker pull`):
 
@@ -233,7 +233,7 @@ Tags were chosen from the Docker Hub tag list (metadata read only); they are the
 |---|---|---|---|---|
 | 1 | Daemon | `docker version` | Client 29.10.1; Server Docker Desktop 4.101.0, Engine 29.10.1, API 1.57, containerd v2.4.2, runc 1.5.3, linux/amd64 | PASS |
 | 1 | Backend, resources | `docker info` | Docker Desktop on WSL2 (kernel 6.6.87.2-microsoft-standard-WSL2), storage driver overlayfs, cgroup v2, Docker Root Dir `/var/lib/docker` inside the VM, **12 CPUs, Total Memory 7.376 GiB** (no `.wslconfig` cap, so the default half of 15.2 GB applies) | PASS |
-| 1 | Virtual disk locations | `Get-ChildItem -Filter *.vhdx` | `E:\DockerDesktopData\disk\docker_data.vhdx` 5.51 GB (the Docker images, containers, volumes); `E:\DockerDesktopData\main\ext4.vhdx` 0.09 GB; `C:\Users\dhruv\AppData\Local\wsl\{cf1acf12-...}\ext4.vhdx` 4.56 GB (the Ubuntu distro). Docker data is on **E:**, Ubuntu is on **C:** | PASS |
+| 1 | Virtual disk locations | `Get-ChildItem -Filter *.vhdx` | `E:\DockerDesktopData\disk\docker_data.vhdx` 5.51 GB (the Docker images, containers, volumes); `E:\DockerDesktopData\main\ext4.vhdx` 0.09 GB; `%USERPROFILE%\AppData\Local\wsl\{cf1acf12-...}\ext4.vhdx` 4.56 GB (the Ubuntu distro). Docker data is on **E:**, Ubuntu is on **C:** | PASS |
 | 2 | Docker to host Ollama | `docker run --rm curlimages/curl:8.24.0 -sS -m 10 -w "HTTP %{http_code}" http://host.docker.internal:11434/api/tags` with Ollama bound to `127.0.0.1` only (`Get-NetTCPConnection`) | **HTTP 200**, body listed `qwen2.5:3b` (digest `357c53fb...`). Exit 0. No `OLLAMA_HOST` change, no firewall rule was added | PASS |
 | 2 | Control: bridge gateway | same, URL `http://172.17.0.1:11434/api/tags` | `curl: (7) Failed to connect to 172.17.0.1:11434 after 0 ms: Could not connect to server`, HTTP 000. Expected: loopback-only Ollama is not reachable on the bridge address. Not the supported path | PASS (control) |
 | 3 | Redis + PostgreSQL idle | `docker run -d` both; `redis-cli ping`; `pg_isready`; 120 s idle; `docker stats --no-stream` | `PONG`; `/var/run/postgresql:5432 - accepting connections`. Memory: `dw-pg` 33.1 MiB, `dw-redis` 6.0 MiB (about 39 MiB for the two) | PASS |
@@ -268,7 +268,7 @@ Reading the numbers:
 **What has to shrink for the full stack (proposals, none applied):**
 1. Compose profiles (ADR-0008): the core services always; observability and frontend services only on demand.
 2. A WSL memory cap. Proposed, **untested**: in `%USERPROFILE%\.wslconfig`, add `[wsl2]` and `memory=4GB`, keeping `autoMemoryReclaim=dropCache`. Basis: the VM peaked at 3.7 GB working set in one sample that was later discarded (the kept samples are 2.1 and 3.3 GB), and the default cap is 7.4 GiB, which lets it compete with the host. Re-measure after applying; the owner decides.
-3. Stop other projects' containers (the `supabase_*_OFFICE` set) while working on DriftWatch, and close the browser during live-model runs. The browser alone was worth about 1.3 GB of free RAM here (1.99 to 3.30 GB).
+3. Stop other projects' containers (the `supabase_*_<project>` set) while working on DriftWatch, and close the browser during live-model runs. The browser alone was worth about 1.3 GB of free RAM here (1.99 to 3.30 GB).
 4. Keep the model at 3B-class Q4 or smaller and load it only for runs that need it (`keep_alive`); with the model resident, free RAM is the limit, not VRAM.
 5. Disk: Docker data is on E: (13.0 GiB free); Ubuntu and `~\.ollama` are on C: (25.6 GiB free at the last probe, 2026-12-18, down from 28.3 in section 8.2). The three pulls added about 948 MB. This is adequate for the core profile, tight once more images and models are added (R-18).
 
@@ -285,7 +285,7 @@ docker ps -a --format "{{.Names}}"                    (verified only supabase_* 
 docker desktop stop                                   (Docker Desktop was started by this audit; WSL distros back to Stopped)
 ```
 
-Left in place on purpose: the three pulled images (about 948 MB, needed by Phase 2), the `supabase_*_OFFICE` containers, volume and images (not mine).
+Left in place on purpose: the three pulled images (about 948 MB, needed by Phase 2), the `supabase_*_<project>` containers, volume and images (not mine).
 
 ### 8.4 Repository hygiene, ADR-0012 actions (2026-12-18, machine `home`)
 

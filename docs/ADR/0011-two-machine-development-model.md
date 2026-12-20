@@ -9,7 +9,7 @@
 | Machine | Role | Facts |
 |---|---|---|
 | Office laptop | Authoring | **Verified** by audit: Windows 11 Business, i5-6440HQ 4C/4T, 7.9 GB RAM, Intel HD 530, no WSL, no hypervisor feature active, no Python, Node, Docker, Redis, PostgreSQL or Ollama. Git 2.56.1 present, identity unset |
-| Home laptop | Execution and validation | **VERIFIED 2026-12-18** (docs/BASELINE_REPORT.md sections 8.2 and 8.3): HP Victus 15, Ryzen 5 8645HS, 15.2 GB RAM, RTX 2050 4096 MiB VRAM, Docker Desktop 4.101.0 on WSL2, Ollama 0.40.19. At the time of the original decision this row was user-stated and UNVERIFIED |
+| Home laptop | Execution and validation | **VERIFIED 2026-12-18** (docs/BASELINE_REPORT.md sections 8.2 and 8.3): Ryzen 5 8645HS, 15.2 GB RAM, RTX 2050 4096 MiB VRAM, Docker Desktop 4.101.0 on WSL2, Ollama 0.40.19. At the time of the original decision this row was user-stated and UNVERIFIED |
 | GitHub-hosted CI | Automated checks | Not yet created. Repository is created by the project owner; Claude cannot create it (the GitHub connector failed to connect in the audit session and `gh` is absent) |
 
 ## Decision

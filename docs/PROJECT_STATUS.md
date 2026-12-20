@@ -1,6 +1,7 @@
 # DriftWatch: Project Status
 
-- **Last updated:** 2026-12-18
+- **Last updated:** 2026-12-19
+- **Privacy scrub (2026-12-19):** personal and workplace identifiers (user name in paths and host name, laptop makes and models, cloud-storage name and workplace wording, another project's name suffix) were removed from the current files. Git history was **not** rewritten: earlier commits still contain them, and commit metadata still carries author details.
 - **Current phase:** Phase 0 (audit, feasibility, architecture freeze): **documentation complete; the project owner approved the Phase 0 documents as baseline v1.0 on 2026-12-18; ADRs 0001-0016 are Accepted**
 - **Next phase:** none authorised. Phase 1 must not start until Phase 0 is approved and Phase 1 is explicitly authorised.
 
