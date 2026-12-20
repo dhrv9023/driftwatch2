@@ -1,0 +1,151 @@
+# Event contract
+
+This page describes the telemetry event that DriftWatch accepts and the error codes it returns. Two files define the contract, and both ship in the `driftwatch-core` wheel:
+
+- [event.schema.json](../packages/core/src/driftwatch_core/contracts/events/1.0/event.schema.json): the event, as JSON Schema 2020-12. It is the source of truth.
+- [v1.json](../packages/core/src/driftwatch_core/contracts/errors/v1.json): the error codes.
+
+**Current version:** 1.0. **What exists today:** the contract and a Python validator. No server receives events yet, so the HTTP status codes below describe how the API of a later phase will answer.
+
+The tables under "Fields" and "Error codes" are checked against the two files by `tests/contract/test_contract_docs.py`. Keep their column order.
+
+## Versioning
+
+- A released schema file is never edited. A change creates a new version.
+- **Minor version:** an added optional field, or an added enumeration value.
+- **Major version:** a removed or renamed field, a removed enumeration value, or a tighter rule.
+- The server accepts a fixed set of versions, currently only `1.0`, and rejects all others.
+- Unknown fields are rejected. A server must therefore be upgraded before the programs that send events.
+- An error code is never renamed or given a new meaning within a contract version.
+
+## Example
+
+The smallest valid event:
+
+```json
+{
+  "event_id": "3f2b8c1e-5d4a-4b6f-9e7d-0a1b2c3d4e5f",
+  "schema_version": "1.0",
+  "event_type": "request",
+  "occurred_at": "2026-12-20T10:15:30Z",
+  "project_id": "sample-rag",
+  "request_id": "req-0001",
+  "environment": "test",
+  "operation": "chat.answer",
+  "status": "success"
+}
+```
+
+## Fields
+
+"Required" means that the field must be present. "Nullable" means that `null` is accepted. For optional measurements `null` means unknown, never zero. Lengths count Unicode characters.
+
+| Field | Type | Required | Nullable | Rule |
+|---|---|---|---|---|
+| `event_id` | string | yes | no | UUID in lowercase |
+| `schema_version` | string | yes | no | `1.0` |
+| `event_type` | string | yes | no | One of `request`, `retrieval`, `model_invocation`, `tool_call`, `evaluation` |
+| `occurred_at` | string | yes | no | UTC time such as `2026-12-20T10:15:30.123456Z`: ends in `Z` or `+00:00`, at most 6 fraction digits, a real date, no second 60 |
+| `project_id` | string | yes | no | `^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$` |
+| `request_id` | string | yes | no | `^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$` |
+| `environment` | string | yes | no | One of `development`, `test`, `production` |
+| `operation` | string | yes | no | `^[a-z][a-z0-9_.]{0,63}$` |
+| `status` | string | yes | no | One of `success`, `error`, `timeout`, `cancelled` |
+| `error_type` | string | conditional | no | One of `timeout`, `unavailable`, `model_not_installed`, `invalid_request`, `internal`, `other`. See "Conditional rules" |
+| `trace_id` | string | conditional | no | 32 lowercase hexadecimal digits, not all zeros |
+| `span_id` | string | conditional | no | 16 lowercase hexadecimal digits, not all zeros |
+| `parent_span_id` | string | no | yes | 16 lowercase hexadecimal digits, not all zeros |
+| `provider_name` | string | no | yes | 1 to 128 characters |
+| `model_id` | string | no | yes | 1 to 128 characters; the model tag |
+| `model_version` | string | no | yes | 1 to 128 characters; the model digest |
+| `prompt_id` | string | no | yes | 1 to 128 characters |
+| `prompt_version` | string | no | yes | 1 to 128 characters |
+| `retrieval_config_version` | string | no | yes | 1 to 128 characters |
+| `duration_ms` | number | no | yes | 0 or more |
+| `input_tokens` | integer | no | yes | 0 or more |
+| `output_tokens` | integer | no | yes | 0 or more |
+| `total_tokens` | integer | no | yes | 0 or more |
+| `attributes` | object | no | no | At most 32 entries. See "Attributes" |
+| `content` | object | no | no | See "Content capture" |
+| `content.input_text` | string | no | yes | Content |
+| `content.output_text` | string | no | yes | Content |
+| `content.retrieved_passages` | array | no | yes | Content; a list of passages |
+| `content.retrieved_passages[].source_id` | string | yes | no | 1 to 128 characters |
+| `content.retrieved_passages[].text` | string | yes | no | No size limit in the schema |
+| `content.documents` | array | no | yes | Content; a list of passages |
+| `content.documents[].source_id` | string | yes | no | 1 to 128 characters |
+| `content.documents[].text` | string | yes | no | No size limit in the schema |
+| `content.citations` | array | no | no | Not content: identifiers only |
+| `content.citations[].source_id` | string | yes | no | 1 to 128 characters |
+
+The server sets `received_at`. An event that contains it is rejected, like any other unknown field.
+
+### Conditional rules
+
+- `error_type` is required when `status` is `error` or `timeout`, forbidden when it is `success`, and optional when it is `cancelled`.
+- `span_id` requires `trace_id`.
+- A `parent_span_id` that is not null requires `span_id`.
+
+### Attributes
+
+`attributes` is a flat map for non-sensitive metadata.
+
+- At most 32 entries.
+- A key matches `^[a-z][a-z0-9_.]{0,63}$`, so it has at most 64 characters.
+- A value is a string of at most 256 characters, a number or a boolean. Null, objects and arrays are rejected.
+
+These are hard ceilings. A server may apply lower limits.
+
+### Content capture
+
+Prompts, responses, passages and documents are rejected by default. They are accepted only when the event's `project_id` is in the server's capture allowlist, which is empty by default. Nothing in an event can change the allowlist.
+
+For a project that is not in the allowlist, each content field that is present and not null is rejected with `content_capture_disabled`, even when it is empty. `citations` carry identifiers only and are always accepted.
+
+## Error codes
+
+`api` codes can be returned to a client. `dead_letter` codes are internal reasons for an event that could not be stored, so they have no HTTP status. Codes marked `active` are produced today by the validator. Codes marked `reserved` belong to a later phase and nothing produces them yet.
+
+| Code | HTTP status | Retryable | Surface | Status | First phase | Meaning |
+|---|---|---|---|---|---|---|
+| `malformed_json` | 400 | no | api | active | 1 | The body is not valid JSON. Invalid UTF-8, a byte order mark, duplicate keys and excessive nesting are included |
+| `unsupported_schema_version` | 422 | no | api | active | 1 | The `schema_version` is not one the server accepts |
+| `missing_field` | 422 | no | api | active | 1 | A required field is missing |
+| `invalid_type` | 422 | no | api | active | 1 | A value has the wrong JSON type |
+| `invalid_value` | 422 | no | api | active | 1 | A value has the right type but breaks a pattern, enumeration, range, length, date or encoding rule |
+| `unknown_field` | 422 | no | api | active | 1 | An object contains a field the contract does not define |
+| `conditional_field_violation` | 422 | no | api | active | 1 | A field is missing or present in conflict with another field |
+| `attributes_limit_exceeded` | 422 | no | api | active | 1 | Too many attributes, or an attribute key or string value that is too long |
+| `content_capture_disabled` | 422 | no | api | active | 1 | Content was sent for a project without content capture enabled on the server |
+| `payload_too_large` | 413 | no | api | reserved | 2 | The request body exceeds the size limit |
+| `batch_too_large` | 413 | no | api | reserved | 2 | The batch contains too many events |
+| `rate_limited` | 429 | yes | api | reserved | 2 | The rate limit was exceeded |
+| `unauthorized` | 401 | no | api | reserved | 2 | The project token is missing or not valid |
+| `queue_unavailable` | 503 | yes | api | reserved | 2 | The event queue cannot be reached. The event was not accepted |
+| `backpressure` | 503 | yes | api | reserved | 2 | The event queue is at its size guard. The event was not accepted |
+| `persistence_constraint_violation` | none (dead-letter) | no | dead_letter | reserved | 2 | The event broke a database constraint other than the unique `event_id` |
+| `retries_exhausted` | none (dead-letter) | no | dead_letter | reserved | 2 | The event used its retry budget without being persisted |
+
+### Which failure gives which code
+
+| Failure | Code |
+|---|---|
+| Not valid JSON, invalid UTF-8, a leading byte order mark, duplicate keys, nesting too deep | `malformed_json` |
+| A version that is not accepted | `unsupported_schema_version` |
+| A body that is not an object; a wrong JSON type; an attribute value that is null, an object or an array | `invalid_type` |
+| A required field is missing | `missing_field` |
+| A broken pattern, enumeration, range, length or date; NaN, Infinity or an overflowing number; text that cannot be encoded as UTF-8; an attribute key of 64 characters or fewer that breaks the pattern | `invalid_value` |
+| An unknown field | `unknown_field` |
+| A broken conditional rule | `conditional_field_violation` |
+| More than 32 attributes, a key over 64 characters, a string value over 256 characters | `attributes_limit_exceeded` |
+| Content for a project that is not in the allowlist | `content_capture_disabled` |
+
+### What an error contains
+
+Each error has a `code`, a `path` (a JSON Pointer such as `/content/documents/0/text`) and the schema `keyword` that failed, or null if JSON Schema cannot express the rule. **An error never contains a submitted value or the name of an unknown field.** For an unknown field the path names the object that contains it; for an attribute it is `/attributes`.
+
+Malformed JSON, a body that is not an object, and an unsupported version each give exactly one error. Otherwise every error is returned, sorted by path and then by code. Content capture is checked only when the event has no other error.
+
+## Using the schema without the Python validator
+
+A general JSON Schema validator checks most of the rules. It does not check duplicate keys, the encoding, NaN and Infinity, the accepted versions or the capture allowlist, and it finds impossible dates only if it asserts `format`.

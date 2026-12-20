@@ -30,13 +30,15 @@ select = ["E", "W", "F", "I", "UP", "B", "SIM", "S", "RUF"]
 [tool.ruff.lint.per-file-ignores]
 # pytest uses bare asserts.
 "tests/**" = ["S101"]
+# Starts uv and Python with fixed arguments; uv is found on PATH.
+"scripts/**" = ["S603", "S607"]
 
 [tool.mypy]
 python_version = "3.14"
 strict = true
 warn_unreachable = true
 plugins = ["pydantic.mypy"]
-files = ["packages", "tests"]
+files = ["packages", "scripts", "tests"]
 
 [tool.pytest.ini_options]
 minversion = "9.2"
@@ -51,4 +53,6 @@ lint = "ruff check ."
 types = "mypy"
 test = "pytest"
 build = "uv build --all-packages"
+# Needs a fresh build in dist/ (ADR-0017 G4).
+verify-wheel = "python scripts/verify_wheel.py"
 check = ["format-check", "lint", "types", "test"]
