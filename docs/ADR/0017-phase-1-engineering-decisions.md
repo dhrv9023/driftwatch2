@@ -334,3 +334,39 @@ Decided by the project owner on 2026-12-20. The text above is unchanged; where i
 - **D10:** its reason stands, because standard runners are free for public repositories.
 - **Accepted deviation from the Phase 1 plan:** the contract reader page is docs/CONTRACT.md, not `contracts/README.md`.
 - **Accepted deviation:** the ruff rules S603 and S607 (starting programs) are off for `scripts/` only.
+
+## Addendum of 2026-12-20 (fourth): CI split, failing-CI proofs and fresh-clone proof (step B5)
+
+Approved by the project owner in conversation on 2026-12-20. The text above is unchanged.
+
+### Owner answers on step B4
+
+- CI gets a step that fails when a contract file is checked out with CRLF line endings.
+- The quality checks are separate CI steps, so that the failing one is visible without reading a log.
+- Test counts and the number of commits scanned in CI are not guessed. The owner pastes the logs.
+- New commits use a GitHub no-reply address. The repository's local Git setting still held another address at the start of B5. The assistant set the no-reply form on the owner's explicit instruction (an exception to ADR-0012 item 5). Earlier commits are not changed.
+
+### C8. One step per check
+
+- **Decision:** `poe check` is replaced in CI by the steps "Format check", "Lint", "Type check" and "Unit and contract tests", followed by "Build wheel" and "Verify wheel". Step and job names are stable. The local `poe check` task is unchanged.
+- **Reason:** GitHub's public API shows each step's conclusion, but job logs need a login.
+- **Rejected:** one combined step (the cause cannot be seen); one job per check (repeats the install for each).
+
+### C9. Contract files are LF
+
+- **Decision:** a step before "Format check" reads `git ls-files --eol` for the tracked JSON files under the package's `contracts/` folder, prints it, and fails on CRLF or mixed endings in the index or the working tree, or if it finds no file.
+- **Reason:** B4 could not observe the line endings of the Windows checkout.
+- **Rejected:** relying on `.gitattributes` alone (unobserved); the schema hash test (it ignores line endings by design).
+
+### Proof branches
+
+- `ci-proof/broken-test` adds one failing test. `ci-proof/lint-violation` adds one module with one lint violation. Each has one commit on top of the split workflow.
+- They are never merged, never opened as pull requests and not deleted in B5.
+- Each must fail at its own step on both systems and pass the secret scan. Any other result is recorded and stops the step.
+- **Rejected:** breaking the working branch and reverting (leaves a broken commit in its history).
+
+### Fresh-clone proof
+
+- A clone over HTTPS without credentials into a new temporary folder, with temporary `UV_CACHE_DIR` and `UV_PYTHON_INSTALL_DIR`, following README.md and CONTRIBUTING.md as written. A documentation defect is recorded, not silently fixed.
+- **Reason:** shows that the instructions work without this machine's caches.
+- **Limit:** the same laptop and the same uv. Linux is covered only by CI.
