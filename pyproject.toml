@@ -1,0 +1,54 @@
+# Virtual workspace root (ADR-0017): it is not a package and is never built.
+
+[tool.uv]
+required-version = "==0.13.17"
+# Never fall back to a system interpreter (ADR-0017 D1).
+python-preference = "only-managed"
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[dependency-groups]
+dev = [
+    "mypy==2.5.0",
+    "poethepoet==0.49.0",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+    "types-jsonschema==4.26.0.20261220",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+# Documentation is not ruff's to check or rewrite (CLAUDE.md, ROADMAP.md).
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, pyupgrade, bugbear, simplify, bandit, ruff
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# pytest uses bare asserts.
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+files = ["packages", "tests"]
+
+[tool.pytest.ini_options]
+minversion = "9.2"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.poe.tasks]
+format-check = "ruff format --check ."
+lint = "ruff check ."
+types = "mypy"
+test = "pytest"
+build = "uv build --all-packages"
+check = ["format-check", "lint", "types", "test"]

@@ -382,13 +382,16 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 3 §B corpus wording ("small, fixed collection") | ADR-0014 (openly licensed technical documentation) |
 | Phase 2 worker retry and dead-letter ("retry and backoff" as one counter for every failure) | ADR-0015 (a PostgreSQL outage does not consume the retry budget) |
 | Phase 10 CLI list (all v1.2); UI screens with no owning API; Phase 7 as the source of detector injection; gate-protocol timing of measured values | ADR-0016 (F-45, F-46, F-47, 6A-7, P8-8, 6A replay injection, rule 5 exception) |
+| Event attribute limits left open alongside the Phase 2 size limits (TBD register; roadmap §3.3) | ADR-0017 G1 (attribute ceiling fixed in Phase 1; event, batch and rate limits stay in Phase 2) |
+| Phase 1 workstream 5 (domain types for evaluations, alerts and release decisions) | ADR-0017 G3 (deferred to Phases 5, 6 and 6A) |
+| Phase 1 acceptance "Backend ... build from a clean checkout" (P1-2) | ADR-0017 G4 (`uv build --all-packages`, then clean install, import and a schema-in-wheel check) |
 
 ## 6. TBD register (no values invented in Phase 0)
 
 | Parameter | Set in |
 |---|---|
-| Python version, package manager, lint/type tools, contract format, migration tool | Phase 1 |
-| HTTP status mapping of the readiness states ready / degraded / not ready (P1-11) | Phase 1 |
+| Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
+| HTTP status mapping of the readiness states ready / degraded / not ready (P1-11) | Phase 1: **closed 2026-12-20 by ADR-0017** (D12: 200 / 200 / 503) |
 | Event size, batch size, rate limits; retry count, backoff, pending-idle time; size guard for the stream | Phase 2 |
 | Redis fsync policy and resulting loss window; load level for the restart test | Phase 2 |
 | Worker async model; token configuration mechanism | Phase 2 |

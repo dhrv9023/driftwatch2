@@ -1,9 +1,9 @@
 # DriftWatch: Project Status
 
-- **Last updated:** 2026-12-19
+- **Last updated:** 2026-12-20
 - **Privacy scrub (2026-12-19):** personal and workplace identifiers (user name in paths and host name, laptop makes and models, cloud-storage name and workplace wording, another project's name suffix) were removed from the current files. Git history was **not** rewritten: earlier commits still contain them, and commit metadata still carries author details.
-- **Current phase:** Phase 0 (audit, feasibility, architecture freeze): **documentation complete; the project owner approved the Phase 0 documents as baseline v1.0 on 2026-12-18; ADRs 0001-0016 are Accepted**
-- **Next phase:** none authorised. Phase 1 must not start until Phase 0 is approved and Phase 1 is explicitly authorised.
+- **Current phase:** Phase 1 (foundation and contracts), authorised one step at a time; **step B1** (ADR-0017, workspace, toolchain) is on branch `phase-1/foundation`. Phase 0 was approved as baseline v1.0 on 2026-12-18.
+- **Next step:** B2, only on the owner's approval.
 
 ## 1. Where the project really is
 
@@ -21,7 +21,7 @@
 | Phase | Release | Status |
 |---|---|---|
 | 0 Audit and architecture freeze | v1 | Documents complete; P0-8: **approved by the owner as baseline v1.0 on 2026-12-18** |
-| 1 Foundation and contracts | v1 | Not started |
+| 1 Foundation and contracts | v1 | In progress: step B1 (evidence: docs/evidence/phase-1/step-B1.md) |
 | 2 Database, ingestion, Compose base | v1 | Not started |
 | 3 Model gateway, sample RAG, OTel | v1 | Not started |
 | 4 Operational observability | v1 | Not started |
@@ -36,7 +36,7 @@
 
 ## 3. Decisions recorded
 
-Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to ADR-0016 (approved by the owner in conversation, 2026-12-18; ADR-0011 amended the same day; ADR-0015: a PostgreSQL outage must not consume the retry budget; ADR-0016: scope decisions from the remediation). None is Proposed. Index: docs/ADR/README.md.
+Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to ADR-0016 (approved by the owner in conversation, 2026-12-18; ADR-0011 amended the same day; ADR-0015: a PostgreSQL outage must not consume the retry budget; ADR-0016: scope decisions from the remediation). ADR-0017 (Phase 1 engineering decisions) was approved on 2026-12-20. None is Proposed. Index: docs/ADR/README.md.
 
 ## 4. Actions
 

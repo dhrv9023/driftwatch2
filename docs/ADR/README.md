@@ -22,6 +22,7 @@ Each ADR records: context, decision, alternatives rejected, consequences. Amendm
 | [0014](0014-sample-use-cases.md) | Sample use cases | Accepted | Phase 0 (delegated) |
 | [0015](0015-postgresql-outage-does-not-consume-retry-budget.md) | A PostgreSQL outage must not consume the event retry budget | Accepted | Phase 0 follow-up (completion report section 10) |
 | [0016](0016-scope-decisions-from-phase-0-remediation.md) | Scope decisions recorded during Phase 0 remediation | Accepted | Phase 0 closing audit |
+| [0017](0017-phase-1-engineering-decisions.md) | Phase 1 engineering decisions | Accepted | Phase 1 planning |
 
 ## Conventions
 
@@ -29,4 +30,4 @@ Each ADR records: context, decision, alternatives rejected, consequences. Amendm
 - Statuses: Proposed, Accepted, Superseded (with a link to the replacing ADR), Rejected.
 - Numeric parameters that are not yet decided are written `TBD (Phase N)` and are never given placeholder values.
 - The roadmap file is `docs/ROADMAP.md` and the standing rules file is `CLAUDE.md`. Both were renamed from lowercase on 2026-12-18 (ADR-0012).
-- Accepted ADRs 0001-0016 were approved by the project owner (0001-0008 as amendments A1-A8 on 2026-12-14; 0009-0016 in conversation on 2026-12-18). No ADR is Proposed.
+- Accepted ADRs 0001-0016 were approved by the project owner (0001-0008 as amendments A1-A8 on 2026-12-14; 0009-0016 in conversation on 2026-12-18). ADR-0017 was approved in conversation on 2026-12-20. No ADR is Proposed.
