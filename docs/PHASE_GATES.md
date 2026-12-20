@@ -12,7 +12,7 @@
 3. **Verdicts:** PASS, PASS WITH LIMITATIONS, FAIL. A criterion that was skipped or not run is reported as `NOT RUN`, never as passed.
 4. **Every criterion has an ID** (`P2-3`) and is verified by a command, a test, or an inspected artifact.
 5. **TBD rule.** Every `TBD` is fixed and recorded (in the owner-approved phase plan from Prompt A, or in an ADR) before the implementation that depends on it starts, and before any result that depends on it is seen. A value that an accepted ADR says is chosen by measurement (for example the Redis fsync policy, ADR-0004, and likewise the local models, P3-11 and ADR-0010), is fixed by a recorded measurement step: its procedure and selection criterion are written before the measurement runs, and the chosen value is recorded before dependent implementation. Changing a recorded value later needs a new recorded decision, and earlier results are labelled as obtained under the old value. This exception is recorded in ADR-0016 item 7.
-6. **ADR status.** ADR-0001 to ADR-0016 are Accepted; none is Proposed. A gate that cites an ADR relies on it as accepted. A later ADR that supersedes one changes the gates that cite it in the same change.
+6. **ADR status.** ADR-0001 to ADR-0017 are Accepted; none is Proposed. A gate that cites an ADR relies on it as accepted. A later ADR that supersedes one changes the gates that cite it in the same change.
 
 ### 1.1 Evidence format
 
@@ -385,6 +385,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Event attribute limits left open alongside the Phase 2 size limits (TBD register; roadmap §3.3) | ADR-0017 G1 (attribute ceiling fixed in Phase 1; event, batch and rate limits stay in Phase 2) |
 | Phase 1 workstream 5 (domain types for evaluations, alerts and release decisions) | ADR-0017 G3 (deferred to Phases 5, 6 and 6A) |
 | Phase 1 acceptance "Backend ... build from a clean checkout" (P1-2) | ADR-0017 G4 (`uv build --all-packages`, then clean install, import and a schema-in-wheel check) |
+| §3.1 citations listed among the opt-in content fields | ADR-0017 addendum A3 (citations carry identifiers only and are not content) |
 
 ## 6. TBD register (no values invented in Phase 0)
 
@@ -393,6 +394,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
 | HTTP status mapping of the readiness states ready / degraded / not ready (P1-11) | Phase 1: **closed 2026-12-20 by ADR-0017** (D12: 200 / 200 / 503) |
 | Event size, batch size, rate limits; retry count, backoff, pending-idle time; size guard for the stream | Phase 2 |
+| String size limits for content fields. Together with the event and batch limits above they MUST be set before any HTTP endpoint exists (ADR-0017 addendum A3) | Phase 2 |
 | Redis fsync policy and resulting loss window; load level for the restart test | Phase 2 |
 | Worker async model; token configuration mechanism | Phase 2 |
 | Outage backoff and dependency probe interval; safeguard for a message-specific failure that surfaces as a connection-type error (ADR-0015) | Phase 2 |
