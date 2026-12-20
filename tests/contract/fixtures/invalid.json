@@ -1646,5 +1646,361 @@
         "keyword": "maxLength"
       }
     ]
+  },
+  {
+    "name": "257 citations",
+    "citations": 257,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations",
+        "keyword": "maxItems"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with a space",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with a newline",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\nb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with a tab",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\tb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with a NUL",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u0000b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id with a space",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "a b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id with a newline",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "a\nb",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id with a tab",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "a\tb",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id with a NUL",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "a\u0000b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id of 129 characters",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "documents source_id with a space",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "a b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "documents source_id with a newline",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "a\nb",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "documents source_id with a tab",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "a\tb",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "documents source_id with a NUL",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "a\u0000b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "documents source_id of 129 characters",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "project_id with a space",
+    "set": {
+      "project_id": "sample rag"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/project_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "operation with a hyphen",
+    "set": {
+      "operation": "chat-answer"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/operation",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "attribute key with a later uppercase letter",
+    "set": {
+      "attributes": {
+        "aB": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "attribute key with a later hyphen",
+    "set": {
+      "attributes": {
+        "a-b": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "event_type other",
+    "set": {
+      "event_type": "other"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/event_type",
+        "keyword": "enum"
+      }
+    ]
   }
 ]

@@ -305,5 +305,77 @@
         "keyword": null
       }
     ]
+  },
+  {
+    "name": "4400-digit integer in input_tokens",
+    "member": "\"input_tokens\":@@",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/input_tokens",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in output_tokens",
+    "member": "\"output_tokens\":@@",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/output_tokens",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in total_tokens",
+    "member": "\"total_tokens\":@@",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/total_tokens",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in negative input_tokens",
+    "member": "\"input_tokens\":-@@",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/input_tokens",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in duration_ms",
+    "member": "\"duration_ms\":@@",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/duration_ms",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in an attribute value",
+    "member": "\"attributes\":{\"k\":@@}",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": null
+      }
+    ]
   }
 ]

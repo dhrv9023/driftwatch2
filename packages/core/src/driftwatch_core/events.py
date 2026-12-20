@@ -56,7 +56,8 @@ Identifier = Annotated[str, _string(_DEFS["identifier"])]
 Operation = Annotated[str, _string(_DEFS["operation"])]
 TraceId = Annotated[str, _string(_DEFS["trace_id"]), BeforeValidator(_not_all_zeros)]
 SpanId = Annotated[str, _string(_DEFS["span_id"]), BeforeValidator(_not_all_zeros)]
-Name = Annotated[str, _string(_DEFS["name"])]
+Name = Annotated[str, _string(_DEFS["nullable_name"])]
+SourceId = Annotated[str, _string(_DEFS["source_id"])]
 UtcTimestamp = Annotated[datetime, BeforeValidator(_timestamp)]
 TokenCount = Annotated[int, Field(ge=_DEFS["token_count"]["minimum"]), BeforeValidator(_integral)]
 
@@ -106,12 +107,18 @@ class PromptReference(_View):
 
 
 class Passage(_View):
-    source_id: Name
+    source_id: SourceId
     text: str
 
 
 class Citation(_View):
-    source_id: Name
+    source_id: SourceId
+
+
+_Citations = Annotated[
+    list[Citation],
+    Field(max_length=_DEFS["content"]["properties"]["citations"]["maxItems"]),
+]
 
 
 class Content(_View):
@@ -119,7 +126,7 @@ class Content(_View):
     output_text: str | None = None
     retrieved_passages: list[Passage] | None = None
     documents: list[Passage] | None = None
-    citations: Annotated[list[Citation] | None, _OMITTABLE] = None
+    citations: Annotated[_Citations | None, _OMITTABLE] = None
 
 
 class TelemetryEvent(_View):

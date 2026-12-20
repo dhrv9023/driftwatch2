@@ -70,13 +70,13 @@ The smallest valid event:
 | `content.input_text` | string | no | yes | Content |
 | `content.output_text` | string | no | yes | Content |
 | `content.retrieved_passages` | array | no | yes | Content; a list of passages |
-| `content.retrieved_passages[].source_id` | string | yes | no | 1 to 128 characters |
+| `content.retrieved_passages[].source_id` | string | yes | no | 1 to 128 characters; no whitespace or control characters |
 | `content.retrieved_passages[].text` | string | yes | no | No size limit in the schema |
 | `content.documents` | array | no | yes | Content; a list of passages |
-| `content.documents[].source_id` | string | yes | no | 1 to 128 characters |
+| `content.documents[].source_id` | string | yes | no | 1 to 128 characters; no whitespace or control characters |
 | `content.documents[].text` | string | yes | no | No size limit in the schema |
-| `content.citations` | array | no | no | Not content: identifiers only |
-| `content.citations[].source_id` | string | yes | no | 1 to 128 characters |
+| `content.citations` | array | no | no | At most 256 entries. Not content: identifiers only |
+| `content.citations[].source_id` | string | yes | no | 1 to 128 characters; no whitespace or control characters |
 
 The server sets `received_at`. An event that contains it is rejected, like any other unknown field.
 
@@ -85,6 +85,15 @@ The server sets `received_at`. An event that contains it is rejected, like any o
 - `error_type` is required when `status` is `error` or `timeout`, forbidden when it is `success`, and optional when it is `cancelled`.
 - `span_id` requires `trace_id`.
 - A `parent_span_id` that is not null requires `span_id`.
+
+### Identifier limits
+
+Citations are accepted while content capture is off, so their size is bounded:
+
+- `content.citations` holds at most 256 entries.
+- A `source_id`, wherever it appears, has 1 to 128 characters and contains no whitespace and no control characters (U+0000 to U+001F, U+007F, and every Unicode space or line separator). Other invisible characters, such as U+200B, are accepted.
+
+This is a ceiling. It bounds what identifiers can carry and does not eliminate it: a producer can still put up to 256 short strings without spaces into one event. A later phase may set lower runtime limits. Version 1.0 was changed in place to add these rules, because it had not been released (ADR-0017, fifth addendum).
 
 ### Attributes
 
@@ -134,7 +143,7 @@ For a project that is not in the allowlist, each content field that is present a
 | A version that is not accepted | `unsupported_schema_version` |
 | A body that is not an object; a wrong JSON type; an attribute value that is null, an object or an array | `invalid_type` |
 | A required field is missing | `missing_field` |
-| A broken pattern, enumeration, range, length or date; NaN, Infinity or an overflowing number; text that cannot be encoded as UTF-8; an attribute key of 64 characters or fewer that breaks the pattern | `invalid_value` |
+| A broken pattern, enumeration, range, length or date; more than 256 citations; whitespace or a control character in a `source_id`; NaN, Infinity or an overflowing number, including an integer of any length; text that cannot be encoded as UTF-8; an attribute key of 64 characters or fewer that breaks the pattern | `invalid_value` |
 | An unknown field | `unknown_field` |
 | A broken conditional rule | `conditional_field_violation` |
 | More than 32 attributes, a key over 64 characters, a string value over 256 characters | `attributes_limit_exceeded` |
@@ -145,6 +154,10 @@ For a project that is not in the allowlist, each content field that is present a
 Each error has a `code`, a `path` (a JSON Pointer such as `/content/documents/0/text`) and the schema `keyword` that failed, or null if JSON Schema cannot express the rule. **An error never contains a submitted value or the name of an unknown field.** For an unknown field the path names the object that contains it; for an attribute it is `/attributes`.
 
 Malformed JSON, a body that is not an object, and an unsupported version each give exactly one error. Otherwise every error is returned, sorted by path and then by code. Content capture is checked only when the event has no other error.
+
+### Input types of the Python validator
+
+`validate_json_text` accepts `bytes`, `bytearray` or `str`; bytes must be UTF-8 without a byte order mark. Any other type raises `TypeError`. `validate_object` is for values that are already parsed; it raises `ValueError` for a non-string key or a structure that contains itself. Both are programmer errors, not registry codes.
 
 ## Using the schema without the Python validator
 

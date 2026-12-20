@@ -51,19 +51,28 @@ class ValidationResult:
         return not self.errors
 
 
+class NotJsonError(ValueError, TypeError):
+    """validate_object was given something that no JSON parser produces: a programmer error."""
+
+
 class _DuplicateKeyError(ValueError):
     """An object in the JSON text repeats a key."""
 
 
 def validate_json_text(
-    data: bytes | str, *, capture_allowlist: frozenset[str] = frozenset()
+    data: bytes | bytearray | str, *, capture_allowlist: frozenset[str] = frozenset()
 ) -> ValidationResult:
     """Parse and validate one untrusted event. This is the trust boundary.
 
+    ``data`` is bytes or bytearray, which must be UTF-8 without a byte order mark, or str.
+    Any other type is a programmer error and raises TypeError.
     ``capture_allowlist`` holds the project_ids whose content may be accepted.
     """
+    if not isinstance(data, bytes | bytearray | str):
+        raise TypeError("data must be bytes, bytearray or str")
     try:
-        text = data.decode("utf-8") if isinstance(data, bytes) else data
+        # json.loads would guess the encoding of bytes; only UTF-8 is accepted.
+        text = data if isinstance(data, str) else data.decode("utf-8")
         # json.loads itself rejects a leading byte order mark.
         payload = json.loads(text, object_pairs_hook=_unique_object, parse_int=_parse_int)
     except UnicodeDecodeError, json.JSONDecodeError, _DuplicateKeyError, RecursionError:
@@ -77,11 +86,12 @@ def validate_object(
     """Validate an already-parsed JSON value, for tests and internal use.
 
     It cannot detect duplicate keys, because parsing has already discarded them. Use
-    ``validate_json_text`` for untrusted input. Raises TypeError if an object key is not a string,
-    which no JSON parser produces.
+    ``validate_json_text`` for untrusted input. Raises NotJsonError, a ValueError, if an object
+    key is not a string or an object or array contains itself; no JSON parser produces either.
     """
     if not isinstance(payload, dict):
         return _single(ErrorCode.INVALID_TYPE, keyword="type")
+    _require_json_shape(payload)
 
     version = payload.get("schema_version", CURRENT_SCHEMA_VERSION)
     if not isinstance(version, str):
@@ -115,6 +125,32 @@ def parse_utc_timestamp(value: str) -> datetime:
 
 def _single(code: ErrorCode, path: str = "", keyword: str | None = None) -> ValidationResult:
     return ValidationResult((ValidationIssue(code, path, keyword),))
+
+
+def _require_json_shape(payload: object) -> None:
+    """Reject a structure that contains itself, or a non-string key. Iterative and linear."""
+    open_now: set[int] = set()  # Containers on the current path.
+    finished: set[int] = set()  # A container reached twice is shared, not a cycle.
+    stack: list[tuple[object, bool]] = [(payload, False)]
+    while stack:
+        value, leaving = stack.pop()
+        if leaving:
+            open_now.discard(id(value))
+            finished.add(id(value))
+            continue
+        if not isinstance(value, dict | list) or id(value) in finished:
+            continue
+        if id(value) in open_now:
+            raise NotJsonError("the payload contains itself")
+        if isinstance(value, dict):
+            if not all(isinstance(key, str) for key in value):
+                raise NotJsonError("object keys must be strings")
+            members = list(value.values())
+        else:
+            members = value
+        open_now.add(id(value))
+        stack.append((value, True))
+        stack.extend((member, False) for member in members)
 
 
 def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -238,8 +274,6 @@ def _unrepresentable_values(payload: dict[str, Any], schema: _Schema) -> Iterato
         value, pointer, node = stack.pop()
         if isinstance(value, dict):
             for key, member in value.items():
-                if not isinstance(key, str):
-                    raise TypeError("object keys must be strings")
                 if not _is_representable(key):
                     yield pointer, False
                 child = _child(schema, node, key)

@@ -115,6 +115,19 @@ def test_attribute_limits_match_the_schema() -> None:
     assert f"a string of at most {value_limit} characters" in section
 
 
+def test_identifier_limits_match_the_schema() -> None:
+    maximum = SCHEMA["$defs"]["content"]["properties"]["citations"]["maxItems"]
+    section = TEXT.split("\n### Identifier limits\n")[1].split("\n### ")[0]
+    assert f"at most {maximum} entries" in section
+    assert f"At most {maximum} entries." in FIELDS["content.citations"]["Rule"]
+    source_id = SCHEMA["$defs"]["source_id"]
+    assert "pattern" in source_id
+    for path, definition, _ in _schema_fields(SCHEMA, ""):
+        if path.endswith(".source_id"):
+            assert definition == source_id, path
+            assert "no whitespace or control characters" in FIELDS[path]["Rule"], path
+
+
 def test_failure_table_names_every_active_code_and_no_other() -> None:
     section = TEXT.split("\n### Which failure gives which code\n")[1].split("\n### ")[0]
     named = set(re.findall(r"\| `([a-z_]+)` \|$", section, re.MULTILINE))

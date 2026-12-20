@@ -107,7 +107,6 @@
       "pattern": "^[0-9a-f]{16}$",
       "not": { "const": "0000000000000000" }
     },
-    "name": { "type": "string", "minLength": 1, "maxLength": 128 },
     "nullable_name": { "type": ["string", "null"], "minLength": 1, "maxLength": 128 },
     "token_count": {
       "description": "Null means unknown, never zero.",
@@ -121,12 +120,19 @@
       "propertyNames": { "maxLength": 64, "pattern": "^[a-z][a-z0-9_.]{0,63}$" },
       "additionalProperties": { "type": ["string", "number", "boolean"], "maxLength": 256 }
     },
+    "source_id": {
+      "description": "No whitespace and no control characters (ADR-0017 addendum A6).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u0020\\u007f\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*$"
+    },
     "passage": {
       "type": "object",
       "additionalProperties": false,
       "required": ["source_id", "text"],
       "properties": {
-        "source_id": { "$ref": "#/$defs/name" },
+        "source_id": { "$ref": "#/$defs/source_id" },
         "text": { "type": "string" }
       }
     },
@@ -134,7 +140,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["source_id"],
-      "properties": { "source_id": { "$ref": "#/$defs/name" } }
+      "properties": { "source_id": { "$ref": "#/$defs/source_id" } }
     },
     "content": {
       "type": "object",
@@ -150,6 +156,7 @@
         "citations": {
           "description": "Identifiers only; not content (ADR-0017 addendum A3).",
           "type": "array",
+          "maxItems": 256,
           "items": { "$ref": "#/$defs/citation" }
         }
       }

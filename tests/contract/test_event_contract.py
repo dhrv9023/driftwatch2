@@ -6,6 +6,8 @@ validator can check, so it is not part of the parity test.
 
 import json
 import secrets
+import subprocess
+import sys
 from collections.abc import Iterable
 from hashlib import sha256
 from importlib.resources import files
@@ -45,7 +47,11 @@ BOUNDARY: list[Case] = _load("boundary.json")
 
 def _event(case: Case) -> Case:
     removed = case.get("remove", [])
-    return {k: v for k, v in (BASE | case.get("set", {})).items() if k not in removed}
+    event = {k: v for k, v in (BASE | case.get("set", {})).items() if k not in removed}
+    if "citations" in case:  # A count, so that the fixture need not list every entry.
+        cited = [{"source_id": f"doc-{number}"} for number in range(case["citations"])]
+        event["content"] = {"citations": cited}
+    return event
 
 
 def _body(case: Case) -> bytes | str:
@@ -54,7 +60,11 @@ def _body(case: Case) -> bytes | str:
     if "hex" in case:
         return bytes.fromhex(case["hex"])
     text = json.dumps(_event(case))
-    return f"{text[:-1]},{case['member']}}}" if "member" in case else text
+    if "member" not in case:
+        return text
+    # "@@" stands for an integer with the given number of digits.
+    member = case["member"].replace("@@", "9" * case.get("digits", 0))
+    return f"{text[:-1]},{member}}}"
 
 
 def _validate(case: Case) -> ValidationResult:
@@ -150,6 +160,107 @@ def test_non_string_key_is_a_programmer_error() -> None:
         validate_object(BASE | {"attributes": {1: "a"}})
 
 
+# Input types (audit F7).
+
+
+def _as_bytes(case: Case) -> bytes:
+    body = _body(case)
+    return body if isinstance(body, bytes) else body.encode("utf-8")
+
+
+ALL_CASES = VALID + INVALID + BOUNDARY
+
+
+@pytest.mark.parametrize("case", ALL_CASES, ids=_ids(ALL_CASES))
+def test_bytearray_is_treated_like_bytes(case: Case) -> None:
+    allowlist = frozenset(case.get("capture_allowlist", []))
+    data = _as_bytes(case)
+    assert validate_json_text(bytearray(data), capture_allowlist=allowlist) == validate_json_text(
+        data, capture_allowlist=allowlist
+    )
+
+
+@pytest.mark.parametrize("encoding", ["utf-16", "utf-32", "utf-8-sig", "utf-16-le", "utf-32-be"])
+def test_bytearray_and_bytes_refuse_other_encodings(encoding: str) -> None:
+    data = json.dumps(BASE).encode(encoding)
+    for body in (data, bytearray(data)):
+        assert [issue.code for issue in validate_json_text(body).errors] == [
+            ErrorCode.MALFORMED_JSON
+        ]
+
+
+@pytest.mark.parametrize("data", [None, 1, ["{}"], memoryview(b"{}")], ids=type)
+def test_other_types_are_a_programmer_error(data: Any) -> None:
+    with pytest.raises(TypeError, match="bytes, bytearray or str"):
+        validate_json_text(data)
+
+
+# Already-parsed values that no JSON parser produces (audit F14).
+
+
+def test_a_non_string_key_is_a_value_error_too() -> None:
+    for payload in (BASE | {"attributes": {1: "a"}}, BASE | {"deep": [[{None: 1}]]}):
+        with pytest.raises(ValueError, match="keys must be strings"):
+            validate_object(payload)
+
+
+@pytest.mark.parametrize(
+    "build",
+    [
+        "d = {}; d['a'] = d",
+        "d = {}; d['a'] = d; d['b'] = d",
+        "l = []; l.append(l); d = {'a': l}",
+        "x = {}; d = {'attributes': {'k': [x]}}; x['back'] = d",
+    ],
+)
+def test_a_structure_that_refers_to_itself_is_refused(build: str) -> None:
+    """Run in a child process with a time limit, so that a regression cannot hang the suite."""
+    code = (
+        "from driftwatch_core.validation import validate_object\n"
+        f"{build}\n"
+        "try:\n    validate_object(d)\n"
+        "except ValueError:\n    print('refused')\n"
+    )
+    done = subprocess.run(  # noqa: S603
+        [sys.executable, "-c", code], capture_output=True, text=True, timeout=15, check=False
+    )
+    assert done.stdout.strip() == "refused", done.stderr[-500:]
+
+
+def test_a_shared_object_is_not_a_cycle() -> None:
+    shared = {"source_id": "d"}
+    assert validate_object(BASE | {"content": {"citations": [shared, shared]}}).valid
+
+
+# source_id characters (audit F5): the validator and the views must agree on every code point.
+
+
+def _excluded(code_point: int) -> bool:
+    return chr(code_point).isspace() or code_point < 32 or code_point == 127
+
+
+CODE_POINTS = [n for n in range(0x110000) if not 0xD800 <= n <= 0xDFFF]
+
+
+def test_every_excluded_code_point_is_refused_by_both() -> None:
+    excluded = [n for n in CODE_POINTS if _excluded(n)]
+    assert len(excluded) > 50
+    for code_point in excluded:
+        source_id = f"a{chr(code_point)}b"
+        result = validate_object(BASE | {"content": {"citations": [{"source_id": source_id}]}})
+        assert [issue.keyword for issue in result.errors] == ["pattern"], hex(code_point)
+        assert not _accepts(events.Citation, {"source_id": source_id}), hex(code_point)
+
+
+def test_every_other_code_point_is_accepted_by_both() -> None:
+    allowed = "".join(chr(n) for n in CODE_POINTS if not _excluded(n))
+    identifiers = [allowed[i : i + 128] for i in range(0, len(allowed), 128)]
+    for start in range(0, len(identifiers), 256):
+        cited = [{"source_id": value} for value in identifiers[start : start + 256]]
+        assert validate_object(BASE | {"content": {"citations": cited}}).valid
+        assert _accepts(events.Content, {"citations": cited})
+
+
 # Privacy: nothing that was submitted may come back in a result.
 
 
@@ -243,12 +354,16 @@ def test_schema_is_valid_closed_and_offline() -> None:
 
 
 def test_released_schema_is_unchanged() -> None:
-    """Version 1.0 is never edited (ADR-0017 D7). Line endings are ignored: Git may convert them."""
+    """A released version is never edited (ADR-0017 D7). Line endings are ignored.
+
+    1.0 was changed once before its release, to bound identifiers (fifth addendum, A6). The
+    earlier digest began 71d35a88.
+    """
     source = files("driftwatch_core").joinpath("contracts/events/1.0/event.schema.json")
     content = source.read_bytes()
     assert not content.startswith(b"\xef\xbb\xbf")
     digest = sha256(content.replace(b"\r\n", b"\n")).hexdigest()
-    assert digest == "71d35a888892d63b6899096aea0c4a5510e08fd3d909f20c538d14ed4b77d8ed"
+    assert digest == "3cf3bc03116e265aa8694011123d96e5a786adab949ad79733ea6bb76ef61e19"
 
 
 @pytest.mark.parametrize(

@@ -242,5 +242,56 @@
         "k": ""
       }
     }
+  },
+  {
+    "name": "256 citations",
+    "citations": 256
+  },
+  {
+    "name": "citations source_id of 128 characters",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id of 128 characters",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
+  },
+  {
+    "name": "documents source_id of 128 characters",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
   }
 ]
