@@ -28,6 +28,11 @@ CONTENT_FIELDS: Final = ("input_text", "output_text", "retrieved_passages", "doc
 
 _MAX_ATTRIBUTE_KEY_LENGTH: Final = 64
 
+# Tag characters lie outside the Basic Multilingual Plane, so the schema's pattern cannot name them
+# in a way that every regular-expression dialect reads alike (ADR-0017 A7).
+_TAG_CHARACTERS: Final = re.compile("[\U000e0000-\U000e007f]")
+_SOURCE_ID_LISTS: Final = ("citations", "retrieved_passages", "documents")
+
 type _Schema = dict[str, Any]
 
 
@@ -101,6 +106,7 @@ def validate_object(
 
     try:
         issues = _structural_issues(payload, load_event_schema(version), _event_validator(version))
+        issues |= _tag_character_issues(payload)
     except RecursionError:
         return _single(ErrorCode.MALFORMED_JSON)
     if not issues:
@@ -108,6 +114,11 @@ def validate_object(
     return ValidationResult(
         tuple(sorted(issues, key=lambda issue: (issue.path, issue.code, issue.keyword or "")))
     )
+
+
+def has_tag_characters(value: str) -> bool:
+    """A rule on ``source_id`` that the schema cannot express portably."""
+    return _TAG_CHARACTERS.search(value) is not None
 
 
 @cache
@@ -224,6 +235,23 @@ def _fields_at_fault(keyword: str, rule: Any, instance: dict[str, Any]) -> list[
     if keyword == "not":
         return list(rule["required"])
     raise NotImplementedError(f"no translation for the conditional keyword {keyword!r}")
+
+
+def _tag_character_issues(payload: dict[str, Any]) -> set[ValidationIssue]:
+    content = payload.get("content")
+    if not isinstance(content, dict):
+        return set()  # The schema reports the wrong type.
+    issues: set[ValidationIssue] = set()
+    for name in _SOURCE_ID_LISTS:
+        items = content.get(name)
+        if not isinstance(items, list):
+            continue
+        for index, item in enumerate(items):
+            source_id = item.get("source_id") if isinstance(item, dict) else None
+            if isinstance(source_id, str) and has_tag_characters(source_id):
+                path = f"/content/{name}/{index}/source_id"
+                issues.add(ValidationIssue(ErrorCode.INVALID_VALUE, path))
+    return issues
 
 
 def _capture_issues(

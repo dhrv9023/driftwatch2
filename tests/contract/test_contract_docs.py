@@ -128,6 +128,18 @@ def test_identifier_limits_match_the_schema() -> None:
             assert "no whitespace or control characters" in FIELDS[path]["Rule"], path
 
 
+def test_the_listed_characters_are_the_ones_refused() -> None:
+    """The bullet list is the pattern's exclusions plus the boundary-only tag characters."""
+    section = TEXT.split("\n### Identifier limits\n")[1].split("\n### ")[0]
+    bullets = "\n".join(line for line in section.splitlines() if line.startswith("  - "))
+    listed: set[int] = set()
+    for first, last in re.findall(r"U\+([0-9A-F]{4,5})(?: to U\+([0-9A-F]{4,5}))?", bullets):
+        listed.update(range(int(first, 16), int(last or first, 16) + 1))
+    pattern = re.compile(SCHEMA["$defs"]["source_id"]["pattern"])
+    refused = {n for n in range(0x10000) if not pattern.fullmatch(chr(n))}
+    assert listed == refused | set(range(0xE0000, 0xE0080))
+
+
 def test_failure_table_names_every_active_code_and_no_other() -> None:
     section = TEXT.split("\n### Which failure gives which code\n")[1].split("\n### ")[0]
     named = set(re.findall(r"\| `([a-z_]+)` \|$", section, re.MULTILINE))

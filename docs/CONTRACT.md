@@ -70,13 +70,13 @@ The smallest valid event:
 | `content.input_text` | string | no | yes | Content |
 | `content.output_text` | string | no | yes | Content |
 | `content.retrieved_passages` | array | no | yes | Content; a list of passages |
-| `content.retrieved_passages[].source_id` | string | yes | no | 1 to 128 characters; no whitespace or control characters |
+| `content.retrieved_passages[].source_id` | string | yes | no | 1 to 128 characters; no whitespace or control characters, and no invisible format or tag characters |
 | `content.retrieved_passages[].text` | string | yes | no | No size limit in the schema |
 | `content.documents` | array | no | yes | Content; a list of passages |
-| `content.documents[].source_id` | string | yes | no | 1 to 128 characters; no whitespace or control characters |
+| `content.documents[].source_id` | string | yes | no | 1 to 128 characters; no whitespace or control characters, and no invisible format or tag characters |
 | `content.documents[].text` | string | yes | no | No size limit in the schema |
 | `content.citations` | array | no | no | At most 256 entries. Not content: identifiers only |
-| `content.citations[].source_id` | string | yes | no | 1 to 128 characters; no whitespace or control characters |
+| `content.citations[].source_id` | string | yes | no | 1 to 128 characters; no whitespace or control characters, and no invisible format or tag characters |
 
 The server sets `received_at`. An event that contains it is rejected, like any other unknown field.
 
@@ -91,9 +91,17 @@ The server sets `received_at`. An event that contains it is rejected, like any o
 Citations are accepted while content capture is off, so their size is bounded:
 
 - `content.citations` holds at most 256 entries.
-- A `source_id`, wherever it appears, has 1 to 128 characters and contains no whitespace and no control characters (U+0000 to U+001F, U+007F, and every Unicode space or line separator). Other invisible characters, such as U+200B, are accepted.
+- A `source_id`, wherever it appears, has 1 to 128 characters, counted in code points, and contains none of these:
+  - whitespace, control characters and DEL: U+0000 to U+0020 and U+007F to U+009F;
+  - other space, line and paragraph separators: U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000;
+  - invisible format and bidirectional characters: U+00AD, U+180E, U+200B to U+200F, U+202A to U+202E, U+2060 to U+2064, U+2066 to U+206F, U+FEFF;
+  - tag characters: U+E0000 to U+E007F.
 
-This is a ceiling. It bounds what identifiers can carry and does not eliminate it: a producer can still put up to 256 short strings without spaces into one event. A later phase may set lower runtime limits. Version 1.0 was changed in place to add these rules, because it had not been released (ADR-0017, fifth addendum).
+Accented and non-Latin letters are accepted. The list does not cover every character that can look empty: variation selectors, U+034F and U+3164, for example, are accepted.
+
+The tag-character rule is **boundary-only**: the Python validator and the typed views enforce it, and the schema's pattern does not, because no pattern for characters above U+FFFF is read alike by all regular-expression dialects. Its error has a null `keyword`.
+
+This is a ceiling. It bounds what identifiers can carry and does not eliminate it: a producer can still put up to 256 short strings without spaces into one event. A later phase may set lower runtime limits. Version 1.0 was changed in place to add these rules, because it had not been released (ADR-0017, fifth and sixth addenda).
 
 ### Attributes
 
@@ -143,7 +151,7 @@ For a project that is not in the allowlist, each content field that is present a
 | A version that is not accepted | `unsupported_schema_version` |
 | A body that is not an object; a wrong JSON type; an attribute value that is null, an object or an array | `invalid_type` |
 | A required field is missing | `missing_field` |
-| A broken pattern, enumeration, range, length or date; more than 256 citations; whitespace or a control character in a `source_id`; NaN, Infinity or an overflowing number, including an integer of any length; text that cannot be encoded as UTF-8; an attribute key of 64 characters or fewer that breaks the pattern | `invalid_value` |
+| A broken pattern, enumeration, range, length or date; more than 256 citations; a character that a `source_id` may not contain (see "Identifier limits"); NaN, Infinity or an overflowing number, including an integer of any length; text that cannot be encoded as UTF-8; an attribute key of 64 characters or fewer that breaks the pattern | `invalid_value` |
 | An unknown field | `unknown_field` |
 | A broken conditional rule | `conditional_field_violation` |
 | More than 32 attributes, a key over 64 characters, a string value over 256 characters | `attributes_limit_exceeded` |
@@ -161,4 +169,4 @@ Malformed JSON, a body that is not an object, and an unsupported version each gi
 
 ## Using the schema without the Python validator
 
-A general JSON Schema validator checks most of the rules. It does not check duplicate keys, the encoding, NaN and Infinity, the accepted versions or the capture allowlist, and it finds impossible dates only if it asserts `format`.
+A general JSON Schema validator checks most of the rules. It does not check duplicate keys, the encoding, NaN and Infinity, the accepted versions or the capture allowlist, and it finds impossible dates only if it asserts `format`. It also accepts tag characters (U+E0000 to U+E007F) in a `source_id`; refuse them separately.

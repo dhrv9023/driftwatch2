@@ -49,6 +49,8 @@ At most 32 entries. Keys match `^[a-z][a-z0-9_.]{0,63}$`. Values are a string of
 
 Inside an item `source_id` and `text` are required and not nullable. `source_id` is 1 to 128 characters (I).
 
+*Added 2026-12-20, after the audit (ADR-0017, A6 and A7); the table above is as first written.* `citations` holds at most 256 entries. `source_id` refuses the characters listed in docs/CONTRACT.md under "Identifier limits". One of these rules is boundary-only: tag characters (U+E0000 to U+E007F) are refused by the validator and the typed views, not by the schema.
+
 ### Conditional rules
 
 | Rule | Source |

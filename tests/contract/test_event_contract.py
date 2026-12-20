@@ -235,8 +235,28 @@ def test_a_shared_object_is_not_a_cycle() -> None:
 # source_id characters (audit F5): the validator and the views must agree on every code point.
 
 
+# The owner's list (ADR-0017 A6 and A7), written out here independently of the schema.
+EXCLUDED_RANGES = [
+    (0x0000, 0x0020),
+    (0x007F, 0x009F),
+    (0x00A0, 0x00A0),
+    (0x00AD, 0x00AD),
+    (0x1680, 0x1680),
+    (0x180E, 0x180E),
+    (0x2000, 0x200F),
+    (0x2028, 0x202F),
+    (0x205F, 0x2064),
+    (0x2066, 0x206F),
+    (0x3000, 0x3000),
+    (0xFEFF, 0xFEFF),
+    (0xE0000, 0xE007F),
+]
+TAGS = range(0xE0000, 0xE0080)
+
+
 def _excluded(code_point: int) -> bool:
-    return chr(code_point).isspace() or code_point < 32 or code_point == 127
+    listed = any(first <= code_point <= last for first, last in EXCLUDED_RANGES)
+    return listed or chr(code_point).isspace()
 
 
 CODE_POINTS = [n for n in range(0x110000) if not 0xD800 <= n <= 0xDFFF]
@@ -248,7 +268,8 @@ def test_every_excluded_code_point_is_refused_by_both() -> None:
     for code_point in excluded:
         source_id = f"a{chr(code_point)}b"
         result = validate_object(BASE | {"content": {"citations": [{"source_id": source_id}]}})
-        assert [issue.keyword for issue in result.errors] == ["pattern"], hex(code_point)
+        keyword = None if code_point in TAGS else "pattern"  # Boundary-only rule (A7).
+        assert [issue.keyword for issue in result.errors] == [keyword], hex(code_point)
         assert not _accepts(events.Citation, {"source_id": source_id}), hex(code_point)
 
 
@@ -259,6 +280,13 @@ def test_every_other_code_point_is_accepted_by_both() -> None:
         cited = [{"source_id": value} for value in identifiers[start : start + 256]]
         assert validate_object(BASE | {"content": {"citations": cited}}).valid
         assert _accepts(events.Content, {"citations": cited})
+
+
+def test_tag_characters_are_refused_only_at_the_boundary() -> None:
+    """A schema-only consumer must add this rule itself (ADR-0017 A7)."""
+    event = BASE | {"content": {"citations": [{"source_id": f"a{chr(0xE0041)}b"}]}}
+    assert Draft202012Validator(SCHEMA).is_valid(event)
+    assert not validate_object(event).valid
 
 
 # Privacy: nothing that was submitted may come back in a result.
@@ -356,14 +384,14 @@ def test_schema_is_valid_closed_and_offline() -> None:
 def test_released_schema_is_unchanged() -> None:
     """A released version is never edited (ADR-0017 D7). Line endings are ignored.
 
-    1.0 was changed once before its release, to bound identifiers (fifth addendum, A6). The
-    earlier digest began 71d35a88.
+    1.0 was changed twice before its release, to bound identifiers (ADR-0017, A6 and A7). The
+    earlier digests began 71d35a88 and 3cf3bc03.
     """
     source = files("driftwatch_core").joinpath("contracts/events/1.0/event.schema.json")
     content = source.read_bytes()
     assert not content.startswith(b"\xef\xbb\xbf")
     digest = sha256(content.replace(b"\r\n", b"\n")).hexdigest()
-    assert digest == "3cf3bc03116e265aa8694011123d96e5a786adab949ad79733ea6bb76ef61e19"
+    assert digest == "f65822faf2dbb4abb9adf7c9895dcdf057701ca35851090c7e9b06c1bef5727a"
 
 
 @pytest.mark.parametrize(

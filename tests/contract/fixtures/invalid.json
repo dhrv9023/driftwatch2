@@ -2002,5 +2002,539 @@
         "keyword": "enum"
       }
     ]
+  },
+  {
+    "name": "citations source_id with U+0080",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u0080b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+0085",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u0085b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+009F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u009fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+00A0",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u00a0b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+00AD",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u00adb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+1680",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u1680b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+180E",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u180eb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2000",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2000b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+200A",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u200ab"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+200B",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u200bb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+200F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u200fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2028",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2028b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2029",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2029b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+202A",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u202ab"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+202E",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u202eb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+202F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u202fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+205F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u205fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2060",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2060b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2064",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2064b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2066",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2066b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+206F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u206fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+3000",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u3000b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+FEFF",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\ufeffb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+E0000",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\udb40\udc00b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+E0041",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\udb40\udc41b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+E007F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\udb40\udc7fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id with U+E0041",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "a\udb40\udc41b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "documents source_id with U+E0041",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "a\udb40\udc41b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": null
+      }
+    ]
   }
 ]

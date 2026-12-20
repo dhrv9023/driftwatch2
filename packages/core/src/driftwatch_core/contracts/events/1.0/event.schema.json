@@ -121,11 +121,11 @@
       "additionalProperties": { "type": ["string", "number", "boolean"], "maxLength": 256 }
     },
     "source_id": {
-      "description": "No whitespace and no control characters (ADR-0017 addendum A6).",
+      "description": "No whitespace, control, separator or invisible format characters (ADR-0017 A6, A7). U+E0000 to U+E007F are refused by the validator and the typed views, not by this pattern.",
       "type": "string",
       "minLength": 1,
       "maxLength": 128,
-      "pattern": "^[^\\u0000-\\u0020\\u007f\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*$"
+      "pattern": "^[^\\u0000-\\u0020\\u007f\\u0080-\\u009f\\u00a0\\u00ad\\u1680\\u180e\\u2000-\\u200a\\u200b-\\u200f\\u2028\\u2029\\u202a-\\u202e\\u202f\\u205f\\u2060-\\u2064\\u2066-\\u206f\\u3000\\ufeff]*$"
     },
     "passage": {
       "type": "object",

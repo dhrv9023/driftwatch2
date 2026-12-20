@@ -9,10 +9,18 @@ import re
 from datetime import datetime
 from typing import Annotated, Any, Final, Literal, Self
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    model_validator,
+)
 
 from driftwatch_core.validation import (
     CURRENT_SCHEMA_VERSION,
+    has_tag_characters,
     load_event_schema,
     parse_utc_timestamp,
 )
@@ -40,6 +48,12 @@ def _not_all_zeros(value: object) -> object:
     return value
 
 
+def _no_tag_characters(value: str) -> str:
+    if has_tag_characters(value):
+        raise ValueError("tag characters are not allowed")
+    return value
+
+
 def _timestamp(value: object) -> datetime:
     if not isinstance(value, str) or not re.fullmatch(_DEFS["utc_timestamp"]["pattern"], value):
         raise ValueError("not a UTC timestamp in the contract's form")
@@ -57,7 +71,7 @@ Operation = Annotated[str, _string(_DEFS["operation"])]
 TraceId = Annotated[str, _string(_DEFS["trace_id"]), BeforeValidator(_not_all_zeros)]
 SpanId = Annotated[str, _string(_DEFS["span_id"]), BeforeValidator(_not_all_zeros)]
 Name = Annotated[str, _string(_DEFS["nullable_name"])]
-SourceId = Annotated[str, _string(_DEFS["source_id"])]
+SourceId = Annotated[str, _string(_DEFS["source_id"]), AfterValidator(_no_tag_characters)]
 UtcTimestamp = Annotated[datetime, BeforeValidator(_timestamp)]
 TokenCount = Annotated[int, Field(ge=_DEFS["token_count"]["minimum"]), BeforeValidator(_integral)]
 

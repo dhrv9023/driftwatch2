@@ -293,5 +293,126 @@
     "capture_allowlist": [
       "sample-rag"
     ]
+  },
+  {
+    "name": "citations source_id with non-ASCII letters",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "caf\u00e9-r\u00e9sum\u00e9"
+          },
+          {
+            "source_id": "Stra\u00dfe_\u00dcn\u00efcode"
+          },
+          {
+            "source_id": "\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442-1"
+          },
+          {
+            "source_id": "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac"
+          },
+          {
+            "source_id": "\u6587\u66f8-\u4e8c"
+          },
+          {
+            "source_id": "\u0648\u062b\u064a\u0642\u0629"
+          },
+          {
+            "source_id": "\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c"
+          },
+          {
+            "source_id": "\ud801\udc37"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "retrieved_passages source_id with non-ASCII letters",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "caf\u00e9-r\u00e9sum\u00e9",
+            "text": "t"
+          },
+          {
+            "source_id": "Stra\u00dfe_\u00dcn\u00efcode",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442-1",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+            "text": "t"
+          },
+          {
+            "source_id": "\u6587\u66f8-\u4e8c",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0648\u062b\u064a\u0642\u0629",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c",
+            "text": "t"
+          },
+          {
+            "source_id": "\ud801\udc37",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
+  },
+  {
+    "name": "documents source_id with non-ASCII letters",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "caf\u00e9-r\u00e9sum\u00e9",
+            "text": "t"
+          },
+          {
+            "source_id": "Stra\u00dfe_\u00dcn\u00efcode",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442-1",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+            "text": "t"
+          },
+          {
+            "source_id": "\u6587\u66f8-\u4e8c",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0648\u062b\u064a\u0642\u0629",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c",
+            "text": "t"
+          },
+          {
+            "source_id": "\ud801\udc37",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
   }
 ]
