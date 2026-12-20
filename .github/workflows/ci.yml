@@ -52,11 +52,31 @@ jobs:
         with:
           version: "0.13.17"
           enable-cache: false # Every run is a clean install.
+      - name: Contract files are LF
+        run: |
+          # .gitattributes requires LF. A Windows checkout would otherwise convert to CRLF.
+          eol=$(git ls-files --eol -- 'packages/core/src/driftwatch_core/contracts/*.json')
+          echo "$eol"
+          test -n "$eol" # No file listed means the check looked in the wrong place.
+          if echo "$eol" | grep -qE '(i|w)/(crlf|mixed)'; then
+            echo "A contract file has CRLF line endings." >&2
+            exit 1
+          fi
       # uv also downloads the Python version named in .python-version.
       - run: uv sync --locked --all-packages
-      - run: uv run --locked poe check
-      - run: uv build --all-packages
-      - run: uv run --locked poe verify-wheel
+      # Together these four run what `poe check` runs. Separate steps show which one failed.
+      - name: Format check
+        run: uv run --locked poe format-check
+      - name: Lint
+        run: uv run --locked poe lint
+      - name: Type check
+        run: uv run --locked poe types
+      - name: Unit and contract tests
+        run: uv run --locked poe test
+      - name: Build wheel
+        run: uv build --all-packages
+      - name: Verify wheel
+        run: uv run --locked poe verify-wheel
 
   secret-scan:
     name: secret-scan (${{ matrix.name }})
