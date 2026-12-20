@@ -421,3 +421,27 @@ Gaps 1 to 5, 7 and 8 above stand. Gap 6 is replaced by:
 9. Tag characters are refused only by the validator and the typed views; a consumer of the schema alone accepts them.
 10. The statement that ECMA-262 without the `u` flag cannot load an astral range rests on the specification; no such engine was run.
 11. Strings other than `source_id` (for example `model_id`) accept all of these characters.
+
+## Added 2026-12-20: test expectations changed by the follow-up contract commit (`80b104f`)
+
+This completes the list above, which was written before that commit. All are in tests/contract/test_event_contract.py. No assertion was added to or changed in test_contract_docs.py beyond one new test.
+
+### 5. Which code points are refused
+
+Old, in `_excluded`: `return chr(code_point).isspace() or code_point < 32 or code_point == 127`.
+New: a code point is excluded if it is in `EXCLUDED_RANGES` (the owner's list, written out in the test) or `isspace()`.
+
+- **Effect on `test_every_excluded_code_point_is_refused_by_both`:** it covers every code point it covered before, and more.
+- **Effect on `test_every_other_code_point_is_accepted_by_both`:** **expectations are reversed** for the newly listed code points (C1 controls, invisible format characters, tag characters). They were asserted accepted and are now asserted refused.
+- **Why:** owner decision A7. **Why at least as strong:** every code point is still asserted to be either accepted or refused by both the validator and the view.
+
+### 6. Expected keyword
+
+Old: `assert [issue.keyword for issue in result.errors] == ["pattern"], hex(code_point)`.
+New: the same comparison against `[keyword]`, where `keyword` is None for U+E0000 to U+E007F and `"pattern"` for every other excluded code point.
+
+- **Why:** the tag rule is boundary-only and has no schema keyword. **Why at least as strong:** every code point excluded before is still required to report `pattern`, and the comparison is still exact.
+
+### 7. Schema hash, second change
+
+Old: `3cf3bc03116e265aa8694011123d96e5a786adab949ad79733ea6bb76ef61e19`. New: `f65822faf2dbb4abb9adf7c9895dcdf057701ca35851090c7e9b06c1bef5727a`. The docstring records both earlier digests. The comparison is still exact equality of the whole file.
