@@ -21,6 +21,22 @@
 
 Phase 1 needs none of the missing tools. Docker and WSL must be repaired before Phase 2, Ollama before Phase 3.
 
+## Change made outside the repository in step B1
+
+One entry was added to the **user** PATH (not the machine PATH), accepted by the owner on 2026-12-20:
+
+```text
+%USERPROFILE%\.local\bin
+```
+
+This PowerShell command removes it (NOT RUN; open a new terminal afterwards). It leaves every other entry in place:
+
+```powershell
+$entry = "$env:USERPROFILE\.local\bin"
+$kept = [Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_ -ne $entry }
+[Environment]::SetEnvironmentVariable('Path', ($kept -join ';'), 'User')
+```
+
 ## Real output
 
 Probes run with the project .venv removed from PATH and VIRTUAL_ENV unset.
