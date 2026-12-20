@@ -267,3 +267,157 @@ New: `assert digest == "3cf3bc03116e265aa8694011123d96e5a786adab949ad79733ea6bb7
 No existing assertion was changed for F14. `test_non_string_key_is_a_programmer_error` still expects `TypeError`. The production class `NotJsonError` derives from both `ValueError` and `TypeError` so that it holds.
 
 The only other replaced test lines are import statements.
+
+## Added 2026-12-20: follow-up to the remediation (`source_id` characters)
+
+Decisions: ADR-0017, sixth addendum. This section updates the figures, known gap 6 and the gate matrix above; the earlier text is kept as written. **No gate is closed.**
+
+### Commits, checks and CI
+
+| Commit | Content | Tests (contract + unit) | CI run | Conclusion |
+|---|---|---|---|---|
+| `caf12bb` | The evidence above | 714 (458 + 256) | 50649805405 | success |
+| `231ce1c` | Decisions, TBD rows, test-change disclosure | 714 (458 + 256) | 50651913143 | success |
+| `80b104f` | `source_id` characters | 778 (522 + 256) | 50652791364 | success |
+
+In each run both `checks` jobs and both `secret-scan` jobs concluded `success`. No run failed. The counts are local; **CI test counts are unread**, because no job log was supplied. The commit that adds this section runs CI after it is pushed, so its result is not recorded here.
+
+### F11
+
+**Still open.** The approved plan was requested for committing, but the message held only a placeholder. No plan file exists, so there is no comparison of section 2m or the G2 list.
+
+### Kill proofs for the new exclusions
+
+In a throwaway copy, one exclusion was removed at a time and tests/contract/test_event_contract.py was run without the schema hash test, so that only behaviour could fail. Each named fixture failed; after restoring, the file passed.
+
+```text
+pattern token \u0080-\u009f removed
+   removed: exit 1 | 4 failed, 498 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+0080]
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+0085]
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+009F]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u00a0 removed
+   removed: exit 1 | 2 failed, 500 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+00A0]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u00ad removed
+   removed: exit 1 | 2 failed, 500 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+00AD]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u1680 removed
+   removed: exit 1 | 2 failed, 500 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+1680]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u180e removed
+   removed: exit 1 | 2 failed, 500 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+180E]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u2000-\u200a removed
+   removed: exit 1 | 3 failed, 499 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+2000]
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+200A]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u200b-\u200f removed
+   removed: exit 1 | 3 failed, 499 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+200B]
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+200F]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u2028 removed
+   removed: exit 1 | 2 failed, 500 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+2028]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u2029 removed
+   removed: exit 1 | 2 failed, 500 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+2029]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u202a-\u202e removed
+   removed: exit 1 | 3 failed, 499 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+202A]
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+202E]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u202f removed
+   removed: exit 1 | 2 failed, 500 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+202F]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u205f removed
+   removed: exit 1 | 2 failed, 500 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+205F]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u2060-\u2064 removed
+   removed: exit 1 | 3 failed, 499 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+2060]
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+2064]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u2066-\u206f removed
+   removed: exit 1 | 3 failed, 499 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+2066]
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+206F]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \u3000 removed
+   removed: exit 1 | 2 failed, 500 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+3000]
+   restored: exit 0 | 502 passed, 1 deselected
+pattern token \ufeff removed
+   removed: exit 1 | 2 failed, 500 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+FEFF]
+   restored: exit 0 | 502 passed, 1 deselected
+validator tag rule removed
+   removed: exit 1 | 7 failed, 495 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+E0000]
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+E0041]
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+E007F]
+   restored: exit 0 | 502 passed, 1 deselected
+typed view tag rule removed
+   removed: exit 1 | 6 failed, 496 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+E0041]
+   restored: exit 0 | 502 passed, 1 deselected
+tag rule no longer walks citations
+   removed: exit 1 | 5 failed, 497 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[citations source_id with U+E0041]
+   restored: exit 0 | 502 passed, 1 deselected
+tag rule no longer walks retrieved_passages
+   removed: exit 1 | 1 failed, 501 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[retrieved_passages source_id with U+E0041]
+   restored: exit 0 | 502 passed, 1 deselected
+tag rule no longer walks documents
+   removed: exit 1 | 1 failed, 501 passed, 1 deselected
+   FAILED test_schema_and_typed_view_agree[documents source_id with U+E0041]
+   restored: exit 0 | 502 passed, 1 deselected
+ALL PROOFS HELD 21
+```
+
+### Other proofs, at `80b104f`
+
+- `uv build --all-packages` and `uv run --locked poe verify-wheel` passed.
+- **Anonymous clone** into a new temporary folder with a temporary uv cache, following "Getting the code" and "Set up" as written: 778 passed, build and wheel check passed, 0 lines in `git status`. The folder was deleted. A first attempt omitted `--all-packages` from `uv sync` and was discarded.
+- **gitleaks 8.30.1:** history, 25 commits, 0 findings; working tree, 0 findings.
+- **Personal-data search** over the 20 files changed since `c7f0b7c`, their added lines and the six commit messages: email addresses, user, host and author names, user-profile or home paths and token-like strings: 0. Local project folder paths: 0 in added lines and messages; 3 files hold them in earlier lines (step-B2.md, step-B3.md, step-B4.md).
+
+### Gate matrix
+
+"Supported" means that evidence exists. **No gate is closed.**
+
+| ID | Gate text (verbatim from docs/PHASE_GATES.md) | State | Evidence | Still open |
+|---|---|---|---|---|
+| P1-1 | Clean install works from the documented instructions on the home machine and in CI | supported | Anonymous clone of `80b104f` following README.md; CI run 50652791364 | Installing Git and uv from their pages NOT RUN |
+| P1-2 | Backend builds; lint and type checks pass. The frontend build is deferred to Phase 10A (ADR-0013, Accepted 2026-12-18, which replaces the roadmap's Phase 1 frontend build and CI check 7) | supported | Lint, types, build and `verify-wheel` locally and in CI (static check) | Owner's closeout |
+| P1-3 | Unit tests pass, with counts reported | supported | 778 passed locally: 522 contract, 256 unit, none skipped | CI test counts unread |
+| P1-4 | CI fails when a deliberately broken unit test is introduced, and when a lint violation is introduced | supported | Unchanged: step-B5.md, runs 50634698000 and 50634698309 | Owner's closeout |
+| P1-5 | Invalid event payloads are rejected by schema tests (missing required field, wrong type, unknown schema version, oversized attributes, content fields without capture setting) | supported | tests/contract, now with fixtures for every refused `source_id` class | Owner's closeout |
+| P1-6 | The contract format is language-neutral and versioned (`schema_version`). **The documented, versioned error-code list is part of the API contract and is finalised in this phase. A "stable error code" is an entry in that list; a code is not renamed or reused within a contract version, and dead-letter reasons use these codes. This is the only definition of the term** | supported | Schema, registry, docs/CONTRACT.md and its tests | F11: the code list's stated source (the plan) is not in the repository |
+| P1-7 | Typed settings validate on startup; **content capture defaults to off** | supported | Unchanged: tests/unit/test_settings.py | Owner's closeout |
+| P1-8 | Structured logging carries correlation IDs and redacts secrets | supported | Unchanged since the logging commit: its tests and kill proofs above | The limits under the known gaps |
+| P1-9 | Secrets are not committed or printed by tests | supported | gitleaks, history and working tree: 0 findings; scan jobs green | CI commit count unread |
+| P1-10 | Python version, package manager and lockfile are chosen and pinned | supported | Unchanged: no dependency or lockfile change | Owner's closeout |
+| P1-11 | Health/readiness conventions are documented in an engineering guide (`CONTRIBUTING.md` or equivalent). **Readiness has three states: *ready* (every dependency works); *degraded* (the service still performs its accept function, but a dependency that the accept path does not need is down, for example PostgreSQL for the ingestion API, ADR-0009 item 4); *not ready* (the service cannot perform its accept function, for example Redis unavailable). The HTTP status mapping of the three states is `TBD (Phase 1)`. This is the only definition of "degraded"** | open | CONTRIBUTING.md, "Health and readiness" | Owner's review |
+| P1-12 | Migration discipline and local environment conventions are documented | open | CONTRIBUTING.md, "Database migrations" and "Local environment" | Owner's review |
+
+### Known gaps after this step
+
+Gaps 1 to 5, 7 and 8 above stand. Gap 6 is replaced by:
+
+6. A `source_id` can still carry 256 short strings. Characters outside the listed ones that can look empty are accepted, for example variation selectors, U+034F, U+115F and U+3164.
+9. Tag characters are refused only by the validator and the typed views; a consumer of the schema alone accepts them.
+10. The statement that ECMA-262 without the `u` flag cannot load an astral range rests on the specification; no such engine was run.
+11. Strings other than `source_id` (for example `model_id`) accept all of these characters.
