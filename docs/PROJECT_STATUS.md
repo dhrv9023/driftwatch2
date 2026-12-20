@@ -3,7 +3,7 @@
 - **Last updated:** 2026-12-20
 - **Privacy scrub (2026-12-19):** personal and workplace identifiers (user name in paths and host name, laptop makes and models, cloud-storage name and workplace wording, another project's name suffix) were removed from the current files. Git history was **not** rewritten: earlier commits still contain them, and commit metadata still carries author details.
 - **Current phase:** Phase 1 (foundation and contracts), authorised one step at a time; steps **B1** (ADR-0017, workspace, toolchain), **B2** (event contract, error codes, validator, contract tests), **B3** (settings, logging, redaction), **B4** (CI workflow, secret scan, wheel check, README, CONTRIBUTING, contract documentation) and **B5** (split CI steps, failing-CI proofs, fresh-clone proof, gate matrix) are on branch `phase-1/foundation`. Phase 0 was approved as baseline v1.0 on 2026-12-18.
-- **Next step:** finish the remediation of the audit findings (prompt D), then wait for the owner's approval of the closeout (prompt E).
+- **Next step:** the owner's approval of the Phase 1 closeout (prompt E). Audit finding F11 is open.
 
 ## 1. Where the project really is
 
@@ -11,7 +11,7 @@
 |---|---|
 | Git repository with a public GitHub remote; default branch `main` | ADR-0017, note of 2026-12-20 |
 | Phase 1 code, unit and contract tests and a CI workflow exist on `phase-1/foundation`; `main` holds the Phase 0 documents | docs/evidence/phase-1/ |
-| Steps B1 to B5 and the independent validation (prompt C) are done; remediation (prompt D) is in progress | docs/evidence/phase-1/step-D.md when written |
+| Steps B1 to B5 and the independent validation (prompt C) are done; remediation (prompt D) is done except finding F11 | docs/evidence/phase-1/step-D.md |
 | Home laptop: execution and validation. Office laptop cannot host the stack | BASELINE_REPORT.md sections 3, 8.2 and 8.3 |
 
 ## 2. Release and phase status
@@ -19,7 +19,7 @@
 | Phase | Release | Status |
 |---|---|---|
 | 0 Audit and architecture freeze | v1 | Documents complete; P0-8: **approved by the owner as baseline v1.0 on 2026-12-18** |
-| 1 Foundation and contracts | v1 | Build steps B1 to B5 done (gate matrix in docs/evidence/phase-1/step-B5.md); validation done; remediation in progress; closeout open; no gate is closed |
+| 1 Foundation and contracts | v1 | Build steps B1 to B5 done (gate matrix in docs/evidence/phase-1/step-B5.md); validation and remediation done (F11 open); closeout open; no gate is closed |
 | 2 Database, ingestion, Compose base | v1 | Not started |
 | 3 Model gateway, sample RAG, OTel | v1 | Not started |
 | 4 Operational observability | v1 | Not started |
