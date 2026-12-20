@@ -40,8 +40,8 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 
 | Action | Status | Who |
 |---|---|---|
-| **Required before Phase 1 closes:** remove absolute file paths from logged traceback frames (ADR-0017 third addendum) | In the current remediation | Claude |
-| README.md gives no clone command or repository address (found in B5) | In the current remediation | Claude |
+| **Required before Phase 1 closes:** remove absolute file paths from logged traceback frames (ADR-0017 third addendum) | Done in the remediation; closeout to confirm | Claude |
+| README.md gives no clone command or repository address (found in B5) | Done in the remediation ("Getting the code") | Claude |
 | Supply the approved Phase 1 plan so that it can be committed (audit F11) | Open | Owner |
 | Phase 1 closeout (prompt E), only on approval | Open | Owner |
 | Docker licence applicability (plan is `personal`) | Open | Owner |

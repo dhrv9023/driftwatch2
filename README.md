@@ -12,9 +12,24 @@ DriftWatch is intended to become a local-first platform that shows how an applic
 | Structured logging with redaction | A dashboard |
 | A CI workflow for Linux and Windows, with a secret scan | Model calls, evaluation, detection or alerts |
 
-## Set up
+## Getting the code
 
-You need Git and [uv](https://docs.astral.sh/uv/getting-started/installation/) **0.13.17**. Other uv versions are refused. uv downloads the right Python version itself.
+Prerequisites:
+
+- Git: see the [official downloads](https://git-scm.com/downloads).
+- uv **0.13.17**: see the [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/). Other uv versions are refused.
+
+You do not need to install Python. The project pins its own version and uv downloads it.
+
+```text
+git clone https://github.com/dhrv9023/driftwatch2.git
+cd driftwatch2
+git switch phase-1/foundation
+```
+
+The last command is needed while Phase 1 is not merged: the default branch, `main`, holds the planning documents only.
+
+## Set up
 
 The commands are the same in PowerShell on Windows and in a shell on Linux. Run them in the repository folder:
 
@@ -28,9 +43,9 @@ uv run --locked poe verify-wheel
 | Command | What it does |
 |---|---|
 | `uv sync --locked --all-packages` | Installs the exact versions from `uv.lock` into `.venv` |
-| `poe check` | Checks format, lint and types, then runs the tests |
-| `poe build` | Builds the Python package into `dist/` |
-| `poe verify-wheel` | Installs the built package into a temporary environment and checks it there |
+| `uv run --locked poe check` | Checks format, lint and types, then runs the tests |
+| `uv run --locked poe build` | Builds the Python package into `dist/` |
+| `uv run --locked poe verify-wheel` | Installs the built package into a temporary environment and checks it there |
 
 No paid service or API key is needed.
 

@@ -4,7 +4,7 @@
 
 ## Set up and run the checks
 
-Follow "Set up" in [README.md](README.md). Before you push, run all of these:
+Follow "Getting the code" and "Set up" in [README.md](README.md). Before you push, run all of these:
 
 ```text
 uv run --locked poe check
@@ -14,7 +14,7 @@ gitleaks git --redact .
 gitleaks dir --redact .
 ```
 
-The parts of `poe check` can be run alone: `poe format-check`, `poe lint`, `poe types` and `poe test`. To format the code, run `uv run --locked ruff format .`.
+The parts of `uv run --locked poe check` can be run alone: `uv run --locked poe format-check`, `uv run --locked poe lint`, `uv run --locked poe types` and `uv run --locked poe test`. To format the code, run `uv run --locked ruff format .`.
 
 gitleaks is a separate program, version 8.30.1. Download it from its [release page](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) and compare the SHA-256 with the vendor's checksum file. Always use `--redact`, so that a secret it finds is not printed.
 
