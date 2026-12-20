@@ -1,15 +1,21 @@
 """Logging: shape, redaction, exceptions and standard-library routing."""
 
+import getpass
+import io
 import json
 import logging
 import re
 import secrets
-from collections.abc import Iterator
+import tempfile
+from collections import namedtuple
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import pytest
 import structlog
+from driftwatch_core.events import Content
 from driftwatch_core.log_config import (
     REDACTED,
     REDACTED_KEY_PARTS,
@@ -17,7 +23,8 @@ from driftwatch_core.log_config import (
     configure_logging,
 )
 from driftwatch_core.settings import LogFormat, Settings
-from driftwatch_core.validation import validate_json_text
+from driftwatch_core.validation import load_event_schema, validate_json_text
+from jsonschema import Draft202012Validator
 
 type Capture = pytest.CaptureFixture[str]
 
@@ -128,15 +135,32 @@ def test_the_denylist_is_the_approved_one() -> None:
         "retrieved_passages",
         "documents",
         "content",
+        "prompt",
+        "completion",
+        "messages",
+        "message_content",
+        "page_content",
     } == REDACTED_KEYS
     assert set(REDACTED_KEY_PARTS) == {
         "password",
+        "passwd",
+        "pwd",
+        "passphrase",
         "secret",
         "token",
         "api_key",
         "apikey",
+        "private_key",
+        "access_key",
         "authorization",
+        "bearer",
         "credential",
+        "cookie",
+        "session_id",
+        "sessionid",
+        "dsn",
+        "connection_string",
+        "database_url",
     }
 
 
@@ -296,8 +320,31 @@ def test_a_record_that_cannot_be_written_does_not_print_its_arguments(capsys: Ca
     configure_logging(Settings())
     logging.getLogger("library").info("%d", canary)
     captured = capsys.readouterr()
+    assert canary not in captured.out + captured.err
+    assert captured.err == ""
+    assert json.loads(captured.out) == {
+        "event": "log_record_failed",
+        "level": "info",
+        "logger": "library",
+        "error_type": "TypeError",
+    }
+
+
+class _BrokenStream(io.StringIO):
+    def write(self, text: str) -> int:
+        raise OSError(text)
+
+
+def test_a_failed_write_reports_only_the_error_type(capsys: Capture) -> None:
+    canary = _canary()
+    configure_logging(Settings())
+    handler = logging.getLogger().handlers[0]
+    assert isinstance(handler, logging.StreamHandler)
+    handler.setStream(_BrokenStream())
+    logging.getLogger("library").info("x %s", canary)
+    captured = capsys.readouterr()
     assert captured.out == ""
-    assert captured.err == "log record could not be written: TypeError\n"
+    assert captured.err == "log record could not be written: OSError\n"
 
 
 def test_a_validation_result_logs_code_and_path_only(capsys: Capture) -> None:
@@ -312,3 +359,276 @@ def test_a_validation_result_logs_code_and_path_only(capsys: Capture) -> None:
     assert {"code": "invalid_value", "path": "/operation"} in line["errors"]
     assert all(set(error) == {"code", "path"} for error in line["errors"])
     assert line["result"] == "<ValidationResult>"
+
+
+# Named tuples (F1).
+
+_Creds = namedtuple("_Creds", "user password content")
+
+
+@pytest.mark.parametrize("log_format", ["json", "console"])
+def test_named_tuples_are_redacted_by_field_name(log_format: LogFormat, capsys: Capture) -> None:
+    canary = _canary()
+    configure_logging(Settings(log_format=log_format))
+    creds = _Creds("u", canary, canary)
+    structlog.get_logger("t").info("x", creds=creds, nested=[{"a": creds}])
+    logging.getLogger("library").info("x", extra={"creds": creds})
+    logging.getLogger("library").info("x %s", creds)
+    structlog.get_logger("t").info("x %s", creds)
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert canary not in captured.out
+    assert captured.out.count(REDACTED) >= 8
+
+
+# Arguments that are formatted into the message (F2).
+
+
+class _Loud:
+    def __init__(self, text: str) -> None:
+        self.text = text
+
+    def __repr__(self) -> str:
+        return self.text
+
+
+ARGUMENT_FORMS = {
+    "positional dict": lambda log, c: log.info("p %s", {"password": c}),
+    "two positional": lambda log, c: log.info("p %s %s", [{"token": c}], ({"content": c},)),
+    "named mapping": lambda log, c: log.info("p %(password)s", {"password": c}),
+    "dict message": lambda log, c: log.info({"password": c}),
+    "content object": lambda log, c: log.info("v %s", Content(input_text=c)),
+    "object message": lambda log, c: log.info(_Loud(c)),
+    "exception argument": lambda log, c: log.info("failed %s", ValueError(c)),
+}
+
+
+@pytest.mark.parametrize("log_format", ["json", "console"])
+@pytest.mark.parametrize("kind", ["structlog", "stdlib"])
+@pytest.mark.parametrize("form", ARGUMENT_FORMS)
+def test_arguments_are_cleaned_before_formatting(
+    form: str, kind: str, log_format: LogFormat, capsys: Capture
+) -> None:
+    canary = _canary()
+    configure_logging(Settings(log_format=log_format))
+    logger: Any = structlog.get_logger("t") if kind == "structlog" else logging.getLogger("t")
+    ARGUMENT_FORMS[form](logger, canary)
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert captured.out
+    assert canary not in captured.out
+    assert "log_record_failed" not in captured.out
+
+
+@pytest.mark.parametrize("kind", ["structlog", "stdlib"])
+def test_plain_arguments_still_format_and_data_is_unchanged(kind: str, capsys: Capture) -> None:
+    configure_logging(Settings())
+    logger: Any = structlog.get_logger("t") if kind == "structlog" else logging.getLogger("t")
+    data = {"password": "x"}
+    logger.info("%s %d %.1f %s", "a", 2, 3.0, data)
+    assert data == {"password": "x"}
+    assert _lines(capsys)[0]["event"] == f"a 2 3.0 {{'password': '{REDACTED}'}}"
+
+
+# stack_info (F4).
+
+
+@pytest.mark.parametrize("log_format", ["json", "console"])
+@pytest.mark.parametrize("kind", ["structlog", "stdlib"])
+def test_stack_info_adds_no_stack_and_no_source_line(
+    log_format: LogFormat, kind: str, capsys: Capture
+) -> None:
+    configure_logging(Settings(log_format=log_format))
+    logger: Any = structlog.get_logger("t") if kind == "structlog" else logging.getLogger("t")
+    logger.info("x", stack_info=True)  # SOURCE-LINE-MARKER
+    out = capsys.readouterr().out
+    assert out
+    for forbidden in ("stack_info", "Stack (most recent call last)", "SOURCE-LINE" + "-MARKER"):
+        assert forbidden not in out
+
+
+# Key names (F6).
+
+NEW_KEYS = [
+    *("passwd", "DB-Passwd", "pwd", "Db-Pwd", "passphrase", "X-PassPhrase"),
+    *("private_key", "Private-Key", "access_key", "AWS-Access-Key"),
+    *("cookie", "Set-Cookie", "session_id", "Session-Id", "sessionid", "X-SessionID"),
+    *("bearer", "X-Bearer", "dsn", "Sentry-DSN", "connection_string", "Connection-String"),
+    *("database_url", "Database-URL", "X-API-Key", "api-key"),
+    *("prompt", "PROMPT", "completion", "Completion", "messages", "Messages"),
+    *("message_content", "Message-Content", "page_content", "Page-Content"),
+]
+
+
+@pytest.mark.parametrize("key", NEW_KEYS)
+def test_added_key_names_are_redacted_at_depth(key: str, capsys: Capture) -> None:
+    canary = _canary()
+    configure_logging(Settings())
+    structlog.get_logger("t").info("x", data={"list": [{key: canary}]}, **{key: canary})
+    out = capsys.readouterr().out
+    assert canary not in out
+    assert json.loads(out)["data"] == {"list": [{key: REDACTED}]}
+
+
+def test_keys_left_out_on_purpose_are_kept(capsys: Capture) -> None:
+    configure_logging(Settings())
+    kept = dict.fromkeys(("text", "query", "input", "output", "response", "prompt_id"), "v")
+    structlog.get_logger("t").info("x", data=kept)
+    assert _lines(capsys)[0]["data"] == kept
+
+
+# Logging never raises (F15).
+
+BAD_CALLS: dict[str, tuple[Callable[[Any, str], None], str]] = {
+    "wrong type": (lambda log, c: log.info("n %d", c), "TypeError"),
+    "too few": (lambda log, c: log.info("n %s %s", c), "TypeError"),
+    "missing name": (lambda log, c: log.info("%(absent)s", {"present": c}), "KeyError"),
+    "huge integer argument": (lambda log, c: log.info("n %d", 10**5000), "ValueError"),
+}
+
+
+@pytest.mark.parametrize("log_format", ["json", "console"])
+@pytest.mark.parametrize("kind", ["structlog", "stdlib"])
+@pytest.mark.parametrize("call", BAD_CALLS)
+def test_a_bad_format_gives_a_fixed_record(
+    call: str, kind: str, log_format: LogFormat, capsys: Capture
+) -> None:
+    canary = _canary()
+    configure_logging(Settings(log_format=log_format))
+    logger: Any = structlog.get_logger("t") if kind == "structlog" else logging.getLogger("t")
+    act, error_type = BAD_CALLS[call]
+    act(logger, canary)
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert canary not in captured.out
+    for expected in ("log_record_failed", error_type, "info"):
+        assert expected in captured.out
+    if log_format == "json":
+        assert set(json.loads(captured.out)) == {"event", "level", "logger", "error_type"}
+
+
+@pytest.mark.parametrize("log_format", ["json", "console"])
+@pytest.mark.parametrize("kind", ["structlog", "stdlib"])
+def test_a_huge_integer_field_gives_a_fixed_record(
+    kind: str, log_format: LogFormat, capsys: Capture
+) -> None:
+    canary = _canary()
+    configure_logging(Settings(log_format=log_format))
+    if kind == "structlog":
+        structlog.get_logger("t").info("x", n=10**5000, note=canary)
+    else:
+        logging.getLogger("t").info("x", extra={"n": 10**5000, "note": canary})
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert canary not in captured.out
+    assert "log_record_failed" in captured.out
+    assert "ValueError" in captured.out
+
+
+# Bounded output (F16).
+
+
+@pytest.mark.parametrize("keys", [2, 3, 4, 20])
+def test_self_references_give_small_output(keys: int, capsys: Capture) -> None:
+    ceiling = 2_000  # Bytes for one record.
+    configure_logging(Settings())
+    data: dict[str, Any] = {}
+    for index in range(keys):
+        data[f"k{index}"] = data
+    structlog.get_logger("t").info("x", data=data)
+    out = capsys.readouterr().out
+    assert len(out) < ceiling
+    assert set(json.loads(out)["data"].values()) == {"[cycle]"}
+
+
+def test_a_shared_container_is_not_called_a_cycle(capsys: Capture) -> None:
+    configure_logging(Settings())
+    shared = [1]
+    structlog.get_logger("t").info("x", data=[shared, shared])
+    assert _lines(capsys)[0]["data"] == [[1], [1]]
+
+
+def test_containers_are_capped_at_100_items(capsys: Capture) -> None:
+    configure_logging(Settings())
+    structlog.get_logger("t").info("x", a=list(range(500)), b={str(i): i for i in range(500)})
+    (line,) = _lines(capsys)
+    assert line["a"] == [*range(100), "[truncated]"]
+    assert len(line["b"]) == 101
+    assert line["b"]["[truncated]"] == "[truncated]"
+
+
+def test_the_record_has_a_total_budget(capsys: Capture) -> None:
+    configure_logging(Settings())
+    wide = [[[0] * 100 for _ in range(100)] for _ in range(100)]  # One million values.
+    structlog.get_logger("t").info("x", data=wide)
+    out = capsys.readouterr().out
+    assert len(out) < 250_000
+    assert "[truncated]" in out
+    line = json.loads(out)
+    assert (line["event"], line["level"], line["logger"]) == ("x", "info", "t")
+
+
+# Traceback frame paths (R1).
+
+
+def _raise_in_project() -> None:
+    load_event_schema("9.9")
+
+
+def _raise_in_third_party() -> None:
+    Draft202012Validator.check_schema({"type": 1})
+
+
+def _raise_in_stdlib() -> None:
+    json.loads("{")
+
+
+def _forbidden_in_paths() -> list[str]:
+    repository = Path(__file__).resolve().parents[2]
+    values = [getpass.getuser(), tempfile.gettempdir(), str(repository), repository.as_posix()]
+    values.append(str(Path.home()))
+    return [form.lower() for value in values for form in (value, json.dumps(value)[1:-1])]
+
+
+@pytest.mark.parametrize("log_format", ["json", "console"])
+@pytest.mark.parametrize(
+    ("action", "expected"),
+    [
+        (_raise_in_project, "packages/core/src/driftwatch_core/validation.py"),
+        (_raise_in_third_party, "site-packages/jsonschema/"),
+        (_raise_in_stdlib, "json/decoder.py"),
+    ],
+)
+def test_frame_paths_show_no_local_folders(
+    action: Any, expected: str, log_format: LogFormat, capsys: Capture
+) -> None:
+    configure_logging(Settings(log_format=log_format))
+    try:
+        action()
+    except Exception:
+        structlog.get_logger("t").exception("failed")
+    out = capsys.readouterr().out
+    assert expected in out
+    assert "tests/unit/test_log_config.py" in out
+    for value in _forbidden_in_paths():
+        assert value not in out.lower()
+    if log_format == "json":
+        for entry in json.loads(out)["exception"]:
+            for frame in entry["frames"]:
+                assert "\\" not in frame["file"]
+                assert ":" not in frame["file"]
+                assert not frame["file"].startswith("/")
+
+
+def test_a_file_outside_every_known_folder_is_logged_by_name_only(
+    tmp_path: Path, capsys: Capture
+) -> None:
+    source = tmp_path / "elsewhere.py"
+    code = compile("raise RuntimeError", str(source), "exec")
+    configure_logging(Settings())
+    try:
+        exec(code, {})  # noqa: S102
+    except RuntimeError:
+        structlog.get_logger("t").exception("failed")
+    (line,) = _lines(capsys)
+    assert line["exception"][0]["frames"][-1]["file"] == "elsewhere.py"
