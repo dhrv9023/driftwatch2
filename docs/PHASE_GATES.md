@@ -395,6 +395,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | HTTP status mapping of the readiness states ready / degraded / not ready (P1-11) | Phase 1: **closed 2026-12-20 by ADR-0017** (D12: 200 / 200 / 503) |
 | Event size, batch size, rate limits; retry count, backoff, pending-idle time; size guard for the stream | Phase 2 |
 | String size limits for content fields. Together with the event and batch limits above they MUST be set before any HTTP endpoint exists (ADR-0017 addendum A3) | Phase 2 |
+| Explicit JSON nesting-depth cap, set together with the request body-size limit. Until then the threshold depends on the Python build (ADR-0017 second addendum) | Phase 2 |
 | Redis fsync policy and resulting loss window; load level for the restart test | Phase 2 |
 | Worker async model; token configuration mechanism | Phase 2 |
 | Outage backoff and dependency probe interval; safeguard for a message-specific failure that surfaces as a connection-type error (ADR-0015) | Phase 2 |

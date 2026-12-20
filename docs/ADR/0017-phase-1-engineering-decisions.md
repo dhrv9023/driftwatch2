@@ -188,3 +188,75 @@ Approved by the project owner in conversation on 2026-12-20. The accepted text a
 - Malformed JSON, a non-object body and an unsupported version each return one error. Otherwise all errors are returned, sorted by JSON Pointer path and then code.
 - An error carries only the registry code, a JSON Pointer path and the schema keyword (null for a rule the schema cannot express). Values and unknown key names never appear; the path stops at the parent object or at `/attributes`.
 - **Rejected:** returning `jsonschema` messages (they quote the input); keeping the last of duplicate keys (silently drops data).
+
+## Addendum of 2026-12-20 (second): answers on step B2, and settings and logging for step B3
+
+Approved by the project owner in conversation on 2026-12-20, except the items marked *implementation choice*, which were made while preparing step B3 and are reported to the owner. The text above is unchanged. The settings inventory is in docs/evidence/phase-1/step-B3.md.
+
+### Correction note to A1 and confirmations
+
+- **A1, exact wording.** The `status` values are `success`, `error`, `timeout` and `cancelled`, as in the schema. `ok` is not a value. Wherever A1 says "the plan's status set", it means these four.
+- `source_id` is a string of 1 to 128 characters in `citations`, `retrieved_passages` and `documents`. Contract 1.0 already enforces this through one shared definition, so the schema does not change.
+- The model and prompt reference views keep every field optional, as in the event.
+- `duration_ms` (a number, 0 or more) and the three token counts (integers, 0 or more) are nullable.
+- The platform-dependent nesting threshold is an accepted known gap. Phase 2 sets an explicit nesting-depth cap together with the body-size limit (TBD register).
+- JSON files are always checked out with LF (`*.json text eol=lf`). **Reason:** the contract files are packaged in the wheel and should be byte-identical on every platform. **Rejected:** leaving it to `core.autocrlf` (a wheel built on Windows could differ).
+
+### S1. Settings are four typed, frozen values
+
+- **Decision:** `environment`, `capture_allowlist`, `log_level` and `log_format`, with the prefix `DRIFTWATCH_`. Values are matched exactly. No setting exists for a component of a later phase.
+- **Reason:** a setting that nothing reads cannot be tested.
+- **Rejected:** placeholders for Redis, the database, HTTP or providers.
+
+### S2. An explicit factory loads them
+
+- **Decision:** `load_settings()` reads the environment and an optional `.env` file in the working directory; the environment wins. Nothing is read at import time.
+- **Reason:** import order cannot change behaviour, and tests can construct any configuration.
+- **Rejected:** a module-level singleton.
+- *Implementation choice:* `Settings` is a plain frozen Pydantic model, and the factory feeds it from the pydantic-settings sources. **Rejected:** making `Settings` itself a `BaseSettings`, because constructing it directly would read the environment, skip the unknown-name check and raise errors that quote values.
+
+### S3. Startup fails closed
+
+- **Decision:** an invalid value, an invalid allowlist entry, an empty value or an unknown `DRIFTWATCH_` name stops startup. `[]` is the explicit empty allowlist; an empty string is an error. The same rules apply to `.env`.
+- **Reason:** a typo in a privacy setting must not silently become a default.
+- **Rejected:** ignoring unknown names (the pydantic-settings behaviour for environment variables); treating empty as unset.
+- **Consequence:** any other variable with the prefix also stops startup. Deployment tooling must not inject one.
+- *Implementation choice:* a `.env` name without `=` is an error, and a byte order mark is accepted, because otherwise either one would silently drop a setting.
+
+### S4. Configuration errors never contain the value
+
+- **Decision:** one project error type reports the setting name and the reason only. A future secret must use `SecretStr`.
+- **Rejected:** letting Pydantic's error through (it quotes the input).
+
+### S5. The validator's allowlist comes from settings
+
+- **Decision:** the caller passes `settings.capture_allowlist` to the validator. The validator does not import settings.
+- **Reason:** the validator stays a pure function, and no payload can reach the setting.
+- **Rejected:** a global lookup inside the validator.
+
+### L1. One logging pipeline on stdout
+
+- **Decision:** `configure_logging(settings)` is explicit and idempotent. structlog and standard-library records pass through the same processors. `json` gives one object per line with `timestamp` (UTC, ending in `Z`), `level`, `logger` and `event`, plus the fields the caller logs. `console` is for local reading.
+- **Reason:** third-party records must not bypass redaction.
+- **Rejected:** separate structlog and standard-library handlers; log files (the platform collects stdout).
+- **Correlation IDs (D8, P1-8):** identifiers bound with `structlog.contextvars` are merged into each record. No identifier is added automatically.
+- *Implementation choice:* the function replaces every handler on the root logger. **Rejected:** adding one beside the existing ones (another handler would print the same records without redaction).
+- *Implementation choice:* if a record cannot be written, only the error type goes to stderr. **Rejected:** the standard-library behaviour, which prints the record's raw arguments.
+
+### L2. Redaction is a safety net
+
+- **Decision:** at any depth, the value is replaced with `[REDACTED]` for the keys `input_text`, `output_text`, `retrieved_passages`, `documents` and `content`, and for any key containing `password`, `secret`, `token`, `api_key`, `apikey`, `authorization` or `credential`. Case is ignored. It cannot be switched off.
+- **Limit:** this is a denylist. It does not replace the rule never to log content. Text inside a message or under another key is not recognised.
+- **Consequence:** `input_tokens`, `output_tokens` and `total_tokens` contain `token`, so counts are redacted in logs.
+- **Rejected for now:** value patterns, which the Phase 1 plan mentioned. They stay in the TBD register (redaction patterns, Phase 3).
+- *Implementation choice:* an object that is not a plain JSON-like value is logged as its type name. **Rejected:** `repr()`, which would print the content held by an event or settings object.
+
+### L3. Exceptions are logged without their message
+
+- **Decision:** the exception type and the file, line and function of each frame are logged, including causes and groups. Local variables are never logged.
+- *Implementation choice:* the message, notes and source lines are not logged either. **Reason:** messages often quote the value that failed. **Rejected:** logging the message and relying on the denylist, which works on keys and cannot see it.
+- **Consequence:** the developer adds safe context as fields, for example an error code.
+
+### Files
+
+The module is `log_config.py`, not the plan's `logging.py`, so it cannot be confused with the standard library (owner decision). `.env.example` moves from step B4 to B3.
