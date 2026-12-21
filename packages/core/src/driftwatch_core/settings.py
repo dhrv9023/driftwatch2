@@ -4,11 +4,13 @@
 is the only code that does.
 """
 
+import io
 import json
 import re
 from pathlib import Path
 from typing import Annotated, Final, Literal
 
+from dotenv.parser import parse_stream
 from pydantic import BaseModel, BeforeValidator, ConfigDict, ValidationError
 from pydantic_settings import (
     BaseSettings,
@@ -21,6 +23,10 @@ from pydantic_settings import (
 from driftwatch_core.events import Environment, Identifier
 
 ENV_PREFIX: Final = "DRIFTWATCH_"
+# A line that begins with a prefixed name, after an optional "export" and quote.
+_PREFIXED_LINE: Final = re.compile(
+    rf"""^[^\S\n]*(?:export[^\S\n]+)?'?({ENV_PREFIX}\w*)""", re.IGNORECASE | re.MULTILINE
+)
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 LogFormat = Literal["json", "console"]
@@ -124,9 +130,19 @@ def _unparsed_names(env_file: Path | None, source: EnvSettingsSource) -> list[tu
     if env_file is None or not env_file.is_file():
         return []
     text = env_file.read_text(encoding="utf-8-sig")
-    names = re.findall(rf"^\s*(?:export\s+)?({ENV_PREFIX}\w*)", text, re.IGNORECASE | re.MULTILINE)
-    return [
+    problems = [
         (name.upper(), "could not be parsed")
-        for name in names
+        for name in _PREFIXED_LINE.findall(text)
         if name.lower() not in source.env_vars
     ]
+    # A name that also parsed elsewhere would keep that line's value (closing audit M1), so the
+    # failed statements are checked too. Only the line number is reported, never the text.
+    for statement in parse_stream(io.StringIO(text)):
+        if statement.error:
+            failed = statement.original.string
+            for match in _PREFIXED_LINE.finditer(failed):
+                if match.group(1).lower() not in source.env_vars:
+                    continue  # Already reported by name above.
+                number = statement.original.line + failed.count("\n", 0, match.start(1))
+                problems.append((f".env line {number}", "could not be parsed"))
+    return problems

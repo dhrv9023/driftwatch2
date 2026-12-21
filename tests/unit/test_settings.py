@@ -314,3 +314,66 @@ def test_an_unknown_name_on_the_first_line_stops_startup(mark: bytes) -> None:
         load_settings()
     assert dict(caught.value.problems) == {"DRIFTWATCH_LOG_LEVLE": "is not a known setting"}
     assert canary not in str(caught.value).lower()
+
+
+# A line that python-dotenv cannot parse, when the same name also parsed elsewhere (closing audit
+# M1). The earlier value must not stay in force.
+
+
+@WITH_AND_WITHOUT_MARK
+@pytest.mark.parametrize("newline", ["\n", "\r\n"], ids=["lf", "crlf"])
+@pytest.mark.parametrize(
+    ("lines", "number"),
+    [
+        (('DRIFTWATCH_CAPTURE_ALLOWLIST=["{}"]', 'DRIFTWATCH_CAPTURE_ALLOWLIST="[]'), 2),
+        (("DRIFTWATCH_LOG_LEVEL=DEBUG", 'DRIFTWATCH_LOG_LEVEL="{}'), 2),
+        (('DRIFTWATCH_CAPTURE_ALLOWLIST=["{}"]', 'driftwatch_capture_allowlist="[]'), 2),
+        (("DRIFTWATCH_LOG_LEVEL {}", "DRIFTWATCH_LOG_LEVEL=DEBUG"), 1),
+        (("DRIFTWATCH_LOG_LEVEL=DEBUG", "", "", "export DRIFTWATCH_LOG_LEVEL {}"), 4),
+        (("DRIFTWATCH_LOG_LEVEL=DEBUG", "'DRIFTWATCH_LOG_LEVEL' {}"), 2),
+        # Swallowed by the failed statement of an unrelated name.
+        (("DRIFTWATCH_LOG_LEVEL=DEBUG", 'OTHER="{}', "DRIFTWATCH_LOG_LEVEL=ERROR", 'X="y'), 3),
+    ],
+    ids=["capture", "log-level", "lower-case", "malformed-first", "export", "quoted", "swallowed"],
+)
+def test_a_malformed_redefinition_stops_startup(
+    lines: tuple[str, ...],
+    number: int,
+    newline: str,
+    mark: bytes,
+    caplog: pytest.LogCaptureFixture,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    canary = _canary()
+    text = newline.join(lines).replace("{}", canary)
+    _write_env(mark, text + newline)
+    with pytest.raises(ConfigurationError) as caught:
+        load_settings()
+    error = caught.value
+    assert (f".env line {number}", "could not be parsed") in error.problems
+    shown = "".join(traceback.format_exception(error)) + repr(error) + caplog.text
+    captured = capsys.readouterr()
+    shown += captured.out + captured.err
+    assert canary not in shown
+    # No part of the line's text, such as its quoted value or "[]".
+    assert '"[]' not in shown
+    assert error.__cause__ is None
+    assert error.__context__ is None
+
+
+@WITH_AND_WITHOUT_MARK
+def test_unrelated_malformed_lines_are_still_ignored(mark: bytes) -> None:
+    _write_env(mark, 'OTHER "x\nDRIFTWATCH_LOG_LEVEL=DEBUG\nnot a statement\nY="z\n')
+    assert load_settings() == Settings(log_level="DEBUG")
+
+
+def test_a_well_formed_repeated_name_uses_the_last_value() -> None:
+    _write_env(b"", 'DRIFTWATCH_CAPTURE_ALLOWLIST=["project-a"]\nDRIFTWATCH_CAPTURE_ALLOWLIST=[]\n')
+    assert load_settings() == Settings()
+
+
+@pytest.mark.parametrize("content", [None, b"", b"\n\n", b"\xef\xbb\xbf"])
+def test_an_empty_or_absent_file_starts_normally(content: bytes | None) -> None:
+    if content is not None:
+        Path(".env").write_bytes(content)
+    assert load_settings() == Settings()
