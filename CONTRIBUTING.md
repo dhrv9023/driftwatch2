@@ -14,8 +14,6 @@ gitleaks git --redact .
 gitleaks dir --redact .
 ```
 
-The `git switch phase-1/foundation` line under "Getting the code" in README.md is temporary: remove it after Phase 1 is merged into `main`.
-
 The parts of `uv run --locked poe check` can be run alone: `uv run --locked poe format-check`, `uv run --locked poe lint`, `uv run --locked poe types` and `uv run --locked poe test`. To format the code, run `uv run --locked ruff format .`.
 
 gitleaks is a separate program, version 8.30.1. Download it from its [release page](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) and compare the SHA-256 with the vendor's checksum file. Always use `--redact`, so that a secret it finds is not printed.

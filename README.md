@@ -24,10 +24,7 @@ You do not need to install Python. The project pins its own version and uv downl
 ```text
 git clone https://github.com/dhrv9023/driftwatch2.git
 cd driftwatch2
-git switch phase-1/foundation
 ```
-
-The last command is needed while Phase 1 is not merged: the default branch, `main`, holds the planning documents only.
 
 ## Set up
 
