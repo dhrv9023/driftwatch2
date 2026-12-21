@@ -11,7 +11,7 @@
 |---|---|
 | Git repository with a public GitHub remote; default branch `main` | ADR-0017, note of 2026-12-20 |
 | Phase 1 code, unit and contract tests and a CI workflow exist on `phase-1/foundation`; `main` holds the Phase 0 documents | docs/evidence/phase-1/ |
-| Steps B1 to B5 and the independent validation (prompt C) are done; remediation (prompt D) is done; F11 is closed by owner attestation; independent re-validation (prompt E) is pending | docs/evidence/phase-1/step-D.md |
+| Steps B1 to B5 and the independent validation (prompt C) are done; remediation (prompt D) is done; F11 is closed by owner attestation; the self-audit findings are remediated; independent re-validation (prompt E) is pending | docs/evidence/phase-1/completion-report.md, step-D.md |
 | Home laptop: execution and validation. Office laptop cannot host the stack | BASELINE_REPORT.md sections 3, 8.2 and 8.3 |
 
 ## 2. Release and phase status
@@ -19,7 +19,7 @@
 | Phase | Release | Status |
 |---|---|---|
 | 0 Audit and architecture freeze | v1 | Documents complete; P0-8: **approved by the owner as baseline v1.0 on 2026-12-18** |
-| 1 Foundation and contracts | v1 | Build steps B1 to B5 done (current gate matrix in docs/evidence/phase-1/step-D.md); remediation done; independent re-validation (prompt E) and closeout pending; no gate is closed |
+| 1 Foundation and contracts | v1 | Build steps B1 to B5 done (current gate matrix in docs/evidence/phase-1/completion-report.md); remediation done; independent re-validation (prompt E) and closeout pending; no gate is closed |
 | 2 Database, ingestion, Compose base | v1 | Not started |
 | 3 Model gateway, sample RAG, OTel | v1 | Not started |
 | 4 Operational observability | v1 | Not started |

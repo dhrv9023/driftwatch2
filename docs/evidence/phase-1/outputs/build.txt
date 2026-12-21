@@ -1,0 +1,9 @@
+# Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
+
+$ uv build --all-packages
+# UTC: 2026-12-21T14:17:53Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
+[driftwatch-core] Building source distribution...
+[driftwatch-core] Building wheel from source distribution...
+Successfully built dist\driftwatch_core-0.1.0.tar.gz
+Successfully built dist\driftwatch_core-0.1.0-py3-none-any.whl
+

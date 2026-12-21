@@ -1,0 +1,436 @@
+{
+  "captured_utc": "2026-12-21T14:19:38Z",
+  "api": "https://api.github.com/repos/dhrv9023/driftwatch2/actions",
+  "runs": [
+    {
+      "request": "https://api.github.com/repos/dhrv9023/driftwatch2/actions/runs?head_sha=60ac600f7b2b0151035ff92aa9dd2d425ca74735",
+      "id": 50634698000,
+      "name": "ci",
+      "event": "push",
+      "head_branch": "ci-proof/broken-test",
+      "head_sha": "60ac600f7b2b0151035ff92aa9dd2d425ca74735",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-20T14:01:47Z",
+      "updated_at": "2026-12-20T14:02:24Z",
+      "html_url": "https://github.com/dhrv9023/driftwatch2/actions/runs/50634698000",
+      "jobs": [
+        {
+          "name": "checks (linux)",
+          "conclusion": "failure",
+          "started_at": "2026-12-20T14:01:54Z",
+          "completed_at": "2026-12-20T14:02:09Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "conclusion": "success"
+            },
+            {
+              "name": "Contract files are LF",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run uv sync --locked --all-packages",
+              "conclusion": "success"
+            },
+            {
+              "name": "Format check",
+              "conclusion": "success"
+            },
+            {
+              "name": "Lint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Type check",
+              "conclusion": "success"
+            },
+            {
+              "name": "Unit and contract tests",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Build wheel",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify wheel",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "secret-scan (linux)",
+          "conclusion": "success",
+          "started_at": "2026-12-20T14:01:53Z",
+          "completed_at": "2026-12-20T14:01:57Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Download and verify gitleaks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Scan the full history",
+              "conclusion": "success"
+            },
+            {
+              "name": "Scan the working tree",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "secret-scan (windows)",
+          "conclusion": "success",
+          "started_at": "2026-12-20T14:01:51Z",
+          "completed_at": "2026-12-20T14:02:09Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Download and verify gitleaks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Scan the full history",
+              "conclusion": "success"
+            },
+            {
+              "name": "Scan the working tree",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "checks (windows)",
+          "conclusion": "failure",
+          "started_at": "2026-12-20T14:01:50Z",
+          "completed_at": "2026-12-20T14:02:24Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "conclusion": "success"
+            },
+            {
+              "name": "Contract files are LF",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run uv sync --locked --all-packages",
+              "conclusion": "success"
+            },
+            {
+              "name": "Format check",
+              "conclusion": "success"
+            },
+            {
+              "name": "Lint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Type check",
+              "conclusion": "success"
+            },
+            {
+              "name": "Unit and contract tests",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Build wheel",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify wheel",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "request": "https://api.github.com/repos/dhrv9023/driftwatch2/actions/runs?head_sha=1329bf9e11e64e850c336c2a7dc40cee1e587567",
+      "id": 50634698309,
+      "name": "ci",
+      "event": "push",
+      "head_branch": "ci-proof/lint-violation",
+      "head_sha": "1329bf9e11e64e850c336c2a7dc40cee1e587567",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-20T14:01:47Z",
+      "updated_at": "2026-12-20T14:02:08Z",
+      "html_url": "https://github.com/dhrv9023/driftwatch2/actions/runs/50634698309",
+      "jobs": [
+        {
+          "name": "secret-scan (windows)",
+          "conclusion": "success",
+          "started_at": "2026-12-20T14:01:50Z",
+          "completed_at": "2026-12-20T14:02:07Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Download and verify gitleaks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Scan the full history",
+              "conclusion": "success"
+            },
+            {
+              "name": "Scan the working tree",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "checks (linux)",
+          "conclusion": "failure",
+          "started_at": "2026-12-20T14:01:54Z",
+          "completed_at": "2026-12-20T14:02:01Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "conclusion": "success"
+            },
+            {
+              "name": "Contract files are LF",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run uv sync --locked --all-packages",
+              "conclusion": "success"
+            },
+            {
+              "name": "Format check",
+              "conclusion": "success"
+            },
+            {
+              "name": "Lint",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Type check",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Unit and contract tests",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Build wheel",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify wheel",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "secret-scan (linux)",
+          "conclusion": "success",
+          "started_at": "2026-12-20T14:01:54Z",
+          "completed_at": "2026-12-20T14:02:00Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Download and verify gitleaks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Scan the full history",
+              "conclusion": "success"
+            },
+            {
+              "name": "Scan the working tree",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "checks (windows)",
+          "conclusion": "failure",
+          "started_at": "2026-12-20T14:01:50Z",
+          "completed_at": "2026-12-20T14:02:06Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "conclusion": "success"
+            },
+            {
+              "name": "Contract files are LF",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run uv sync --locked --all-packages",
+              "conclusion": "success"
+            },
+            {
+              "name": "Format check",
+              "conclusion": "success"
+            },
+            {
+              "name": "Lint",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Type check",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Unit and contract tests",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Build wheel",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify wheel",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

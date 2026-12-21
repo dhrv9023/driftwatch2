@@ -1,0 +1,22 @@
+# Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
+
+$ uv run --locked python <capture>\encoding_rule.py <capture>\killcopy
+# UTC: 2026-12-21T14:18:31Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
+python-dotenv parser lines that mention the byte order mark:
+self.string = stream.read().removeprefix("\ufeff")
+
+head, unchanged
+   all tests: exit 0 | 914 passed
+   BOM file, valid first line: loaded, log_level=DEBUG
+   BOM file, unparsable first line: refused
+
+rule 1: env_file_encoding="utf-8"
+   all tests: exit 0 | 914 passed
+   BOM file, valid first line: loaded, log_level=DEBUG
+   BOM file, unparsable first line: refused
+
+rule 2: read_text(encoding="utf-8")
+   all tests: exit 0 | 914 passed
+   BOM file, valid first line: loaded, log_level=DEBUG
+   BOM file, unparsable first line: loaded, log_level=INFO
+

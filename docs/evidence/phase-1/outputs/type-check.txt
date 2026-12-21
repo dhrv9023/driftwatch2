@@ -1,0 +1,7 @@
+# Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
+
+$ uv run --locked poe types
+# UTC: 2026-12-21T14:17:24Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
+Poe => mypy
+Success: no issues found in 13 source files
+

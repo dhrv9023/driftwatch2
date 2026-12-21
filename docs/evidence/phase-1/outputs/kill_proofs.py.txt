@@ -1,0 +1,54 @@
+"""Revert one fix at a time in a throwaway copy; its tests must fail, and pass again when restored."""
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+path = root / "packages/core/src/driftwatch_core/log_config.py"
+PROOFS = [
+    ("N1 numbers as arguments", [("if value is None or isinstance(value, numbers.Number):\n            return value  #", "if value is None or isinstance(value, int | float):\n            return value  #"),
+                                 ("        if self.arguments and isinstance(value, numbers.Number):\n            return value\n", "")], "number_arguments"),
+    ("N1 numbers inside containers only", [("        if self.arguments and isinstance(value, numbers.Number):\n            return value\n", "")], "number_arguments"),
+    ("N2 return value instead of str.__str__(value)", [("return str.__str__(value)", "return value")], "str_subclass_argument"),
+    ("N3 separator-free matching", [("    name = _squash(key)\n    return name in _DENIED_KEYS or any(part in name for part in _DENIED_PARTS)\n",
+                                     '    name = key.casefold().replace("-", "_")\n    return name in REDACTED_KEYS or any(part in name for part in REDACTED_KEY_PARTS)\n')], "every_spelling"),
+    ("N4 marker back to the presence of _logger", [("if getattr(record, _CLEANED_ATTRIBUTE, None) is not _CLEANED:", 'if not hasattr(record, "_logger"):'),
+                                                   ('    record.__dict__.pop("_logger", None)\n    record.__dict__.pop("_name", None)\n', "")], "mark_a_record_as_cleaned"),
+    ("N4 every record cleaned again", [("if getattr(record, _CLEANED_ATTRIBUTE, None) is not _CLEANED:", "if True:")], "only_standard_library"),
+    ("N5 console renders any exception or stack field", [('        if isinstance(value, _Described):\n            event_dict[key] = "\\n".join(_text_lines(value, ""))\n        else:\n            event_dict[f"{key}_field"] = event_dict.pop(key)\n',
+                                                          '        if key == "exception":\n            event_dict[key] = "\\n".join(_text_lines(value, ""))\n')], "caller_field"),
+    ("N5 traceback overwrites the caller's field", [('        if "exception" in event_dict:  # The caller\'s own field is kept beside the traceback.\n            event_dict["exception_field"] = event_dict.pop("exception")\n', "")], "both_kept"),
+    ("N6 depth limit 10 -> 500", [("_MAX_DEPTH: Final = 10 ", "_MAX_DEPTH: Final = 500 ")], "deeper_than_ten"),
+    ("N6 frame cap removed", [("stack.frames[-_MAX_ITEMS:]", "stack.frames")], "innermost_100"),
+    ("N6 site-packages marker removed", [('for marker in ("site-packages", "dist-packages"):', 'for marker in ("dist-packages",):')], "starts_at_its_marker"),
+    ("survivor (a) structlog event cleaning removed", [('event_dict["event"] = walk.argument(event_dict.get("event"))', "pass")], "str_subclass_event"),
+    ("survivor (b) show_locals=True", [("show_locals=False", "show_locals=True")], "repr_of_a_local"),
+]
+
+
+def run(selector):
+    command = [str(root / ".venv/Scripts/python.exe"), "-m", "pytest", "tests/unit/test_log_config.py", "-q", "--tb=no", "-rfE", "-p", "no:cacheprovider", "-k", selector]
+    done = subprocess.run(command, cwd=root, capture_output=True, text=True, encoding="utf-8", timeout=200, env=os.environ | {"PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1"})
+    lines = done.stdout.strip().splitlines()
+    names = sorted({re.sub(r"\[.*", "", x.split("::", 1)[1].split(" - ")[0]) for x in lines if x.startswith("FAILED")})
+    return done.returncode, re.sub(r" in [\d.]+s.*", "", lines[-1].strip("= ")), names
+
+
+held = True
+for label, changes, selector in PROOFS:
+    original = path.read_bytes()
+    try:
+        text = original.decode("utf-8").replace("\r\n", "\n")
+        for old, new in changes:
+            assert text.count(old) == 1, (label, old, text.count(old))
+            text = text.replace(old, new)
+        path.write_bytes(text.encode("utf-8"))
+        code, summary, names = run(selector)
+    finally:
+        path.write_bytes(original)
+    code2, summary2, _ = run(selector)
+    held &= code == 1 and code2 == 0
+    print(f"{label}\n   reverted: exit {code} | {summary}\n   failing: {', '.join(names) or '-'}\n   restored: exit {code2} | {summary2}")
+print("ALL PROOFS HELD" if held else "SOME PROOF DID NOT HOLD", len(PROOFS))

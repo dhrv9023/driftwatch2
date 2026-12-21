@@ -1,0 +1,13 @@
+# Kind: fixture. Machine: home, reading results of runs on machine ci. Commands run in this folder.
+
+$ python -I -B ci_fetch.py.txt ci-runs.json 6acb5c2853ab2a926d03c395d3f25f209dd627a6 466ee2312e858bba4281deeed288d35d51bdccee f98de1a665aa7d0765c185b14263ff1b36dbb593
+# UTC: 2026-12-21T14:19:33Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
+6acb5c2 phase-1/foundation 50654345640 success ['success', 'success', 'success', 'success'] []
+466ee23 phase-1/foundation 50817260278 success ['success', 'success', 'success', 'success'] []
+f98de1a phase-1/foundation 50818707448 success ['success', 'success', 'success', 'success'] []
+
+$ python -I -B ci_fetch.py.txt ci-proof-runs.json 60ac600f7b2b0151035ff92aa9dd2d425ca74735 1329bf9e11e64e850c336c2a7dc40cee1e587567
+# UTC: 2026-12-21T14:19:38Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
+60ac600 ci-proof/broken-test 50634698000 failure ['failure', 'success', 'success', 'failure'] ['checks (linux): Unit and contract tests', 'checks (windows): Unit and contract tests']
+1329bf9 ci-proof/lint-violation 50634698309 failure ['success', 'failure', 'success', 'failure'] ['checks (linux): Lint', 'checks (windows): Lint']
+
