@@ -70,7 +70,7 @@ Accepted text is not rewritten. Add a dated addendum, or a new ADR that supersed
 - Do not add an exception to the secret scan to hide a finding.
 - Do not weaken an assertion to make a test pass.
 - Log identifiers and error codes, not content. Redaction recognises field names only.
-- Pass data as named fields, never inside the message text. `%`-style arguments and non-string messages are turned into text when a record is formatted, so they are cleaned first: dictionaries are redacted by key and other objects appear as their type name. Text that is already inside a message string is not recognised.
+- Pass data as named fields, never inside the message text. `%`-style arguments and non-string messages are turned into text when a record is formatted, so they are cleaned first: dictionaries are redacted by key; strings, `None` and numbers (including `Decimal` and `Fraction`) keep their value; every other object appears as its type name. That includes datetime values and UUIDs: their text comes from their own code and cannot be judged by key, so for safety it is not used. Convert such a value with `str()` first if it should appear. Text that is already inside a message string is not recognised.
 - Two boundaries of the logger (TBD, Phase 2): individual strings have no length limit, and an exception raised by an unusual object of your own while it is being logged (other than a format or conversion error) is not caught.
 
 ## Local environment

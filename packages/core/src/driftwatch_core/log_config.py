@@ -7,6 +7,8 @@ documents or secrets, and never put them in a message string, where no key ident
 import copy
 import logging
 import math
+import numbers
+import re
 import sys
 import sysconfig
 from collections.abc import Mapping
@@ -22,7 +24,7 @@ from driftwatch_core.settings import Settings
 REDACTED: Final = "[REDACTED]"
 CYCLE: Final = "[cycle]"
 TRUNCATED: Final = "[truncated]"
-# Keys are compared in lower case, with "-" read as "_" (ADR-0017 L2 and L4).
+# Keys are compared in lower case with separators removed (ADR-0017 L2, L4 and the eighth addendum).
 REDACTED_KEYS: Final = frozenset(
     {
         "input_text",
@@ -78,7 +80,27 @@ _FORMAT_ERRORS: Final = (
     ValueError,
 )
 
+_SEPARATORS: Final = re.compile(r"[-_. ]")
+
+# Set by this module on the records of its own structlog chain. A caller cannot name it through
+# ``extra=``, so no other record can claim to be cleaned already.
+_CLEANED: Final = object()
+_CLEANED_ATTRIBUTE: Final = "_driftwatch_cleaned"
+
 _POSITIONAL: Final = structlog.stdlib.PositionalArgumentsFormatter()
+
+
+def _squash(name: str) -> str:
+    """``private_key``, ``private-key`` and ``privateKey`` become the same name."""
+    return _SEPARATORS.sub("", name.casefold())
+
+
+_DENIED_KEYS: Final = frozenset(map(_squash, REDACTED_KEYS))
+_DENIED_PARTS: Final = tuple(map(_squash, REDACTED_KEY_PARTS))
+
+
+class _Described(list[dict[str, Any]]):
+    """Exception data made here, as opposed to a caller's field called ``exception``."""
 
 
 def configure_logging(settings: Settings) -> None:
@@ -121,7 +143,7 @@ def configure_logging(settings: Settings) -> None:
             structlog.stdlib.filter_by_level,
             *shared,
             _format_arguments,
-            structlog.stdlib.ProcessorFormatter.wrap_for_formatter,
+            _hand_to_formatter,
         ],
         logger_factory=structlog.stdlib.LoggerFactory(),
         wrapper_class=structlog.stdlib.BoundLogger,
@@ -137,8 +159,8 @@ class _Handler(logging.StreamHandler[TextIO]):
 
     def format(self, record: logging.LogRecord) -> str:
         try:
-            # structlog records carry the event dictionary as msg; its own chain cleans them.
-            if not hasattr(record, "_logger"):
+            # Only records of the structlog chain above are cleaned already.
+            if getattr(record, _CLEANED_ATTRIBUTE, None) is not _CLEANED:
                 record = _cleaned_record(record)
             return super().format(record)
         except _FORMAT_ERRORS as error:
@@ -163,9 +185,13 @@ def _failure(logger: object, level: object, error: Exception) -> EventDict:
 
 
 class _Walk:
-    """One bounded pass over the data of one record."""
+    """One bounded pass over the data of one record.
 
-    def __init__(self) -> None:
+    ``arguments`` is for values about to be formatted into the message: numbers stay numbers.
+    """
+
+    def __init__(self, *, arguments: bool = False) -> None:
+        self.arguments = arguments
         self.nodes = 0
         self.path: set[int] = set()  # Containers being visited, to find cycles.
 
@@ -177,6 +203,8 @@ class _Walk:
             return value
         if isinstance(value, float):
             return value if math.isfinite(value) else str(value)  # NaN is not valid JSON.
+        if self.arguments and isinstance(value, numbers.Number):
+            return value
         if depth > _MAX_DEPTH:
             return "<nested too deeply>"
         as_dict = getattr(type(value), "_asdict", None)  # A named tuple has field names.
@@ -231,8 +259,8 @@ class _Walk:
         """Clean one value that is about to be formatted into the message text."""
         if isinstance(value, str):
             return str.__str__(value)  # A subclass could override __str__.
-        if value is None or isinstance(value, int | float):
-            return value  # "%d" and "%f" need the number itself.
+        if value is None or isinstance(value, numbers.Number):
+            return value  # "%d" and "%.2f" need the number itself, Decimal and Fraction included.
         return self.value(value, 0)
 
 
@@ -250,8 +278,11 @@ def redact(_: WrappedLogger, __: str, event_dict: EventDict) -> EventDict:
 
 def _cleaned_record(record: logging.LogRecord) -> logging.LogRecord:
     """A copy of a standard-library record whose message and arguments are safe to format."""
-    walk = _Walk()
+    walk = _Walk(arguments=True)
     record = copy.copy(record)  # The caller's record and data are not changed.
+    # ProcessorFormatter takes these two as proof of a structlog record. A caller's are dropped.
+    record.__dict__.pop("_logger", None)
+    record.__dict__.pop("_name", None)
     record.msg = walk.argument(record.msg)
     args: Any = record.args
     if isinstance(args, Mapping):  # logging unwraps a single mapping argument.
@@ -261,10 +292,19 @@ def _cleaned_record(record: logging.LogRecord) -> logging.LogRecord:
     return record
 
 
+def _hand_to_formatter(
+    logger: logging.Logger, name: str, event_dict: EventDict
+) -> tuple[tuple[EventDict], dict[str, dict[str, Any]]]:
+    """``wrap_for_formatter``, plus the mark that the record has been cleaned."""
+    args, kwargs = structlog.stdlib.ProcessorFormatter.wrap_for_formatter(logger, name, event_dict)
+    kwargs["extra"][_CLEANED_ATTRIBUTE] = _CLEANED
+    return args, kwargs
+
+
 def _format_arguments(logger: WrappedLogger, name: str, event_dict: EventDict) -> EventDict:
     """The structlog side of the same rule: clean, then apply "%" formatting. Never raises."""
     try:
-        walk = _Walk()
+        walk = _Walk(arguments=True)
         event_dict["event"] = walk.argument(event_dict.get("event"))
         args = event_dict.get("positional_args")
         if args:
@@ -275,8 +315,8 @@ def _format_arguments(logger: WrappedLogger, name: str, event_dict: EventDict) -
 
 
 def _is_denied(key: str) -> bool:
-    name = key.casefold().replace("-", "_")
-    return name in REDACTED_KEYS or any(part in name for part in REDACTED_KEY_PARTS)
+    name = _squash(key)
+    return name in _DENIED_KEYS or any(part in name for part in _DENIED_PARTS)
 
 
 def _type_name(value: object) -> str:
@@ -292,7 +332,10 @@ def _exception_as_data(_: WrappedLogger, __: str, event_dict: EventDict) -> Even
     elif exc_info and not isinstance(exc_info, tuple):
         exc_info = sys.exc_info()
     if exc_info and exc_info[0] is not None:
-        event_dict["exception"] = _describe(extract(*exc_info, show_locals=False))
+        if "exception" in event_dict:  # The caller's own field is kept beside the traceback.
+            event_dict["exception_field"] = event_dict.pop("exception")
+        # show_locals would run the repr of every local, whether or not it is written.
+        event_dict["exception"] = _Described(_describe(extract(*exc_info, show_locals=False)))
     return event_dict
 
 
@@ -340,8 +383,15 @@ def _frame_path(filename: str) -> str:
 def _exception_as_text(logger: WrappedLogger, name: str, event_dict: EventDict) -> EventDict:
     """The same data for ConsoleRenderer, which expects a string."""
     event_dict = _exception_as_data(logger, name, event_dict)
-    if "exception" in event_dict:
-        event_dict["exception"] = "\n".join(_text_lines(event_dict["exception"], ""))
+    # ConsoleRenderer appends these two keys as raw text and fails on any other type.
+    for key in ("exception", "stack"):
+        if key not in event_dict:
+            continue
+        value = event_dict[key]
+        if isinstance(value, _Described):
+            event_dict[key] = "\n".join(_text_lines(value, ""))
+        else:
+            event_dict[f"{key}_field"] = event_dict.pop(key)
     return event_dict
 
 
