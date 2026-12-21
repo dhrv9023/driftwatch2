@@ -419,3 +419,7 @@ The text above is left as written, including its statements that no gate is clos
 - **Head and tests:** `083f904`, 993 passed, 0 skipped, CI run 50836070156 success. The commit that adds this note changes documents only, so the branch head is now later than `083f904`; its hash and CI run are not recorded here.
 - **Owner decisions (2026-12-21):** P1-1 to P1-12 closed by the owner, verdict **PASS WITH LIMITATIONS** ([PHASE_GATES.md](../../PHASE_GATES.md), Phase 1).
 - **Still pending:** merge, tag, removal of the proof branches. The migration rule about applied migrations is not decided.
+
+## Correction added 2026-12-21: gates P1-11 and P1-12, and the migration rule
+
+The closeout note above records P1-11 and P1-12 as closed and the migration rule as undecided. Their closure was first recorded from an unfilled template; the owner then confirmed both closures explicitly on 2026-12-21 ([PHASE_GATES.md](../../PHASE_GATES.md), note under the owner-decisions table). The owner also decided the migration rule: applied migrations are never edited ([ADR-0017](../../ADR/0017-phase-1-engineering-decisions.md), eleventh addendum; CONTRIBUTING.md, "Database migrations").

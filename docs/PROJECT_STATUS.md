@@ -66,7 +66,6 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 4. Closed 2026-12-18: ADR-0009 to ADR-0016 are Accepted; no ADR is Proposed.
 5. Repository visibility: decided 2026-12-20, **public** for now (replaces the earlier decision of the same day for private). Every push has been public from the first; earlier commits still hold author email addresses and the strings removed by the privacy scrub. History clean-up is deferred by owner decision. Default branch: `main`, decided. Accepted deviations: docs/CONTRACT.md instead of `contracts/README.md`; two ruff rules off for `scripts/`.
 6. Who will label the judge validation set; whether a second annotator exists.
-7. Whether CONTRIBUTING.md should add the migration rule "never edit an applied migration; fix forward with a new migration". Not decided.
 
 ## 6. Known contradictions and handling
 
@@ -82,7 +81,7 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 |---|---|
 | Phase 0 documents approved by the owner | **Approved as baseline v1.0** (all Phase 0 documents and ADR-0001 to ADR-0016, as amended by the closing changes of 2026-12-18) |
 | Date / note | 2026-12-18; the approval was given by the owner in conversation, not in a separate signed record. Phase 1 is not authorised. Baseline v1.0 means: the state of these documents when the owner commits them; later changes are new versions |
-| Phase 1 gates P1-1 to P1-12 | **Closed by the owner on 2026-12-21**, verdict PASS WITH LIMITATIONS (PHASE_GATES.md, Phase 1). Phase 2 is not authorised |
+| Phase 1 gates P1-1 to P1-12 | **Closed by the owner on 2026-12-21**, verdict PASS WITH LIMITATIONS (PHASE_GATES.md, Phase 1). The owner confirmed P1-11 and P1-12 explicitly and added the rule that applied migrations are never edited (ADR-0017, eleventh addendum). Phase 2 is not authorised |
 
 ## Phase 0 snapshot (historical, as written on 2026-12-18; not current)
 

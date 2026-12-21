@@ -98,3 +98,4 @@ Phase 1 contains no database code. From Phase 2 (ADR-0017 D9; gates P2-8 and P2-
 - The database schema changes only through migrations, with Alembic and SQLAlchemy Core.
 - Each migration can be applied and reverted on a clean database, and a test proves both.
 - A pull request that needs a schema change contains its migration.
+- Never edit a migration that has been applied; fix forward with a new migration.

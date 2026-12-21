@@ -664,3 +664,9 @@ A `str` subclass inside a container that was an argument kept its class, so `%` 
 ### N11, correction (M7)
 
 The eighth addendum says that the budget of 10,000 values still bounds the top-level keyword fields. **It does not bound them.** Past the budget each value becomes `[truncated]`, but every key is still written: 200,000 fields gave 200,004 keys and about 5 MB. A cap on top-level keys is a Phase 2 row of the TBD register.
+
+## Addendum of 2026-12-21 (eleventh): applied migrations are not edited
+
+**Decision (owner, 2026-12-21):** never edit a migration that has been applied; fix forward with a new migration. The rule is in CONTRIBUTING.md, "Database migrations", and applies with D9 from Phase 2. It completes the "migration discipline" that gate P1-12 requires to be documented. The gate text did not change.
+
+**Reason:** a database that has already applied a migration does not run it again, so an edit leaves existing and new databases with different schemas. **Rejected:** editing the applied migration and resetting local databases (the difference stays hidden on any database that is not reset).

@@ -102,6 +102,8 @@ Decided and closed by the project owner on 2026-12-21, not by the builder or the
 | P1-11 | CLOSED | 2026-12-21 | CONTRIBUTING.md, "Health and readiness"; ADR-0017 D12 |
 | P1-12 | CLOSED | 2026-12-21 | CONTRIBUTING.md, "Database migrations" and "Local environment" |
 
+**Note added 2026-12-21, on P1-11 and P1-12:** their closure was first recorded from an unfilled template. The owner confirmed both closures explicitly on 2026-12-21, after reading CONTRIBUTING.md "Health and readiness", "Database migrations" and "Local environment", and ADR-0017 D9 and D12. The gate wording is unchanged.
+
 ### Phase 2: Database foundation and event-ingestion pipeline (v1)
 
 | ID | Acceptance criterion | Evidence |
