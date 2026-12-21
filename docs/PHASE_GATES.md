@@ -83,6 +83,25 @@ Prerequisite actions (ADR-0012, Accepted 2026-12-18): `git init` (done by the ow
 
 **Do not build:** ingestion, queue consumers, RAG, evaluation, drift detection, any frontend.
 
+#### Owner decisions on the Phase 1 gates
+
+Decided and closed by the project owner on 2026-12-21, not by the builder or the auditor. Phase verdict: **PASS WITH LIMITATIONS**. The limitations are in section 9 of the completion report, its dated corrections, and section 6 of this file. The gate wording above is unchanged.
+
+| Gate | Decision | Date | Evidence |
+|---|---|---|---|
+| P1-1 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-1; CI run 50836070156 (`083f904`) |
+| P1-2 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-2; CI run 50836070156 (`083f904`) |
+| P1-3 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-3; [step-F.md](evidence/phase-1/step-F.md) (993 passed); CI run 50836070156 (`083f904`) |
+| P1-4 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-4; failing CI runs 50634698000 and 50634698309 |
+| P1-5 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-5 |
+| P1-6 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-6. The list of 17 error codes rests on owner attestation (ADR-0017, seventh addendum) |
+| P1-7 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-7; [step-F.md](evidence/phase-1/step-F.md) (M1) |
+| P1-8 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-8; [step-F.md](evidence/phase-1/step-F.md) (M2, M5) |
+| P1-9 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-9; secret-scan jobs of CI run 50836070156 (`083f904`) |
+| P1-10 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-10 |
+| P1-11 | CLOSED | 2026-12-21 | CONTRIBUTING.md, "Health and readiness"; ADR-0017 D12 |
+| P1-12 | CLOSED | 2026-12-21 | CONTRIBUTING.md, "Database migrations" and "Local environment" |
+
 ### Phase 2: Database foundation and event-ingestion pipeline (v1)
 
 | ID | Acceptance criterion | Evidence |
@@ -410,6 +429,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | `print` and handlers that a third-party library attaches itself bypass the redacting log pipeline (ADR-0017 third and eighth addenda) | Phase 2 |
 | One character policy for identifier-like string fields (`source_id`, `provider_name`, `model_id`, `model_version`, `prompt_id`, `prompt_version`, `retrieval_config_version`), including whether to move from a blocklist to an allowlist by Unicode category, and how it is enforced for users of the schema alone. Reason: the `source_id` blocklist cannot exclude every look-alike blank character (for example variation selectors, U+034F, U+3164), and the other fields accept the characters `source_id` now refuses (ADR-0017 A7) | Phase 2 |
 | Cap on the number of top-level keys in one log record (S3; closing audit M7; ADR-0017 tenth addendum) | Phase 2 |
+| python-dotenv is used through `dotenv.parser.parse_stream`, an undocumented interface, and is not a declared direct dependency (found while fixing M1). Options: declare it explicitly (needs owner approval) or replace the parser. The M1 tests must stay green on any upgrade (S3) | Phase 2 |
 | Tests for: `hide_input_in_errors`; the `RecursionError` catch of the allowlist; the copy that leaves the caller's record unchanged; the registry duplicate-code check (S3; closing audit M3; its lower-case `.env` line is covered by the M1 tests) | Phase 2 |
 | Console tracebacks have no cap on the length of a cause chain or the number of group members (S3; closing audit M6) | Phase 2 |
 | docs/CONTRACT.md, "Using the schema without the Python validator": say that such users accept a trailing newline on anchored patterns, for example `"p1\n"` (S3; closing audit M8) | Phase 2 |

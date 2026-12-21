@@ -409,3 +409,13 @@ The text above is left as written. It describes `2c84e26`; later changes are in 
 
 1. **Section 9, known gap 3 (M4):** it names `step-B2.md` to `step-B4.md` as holding local project folder paths. `step-B1.md` holds them too, on 3 lines.
 2. **Section 9, accepted limits (M7):** it says that the budget of 10,000 values bounds top-level keyword fields. It does not: past the budget the values become `[truncated]`, but every key is still written (200,000 fields gave 200,004 keys, about 5 MB). ADR-0017, tenth addendum.
+
+## Closeout note added 2026-12-21: audit result and owner decisions
+
+The text above is left as written, including its statements that no gate is closed.
+
+- **Closing audit:** an independent audit of `6ae3b87` returned READY AFTER FURTHER REMEDIATION, with no S1 finding and findings M1 to M12. Its report is not in the repository.
+- **Fixes:** M1, M2, M4, M5 and M7 ([step-F.md](step-F.md)); the rest are in the TBD register. They were not audited again.
+- **Head and tests:** `083f904`, 993 passed, 0 skipped, CI run 50836070156 success. The commit that adds this note changes documents only, so the branch head is now later than `083f904`; its hash and CI run are not recorded here.
+- **Owner decisions (2026-12-21):** P1-1 to P1-12 closed by the owner, verdict **PASS WITH LIMITATIONS** ([PHASE_GATES.md](../../PHASE_GATES.md), Phase 1).
+- **Still pending:** merge, tag, removal of the proof branches. The migration rule about applied migrations is not decided.

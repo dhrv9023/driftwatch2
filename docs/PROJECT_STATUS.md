@@ -2,24 +2,28 @@
 
 - **Last updated:** 2026-12-21
 - **Privacy scrub (2026-12-19):** personal and workplace identifiers (user name in paths and host name, laptop makes and models, cloud-storage name and workplace wording, another project's name suffix) were removed from the current files. Git history was **not** rewritten: earlier commits still contain them, and commit metadata still carries author details.
-- **Current phase:** Phase 1 (foundation and contracts), authorised one step at a time; steps **B1** (ADR-0017, workspace, toolchain), **B2** (event contract, error codes, validator, contract tests), **B3** (settings, logging, redaction), **B4** (CI workflow, secret scan, wheel check, README, CONTRIBUTING, contract documentation) and **B5** (split CI steps, failing-CI proofs, fresh-clone proof, gate matrix) are on branch `phase-1/foundation`. Phase 0 was approved as baseline v1.0 on 2026-12-18.
-- **Next step:** independent re-validation (prompt E), then the closeout actions in section 4. Phase 1 build and remediation are done; no gate is closed. Audit finding F11 is closed by owner attestation, not fixed (ADR-0017, seventh addendum).
+- **Current phase:** Phase 1 (foundation and contracts) is complete on branch `phase-1/foundation`, pending merge and tag. The owner closed gates P1-1 to P1-12 on 2026-12-21 with the verdict **PASS WITH LIMITATIONS** (PHASE_GATES.md, Phase 1). Phase 0 was approved as baseline v1.0 on 2026-12-18.
+- **Audit and fixes:** an independent closing audit of `6ae3b87` was run and reported to the owner; its report is not in the repository. Its S2 findings (M1, M2) and three S3 findings (M4, M5, M7) were fixed or corrected ([step-F.md](evidence/phase-1/step-F.md)). The fixes were checked by their own kill proofs and by CI, **not by a second independent audit**; they were made in the session that ran the closing audit.
+- **Limitations:** section 9 of the [completion report](evidence/phase-1/completion-report.md) with its dated corrections, and the TBD register (PHASE_GATES.md section 6). Audit finding F11 is closed by owner attestation, not fixed (ADR-0017, seventh addendum).
+- **Phase 2:** not started.
+- **Next step:** the owner merges, tags and cleans up (section 4), then repairs the machine setup for Phase 2.
 
 ## 1. Where the project really is
 
 | Fact | Evidence |
 |---|---|
 | Git repository with a public GitHub remote; default branch `main` | ADR-0017, note of 2026-12-20 |
-| Phase 1 code, unit and contract tests and a CI workflow exist on `phase-1/foundation`; `main` holds the Phase 0 documents | docs/evidence/phase-1/ |
-| Steps B1 to B5 and the independent validation (prompt C) are done; remediation (prompt D) is done; F11 is closed by owner attestation; the self-audit findings are remediated; independent re-validation (prompt E) is pending | docs/evidence/phase-1/completion-report.md, step-D.md |
+| Phase 1 code, unit and contract tests (993 at `083f904`) and a CI workflow exist on `phase-1/foundation`; `main` holds the Phase 0 documents | docs/evidence/phase-1/; CI run 50836070156 |
+| Phase 1 build, remediation, closing audit and final fixes are done; all twelve gates are closed by the owner; merge and tag are pending | PHASE_GATES.md, Phase 1; docs/evidence/phase-1/completion-report.md, step-D.md, step-F.md |
 | Home laptop: execution and validation. Office laptop cannot host the stack | BASELINE_REPORT.md sections 3, 8.2 and 8.3 |
+| The home laptop was reset on 2026-12-19: on 2026-12-20 Docker, WSL and Ollama did not work, so the BASELINE_REPORT figures for them are historical. Not re-checked since | docs/evidence/phase-1/environment.md |
 
 ## 2. Release and phase status
 
 | Phase | Release | Status |
 |---|---|---|
 | 0 Audit and architecture freeze | v1 | Documents complete; P0-8: **approved by the owner as baseline v1.0 on 2026-12-18** |
-| 1 Foundation and contracts | v1 | Build steps B1 to B5 done (current gate matrix in docs/evidence/phase-1/completion-report.md); remediation done; independent re-validation (prompt E) and closeout pending; no gate is closed |
+| 1 Foundation and contracts | v1 | Complete on the branch, gates closed 2026-12-21 (PASS WITH LIMITATIONS); merge and tag pending |
 | 2 Database, ingestion, Compose base | v1 | Not started |
 | 3 Model gateway, sample RAG, OTel | v1 | Not started |
 | 4 Operational observability | v1 | Not started |
@@ -40,16 +44,17 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 
 | Action | Status | Who |
 |---|---|---|
-| **Required before Phase 1 closes:** remove absolute file paths from logged traceback frames (ADR-0017 third addendum) | Done in the remediation; closeout to confirm | Claude |
+| Remove absolute file paths from logged traceback frames (ADR-0017 third addendum) | Done in the remediation; P1-8 closed | Claude |
 | README.md gives no clone command or repository address (found in B5) | Done in the remediation ("Getting the code") | Claude |
 | Approved Phase 1 plan (audit F11) | Closed by owner attestation; the text could not be recovered | Owner |
-| Independent re-validation of Phase 1 (prompt E) | Pending | Owner |
-| Closeout: review gates P1-11 and P1-12 | Pending | Owner |
+| Independent closing audit of Phase 1 | Done; S2 findings fixed; the fixes were not re-audited, which the owner accepted | Owner |
+| Closeout: decide gates P1-1 to P1-12 | Done 2026-12-21: all closed | Owner |
 | Closeout: merge Phase 1 into `main` | Pending | Owner |
 | Closeout: tag the closeout commit (contract 1.0 is released by that tag) | Pending | Owner |
 | Closeout: delete the two `ci-proof/*` branches | Pending | Owner |
-| Phase 2 precondition: repair the machine setup after the laptop reset | Pending | Owner |
-| Closeout: remove the `git switch phase-1/foundation` line in README.md, and the sentence below it, after Phase 1 is merged into `main` | Open: remove after the merge | Claude, on the owner's instruction |
+| Closeout: delete the two throwaway capture folders left on a local drive (completion report section 5) | Pending, not verified | Owner |
+| Phase 2 precondition: repair the machine setup after the laptop reset (WSL2, Docker Desktop; Ollama by Phase 3) | Pending | Owner |
+| Closeout: remove the `git switch phase-1/foundation` line in README.md and the matching notes | Done before the merge (step F) | Claude |
 | Docker licence applicability (plan is `personal`) | Open | Owner |
 | Confirm policy on installing software on the office laptop | Open (UNVERIFIED) | Owner |
 
@@ -61,6 +66,7 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 4. Closed 2026-12-18: ADR-0009 to ADR-0016 are Accepted; no ADR is Proposed.
 5. Repository visibility: decided 2026-12-20, **public** for now (replaces the earlier decision of the same day for private). Every push has been public from the first; earlier commits still hold author email addresses and the strings removed by the privacy scrub. History clean-up is deferred by owner decision. Default branch: `main`, decided. Accepted deviations: docs/CONTRACT.md instead of `contracts/README.md`; two ruff rules off for `scripts/`.
 6. Who will label the judge validation set; whether a second annotator exists.
+7. Whether CONTRIBUTING.md should add the migration rule "never edit an applied migration; fix forward with a new migration". Not decided.
 
 ## 6. Known contradictions and handling
 
@@ -76,6 +82,7 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 |---|---|
 | Phase 0 documents approved by the owner | **Approved as baseline v1.0** (all Phase 0 documents and ADR-0001 to ADR-0016, as amended by the closing changes of 2026-12-18) |
 | Date / note | 2026-12-18; the approval was given by the owner in conversation, not in a separate signed record. Phase 1 is not authorised. Baseline v1.0 means: the state of these documents when the owner commits them; later changes are new versions |
+| Phase 1 gates P1-1 to P1-12 | **Closed by the owner on 2026-12-21**, verdict PASS WITH LIMITATIONS (PHASE_GATES.md, Phase 1). Phase 2 is not authorised |
 
 ## Phase 0 snapshot (historical, as written on 2026-12-18; not current)
 
