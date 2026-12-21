@@ -642,3 +642,25 @@ It was wrong to let that stand for the byte-order-mark rule as a whole. The seco
 - **Why python-dotenv does not cover it:** `_unparsed_names` is the project's own check for lines python-dotenv skips with only a warning. It reads the file itself. Read as plain `utf-8`, a leading mark stays in front of the first name, the check does not match it, and a file whose first line is malformed loads silently with defaults. That is a fail-open path in a fail-closed design.
 - **Now guarded by** `test_a_malformed_first_line_stops_startup` in `tests/unit/test_settings.py`, which fails for the four cases with a mark when the line reads plain `utf-8`. `test_a_file_with_or_without_a_mark_loads` and `test_an_unknown_name_on_the_first_line_stops_startup` pin the neighbouring behaviour; they pass either way, because python-dotenv covers them.
 - **Unchanged:** `settings.py`. Both lines are kept.
+
+## Addendum of 2026-12-21 (tenth): closing audit, fixes and corrections
+
+Decided by the project owner on 2026-12-21, except the items marked *implementation choice*. The text above is unchanged. M1 to M12 are the finding numbers of the independent closing audit of `6ae3b87`.
+
+### S3 and F18, correction (M1)
+
+S3 says that startup fails closed and that the same rules apply to `.env`. **That was false for a malformed redefinition until this fix.** A line that python-dotenv could not parse was reported only if its name parsed nowhere else in the file. Otherwise the earlier value stayed in force: a later, malformed line meant to empty the capture allowlist left content capture on.
+
+The fifth addendum says that a name repeated in `.env` silently takes the last value. **That holds for well-formed lines only.** Before this fix a malformed last line did not take effect and startup did not stop.
+
+- **Decision:** a statement that python-dotenv cannot parse stops startup if any of its lines begins with a `DRIFTWATCH_` name, in any case, after an optional `export`. The error gives the name, or the line number when the name also parsed elsewhere, and never a value or the text of the line. Well-formed repeated names still take the last value. Other lines are ignored as before.
+- *Implementation choice:* the failed statements come from `dotenv.parser.parse_stream`, which also feeds the settings source. **Rejected:** counting how often each name occurs (a value that spans lines would need a second parser); failing on every unparsed line (stops startup for unrelated content).
+- **Consequence:** `settings.py` now imports python-dotenv, which `driftwatch-core` receives through `pydantic-settings` and does not declare. No dependency was added; `uv.lock` pins the version. `parse_stream` is not a documented interface, so an upgrade must keep the M1 tests green.
+
+### F2, correction (M5)
+
+A `str` subclass inside a container that was an argument kept its class, so `%` formatting called its `__repr__`. **Decision:** while arguments are cleaned, every string at any depth, dictionary keys included, becomes a plain `str` with the same characters. Field values that are not arguments are unchanged; that accepted limit stays.
+
+### N11, correction (M7)
+
+The eighth addendum says that the budget of 10,000 values still bounds the top-level keyword fields. **It does not bound them.** Past the budget each value becomes `[truncated]`, but every key is still written: 200,000 fields gave 200,004 keys and about 5 MB. A cap on top-level keys is a Phase 2 row of the TBD register.

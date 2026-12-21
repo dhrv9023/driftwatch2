@@ -409,10 +409,18 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Exceptions raised by unusual caller objects during log formatting are not caught: handle them, or keep this documented boundary (ADR-0017 sixth addendum) | Phase 2 |
 | `print` and handlers that a third-party library attaches itself bypass the redacting log pipeline (ADR-0017 third and eighth addenda) | Phase 2 |
 | One character policy for identifier-like string fields (`source_id`, `provider_name`, `model_id`, `model_version`, `prompt_id`, `prompt_version`, `retrieval_config_version`), including whether to move from a blocklist to an allowlist by Unicode category, and how it is enforced for users of the schema alone. Reason: the `source_id` blocklist cannot exclude every look-alike blank character (for example variation selectors, U+034F, U+3164), and the other fields accept the characters `source_id` now refuses (ADR-0017 A7) | Phase 2 |
+| Cap on the number of top-level keys in one log record (S3; closing audit M7; ADR-0017 tenth addendum) | Phase 2 |
+| Tests for: `hide_input_in_errors`; the `RecursionError` catch of the allowlist; the copy that leaves the caller's record unchanged; the registry duplicate-code check (S3; closing audit M3; its lower-case `.env` line is covered by the M1 tests) | Phase 2 |
+| Console tracebacks have no cap on the length of a cause chain or the number of group members (S3; closing audit M6) | Phase 2 |
+| docs/CONTRACT.md, "Using the schema without the Python validator": say that such users accept a trailing newline on anchored patterns, for example `"p1\n"` (S3; closing audit M8) | Phase 2 |
+| `validate_object` can raise on a 5,000-digit integer or `Decimal("NaN")`, and shared references can take exponential time; no JSON parser produces these (S4; closing audit M10) | Phase 2 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |
-| Whether logs show `input_tokens`, `output_tokens` and `total_tokens`: an exact-name, integer-only exemption from redaction (ADR-0017 third addendum) | Phase 4 |
+| Whether logs show `input_tokens`, `output_tokens` and `total_tokens`: an exact-name, integer-only exemption from redaction (ADR-0017 third addendum). The closing audit also measured over-redaction of ordinary names, among them `total_tokens`, `completion_tokens`, `tokens_per_second`, `tokenizer`, `records_not_found`, `seconds_needed`, `threads_needed`, `session_identifier`, `password_policy_ok` and `cookie_policy`; the rule is unchanged until this row is decided | Phase 4 |
+| A traceback frame name that starts with `<` is logged verbatim, so a synthetic `compile()` name can carry a path (S4; closing audit M9) | Phase 4 |
+| Exception groups nested six deep lose the innermost cause in JSON output (S4; closing audit M11) | Phase 4 |
+| `extra={"_record": x}` gives `log_record_failed`; nothing leaks (S4; closing audit M12) | Phase 4 |
 | Pass criterion of the observability-profile re-measurement (P4-11, ADR-0011) | Phase 4 |
 | Judge accuracy metric(s), minimum values, minimum held-out size, interval rule; annotation guide; actual labelled counts | Phase 5 |
 | Accuracy metric and bar for each deterministic evaluator (P5-3); CLI framework and CLI exit-code values (P5-12) | Phase 5 |

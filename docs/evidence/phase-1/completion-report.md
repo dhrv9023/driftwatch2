@@ -402,3 +402,10 @@ No Phase 2 or later work was done: no HTTP endpoint, SDK, database, queue, Docke
 ## 17. Recommended next phase (not started)
 
 First the Phase 1 closeout (Prompt E): owner review of P1-11 and P1-12, the verdict, merge and tag. Then Phase 2 planning. Neither is started.
+
+## Corrections added 2026-12-21, after the closing audit
+
+The text above is left as written. It describes `2c84e26`; later changes are in [step-F.md](step-F.md).
+
+1. **Section 9, known gap 3 (M4):** it names `step-B2.md` to `step-B4.md` as holding local project folder paths. `step-B1.md` holds them too, on 3 lines.
+2. **Section 9, accepted limits (M7):** it says that the budget of 10,000 values bounds top-level keyword fields. It does not: past the budget the values become `[truncated]`, but every key is still written (200,000 fields gave 200,004 keys, about 5 MB). ADR-0017, tenth addendum.
