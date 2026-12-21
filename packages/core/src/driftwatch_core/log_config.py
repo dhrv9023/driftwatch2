@@ -199,6 +199,8 @@ class _Walk:
         self.nodes += 1
         if self.nodes > _MAX_NODES:
             return TRUNCATED
+        if self.arguments and isinstance(value, str):
+            return str.__str__(value)  # "%" would call a subclass's __repr__.
         if value is None or isinstance(value, str | int):
             return value
         if isinstance(value, float):
@@ -240,6 +242,8 @@ class _Walk:
 
     def entry(self, cleaned: dict[str, Any], key: Any, value: Any, depth: int) -> None:
         if isinstance(key, str):
+            if self.arguments:
+                key = str.__str__(key)
             cleaned[key] = REDACTED if _is_denied(key) else self.value(value, depth + 1)
         elif key is None or isinstance(key, int | float):
             cleaned[str(key)] = self.value(value, depth + 1)

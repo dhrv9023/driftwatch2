@@ -972,3 +972,49 @@ def test_an_event_passed_through_extra_is_still_redacted(
     captured = capsys.readouterr()
     assert canary not in captured.out + captured.err
     assert REDACTED in captured.out
+
+
+# A str subclass inside a container argument (M5): "%" calls the __repr__ of what it holds.
+
+
+def _revealing(text: str) -> str:
+    class Revealing(str):
+        def __repr__(self) -> str:
+            return text
+
+        __str__ = __repr__
+
+        def casefold(self) -> str:
+            return text
+
+    return Revealing("shown")
+
+
+_Pair = namedtuple("_Pair", "name")
+
+
+@pytest.mark.parametrize("log_format", ["json", "console"])
+@pytest.mark.parametrize("kind", ["structlog", "stdlib"])
+@pytest.mark.parametrize(
+    "wrap",
+    [
+        lambda item: [item],
+        lambda item: (item,),
+        lambda item: {"key": item},
+        lambda item: {item: 1},
+        lambda item: {item},
+        lambda item: _Pair(item),
+        lambda item: {"a": [({"b": [item]},)]},
+    ],
+    ids=["list", "tuple", "dict-value", "dict-key", "set", "named-tuple", "nested"],
+)
+def test_a_str_subclass_inside_an_argument_is_written_as_its_own_characters(
+    wrap: Callable[[str], object], kind: str, log_format: LogFormat, capsys: Capture
+) -> None:
+    canary = _canary()
+    configure_logging(Settings(log_format=log_format))
+    # Two arguments, so that a lone mapping is not unwrapped by the logging module.
+    _logger(kind).warning("v %s %s", wrap(_revealing(canary)), 1)
+    captured = capsys.readouterr()
+    assert canary not in captured.out + captured.err
+    assert "shown" in captured.out
