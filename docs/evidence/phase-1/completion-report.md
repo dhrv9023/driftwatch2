@@ -2,7 +2,7 @@
 
 - **Format:** roadmap section 5; evidence fields of PHASE_GATES section 1.1.
 - **Date (UTC):** 2026-12-21.
-- **Audited head:** `f98de1a665aa7d0765c185b14263ff1b36dbb593`, branch `phase-1/foundation`. The commit that adds this report changes documents and saved outputs only.
+- **Audited head:** `2c84e26f02f67369b9f06b520d4df1612a7f2011`, branch `phase-1/foundation`. The commit that adds this report changes documents and saved outputs only. It replaces the report and every saved output of commit `c6a6630`, which described `f98de1a`.
 - **Machines:** `home` for every local command ([environment.md](environment.md)); `ci` for the run results read from GitHub's public API.
 - **Kind:** `fixture`; format, lint, type, build, scan, repository and documentation checks are static checks (ADR-0017 G8). There is no `stub` or `live-model` result.
 - **Author:** Claude, which also wrote the code. **This is not an independent validation.**
@@ -12,7 +12,7 @@
 
 **PASS WITH LIMITATIONS (proposed by the author; not a gate closure).**
 
-Ten gates have supporting evidence and two (P1-11, P1-12) wait for the owner's review. The last remediation (N1 to N6) has not been audited by anyone, and the limits of section 9 remain.
+Ten gates have supporting evidence and two (P1-11, P1-12) wait for the owner's review. The remediation of N1 to N6 and the byte-order-mark tests have not been audited by anyone, and the limits of section 9 remain.
 
 ## 2. Scope implemented
 
@@ -20,7 +20,7 @@ A uv workspace with one package, `driftwatch-core`: the versioned event contract
 
 ## 3. Files added and changed
 
-Against `main` (`4f9d513`): 43 files, 11010 insertions, 23 deletions. The full list, and the list for this step (against `6acb5c2`: 7 files), are in [outputs/git-history.txt](outputs/git-history.txt). This report and `outputs/` are added on top.
+Against `main` (`4f9d513`): 63 files, 13277 insertions, 23 deletions before this commit. The full list, and the lists against `6acb5c2` and `c6a6630`, are in [outputs/git-history.txt](outputs/git-history.txt). The regenerated report and outputs come on top.
 
 | Area | Paths |
 |---|---|
@@ -44,79 +44,90 @@ The approved plan is not in the repository. Decisions and deviations are in [ADR
 | Sixth | `source_id` characters and follow-ups |
 | Seventh | F11 closed by owner attestation |
 | Eighth | Findings of the closing self-audit (N1 to N11 and three mutations) |
+| Ninth | Correction: the byte-order-mark rule of the `.env` cross-check was untested, not redundant |
 
 Deferred out of Phase 1: domain types for evaluations, alerts and release decisions (G3); the integration test harness (fifth addendum).
 
-Deviations in the last step:
+Deviations in the last two steps:
 
 1. In console format a caller's field `stack` is renamed to `stack_field`, as `exception` is to `exception_field`. N5 named `exception` only; `stack` had the same fault.
 2. The first test written for the `site-packages/` marker (N6) did not fail when the marker was removed. Inside a virtual environment the `platstdlib` folder already contains `site-packages`, so the path shortens the same way. It was replaced by a test with a package outside the environment. This is also why the self-audit's mutation survived.
-3. The outputs were captured twice. The first capture's byte-order-mark probe used an invalid setting value; the whole capture was repeated with the probe corrected.
+3. The owner's instruction for the last step said that mutation (c) was untested behaviour. The audit's mutation (c) changed only the settings source's `env_file_encoding`, which is redundant with python-dotenv. The untested line is the read in `_unparsed_names`, which that mutation did not touch. ADR-0017's ninth addendum records both.
 
 ## 5. Exact commands executed
 
-The command log. Each output file holds the command, its exit code, the UTC time, the revision and the real output. The capture ran in a fresh clone in a new folder outside any user profile, with its own uv cache, Python installation and temporary folder. One mechanical substitution was applied by the capture script, stated in each file header: **every occurrence of the capture folder path (either slash, any case) is written as `<capture>`.** No file was edited by hand.
+The command log. Each output file holds the command, its exit code, the UTC time, the revision and the real output. The capture ran in a fresh clone in a new folder outside any user profile, with its own uv cache, Python installation and temporary folder. Two throwaway capture folders from the previous step remain on a local drive for the owner to delete; this capture ran in a new subfolder of one of them, so there is no third. One mechanical substitution was applied by the capture script, stated in each file header: **every occurrence of the capture folder path (either slash, any case) is written as `<capture>`.** No file was edited by hand.
 
-`kill_proofs.py`, `encoding_rule.py` and `ci_fetch.py` are capture scripts, saved as `outputs/*.py.txt`. Long commands are cut here; the output files hold them in full.
+`kill_proofs.py`, `encoding_rule.py` and `ci_fetch.py` are capture scripts (the first two ran against a second copy of the clone), saved as `outputs/*.py.txt`. Long commands are cut here; the output files hold them in full.
 
 | Item | Command | Exit | UTC | Revision | Output |
 |---|---|---|---|---|---|
-| E01 | `git clone https://github.com/dhrv9023/driftwatch2.git` | 0 | 2026-12-21T14:16:32Z | `4f9d513` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E02 | `git switch phase-1/foundation` | 0 | 2026-12-21T14:16:34Z | `f98de1a` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E03 | `git status --short --branch` | 0 | 2026-12-21T14:16:34Z | `f98de1a` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E04 | `uv --version` | 0 | 2026-12-21T14:16:36Z | `f98de1a` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E05 | `uv sync --locked --all-packages` | 0 | 2026-12-21T14:16:36Z | `f98de1a` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E06 | `uv run --locked poe check` | 0 | 2026-12-21T14:16:59Z | `f98de1a` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E07 | `uv run --locked poe build` | 0 | 2026-12-21T14:17:19Z | `f98de1a` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E08 | `uv run --locked poe verify-wheel` | 0 | 2026-12-21T14:17:19Z | `f98de1a` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E09 | `git status --short` | 0 | 2026-12-21T14:17:23Z | `f98de1a` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E10 | `uv run --locked poe format-check` | 0 | 2026-12-21T14:17:23Z | `f98de1a` | [outputs/format-check.txt](outputs/format-check.txt) |
-| E11 | `uv run --locked poe lint` | 0 | 2026-12-21T14:17:23Z | `f98de1a` | [outputs/lint.txt](outputs/lint.txt) |
-| E12 | `uv run --locked poe types` | 0 | 2026-12-21T14:17:24Z | `f98de1a` | [outputs/type-check.txt](outputs/type-check.txt) |
-| E13 | `uv run --locked poe test` | 0 | 2026-12-21T14:17:24Z | `f98de1a` | [outputs/tests.txt](outputs/tests.txt) |
-| E14 | `uv run --locked pytest tests/contract -q` | 0 | 2026-12-21T14:17:33Z | `f98de1a` | [outputs/tests.txt](outputs/tests.txt) |
-| E15 | `uv run --locked pytest tests/unit -q` | 0 | 2026-12-21T14:17:40Z | `f98de1a` | [outputs/tests.txt](outputs/tests.txt) |
-| E16 | `uv run --locked pytest tests/contract/test_event_contract.py -q` | 0 | 2026-12-21T14:17:41Z | `f98de1a` | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
-| E17 | `uv run --locked pytest tests/contract/test_error_registry.py tests/contract/test_contra...` | 0 | 2026-12-21T14:17:48Z | `f98de1a` | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
-| E18 | `uv run --locked pytest tests/unit/test_settings.py -q` | 0 | 2026-12-21T14:17:50Z | `f98de1a` | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
-| E19 | `uv run --locked pytest tests/unit/test_log_config.py -q` | 0 | 2026-12-21T14:17:51Z | `f98de1a` | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
-| E20 | `uv build --all-packages` | 0 | 2026-12-21T14:17:53Z | `f98de1a` | [outputs/build.txt](outputs/build.txt) |
-| E21 | `uv run --locked poe verify-wheel` | 0 | 2026-12-21T14:17:53Z | `f98de1a` | [outputs/verify-wheel.txt](outputs/verify-wheel.txt) |
-| E22 | `gitleaks version` | 0 | 2026-12-21T14:16:34Z | `f98de1a` | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
-| E23 | `git rev-list --all --count` | 0 | 2026-12-21T14:16:35Z | `f98de1a` | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
-| E24 | `gitleaks git --redact --no-banner --no-color .` | 0 | 2026-12-21T14:16:35Z | `f98de1a` | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
-| E25 | `gitleaks dir --redact --no-banner --no-color .` | 0 | 2026-12-21T14:16:35Z | `f98de1a` | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
-| E26 | `git show HEAD:.python-version` | 0 | 2026-12-21T14:17:54Z | `f98de1a` | [outputs/static.txt](outputs/static.txt) |
-| E27 | `uv lock --check` | 0 | 2026-12-21T14:17:54Z | `f98de1a` | [outputs/static.txt](outputs/static.txt) |
-| E28 | `git grep -n -E python\|uv_build\|required-version\|== HEAD -- pyproject.toml packages/core...` | 0 | 2026-12-21T14:17:54Z | `f98de1a` | [outputs/static.txt](outputs/static.txt) |
-| E29 | `git ls-files --eol -- packages/core/src/driftwatch_core/contracts` | 0 | 2026-12-21T14:17:54Z | `f98de1a` | [outputs/static.txt](outputs/static.txt) |
-| E30 | `git show HEAD:.env.example` | 0 | 2026-12-21T14:17:54Z | `f98de1a` | [outputs/static.txt](outputs/static.txt) |
-| E31 | `git grep -n -E "^#{2,3} \|ready\|degraded\|503" HEAD -- CONTRIBUTING.md` | 0 | 2026-12-21T14:17:54Z | `f98de1a` | [outputs/static.txt](outputs/static.txt) |
-| E32 | `uv sync --locked --all-packages -q` | 0 | 2026-12-21T14:17:55Z | `f98de1a` | [outputs/kill-proofs.txt](outputs/kill-proofs.txt) |
-| E33 | `uv run --locked python <capture>\kill_proofs.py <capture>\killcopy` | 0 | 2026-12-21T14:17:55Z | `f98de1a` | [outputs/kill-proofs.txt](outputs/kill-proofs.txt) |
-| E34 | `uv run --locked python <capture>\encoding_rule.py <capture>\killcopy` | 0 | 2026-12-21T14:18:31Z | `f98de1a` | [outputs/encoding-rule.txt](outputs/encoding-rule.txt) |
-| E35 | `git log --oneline 4f9d513..HEAD` | 0 | 2026-12-21T14:17:55Z | `f98de1a` | [outputs/git-history.txt](outputs/git-history.txt) |
-| E36 | `git diff --stat 4f9d513..HEAD` | 0 | 2026-12-21T14:17:55Z | `f98de1a` | [outputs/git-history.txt](outputs/git-history.txt) |
-| E37 | `git diff --stat 6acb5c2..HEAD` | 0 | 2026-12-21T14:17:55Z | `f98de1a` | [outputs/git-history.txt](outputs/git-history.txt) |
-| E38 | `python -I -B ci_fetch.py.txt ci-runs.json 6acb5c2853ab2a926d03c395d3f25f209dd627a6 466e...` | 0 | 2026-12-21T14:19:33Z | `f98de1a` | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
-| E39 | `python -I -B ci_fetch.py.txt ci-proof-runs.json 60ac600f7b2b0151035ff92aa9dd2d425ca7473...` | 0 | 2026-12-21T14:19:38Z | `f98de1a` | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
+| E01 | `git clone https://github.com/dhrv9023/driftwatch2.git` | 0 | 2026-12-21T14:38:53Z | `4f9d513` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E02 | `git switch phase-1/foundation` | 0 | 2026-12-21T14:38:55Z | `2c84e26` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E03 | `git status --short --branch` | 0 | 2026-12-21T14:38:55Z | `2c84e26` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E04 | `uv --version` | 0 | 2026-12-21T14:38:58Z | `2c84e26` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E05 | `uv sync --locked --all-packages` | 0 | 2026-12-21T14:38:58Z | `2c84e26` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E06 | `uv run --locked poe check` | 0 | 2026-12-21T14:39:26Z | `2c84e26` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E07 | `uv run --locked poe build` | 0 | 2026-12-21T14:39:55Z | `2c84e26` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E08 | `uv run --locked poe verify-wheel` | 0 | 2026-12-21T14:39:56Z | `2c84e26` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E09 | `git status --short` | 0 | 2026-12-21T14:40:01Z | `2c84e26` | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E10 | `uv run --locked poe format-check` | 0 | 2026-12-21T14:40:01Z | `2c84e26` | [outputs/format-check.txt](outputs/format-check.txt) |
+| E11 | `uv run --locked poe lint` | 0 | 2026-12-21T14:40:02Z | `2c84e26` | [outputs/lint.txt](outputs/lint.txt) |
+| E12 | `uv run --locked poe types` | 0 | 2026-12-21T14:40:02Z | `2c84e26` | [outputs/type-check.txt](outputs/type-check.txt) |
+| E13 | `uv run --locked poe test` | 0 | 2026-12-21T14:40:04Z | `2c84e26` | [outputs/tests.txt](outputs/tests.txt) |
+| E14 | `uv run --locked pytest tests/contract -q` | 0 | 2026-12-21T14:40:18Z | `2c84e26` | [outputs/tests.txt](outputs/tests.txt) |
+| E15 | `uv run --locked pytest tests/unit -q` | 0 | 2026-12-21T14:40:31Z | `2c84e26` | [outputs/tests.txt](outputs/tests.txt) |
+| E16 | `uv run --locked pytest tests/contract/test_event_contract.py -q` | 0 | 2026-12-21T14:40:34Z | `2c84e26` | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
+| E17 | `uv run --locked pytest tests/contract/test_error_registry.py tests/contract/test_contra...` | 0 | 2026-12-21T14:40:46Z | `2c84e26` | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
+| E18 | `uv run --locked pytest tests/unit/test_settings.py -q` | 0 | 2026-12-21T14:40:47Z | `2c84e26` | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
+| E19 | `uv run --locked pytest tests/unit/test_log_config.py -q` | 0 | 2026-12-21T14:40:50Z | `2c84e26` | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
+| E20 | `uv build --all-packages` | 0 | 2026-12-21T14:40:52Z | `2c84e26` | [outputs/build.txt](outputs/build.txt) |
+| E21 | `uv run --locked poe verify-wheel` | 0 | 2026-12-21T14:40:52Z | `2c84e26` | [outputs/verify-wheel.txt](outputs/verify-wheel.txt) |
+| E22 | `gitleaks version` | 0 | 2026-12-21T14:38:55Z | `2c84e26` | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
+| E23 | `git rev-list --all --count` | 0 | 2026-12-21T14:38:56Z | `2c84e26` | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
+| E24 | `gitleaks git --redact --no-banner --no-color .` | 0 | 2026-12-21T14:38:56Z | `2c84e26` | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
+| E25 | `gitleaks dir --redact --no-banner --no-color .` | 0 | 2026-12-21T14:38:57Z | `2c84e26` | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
+| E26 | `git show HEAD:.python-version` | 0 | 2026-12-21T14:40:55Z | `2c84e26` | [outputs/static.txt](outputs/static.txt) |
+| E27 | `uv lock --check` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/static.txt](outputs/static.txt) |
+| E28 | `git grep -n -E python\|uv_build\|required-version\|== HEAD -- pyproject.toml packages/core...` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/static.txt](outputs/static.txt) |
+| E29 | `git ls-files --eol -- packages/core/src/driftwatch_core/contracts` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/static.txt](outputs/static.txt) |
+| E30 | `git show HEAD:.env.example` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/static.txt](outputs/static.txt) |
+| E31 | `git grep -n -E "^#{2,3} \|ready\|degraded\|503" HEAD -- CONTRIBUTING.md` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/static.txt](outputs/static.txt) |
+| E32 | `uv sync --locked --all-packages -q` | 0 | 2026-12-21T14:41:05Z | `2c84e26` | [outputs/kill-proofs.txt](outputs/kill-proofs.txt) |
+| E33 | `uv run --locked python <capture>\kill_proofs.py <capture>\killcopy` | 0 | 2026-12-21T14:41:06Z | `2c84e26` | [outputs/kill-proofs.txt](outputs/kill-proofs.txt) |
+| E34 | `uv run --locked python <capture>\encoding_rule.py <capture>\killcopy` | 0 | 2026-12-21T14:42:13Z | `2c84e26` | [outputs/encoding-rule.txt](outputs/encoding-rule.txt) |
+| E35 | `git log --oneline 4f9d513..HEAD` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/git-history.txt](outputs/git-history.txt) |
+| E36 | `git diff --stat 4f9d513..HEAD` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/git-history.txt](outputs/git-history.txt) |
+| E37 | `git diff --stat 6acb5c2..HEAD` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/git-history.txt](outputs/git-history.txt) |
+| E38 | `git diff --stat c6a6630..HEAD` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/git-history.txt](outputs/git-history.txt) |
+| E39 | `git rev-parse HEAD:.github/workflows/ci.yml` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/workflow.txt](outputs/workflow.txt) |
+| E40 | `git rev-parse 60ac600:.github/workflows/ci.yml` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/workflow.txt](outputs/workflow.txt) |
+| E41 | `git rev-parse 1329bf9:.github/workflows/ci.yml` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/workflow.txt](outputs/workflow.txt) |
+| E42 | `git rev-parse 3b8c160:.github/workflows/ci.yml` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/workflow.txt](outputs/workflow.txt) |
+| E43 | `git diff --exit-code --stat 60ac600 HEAD -- .github/workflows` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/workflow.txt](outputs/workflow.txt) |
+| E44 | `git diff --exit-code --stat 1329bf9 HEAD -- .github/workflows` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/workflow.txt](outputs/workflow.txt) |
+| E45 | `git diff --exit-code --stat 3b8c160 HEAD -- .github/workflows` | 0 | 2026-12-21T14:40:56Z | `2c84e26` | [outputs/workflow.txt](outputs/workflow.txt) |
+| E46 | `git log --oneline 3b8c160..HEAD -- .github/workflows` | 0 | 2026-12-21T14:40:57Z | `2c84e26` | [outputs/workflow.txt](outputs/workflow.txt) |
+| E47 | `python -I -B ci_fetch.py.txt ci-runs.json f98de1a665aa7d0765c185b14263ff1b36dbb593 c6a6...` | 0 | 2026-12-21T14:40:57Z | `2c84e26` | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
+| E48 | `python -I -B ci_fetch.py.txt ci-proof-runs.json 60ac600f7b2b0151035ff92aa9dd2d425ca7473...` | 0 | 2026-12-21T14:41:01Z | `2c84e26` | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
 
 ## 6. Test results with counts
 
-At `f98de1a`, on `home`: **914 passed, 0 failed, 0 skipped** (522 contract, 392 unit). See [outputs/tests.txt](outputs/tests.txt).
+At `2c84e26`, on `home`: **926 passed, 0 failed, 0 skipped** (522 contract, 404 unit). See [outputs/tests.txt](outputs/tests.txt).
 
 | Revision | Contract | Unit | Total |
 |---|---|---|---|
 | `6acb5c2` and `466ee23` | 522 | 256 | 778 |
-| `f98de1a` | 522 | 392 | 914 |
+| `f98de1a` and `c6a6630` | 522 | 392 | 914 |
+| `2c84e26` | 522 | 404 | 926 |
 
 CI test counts are unread.
 
 ## 7. Build, type and lint results
 
-At `f98de1a`, all exit 0: format check (13 files), lint ("All checks passed!"), mypy strict (13 source files, no issues), `uv build --all-packages` (sdist and wheel), `verify-wheel` (imports, schema and 17 error codes from the installed wheel).
+At `2c84e26`, all exit 0: format check (13 files), lint ("All checks passed!"), mypy strict (13 source files, no issues), `uv build --all-packages` (sdist and wheel), `verify-wheel` (imports, schema and 17 error codes from the installed wheel).
 
-CI, from [outputs/ci-runs.json](outputs/ci-runs.json): runs 50654345640 (`6acb5c2`), 50817260278 (`466ee23`) and 50818707448 (`f98de1a`), each `success` with both `checks` and both `secret-scan` jobs. The run for the commit that adds this report is not recorded in it.
+CI, from [outputs/ci-runs.json](outputs/ci-runs.json): runs 50818707448 (`f98de1a`), 50820937084 (`c6a6630`) and 50824248534 (`2c84e26`), each `success` with both `checks` and both `secret-scan` jobs. The run for the commit that adds this report is not recorded in it.
 
 ## 8. Manual validation performed
 
@@ -128,7 +139,7 @@ CI, from [outputs/ci-runs.json](outputs/ci-runs.json): runs 50654345640 (`6acb5c
 
 Known gaps:
 
-1. **The byte-order-mark rule of the `.env` cross-check is untested.** With `utf-8` in place of `utf-8-sig` in `_unparsed_names`, all 914 tests pass, and a `.env` file with a byte order mark and an unparsable first line then loads silently with the default ([outputs/encoding-rule.txt](outputs/encoding-rule.txt)). The code at head refuses that file. Not fixed: `settings.py` and its tests were outside this step's authorisation.
+1. The byte-order-mark gap reported by the previous version of this report is closed by 12 tests ([outputs/encoding-rule.txt](outputs/encoding-rule.txt)). `settings.py` did not change.
 2. The step files `step-B*.md` and `step-D.md` do not follow section 1.1 in full (N7). They are not rewritten.
 3. `step-B2.md` to `step-B4.md` hold local project folder paths, and earlier commit messages and authors carry email-shaped text. History clean-up is deferred by owner decision (TBD register).
 4. Linux is covered only by CI. The `office` machine was not used.
@@ -163,6 +174,7 @@ Accepted or recorded limits of logging and the contract:
 | Mutation (a): event cleaning removed | untested behaviour; test added | `f98de1a` | kill proof |
 | Mutation (b): `show_locals=True` | untested behaviour; test added | `f98de1a` | kill proof |
 | Mutation (c): BOM rule of the settings source | redundant with python-dotenv; code kept | - | [outputs/encoding-rule.txt](outputs/encoding-rule.txt) |
+| BOM rule of `_unparsed_names` (not mutated by the self-audit) | was untested behaviour; 12 tests added | `2c84e26` | kill proof in the same file |
 
 The kill proofs, with the failing test names, are in [outputs/kill-proofs.txt](outputs/kill-proofs.txt).
 
@@ -189,15 +201,15 @@ PHASE_GATES section 6. Phase 2: string size limits for content fields; JSON nest
 
 | ID | State | Evidence items | Still open |
 |---|---|---|---|
-| P1-1 | supported | E01, E02, E05, E06, E07, E08, E38 | Installing Git and uv from their official pages NOT RUN. The home machine already had both. Linux only through CI. |
-| P1-2 | supported | E10, E11, E12, E20, E21, E38 | Owner's closeout. Frontend deferred (ADR-0013). |
-| P1-3 | supported | E13, E14, E15, E38 | CI test counts not read (job logs not read). Owner's closeout. |
-| P1-4 | supported | E39 | The two proof runs are from step B5, at `60ac600` and `1329bf9`, not at the audited head. The failed step is read from the job data; job logs not read. |
+| P1-1 | supported | E01, E02, E05, E06, E07, E08, E47 | Installing Git and uv from their official pages NOT RUN. The home machine already had both. Linux only through CI. |
+| P1-2 | supported | E10, E11, E12, E20, E21, E47 | Owner's closeout. Frontend deferred (ADR-0013). |
+| P1-3 | supported | E13, E14, E15, E47 | CI test counts not read (job logs not read). Owner's closeout. |
+| P1-4 | supported | E48, E39, E40, E41, E42, E43, E44, E45 | The two proof runs come from step B5, at `60ac600` and `1329bf9`, not the audited head. The workflow file has not changed since: the same blob `3a62128` at the head, at both proof commits and at `3b8c160`. The failed step is read from the job data; job logs not read. |
 | P1-5 | supported | E16 | Owner's closeout. |
 | P1-6 | supported | E17, E16, E29 | The approved plan's text is not in the repository; F11 was closed by owner attestation (ADR-0017, seventh addendum, clarified by the eighth). Contract 1.0 is unreleased until the Phase 1 tag. |
-| P1-7 | supported | E18, E34 | One byte-order-mark rule is untested (known gap 1). Owner's closeout. |
-| P1-8 | supported | E19, E33 | The accepted limits of section 9. The fixes of this step have not been audited by anyone else. |
-| P1-9 | supported | E24, E25, E30, E38 | gitleaks finds known secret shapes only. CI job logs not read. |
+| P1-7 | supported | E18, E34 | Owner's closeout. |
+| P1-8 | supported | E19, E33 | The accepted limits of section 9. The logging fixes for N1 to N6 have not been audited by anyone else. |
+| P1-9 | supported | E24, E25, E30, E47 | gitleaks finds known secret shapes only. CI job logs not read. |
 | P1-10 | supported | E26, E27, E28, E05 | Decision record: ADR-0017 D1, D2; lockfile `uv.lock`. Owner's closeout. |
 | P1-11 | open | E31 | Owner's review. The gate text says the HTTP mapping is TBD; ADR-0017 D12 fixed it (PHASE_GATES section 5). |
 | P1-12 | open | E31 | Owner's review. |
@@ -212,13 +224,13 @@ Evidence named by the gate: command log from a fresh checkout
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E01 | `git clone https://github.com/dhrv9023/driftwatch2.git` | 0 | not a test run | fixture (static check) | home | `4f9d513` | 2026-12-21T14:16:32Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E02 | `git switch phase-1/foundation` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:16:34Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E05 | `uv sync --locked --all-packages` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:16:36Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E06 | `uv run --locked poe check` | 0 | 914 passed, 0 skipped, 0 failed | fixture | home | `f98de1a` | 2026-12-21T14:16:59Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E07 | `uv run --locked poe build` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:19Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E08 | `uv run --locked poe verify-wheel` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:19Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
-| E38 | `python -I -B ci_fetch.py.txt ci-runs.json 6acb5c2853ab2a926d03c395d3f25f209dd627a6 466e...` | 0 | 3 runs success, 12 jobs success | fixture | ci results, read on home | `f98de1a` | 2026-12-21T14:19:33Z | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
+| E01 | `git clone https://github.com/dhrv9023/driftwatch2.git` | 0 | not a test run | fixture (static check) | home | `4f9d513` | 2026-12-21T14:38:53Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E02 | `git switch phase-1/foundation` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:38:55Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E05 | `uv sync --locked --all-packages` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:38:58Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E06 | `uv run --locked poe check` | 0 | 926 passed, 0 skipped, 0 failed | fixture | home | `2c84e26` | 2026-12-21T14:39:26Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E07 | `uv run --locked poe build` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:39:55Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E08 | `uv run --locked poe verify-wheel` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:39:56Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E47 | `python -I -B ci_fetch.py.txt ci-runs.json f98de1a665aa7d0765c185b14263ff1b36dbb593 c6a6...` | 0 | 3 runs success, 12 jobs success | fixture | ci results, read on home | `2c84e26` | 2026-12-21T14:40:57Z | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
 
 Still open: Installing Git and uv from their official pages NOT RUN. The home machine already had both. Linux only through CI.
 
@@ -230,12 +242,12 @@ Evidence named by the gate: lint/type output, exit codes
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E10 | `uv run --locked poe format-check` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:23Z | [outputs/format-check.txt](outputs/format-check.txt) |
-| E11 | `uv run --locked poe lint` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:23Z | [outputs/lint.txt](outputs/lint.txt) |
-| E12 | `uv run --locked poe types` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:24Z | [outputs/type-check.txt](outputs/type-check.txt) |
-| E20 | `uv build --all-packages` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:53Z | [outputs/build.txt](outputs/build.txt) |
-| E21 | `uv run --locked poe verify-wheel` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:53Z | [outputs/verify-wheel.txt](outputs/verify-wheel.txt) |
-| E38 | `python -I -B ci_fetch.py.txt ci-runs.json 6acb5c2853ab2a926d03c395d3f25f209dd627a6 466e...` | 0 | 3 runs success, 12 jobs success | fixture | ci results, read on home | `f98de1a` | 2026-12-21T14:19:33Z | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
+| E10 | `uv run --locked poe format-check` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:01Z | [outputs/format-check.txt](outputs/format-check.txt) |
+| E11 | `uv run --locked poe lint` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:02Z | [outputs/lint.txt](outputs/lint.txt) |
+| E12 | `uv run --locked poe types` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:02Z | [outputs/type-check.txt](outputs/type-check.txt) |
+| E20 | `uv build --all-packages` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:52Z | [outputs/build.txt](outputs/build.txt) |
+| E21 | `uv run --locked poe verify-wheel` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:52Z | [outputs/verify-wheel.txt](outputs/verify-wheel.txt) |
+| E47 | `python -I -B ci_fetch.py.txt ci-runs.json f98de1a665aa7d0765c185b14263ff1b36dbb593 c6a6...` | 0 | 3 runs success, 12 jobs success | fixture | ci results, read on home | `2c84e26` | 2026-12-21T14:40:57Z | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
 
 Still open: Owner's closeout. Frontend deferred (ADR-0013).
 
@@ -247,10 +259,10 @@ Evidence named by the gate: test report
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E13 | `uv run --locked poe test` | 0 | 914 passed, 0 skipped, 0 failed | fixture | home | `f98de1a` | 2026-12-21T14:17:24Z | [outputs/tests.txt](outputs/tests.txt) |
-| E14 | `uv run --locked pytest tests/contract -q` | 0 | 522 passed, 0 skipped, 0 failed | fixture | home | `f98de1a` | 2026-12-21T14:17:33Z | [outputs/tests.txt](outputs/tests.txt) |
-| E15 | `uv run --locked pytest tests/unit -q` | 0 | 392 passed, 0 skipped, 0 failed | fixture | home | `f98de1a` | 2026-12-21T14:17:40Z | [outputs/tests.txt](outputs/tests.txt) |
-| E38 | `python -I -B ci_fetch.py.txt ci-runs.json 6acb5c2853ab2a926d03c395d3f25f209dd627a6 466e...` | 0 | 3 runs success, 12 jobs success | fixture | ci results, read on home | `f98de1a` | 2026-12-21T14:19:33Z | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
+| E13 | `uv run --locked poe test` | 0 | 926 passed, 0 skipped, 0 failed | fixture | home | `2c84e26` | 2026-12-21T14:40:04Z | [outputs/tests.txt](outputs/tests.txt) |
+| E14 | `uv run --locked pytest tests/contract -q` | 0 | 522 passed, 0 skipped, 0 failed | fixture | home | `2c84e26` | 2026-12-21T14:40:18Z | [outputs/tests.txt](outputs/tests.txt) |
+| E15 | `uv run --locked pytest tests/unit -q` | 0 | 404 passed, 0 skipped, 0 failed | fixture | home | `2c84e26` | 2026-12-21T14:40:31Z | [outputs/tests.txt](outputs/tests.txt) |
+| E47 | `python -I -B ci_fetch.py.txt ci-runs.json f98de1a665aa7d0765c185b14263ff1b36dbb593 c6a6...` | 0 | 3 runs success, 12 jobs success | fixture | ci results, read on home | `2c84e26` | 2026-12-21T14:40:57Z | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
 
 Still open: CI test counts not read (job logs not read). Owner's closeout.
 
@@ -262,9 +274,16 @@ Evidence named by the gate: links or logs of the two failing runs on a throwaway
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E39 | `python -I -B ci_fetch.py.txt ci-proof-runs.json 60ac600f7b2b0151035ff92aa9dd2d425ca7473...` | 0 | 2 runs failure as intended | fixture | ci results, read on home | `f98de1a` | 2026-12-21T14:19:38Z | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
+| E48 | `python -I -B ci_fetch.py.txt ci-proof-runs.json 60ac600f7b2b0151035ff92aa9dd2d425ca7473...` | 0 | 2 runs failure as intended | fixture | ci results, read on home | `2c84e26` | 2026-12-21T14:41:01Z | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
+| E39 | `git rev-parse HEAD:.github/workflows/ci.yml` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/workflow.txt](outputs/workflow.txt) |
+| E40 | `git rev-parse 60ac600:.github/workflows/ci.yml` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/workflow.txt](outputs/workflow.txt) |
+| E41 | `git rev-parse 1329bf9:.github/workflows/ci.yml` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/workflow.txt](outputs/workflow.txt) |
+| E42 | `git rev-parse 3b8c160:.github/workflows/ci.yml` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/workflow.txt](outputs/workflow.txt) |
+| E43 | `git diff --exit-code --stat 60ac600 HEAD -- .github/workflows` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/workflow.txt](outputs/workflow.txt) |
+| E44 | `git diff --exit-code --stat 1329bf9 HEAD -- .github/workflows` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/workflow.txt](outputs/workflow.txt) |
+| E45 | `git diff --exit-code --stat 3b8c160 HEAD -- .github/workflows` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/workflow.txt](outputs/workflow.txt) |
 
-Still open: The two proof runs are from step B5, at `60ac600` and `1329bf9`, not at the audited head. The failed step is read from the job data; job logs not read.
+Still open: The two proof runs come from step B5, at `60ac600` and `1329bf9`, not the audited head. The workflow file has not changed since: the same blob `3a62128` at the head, at both proof commits and at `3b8c160`. The failed step is read from the job data; job logs not read.
 
 ### P1-5: supported
 
@@ -274,7 +293,7 @@ Evidence named by the gate: contract test report
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E16 | `uv run --locked pytest tests/contract/test_event_contract.py -q` | 0 | 503 passed, 0 skipped, 0 failed | fixture | home | `f98de1a` | 2026-12-21T14:17:41Z | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
+| E16 | `uv run --locked pytest tests/contract/test_event_contract.py -q` | 0 | 503 passed, 0 skipped, 0 failed | fixture | home | `2c84e26` | 2026-12-21T14:40:34Z | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
 
 Still open: Owner's closeout.
 
@@ -286,9 +305,9 @@ Evidence named by the gate: schema files, error-code list and contract tests
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E17 | `uv run --locked pytest tests/contract/test_error_registry.py tests/contract/test_contra...` | 0 | 19 passed, 0 skipped, 0 failed | fixture | home | `f98de1a` | 2026-12-21T14:17:48Z | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
-| E16 | `uv run --locked pytest tests/contract/test_event_contract.py -q` | 0 | 503 passed, 0 skipped, 0 failed | fixture | home | `f98de1a` | 2026-12-21T14:17:41Z | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
-| E29 | `git ls-files --eol -- packages/core/src/driftwatch_core/contracts` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:54Z | [outputs/static.txt](outputs/static.txt) |
+| E17 | `uv run --locked pytest tests/contract/test_error_registry.py tests/contract/test_contra...` | 0 | 19 passed, 0 skipped, 0 failed | fixture | home | `2c84e26` | 2026-12-21T14:40:46Z | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
+| E16 | `uv run --locked pytest tests/contract/test_event_contract.py -q` | 0 | 503 passed, 0 skipped, 0 failed | fixture | home | `2c84e26` | 2026-12-21T14:40:34Z | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
+| E29 | `git ls-files --eol -- packages/core/src/driftwatch_core/contracts` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/static.txt](outputs/static.txt) |
 
 Still open: The approved plan's text is not in the repository; F11 was closed by owner attestation (ADR-0017, seventh addendum, clarified by the eighth). Contract 1.0 is unreleased until the Phase 1 tag.
 
@@ -300,10 +319,10 @@ Evidence named by the gate: test for default; test for rejection of invalid sett
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E18 | `uv run --locked pytest tests/unit/test_settings.py -q` | 0 | 111 passed, 0 skipped, 0 failed | fixture | home | `f98de1a` | 2026-12-21T14:17:50Z | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
-| E34 | `uv run --locked python <capture>\encoding_rule.py <capture>\killcopy` | 0 | 914 passed in each of 3 runs | fixture | home | `f98de1a` | 2026-12-21T14:18:31Z | [outputs/encoding-rule.txt](outputs/encoding-rule.txt) |
+| E18 | `uv run --locked pytest tests/unit/test_settings.py -q` | 0 | 123 passed, 0 skipped, 0 failed | fixture | home | `2c84e26` | 2026-12-21T14:40:47Z | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
+| E34 | `uv run --locked python <capture>\encoding_rule.py <capture>\killcopy` | 0 | 926 pass; rule 1 reverted: 926 pass; rule 2 reverted: 4 fail | fixture | home | `2c84e26` | 2026-12-21T14:42:13Z | [outputs/encoding-rule.txt](outputs/encoding-rule.txt) |
 
-Still open: One byte-order-mark rule is untested (known gap 1). Owner's closeout.
+Still open: Owner's closeout.
 
 ### P1-8: supported
 
@@ -313,10 +332,10 @@ Evidence named by the gate: test that a secret-like value never appears in logs
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E19 | `uv run --locked pytest tests/unit/test_log_config.py -q` | 0 | 280 passed, 0 skipped, 0 failed | fixture | home | `f98de1a` | 2026-12-21T14:17:51Z | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
-| E33 | `uv run --locked python <capture>\kill_proofs.py <capture>\killcopy` | 0 | 13 proofs held, 0 did not | fixture | home | `f98de1a` | 2026-12-21T14:17:55Z | [outputs/kill-proofs.txt](outputs/kill-proofs.txt) |
+| E19 | `uv run --locked pytest tests/unit/test_log_config.py -q` | 0 | 280 passed, 0 skipped, 0 failed | fixture | home | `2c84e26` | 2026-12-21T14:40:50Z | [outputs/gate-tests.txt](outputs/gate-tests.txt) |
+| E33 | `uv run --locked python <capture>\kill_proofs.py <capture>\killcopy` | 0 | 13 proofs held, 0 did not | fixture | home | `2c84e26` | 2026-12-21T14:41:06Z | [outputs/kill-proofs.txt](outputs/kill-proofs.txt) |
 
-Still open: The accepted limits of section 9. The fixes of this step have not been audited by anyone else.
+Still open: The accepted limits of section 9. The logging fixes for N1 to N6 have not been audited by anyone else.
 
 ### P1-9: supported
 
@@ -326,10 +345,10 @@ Evidence named by the gate: secret-scan result; `.env.example` contains no real 
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E24 | `gitleaks git --redact --no-banner --no-color .` | 0 | 30 commits, no leaks | fixture (static check) | home | `f98de1a` | 2026-12-21T14:16:35Z | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
-| E25 | `gitleaks dir --redact --no-banner --no-color .` | 0 | no leaks | fixture (static check) | home | `f98de1a` | 2026-12-21T14:16:35Z | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
-| E30 | `git show HEAD:.env.example` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:54Z | [outputs/static.txt](outputs/static.txt) |
-| E38 | `python -I -B ci_fetch.py.txt ci-runs.json 6acb5c2853ab2a926d03c395d3f25f209dd627a6 466e...` | 0 | 3 runs success, 12 jobs success | fixture | ci results, read on home | `f98de1a` | 2026-12-21T14:19:33Z | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
+| E24 | `gitleaks git --redact --no-banner --no-color .` | 0 | 32 commits, no leaks | fixture (static check) | home | `2c84e26` | 2026-12-21T14:38:56Z | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
+| E25 | `gitleaks dir --redact --no-banner --no-color .` | 0 | no leaks | fixture (static check) | home | `2c84e26` | 2026-12-21T14:38:57Z | [outputs/gitleaks.txt](outputs/gitleaks.txt) |
+| E30 | `git show HEAD:.env.example` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/static.txt](outputs/static.txt) |
+| E47 | `python -I -B ci_fetch.py.txt ci-runs.json f98de1a665aa7d0765c185b14263ff1b36dbb593 c6a6...` | 0 | 3 runs success, 12 jobs success | fixture | ci results, read on home | `2c84e26` | 2026-12-21T14:40:57Z | [outputs/ci-fetch.txt](outputs/ci-fetch.txt) |
 
 Still open: gitleaks finds known secret shapes only. CI job logs not read.
 
@@ -341,10 +360,10 @@ Evidence named by the gate: ADR and lockfile
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E26 | `git show HEAD:.python-version` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:54Z | [outputs/static.txt](outputs/static.txt) |
-| E27 | `uv lock --check` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:54Z | [outputs/static.txt](outputs/static.txt) |
-| E28 | `git grep -n -E python\|uv_build\|required-version\|== HEAD -- pyproject.toml packages/core...` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:54Z | [outputs/static.txt](outputs/static.txt) |
-| E05 | `uv sync --locked --all-packages` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:16:36Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
+| E26 | `git show HEAD:.python-version` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:55Z | [outputs/static.txt](outputs/static.txt) |
+| E27 | `uv lock --check` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/static.txt](outputs/static.txt) |
+| E28 | `git grep -n -E python\|uv_build\|required-version\|== HEAD -- pyproject.toml packages/core...` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/static.txt](outputs/static.txt) |
+| E05 | `uv sync --locked --all-packages` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:38:58Z | [outputs/fresh-clone.txt](outputs/fresh-clone.txt) |
 
 Still open: Decision record: ADR-0017 D1, D2; lockfile `uv.lock`. Owner's closeout.
 
@@ -356,7 +375,7 @@ Evidence named by the gate: engineering guide
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E31 | `git grep -n -E "^#{2,3} \|ready\|degraded\|503" HEAD -- CONTRIBUTING.md` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:54Z | [outputs/static.txt](outputs/static.txt) |
+| E31 | `git grep -n -E "^#{2,3} \|ready\|degraded\|503" HEAD -- CONTRIBUTING.md` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/static.txt](outputs/static.txt) |
 
 Still open: Owner's review. The gate text says the HTTP mapping is TBD; ADR-0017 D12 fixed it (PHASE_GATES section 5).
 
@@ -368,7 +387,7 @@ Evidence named by the gate: engineering guide
 
 | Item | Command | Exit | Result | Kind | Machine | Revision | UTC | Output |
 |---|---|---|---|---|---|---|---|---|
-| E31 | `git grep -n -E "^#{2,3} \|ready\|degraded\|503" HEAD -- CONTRIBUTING.md` | 0 | not a test run | fixture (static check) | home | `f98de1a` | 2026-12-21T14:17:54Z | [outputs/static.txt](outputs/static.txt) |
+| E31 | `git grep -n -E "^#{2,3} \|ready\|degraded\|503" HEAD -- CONTRIBUTING.md` | 0 | not a test run | fixture (static check) | home | `2c84e26` | 2026-12-21T14:40:56Z | [outputs/static.txt](outputs/static.txt) |
 
 Still open: Owner's review.
 

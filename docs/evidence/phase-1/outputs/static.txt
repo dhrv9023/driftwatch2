@@ -1,15 +1,15 @@
 # Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
 
 $ git show HEAD:.python-version
-# UTC: 2026-12-21T14:17:54Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
+# UTC: 2026-12-21T14:40:55Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
 3.14.11
 
 $ uv lock --check
-# UTC: 2026-12-21T14:17:54Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
-Resolved 29 packages in 0.96ms
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+Resolved 29 packages in 1ms
 
 $ git grep -n -E python|uv_build|required-version|== HEAD -- pyproject.toml packages/core/pyproject.toml
-# UTC: 2026-12-21T14:17:54Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
 HEAD:packages/core/pyproject.toml:5:requires-python = ">=3.14,<3.15"
 HEAD:packages/core/pyproject.toml:8:    "jsonschema==4.26.0",
 HEAD:packages/core/pyproject.toml:9:    "pydantic==2.14.4",
@@ -28,12 +28,12 @@ HEAD:pyproject.toml:37:python_version = "3.14"
 HEAD:pyproject.toml:57:verify-wheel = "python scripts/verify_wheel.py"
 
 $ git ls-files --eol -- packages/core/src/driftwatch_core/contracts
-# UTC: 2026-12-21T14:17:54Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
 i/lf    w/lf    attr/text eol=lf      	packages/core/src/driftwatch_core/contracts/errors/v1.json
 i/lf    w/lf    attr/text eol=lf      	packages/core/src/driftwatch_core/contracts/events/1.0/event.schema.json
 
 $ git show HEAD:.env.example
-# UTC: 2026-12-21T14:17:54Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
 # DriftWatch settings for local development. Copy to .env, which Git ignores.
 # Environment variables override this file. Every value shown is the default.
 # An unknown DRIFTWATCH_ name, an empty value or an invalid value stops startup.
@@ -52,7 +52,7 @@ DRIFTWATCH_LOG_LEVEL=INFO
 DRIFTWATCH_LOG_FORMAT=json
 
 $ git grep -n -E "^#{2,3} |ready|degraded|503" HEAD -- CONTRIBUTING.md
-# UTC: 2026-12-21T14:17:54Z | exit code: 0 | revision: f98de1a665aa7d0765c185b14263ff1b36dbb593
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
 HEAD:CONTRIBUTING.md:5:## Set up and run the checks
 HEAD:CONTRIBUTING.md:25:## Branches and commits
 HEAD:CONTRIBUTING.md:33:## Phases and gates

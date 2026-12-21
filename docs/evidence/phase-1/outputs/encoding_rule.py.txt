@@ -11,44 +11,33 @@ import dotenv.parser
 root = Path(sys.argv[1])
 path = root / "packages/core/src/driftwatch_core/settings.py"
 python = str(root / ".venv/Scripts/python.exe")
-env = os.environ | {"PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1"}
-PROBE = """
-import pathlib, tempfile
-from driftwatch_core.settings import ConfigurationError, load_settings
-with tempfile.TemporaryDirectory() as folder:
-    file = pathlib.Path(folder) / ".env"
-    for label, body in [("valid first line", 'DRIFTWATCH_LOG_LEVEL=DEBUG\\n'), ("unparsable first line", 'DRIFTWATCH_LOG_LEVEL="DEBUG\\n')]:
-        file.write_bytes(b"\\xef\\xbb\\xbf" + body.encode())
-        try:
-            print(f"BOM file, {label}: loaded, log_level={load_settings(file).log_level}")
-        except ConfigurationError:
-            print(f"BOM file, {label}: refused")
-"""
+env = os.environ | {"PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1", "COLUMNS": "200"}
+NEW = "first_line or without_a_mark"
 
 
-def go(*args):
-    done = subprocess.run([python, *args], cwd=root, env=env, capture_output=True, text=True, encoding="utf-8", timeout=300)
-    return done.returncode, done.stdout.strip()
-
-
-def tests():
-    code, out = go("-m", "pytest", "-q", "--tb=no", "-p", "no:cacheprovider")
-    return f"exit {code} | " + re.sub(r" in [\d.]+s.*", "", out.splitlines()[-1].strip("= "))
+def tests(*selection):
+    command = [python, "-m", "pytest", "-q", "--tb=no", "-rfE", "-p", "no:cacheprovider", *selection]
+    done = subprocess.run(command, cwd=root, env=env, capture_output=True, text=True, encoding="utf-8", timeout=300)
+    lines = done.stdout.strip().splitlines()
+    failed = [f"      {line}" for line in lines if line.startswith(("FAILED", "ERROR"))]
+    return "\n".join([f"exit {done.returncode} | " + re.sub(r" in [\d.]+s.*", "", lines[-1].strip("= ")), *failed])
 
 
 print("python-dotenv parser lines that mention the byte order mark:")
 print(*[line.strip() for line in inspect.getsource(dotenv.parser).splitlines() if "ufeff" in line], sep="\n")
 for label, old, new in [
-    ("head, unchanged", "", ""),
-    ('rule 1: env_file_encoding="utf-8"', 'env_file_encoding="utf-8-sig"', 'env_file_encoding="utf-8"'),
-    ('rule 2: read_text(encoding="utf-8")', 'read_text(encoding="utf-8-sig")', 'read_text(encoding="utf-8")'),
+    ("real code", "", ""),
+    ('rule 1, settings source: env_file_encoding="utf-8"', 'env_file_encoding="utf-8-sig"', 'env_file_encoding="utf-8"'),
+    ('rule 2, _unparsed_names: read_text(encoding="utf-8")', 'read_text(encoding="utf-8-sig")', 'read_text(encoding="utf-8")'),
+    ("real code restored", "", ""),
 ]:
     original = path.read_bytes()
     try:
         if old:
             assert original.decode().count(old) == 1
             path.write_bytes(original.decode().replace(old, new).encode())
-        print(f"\n{label}\n   all tests: {tests()}")
-        print(*[f"   {line}" for line in go("-c", PROBE)[1].splitlines() if line.startswith("BOM")], sep="\n")
+        print(f"\n{label}")
+        print(f"   new tests: {tests('tests/unit/test_settings.py', '-k', NEW)}")
+        print(f"   all tests: {tests()}")
     finally:
         path.write_bytes(original)
