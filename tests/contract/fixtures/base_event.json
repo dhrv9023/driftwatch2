@@ -1,0 +1,11 @@
+{
+  "event_id": "3f2b8c1e-5d4a-4b6f-9e7d-0a1b2c3d4e5f",
+  "schema_version": "1.0",
+  "event_type": "request",
+  "occurred_at": "2026-12-20T10:15:30Z",
+  "project_id": "sample-rag",
+  "request_id": "req-0001",
+  "environment": "test",
+  "operation": "chat.answer",
+  "status": "success"
+}

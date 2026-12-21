@@ -1,0 +1,69 @@
+# Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
+
+$ git show HEAD:.python-version
+# UTC: 2026-12-21T14:40:55Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+3.14.11
+
+$ uv lock --check
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+Resolved 29 packages in 1ms
+
+$ git grep -n -E python|uv_build|required-version|== HEAD -- pyproject.toml packages/core/pyproject.toml
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+HEAD:packages/core/pyproject.toml:5:requires-python = ">=3.14,<3.15"
+HEAD:packages/core/pyproject.toml:8:    "jsonschema==4.26.0",
+HEAD:packages/core/pyproject.toml:9:    "pydantic==2.14.4",
+HEAD:packages/core/pyproject.toml:10:    "pydantic-settings==2.16.4",
+HEAD:packages/core/pyproject.toml:11:    "structlog==26.1.0",
+HEAD:packages/core/pyproject.toml:15:requires = ["uv_build==0.13.17"]
+HEAD:packages/core/pyproject.toml:16:build-backend = "uv_build"
+HEAD:pyproject.toml:4:required-version = "==0.13.17"
+HEAD:pyproject.toml:6:python-preference = "only-managed"
+HEAD:pyproject.toml:13:    "mypy==2.5.0",
+HEAD:pyproject.toml:14:    "poethepoet==0.49.0",
+HEAD:pyproject.toml:15:    "pytest==9.2.0",
+HEAD:pyproject.toml:16:    "ruff==0.17.8",
+HEAD:pyproject.toml:17:    "types-jsonschema==4.26.0.20261220",
+HEAD:pyproject.toml:37:python_version = "3.14"
+HEAD:pyproject.toml:57:verify-wheel = "python scripts/verify_wheel.py"
+
+$ git ls-files --eol -- packages/core/src/driftwatch_core/contracts
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+i/lf    w/lf    attr/text eol=lf      	packages/core/src/driftwatch_core/contracts/errors/v1.json
+i/lf    w/lf    attr/text eol=lf      	packages/core/src/driftwatch_core/contracts/events/1.0/event.schema.json
+
+$ git show HEAD:.env.example
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+# DriftWatch settings for local development. Copy to .env, which Git ignores.
+# Environment variables override this file. Every value shown is the default.
+# An unknown DRIFTWATCH_ name, an empty value or an invalid value stops startup.
+
+# development, test or production
+DRIFTWATCH_ENVIRONMENT=development
+
+# JSON list of the project_ids whose prompts, responses and documents may be accepted,
+# for example ["project-a"]. Keep it empty unless content capture is really wanted.
+DRIFTWATCH_CAPTURE_ALLOWLIST=[]
+
+# DEBUG, INFO, WARNING, ERROR or CRITICAL
+DRIFTWATCH_LOG_LEVEL=INFO
+
+# json (one object per line) or console (for local reading only)
+DRIFTWATCH_LOG_FORMAT=json
+
+$ git grep -n -E "^#{2,3} |ready|degraded|503" HEAD -- CONTRIBUTING.md
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+HEAD:CONTRIBUTING.md:5:## Set up and run the checks
+HEAD:CONTRIBUTING.md:25:## Branches and commits
+HEAD:CONTRIBUTING.md:33:## Phases and gates
+HEAD:CONTRIBUTING.md:49:## Record a decision (ADR)
+HEAD:CONTRIBUTING.md:59:## Change the contract
+HEAD:CONTRIBUTING.md:65:## Tests, secrets and content
+HEAD:CONTRIBUTING.md:73:- Pass data as named fields, never inside the message text. `%`-style arguments and non-string messages are turned into text when a record is formatted, so they are cleaned first: dictionaries are redacted by key; strings, `None` and numbers (including `Decimal` and `Fraction`) keep their value; every other object appears as its type name. That includes datetime values and UUIDs: their text comes from their own code and cannot be judged by key, so for safety it is not used. Convert such a value with `str()` first if it should appear. Text that is already inside a message string is not recognised.
+HEAD:CONTRIBUTING.md:76:## Local environment
+HEAD:CONTRIBUTING.md:83:## Health and readiness (convention for later phases)
+HEAD:CONTRIBUTING.md:89:| ready | Every dependency works | 200 |
+HEAD:CONTRIBUTING.md:90:| degraded | The service still does its main job, but a dependency that this job does not need is down. Example: PostgreSQL for the ingestion API | 200 |
+HEAD:CONTRIBUTING.md:91:| not ready | The service cannot do its main job. Example: Redis is unavailable for the ingestion API | 503 |
+HEAD:CONTRIBUTING.md:96:## Database migrations (convention for later phases)
+

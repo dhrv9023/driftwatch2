@@ -1,0 +1,21 @@
+# Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
+
+$ gitleaks version
+# UTC: 2026-12-21T14:38:55Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+8.30.1
+
+$ git rev-list --all --count
+# UTC: 2026-12-21T14:38:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+32
+
+$ gitleaks git --redact --no-banner --no-color .
+# UTC: 2026-12-21T14:38:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+8:08PM INF 32 commits scanned.
+8:08PM INF scanned ~928580 bytes (928.58 KB) in 438ms
+8:08PM INF no leaks found
+
+$ gitleaks dir --redact --no-banner --no-color .
+# UTC: 2026-12-21T14:38:57Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+8:08PM INF scanned ~883648 bytes (883.65 KB) in 255ms
+8:08PM INF no leaks found
+

@@ -161,6 +161,8 @@ Conclusion: the planned stack plus a local model cannot run on this machine (abo
 
 ### 8.2 Home-laptop probe (2026-12-18, read-only, nothing installed or pulled)
 
+> 2026-12-19: the laptop was reset; current state is in docs/evidence/phase-1/environment.md; the figures in this section are historical.
+
 Machine: `home` (home laptop). Commands are the set in DEVELOPMENT_ENVIRONMENT.md section 5 plus the checks named below. The probing shell was elevated (`IsInRole(Administrator)` = True). Browser, editor and chat apps were running during every probe, so memory figures are "typical working state", not an idle machine. Sizes marked GiB are binary. Nothing was written to the repository except this section and the home rows of DEVELOPMENT_ENVIRONMENT.md. The Docker daemon was **not** started by this audit. **Superseded in part by section 8.3:** the Docker daemon, Docker-to-host-Ollama and B-2 rows below record the state before Docker was started, and section 8.3 measured them; the disk figure (C: 28.3 GiB free) was superseded by section 8.3 (C: 25.6 GiB, 2026-12-18). The rows below are left as recorded.
 
 | Item | Command | Real result | Status |

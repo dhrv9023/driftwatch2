@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:driftwatch:contracts:events:1.0",
+  "title": "DriftWatch telemetry event",
+  "description": "Envelope version 1.0. Once released this file is never edited (ADR-0017 D7). Content fields are accepted only for projects the server allows; nothing in an event can enable that.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "schema_version",
+    "event_type",
+    "occurred_at",
+    "project_id",
+    "request_id",
+    "environment",
+    "operation",
+    "status"
+  ],
+  "properties": {
+    "event_id": { "$ref": "#/$defs/event_id" },
+    "schema_version": { "type": "string", "const": "1.0" },
+    "event_type": {
+      "type": "string",
+      "enum": ["request", "retrieval", "model_invocation", "tool_call", "evaluation"]
+    },
+    "occurred_at": { "$ref": "#/$defs/utc_timestamp" },
+    "project_id": { "$ref": "#/$defs/identifier" },
+    "request_id": { "$ref": "#/$defs/identifier" },
+    "environment": { "type": "string", "enum": ["development", "test", "production"] },
+    "operation": { "$ref": "#/$defs/operation" },
+    "status": { "type": "string", "enum": ["success", "error", "timeout", "cancelled"] },
+    "error_type": {
+      "type": "string",
+      "enum": [
+        "timeout",
+        "unavailable",
+        "model_not_installed",
+        "invalid_request",
+        "internal",
+        "other"
+      ]
+    },
+    "trace_id": { "$ref": "#/$defs/trace_id" },
+    "span_id": { "$ref": "#/$defs/span_id" },
+    "parent_span_id": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{16}$",
+      "not": { "const": "0000000000000000" }
+    },
+    "provider_name": { "$ref": "#/$defs/nullable_name" },
+    "model_id": { "$ref": "#/$defs/nullable_name" },
+    "model_version": { "$ref": "#/$defs/nullable_name" },
+    "prompt_id": { "$ref": "#/$defs/nullable_name" },
+    "prompt_version": { "$ref": "#/$defs/nullable_name" },
+    "retrieval_config_version": { "$ref": "#/$defs/nullable_name" },
+    "duration_ms": { "type": ["number", "null"], "minimum": 0 },
+    "input_tokens": { "$ref": "#/$defs/token_count" },
+    "output_tokens": { "$ref": "#/$defs/token_count" },
+    "total_tokens": { "$ref": "#/$defs/token_count" },
+    "attributes": { "$ref": "#/$defs/attributes" },
+    "content": { "$ref": "#/$defs/content" }
+  },
+  "dependentRequired": { "span_id": ["trace_id"] },
+  "allOf": [
+    {
+      "if": {
+        "required": ["status"],
+        "properties": { "status": { "enum": ["error", "timeout"] } }
+      },
+      "then": { "required": ["error_type"] }
+    },
+    {
+      "if": {
+        "required": ["status"],
+        "properties": { "status": { "const": "success" } }
+      },
+      "then": { "not": { "required": ["error_type"] } }
+    },
+    {
+      "if": {
+        "required": ["parent_span_id"],
+        "properties": { "parent_span_id": { "type": "string" } }
+      },
+      "then": { "required": ["span_id"] }
+    }
+  ],
+  "$defs": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "utc_timestamp": {
+      "description": "The pattern fixes the form. The validator asserts format date-time to reject impossible dates.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?(Z|\\+00:00)$"
+    },
+    "identifier": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "operation": { "type": "string", "pattern": "^[a-z][a-z0-9_.]{0,63}$" },
+    "trace_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "not": { "const": "00000000000000000000000000000000" }
+    },
+    "span_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$",
+      "not": { "const": "0000000000000000" }
+    },
+    "nullable_name": { "type": ["string", "null"], "minLength": 1, "maxLength": 128 },
+    "token_count": {
+      "description": "Null means unknown, never zero.",
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "attributes": {
+      "description": "Non-sensitive metadata. Hard ceiling (ADR-0017 G1); the server may apply lower limits.",
+      "type": "object",
+      "maxProperties": 32,
+      "propertyNames": { "maxLength": 64, "pattern": "^[a-z][a-z0-9_.]{0,63}$" },
+      "additionalProperties": { "type": ["string", "number", "boolean"], "maxLength": 256 }
+    },
+    "source_id": {
+      "description": "No whitespace, control, separator or invisible format characters (ADR-0017 A6, A7). U+E0000 to U+E007F are refused by the validator and the typed views, not by this pattern.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u0020\\u007f\\u0080-\\u009f\\u00a0\\u00ad\\u1680\\u180e\\u2000-\\u200a\\u200b-\\u200f\\u2028\\u2029\\u202a-\\u202e\\u202f\\u205f\\u2060-\\u2064\\u2066-\\u206f\\u3000\\ufeff]*$"
+    },
+    "passage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "text"],
+      "properties": {
+        "source_id": { "$ref": "#/$defs/source_id" },
+        "text": { "type": "string" }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id"],
+      "properties": { "source_id": { "$ref": "#/$defs/source_id" } }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input_text": { "type": ["string", "null"] },
+        "output_text": { "type": ["string", "null"] },
+        "retrieved_passages": {
+          "type": ["array", "null"],
+          "items": { "$ref": "#/$defs/passage" }
+        },
+        "documents": { "type": ["array", "null"], "items": { "$ref": "#/$defs/passage" } },
+        "citations": {
+          "description": "Identifiers only; not content (ADR-0017 addendum A3).",
+          "type": "array",
+          "maxItems": 256,
+          "items": { "$ref": "#/$defs/citation" }
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id"],
+      "properties": { "project_id": { "$ref": "#/$defs/identifier" } }
+    },
+    "model_reference": {
+      "description": "ADR-0010 identity: provider, tag (model_id) and digest (model_version).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider_name": { "$ref": "#/$defs/nullable_name" },
+        "model_id": { "$ref": "#/$defs/nullable_name" },
+        "model_version": { "$ref": "#/$defs/nullable_name" }
+      }
+    },
+    "prompt_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prompt_id": { "$ref": "#/$defs/nullable_name" },
+        "prompt_version": { "$ref": "#/$defs/nullable_name" }
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@
 3. **Verdicts:** PASS, PASS WITH LIMITATIONS, FAIL. A criterion that was skipped or not run is reported as `NOT RUN`, never as passed.
 4. **Every criterion has an ID** (`P2-3`) and is verified by a command, a test, or an inspected artifact.
 5. **TBD rule.** Every `TBD` is fixed and recorded (in the owner-approved phase plan from Prompt A, or in an ADR) before the implementation that depends on it starts, and before any result that depends on it is seen. A value that an accepted ADR says is chosen by measurement (for example the Redis fsync policy, ADR-0004, and likewise the local models, P3-11 and ADR-0010), is fixed by a recorded measurement step: its procedure and selection criterion are written before the measurement runs, and the chosen value is recorded before dependent implementation. Changing a recorded value later needs a new recorded decision, and earlier results are labelled as obtained under the old value. This exception is recorded in ADR-0016 item 7.
-6. **ADR status.** ADR-0001 to ADR-0016 are Accepted; none is Proposed. A gate that cites an ADR relies on it as accepted. A later ADR that supersedes one changes the gates that cite it in the same change.
+6. **ADR status.** ADR-0001 to ADR-0017 are Accepted; none is Proposed. A gate that cites an ADR relies on it as accepted. A later ADR that supersedes one changes the gates that cite it in the same change.
 
 ### 1.1 Evidence format
 
@@ -82,6 +82,27 @@ Prerequisite actions (ADR-0012, Accepted 2026-12-18): `git init` (done by the ow
 | P1-12 | Migration discipline and local environment conventions are documented | engineering guide |
 
 **Do not build:** ingestion, queue consumers, RAG, evaluation, drift detection, any frontend.
+
+#### Owner decisions on the Phase 1 gates
+
+Decided and closed by the project owner on 2026-12-21, not by the builder or the auditor. Phase verdict: **PASS WITH LIMITATIONS**. The limitations are in section 9 of the completion report, its dated corrections, and section 6 of this file. The gate wording above is unchanged.
+
+| Gate | Decision | Date | Evidence |
+|---|---|---|---|
+| P1-1 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-1; CI run 50836070156 (`083f904`) |
+| P1-2 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-2; CI run 50836070156 (`083f904`) |
+| P1-3 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-3; [step-F.md](evidence/phase-1/step-F.md) (993 passed); CI run 50836070156 (`083f904`) |
+| P1-4 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-4; failing CI runs 50634698000 and 50634698309 |
+| P1-5 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-5 |
+| P1-6 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-6. The list of 17 error codes rests on owner attestation (ADR-0017, seventh addendum) |
+| P1-7 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-7; [step-F.md](evidence/phase-1/step-F.md) (M1) |
+| P1-8 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-8; [step-F.md](evidence/phase-1/step-F.md) (M2, M5) |
+| P1-9 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-9; secret-scan jobs of CI run 50836070156 (`083f904`) |
+| P1-10 | CLOSED | 2026-12-21 | [completion report](evidence/phase-1/completion-report.md) section 14, P1-10 |
+| P1-11 | CLOSED | 2026-12-21 | CONTRIBUTING.md, "Health and readiness"; ADR-0017 D12 |
+| P1-12 | CLOSED | 2026-12-21 | CONTRIBUTING.md, "Database migrations" and "Local environment" |
+
+**Note added 2026-12-21, on P1-11 and P1-12:** their closure was first recorded from an unfilled template. The owner confirmed both closures explicitly on 2026-12-21, after reading CONTRIBUTING.md "Health and readiness", "Database migrations" and "Local environment", and ADR-0017 D9 and D12. The gate wording is unchanged.
 
 ### Phase 2: Database foundation and event-ingestion pipeline (v1)
 
@@ -382,21 +403,46 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 3 §B corpus wording ("small, fixed collection") | ADR-0014 (openly licensed technical documentation) |
 | Phase 2 worker retry and dead-letter ("retry and backoff" as one counter for every failure) | ADR-0015 (a PostgreSQL outage does not consume the retry budget) |
 | Phase 10 CLI list (all v1.2); UI screens with no owning API; Phase 7 as the source of detector injection; gate-protocol timing of measured values | ADR-0016 (F-45, F-46, F-47, 6A-7, P8-8, 6A replay injection, rule 5 exception) |
+| Event attribute limits left open alongside the Phase 2 size limits (TBD register; roadmap §3.3) | ADR-0017 G1 (attribute ceiling fixed in Phase 1; event, batch and rate limits stay in Phase 2) |
+| Phase 1 workstream 5 (domain types for evaluations, alerts and release decisions) | ADR-0017 G3 (deferred to Phases 5, 6 and 6A) |
+| Phase 1 acceptance "Backend ... build from a clean checkout" (P1-2) | ADR-0017 G4 (`uv build --all-packages`, then clean install, import and a schema-in-wheel check) |
+| §3.1 citations listed among the opt-in content fields | ADR-0017 addendum A3 (citations carry identifiers only and are not content) |
+| Not a roadmap statement: the P1-11 phrase "The HTTP status mapping of the three states is `TBD (Phase 1)`" in section 2 of this file | ADR-0017 decision D12 (ready 200, degraded 200, not ready 503). Accepted 2026-12-20; the approval is recorded in the ADR's status line |
+| Phase 1 workstream 9, integration test harness | ADR-0017 fifth addendum (deferred to Phase 2) |
 
 ## 6. TBD register (no values invented in Phase 0)
 
 | Parameter | Set in |
 |---|---|
-| Python version, package manager, lint/type tools, contract format, migration tool | Phase 1 |
-| HTTP status mapping of the readiness states ready / degraded / not ready (P1-11) | Phase 1 |
+| Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
+| HTTP status mapping of the readiness states ready / degraded / not ready (P1-11) | Phase 1: **closed 2026-12-20 by ADR-0017** (D12: 200 / 200 / 503) |
 | Event size, batch size, rate limits; retry count, backoff, pending-idle time; size guard for the stream | Phase 2 |
+| String size limits for content fields. Together with the event and batch limits above they MUST be set before any HTTP endpoint exists (ADR-0017 addendum A3) | Phase 2 |
+| Explicit JSON nesting-depth cap, set together with the request body-size limit. Until then the threshold depends on the Python build (ADR-0017 second addendum) | Phase 2 |
+| Exception hook at the service entry point that sends uncaught exceptions through the redacting log pipeline (ADR-0017 third addendum) | Phase 2 |
 | Redis fsync policy and resulting loss window; load level for the restart test | Phase 2 |
 | Worker async model; token configuration mechanism | Phase 2 |
 | Outage backoff and dependency probe interval; safeguard for a message-specific failure that surfaces as a connection-type error (ADR-0015) | Phase 2 |
 | Pass criterion of the core-profile re-measurement (P2-17, ADR-0011); the WSL memory cap, whether to set it and its value (proposal in BASELINE_REPORT.md section 8.3) | Phase 2 |
+| Integration test harness, `tests/integration` (roadmap Phase 1 workstream 9; ADR-0017 fifth addendum) | Phase 2 |
+| Cap on the number of errors returned for one invalid payload, set together with the body-size limits (audit F18) | Phase 2 |
+| Cap on the length of each individual string in log output (ADR-0017 sixth addendum) | Phase 2 |
+| Exceptions raised by unusual caller objects during log formatting are not caught: handle them, or keep this documented boundary (ADR-0017 sixth addendum) | Phase 2 |
+| `print` and handlers that a third-party library attaches itself bypass the redacting log pipeline (ADR-0017 third and eighth addenda) | Phase 2 |
+| One character policy for identifier-like string fields (`source_id`, `provider_name`, `model_id`, `model_version`, `prompt_id`, `prompt_version`, `retrieval_config_version`), including whether to move from a blocklist to an allowlist by Unicode category, and how it is enforced for users of the schema alone. Reason: the `source_id` blocklist cannot exclude every look-alike blank character (for example variation selectors, U+034F, U+3164), and the other fields accept the characters `source_id` now refuses (ADR-0017 A7) | Phase 2 |
+| Cap on the number of top-level keys in one log record (S3; closing audit M7; ADR-0017 tenth addendum) | Phase 2 |
+| python-dotenv is used through `dotenv.parser.parse_stream`, an undocumented interface, and is not a declared direct dependency (found while fixing M1). Options: declare it explicitly (needs owner approval) or replace the parser. The M1 tests must stay green on any upgrade (S3) | Phase 2 |
+| Tests for: `hide_input_in_errors`; the `RecursionError` catch of the allowlist; the copy that leaves the caller's record unchanged; the registry duplicate-code check (S3; closing audit M3; its lower-case `.env` line is covered by the M1 tests) | Phase 2 |
+| Console tracebacks have no cap on the length of a cause chain or the number of group members (S3; closing audit M6) | Phase 2 |
+| docs/CONTRACT.md, "Using the schema without the Python validator": say that such users accept a trailing newline on anchored patterns, for example `"p1\n"` (S3; closing audit M8) | Phase 2 |
+| `validate_object` can raise on a 5,000-digit integer or `Decimal("NaN")`, and shared references can take exponential time; no JSON parser produces these (S4; closing audit M10) | Phase 2 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |
+| Whether logs show `input_tokens`, `output_tokens` and `total_tokens`: an exact-name, integer-only exemption from redaction (ADR-0017 third addendum). The closing audit also measured over-redaction of ordinary names, among them `total_tokens`, `completion_tokens`, `tokens_per_second`, `tokenizer`, `records_not_found`, `seconds_needed`, `threads_needed`, `session_identifier`, `password_policy_ok` and `cookie_policy`; the rule is unchanged until this row is decided | Phase 4 |
+| A traceback frame name that starts with `<` is logged verbatim, so a synthetic `compile()` name can carry a path (S4; closing audit M9) | Phase 4 |
+| Exception groups nested six deep lose the innermost cause in JSON output (S4; closing audit M11) | Phase 4 |
+| `extra={"_record": x}` gives `log_record_failed`; nothing leaks (S4; closing audit M12) | Phase 4 |
 | Pass criterion of the observability-profile re-measurement (P4-11, ADR-0011) | Phase 4 |
 | Judge accuracy metric(s), minimum values, minimum held-out size, interval rule; annotation guide; actual labelled counts | Phase 5 |
 | Accuracy metric and bar for each deterministic evaluator (P5-3); CLI framework and CLI exit-code values (P5-12) | Phase 5 |
@@ -409,4 +455,5 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | ML dataset design, drift thresholds, binning, correction method | Phase 8 |
 | Alert statuses, grouping and cooldown parameters | Phase 9 |
 | Load matrix, durations, worker counts | Phase 11A |
-| Repository visibility, default branch name | Phase 1 (owner) |
+| Repository visibility, default branch name | Phase 1: **decided 2026-12-20 by the owner**: public for now, `main` (ADR-0017, note of 2026-12-20) |
+| Decide history clean-up (rewrite, or a fresh public repository with squashed history) | **Deferred by owner decision 2026-12-20**: the exposure already exists and a rewrite would not recall copies. Target: decide before the repository is first linked from a resume or application, and no later than Phase 11A |

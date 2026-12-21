@@ -1,0 +1,127 @@
+# Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
+
+$ git clone https://github.com/dhrv9023/driftwatch2.git
+# UTC: 2026-12-21T14:38:53Z | exit code: 0 | revision: 4f9d5134b429cc65bcbab061fddc11f17444daba
+Cloning into 'driftwatch2'...
+
+$ git switch phase-1/foundation
+# UTC: 2026-12-21T14:38:55Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+Switched to a new branch 'phase-1/foundation'
+branch 'phase-1/foundation' set up to track 'origin/phase-1/foundation'.
+
+$ git status --short --branch
+# UTC: 2026-12-21T14:38:55Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+## phase-1/foundation...origin/phase-1/foundation
+
+$ uv --version
+# UTC: 2026-12-21T14:38:58Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+uv 0.13.17 (d5cdcc6f2 2026-12-16 x86_64-pc-windows-msvc)
+
+$ uv sync --locked --all-packages
+# UTC: 2026-12-21T14:38:58Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+Downloading cpython-3.14.11-windows-x86_64-none (download) (22.7MiB)
+ Downloaded cpython-3.14.11-windows-x86_64-none (download)
+Using CPython 3.14.11
+Creating virtual environment at: .venv
+Resolved 29 packages in 1ms
+   Building driftwatch-core @ file:///<capture>/driftwatch2/packages/core
+      Built driftwatch-core @ file:///<capture>/driftwatch2/packages/core
+Downloading pygments (1.2MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading ruff (10.0MiB)
+Downloading mypy (11.5MiB)
+Downloading ast-serialize (1.1MiB)
+ Downloaded ast-serialize
+ Downloaded pygments
+ Downloaded pydantic-core
+ Downloaded ruff
+ Downloaded mypy
+Prepared 29 packages in 18.98s
+Installed 29 packages in 473ms
+ + annotated-types==0.8.0
+ + ast-serialize==0.13.1
+ + attrs==26.1.0
+ + colorama==0.4.6
+ + driftwatch-core==0.1.0 (from file:///<capture>/driftwatch2/packages/core)
+ + iniconfig==2.3.1
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + librt==0.17.0
+ + mypy==2.5.0
+ + mypy-extensions==1.2.0
+ + packaging==26.4
+ + pathspec==1.1.1
+ + pluggy==1.7.0
+ + poethepoet==0.49.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-settings==2.16.4
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + python-dotenv==1.2.4
+ + pyyaml==6.0.5
+ + referencing==0.37.0
+ + rpds-py==2026.9.1
+ + ruff==0.17.8
+ + structlog==26.1.0
+ + types-jsonschema==4.26.0.20261220
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+
+$ uv run --locked poe check
+# UTC: 2026-12-21T14:39:26Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+Poe => ruff format --check .
+13 files already formatted
+Poe => ruff check .
+All checks passed!
+Poe => mypy
+Success: no issues found in 13 source files
+Poe => pytest
+============================= test session starts =============================
+platform win32 -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: <capture>\driftwatch2
+configfile: pyproject.toml
+testpaths: tests
+collected 926 items
+
+tests\contract\test_contract_docs.py .......                             [  0%]
+tests\contract\test_error_registry.py ............                       [  2%]
+tests\contract\test_event_contract.py .................................. [  5%]
+........................................................................ [ 13%]
+........................................................................ [ 21%]
+........................................................................ [ 29%]
+........................................................................ [ 36%]
+........................................................................ [ 44%]
+........................................................................ [ 52%]
+.....................................                                    [ 56%]
+tests\unit\test_log_config.py .......................................... [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 76%]
+........................................................................ [ 84%]
+......................                                                   [ 86%]
+tests\unit\test_settings.py ............................................ [ 91%]
+........................................................................ [ 99%]
+.......                                                                  [ 99%]
+tests\unit\test_smoke.py .                                               [100%]
+
+============================ 926 passed in 14.09s =============================
+
+$ uv run --locked poe build
+# UTC: 2026-12-21T14:39:55Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+Poe => uv build --all-packages
+[driftwatch-core] Building source distribution...
+[driftwatch-core] Building wheel from source distribution...
+Successfully built dist\driftwatch_core-0.1.0.tar.gz
+Successfully built dist\driftwatch_core-0.1.0-py3-none-any.whl
+
+$ uv run --locked poe verify-wheel
+# UTC: 2026-12-21T14:39:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+Poe => python scripts/verify_wheel.py
+imported: driftwatch_core.errors, driftwatch_core.events, driftwatch_core.log_config, driftwatch_core.settings, driftwatch_core.validation
+contract files: event schema valid, 17 error codes
+verify-wheel: driftwatch_core-0.1.0-py3-none-any.whl passed
+
+$ git status --short
+# UTC: 2026-12-21T14:40:01Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+
+

@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "codes": [
+    {
+      "code": "malformed_json",
+      "surface": "api",
+      "http_status": 400,
+      "retryable": false,
+      "status": "active",
+      "first_phase": 1,
+      "description": "The body is not valid JSON. Invalid UTF-8, a byte order mark, duplicate keys and excessive nesting are included."
+    },
+    {
+      "code": "unsupported_schema_version",
+      "surface": "api",
+      "http_status": 422,
+      "retryable": false,
+      "status": "active",
+      "first_phase": 1,
+      "description": "The schema_version is not one the server accepts."
+    },
+    {
+      "code": "missing_field",
+      "surface": "api",
+      "http_status": 422,
+      "retryable": false,
+      "status": "active",
+      "first_phase": 1,
+      "description": "A required field is missing."
+    },
+    {
+      "code": "invalid_type",
+      "surface": "api",
+      "http_status": 422,
+      "retryable": false,
+      "status": "active",
+      "first_phase": 1,
+      "description": "A value has the wrong JSON type."
+    },
+    {
+      "code": "invalid_value",
+      "surface": "api",
+      "http_status": 422,
+      "retryable": false,
+      "status": "active",
+      "first_phase": 1,
+      "description": "A value has the right type but breaks a pattern, enumeration, range, length, date or encoding rule."
+    },
+    {
+      "code": "unknown_field",
+      "surface": "api",
+      "http_status": 422,
+      "retryable": false,
+      "status": "active",
+      "first_phase": 1,
+      "description": "An object contains a field the contract does not define."
+    },
+    {
+      "code": "conditional_field_violation",
+      "surface": "api",
+      "http_status": 422,
+      "retryable": false,
+      "status": "active",
+      "first_phase": 1,
+      "description": "A field is missing or present in conflict with another field."
+    },
+    {
+      "code": "attributes_limit_exceeded",
+      "surface": "api",
+      "http_status": 422,
+      "retryable": false,
+      "status": "active",
+      "first_phase": 1,
+      "description": "Too many attributes, or an attribute key or string value that is too long."
+    },
+    {
+      "code": "content_capture_disabled",
+      "surface": "api",
+      "http_status": 422,
+      "retryable": false,
+      "status": "active",
+      "first_phase": 1,
+      "description": "Content was sent for a project without content capture enabled on the server."
+    },
+    {
+      "code": "payload_too_large",
+      "surface": "api",
+      "http_status": 413,
+      "retryable": false,
+      "status": "reserved",
+      "first_phase": 2,
+      "description": "The request body exceeds the size limit."
+    },
+    {
+      "code": "batch_too_large",
+      "surface": "api",
+      "http_status": 413,
+      "retryable": false,
+      "status": "reserved",
+      "first_phase": 2,
+      "description": "The batch contains too many events."
+    },
+    {
+      "code": "rate_limited",
+      "surface": "api",
+      "http_status": 429,
+      "retryable": true,
+      "status": "reserved",
+      "first_phase": 2,
+      "description": "The rate limit was exceeded."
+    },
+    {
+      "code": "unauthorized",
+      "surface": "api",
+      "http_status": 401,
+      "retryable": false,
+      "status": "reserved",
+      "first_phase": 2,
+      "description": "The project token is missing or not valid."
+    },
+    {
+      "code": "queue_unavailable",
+      "surface": "api",
+      "http_status": 503,
+      "retryable": true,
+      "status": "reserved",
+      "first_phase": 2,
+      "description": "The event queue cannot be reached. The event was not accepted."
+    },
+    {
+      "code": "backpressure",
+      "surface": "api",
+      "http_status": 503,
+      "retryable": true,
+      "status": "reserved",
+      "first_phase": 2,
+      "description": "The event queue is at its size guard. The event was not accepted."
+    },
+    {
+      "code": "persistence_constraint_violation",
+      "surface": "dead_letter",
+      "http_status": null,
+      "retryable": false,
+      "status": "reserved",
+      "first_phase": 2,
+      "description": "The event broke a database constraint other than the unique event_id."
+    },
+    {
+      "code": "retries_exhausted",
+      "surface": "dead_letter",
+      "http_status": null,
+      "retryable": false,
+      "status": "reserved",
+      "first_phase": 2,
+      "description": "The event used its retry budget without being persisted."
+    }
+  ]
+}

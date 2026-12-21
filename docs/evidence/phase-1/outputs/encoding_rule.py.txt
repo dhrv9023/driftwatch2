@@ -1,0 +1,43 @@
+"""The two "utf-8-sig" rules of settings.py, each reverted to "utf-8" in a throwaway copy."""
+import inspect
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import dotenv.parser
+
+root = Path(sys.argv[1])
+path = root / "packages/core/src/driftwatch_core/settings.py"
+python = str(root / ".venv/Scripts/python.exe")
+env = os.environ | {"PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1", "COLUMNS": "200"}
+NEW = "first_line or without_a_mark"
+
+
+def tests(*selection):
+    command = [python, "-m", "pytest", "-q", "--tb=no", "-rfE", "-p", "no:cacheprovider", *selection]
+    done = subprocess.run(command, cwd=root, env=env, capture_output=True, text=True, encoding="utf-8", timeout=300)
+    lines = done.stdout.strip().splitlines()
+    failed = [f"      {line}" for line in lines if line.startswith(("FAILED", "ERROR"))]
+    return "\n".join([f"exit {done.returncode} | " + re.sub(r" in [\d.]+s.*", "", lines[-1].strip("= ")), *failed])
+
+
+print("python-dotenv parser lines that mention the byte order mark:")
+print(*[line.strip() for line in inspect.getsource(dotenv.parser).splitlines() if "ufeff" in line], sep="\n")
+for label, old, new in [
+    ("real code", "", ""),
+    ('rule 1, settings source: env_file_encoding="utf-8"', 'env_file_encoding="utf-8-sig"', 'env_file_encoding="utf-8"'),
+    ('rule 2, _unparsed_names: read_text(encoding="utf-8")', 'read_text(encoding="utf-8-sig")', 'read_text(encoding="utf-8")'),
+    ("real code restored", "", ""),
+]:
+    original = path.read_bytes()
+    try:
+        if old:
+            assert original.decode().count(old) == 1
+            path.write_bytes(original.decode().replace(old, new).encode())
+        print(f"\n{label}")
+        print(f"   new tests: {tests('tests/unit/test_settings.py', '-k', NEW)}")
+        print(f"   all tests: {tests()}")
+    finally:
+        path.write_bytes(original)

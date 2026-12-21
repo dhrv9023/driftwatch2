@@ -1,0 +1,101 @@
+# Contributing to DriftWatch
+
+[CLAUDE.md](CLAUDE.md) holds the standing rules of this project. If this guide and CLAUDE.md disagree, CLAUDE.md applies.
+
+## Set up and run the checks
+
+Follow "Getting the code" and "Set up" in [README.md](README.md). Before you push, run all of these:
+
+```text
+uv run --locked poe check
+uv run --locked poe build
+uv run --locked poe verify-wheel
+gitleaks git --redact .
+gitleaks dir --redact .
+```
+
+The parts of `uv run --locked poe check` can be run alone: `uv run --locked poe format-check`, `uv run --locked poe lint`, `uv run --locked poe types` and `uv run --locked poe test`. To format the code, run `uv run --locked ruff format .`.
+
+gitleaks is a separate program, version 8.30.1. Download it from its [release page](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) and compare the SHA-256 with the vendor's checksum file. Always use `--redact`, so that a secret it finds is not printed.
+
+The same checks run on Linux and Windows for every push ([ci.yml](.github/workflows/ci.yml)). Hosted checks never run a real model.
+
+## Branches and commits
+
+- Work on a branch named after the phase, such as `phase-1/foundation`. Do not commit to `main`, force-push or rewrite history.
+- Commit and push only with the project owner's approval.
+- Start the subject with `feat:`, `fix:`, `docs:` or `build:`, and name the phase and step.
+- Record a decision in its own commit before the code that depends on it.
+- Explain why a new dependency is needed and get approval before adding it. Pin the exact version.
+
+## Phases and gates
+
+Work proceeds one phase at a time, and only after the owner approves that phase. Each phase follows five prompts ([PHASE_GATES.md](docs/PHASE_GATES.md), section 1):
+
+| Prompt | Purpose |
+|---|---|
+| A | Look at the current state and write a plan |
+| B | Implement |
+| C | Validate independently, without changing code at first |
+| D | Fix what validation found, with regression tests |
+| E | Write the closeout report |
+
+A gate closes only at closeout and only with evidence: the exact command, its real output, the result counts, the commit and the kind (`stub`, `fixture` or `live-model`). Report a check that was skipped or not run as `NOT RUN`, never as passed.
+
+Every value marked `TBD` is decided and recorded before the code that depends on it is written.
+
+## Record a decision (ADR)
+
+1. Copy the structure of an existing file in [docs/ADR/](docs/ADR/README.md): context, decision, rejected alternatives and consequences.
+2. Name it `NNNN-short-title.md` with the next free number. Numbers are never reused.
+3. Set the status to Proposed. Only the project owner can accept it.
+4. If it changes the roadmap, also record the reason, impact, migration path and affected gates. Do not edit `docs/ROADMAP.md`.
+5. Add it to the table in `docs/ADR/README.md`.
+
+Accepted text is not rewritten. Add a dated addendum, or a new ADR that supersedes the old one.
+
+## Change the contract
+
+- **Never edit a released contract file.** Create a new version. [docs/CONTRACT.md](docs/CONTRACT.md) says which changes are minor and which are major.
+- Change the schema, the typed views, the fixtures and docs/CONTRACT.md together. The contract tests fail if they disagree.
+- Never rename an error code or give it a new meaning within a contract version.
+
+## Tests, secrets and content
+
+- Put unit tests in `tests/unit` and contract tests in `tests/contract`.
+- Never put a secret, a real prompt, a real response or a real document in a test, a fixture or a log.
+- Build fake secrets ("canaries") at runtime, for example with `secrets.token_hex`. A fake secret written in a file sets off the secret scan.
+- Do not add an exception to the secret scan to hide a finding.
+- Do not weaken an assertion to make a test pass.
+- Log identifiers and error codes, not content. Redaction recognises field names only.
+- Pass data as named fields, never inside the message text. `%`-style arguments and non-string messages are turned into text when a record is formatted, so they are cleaned first: dictionaries are redacted by key; strings, `None` and numbers (including `Decimal` and `Fraction`) keep their value; every other object appears as its type name. That includes datetime values and UUIDs: their text comes from their own code and cannot be judged by key, so for safety it is not used. Convert such a value with `str()` first if it should appear. Text that is already inside a message string is not recognised.
+- Two boundaries of the logger (TBD, Phase 2): individual strings have no length limit, and an exception raised by an unusual object of your own while it is being logged (other than a format or conversion error) is not caught.
+
+## Local environment
+
+- uv installs Python and all packages into `.venv`. Do not install packages by hand.
+- Copy `.env.example` to `.env` if you need other settings. Git ignores `.env`.
+- Tests must not depend on your environment variables or on your `.env`.
+- Text files are stored with LF line endings. JSON files also have LF endings on Windows.
+
+## Health and readiness (convention for later phases)
+
+Phase 1 builds no endpoint. Every service of a later phase follows this convention (ADR-0017 D12):
+
+| State | Meaning | HTTP status |
+|---|---|---|
+| ready | Every dependency works | 200 |
+| degraded | The service still does its main job, but a dependency that this job does not need is down. Example: PostgreSQL for the ingestion API | 200 |
+| not ready | The service cannot do its main job. Example: Redis is unavailable for the ingestion API | 503 |
+
+- The response body names the state and the checks that failed.
+- Liveness, whether the process itself runs, is a separate endpoint.
+
+## Database migrations (convention for later phases)
+
+Phase 1 contains no database code. From Phase 2 (ADR-0017 D9; gates P2-8 and P2-12):
+
+- The database schema changes only through migrations, with Alembic and SQLAlchemy Core.
+- Each migration can be applied and reverted on a clean database, and a test proves both.
+- A pull request that needs a schema change contains its migration.
+- Never edit a migration that has been applied; fix forward with a new migration.

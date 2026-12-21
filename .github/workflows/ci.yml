@@ -1,0 +1,125 @@
+# Phase 1 checks (ADR-0017 G7 and C1 to C6).
+# Hosted CI never runs live model inference; Phase 1 has none.
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+# The jobs only read code. No repository secret is used.
+permissions:
+  contents: read
+
+# A newer run on the same ref replaces the older one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    # Also on Windows (Git Bash). It stops at the first failing command, including in a pipe.
+    shell: bash
+
+env:
+  GITLEAKS_VERSION: "8.30.1"
+  # From the vendor's checksum file, verified on 2026-12-20. Committed here so that a replaced
+  # download cannot bring its own checksum.
+  GITLEAKS_SHA256_LINUX: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+  GITLEAKS_SHA256_WINDOWS: d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e
+
+# Job names are stable, because they may become required checks.
+jobs:
+  checks:
+    name: checks (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false # One system's failure must not hide the other's result.
+      matrix:
+        include:
+          - name: linux
+            runner: ubuntu-26.04
+          - name: windows
+            runner: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.17"
+          enable-cache: false # Every run is a clean install.
+      - name: Contract files are LF
+        run: |
+          # .gitattributes requires LF. A Windows checkout would otherwise convert to CRLF.
+          eol=$(git ls-files --eol -- 'packages/core/src/driftwatch_core/contracts/*.json')
+          echo "$eol"
+          test -n "$eol" # No file listed means the check looked in the wrong place.
+          if echo "$eol" | grep -qE '(i|w)/(crlf|mixed)'; then
+            echo "A contract file has CRLF line endings." >&2
+            exit 1
+          fi
+      # uv also downloads the Python version named in .python-version.
+      - run: uv sync --locked --all-packages
+      # Together these four run what `poe check` runs. Separate steps show which one failed.
+      - name: Format check
+        run: uv run --locked poe format-check
+      - name: Lint
+        run: uv run --locked poe lint
+      - name: Type check
+        run: uv run --locked poe types
+      - name: Unit and contract tests
+        run: uv run --locked poe test
+      - name: Build wheel
+        run: uv build --all-packages
+      - name: Verify wheel
+        run: uv run --locked poe verify-wheel
+
+  secret-scan:
+    name: secret-scan (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux
+            runner: ubuntu-26.04
+          - name: windows
+            runner: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # The scan needs every commit.
+          persist-credentials: false
+      - name: Download and verify gitleaks
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            asset="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
+            expected="$GITLEAKS_SHA256_WINDOWS"
+            # Git Bash has no unzip. The tar that ships with Windows reads zip files.
+            extract="$SYSTEMROOT/System32/tar.exe"
+          else
+            asset="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+            expected="$GITLEAKS_SHA256_LINUX"
+            extract=tar
+          fi
+          # Outside the checkout, so that the scan does not read it.
+          mkdir "$RUNNER_TEMP/gitleaks"
+          cd "$RUNNER_TEMP/gitleaks"
+          curl --fail --silent --show-error --location --retry 3 --remote-name \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${asset}"
+          echo "${expected}  ${asset}" | sha256sum --check --strict
+          "$extract" -xf "$asset"
+          ./gitleaks version
+      - name: Scan the full history
+        run: |
+          test "$(git rev-parse --is-shallow-repository)" = false
+          echo "commits in the repository: $(git rev-list --all --count)"
+          "$RUNNER_TEMP/gitleaks/gitleaks" git --redact --no-banner --no-color .
+      - name: Scan the working tree
+        run: |
+          "$RUNNER_TEMP/gitleaks/gitleaks" dir --redact --no-banner --no-color .

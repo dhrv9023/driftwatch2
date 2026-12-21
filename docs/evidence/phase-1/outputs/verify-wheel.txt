@@ -1,0 +1,9 @@
+# Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
+
+$ uv run --locked poe verify-wheel
+# UTC: 2026-12-21T14:40:52Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+Poe => python scripts/verify_wheel.py
+imported: driftwatch_core.errors, driftwatch_core.events, driftwatch_core.log_config, driftwatch_core.settings, driftwatch_core.validation
+contract files: event schema valid, 17 error codes
+verify-wheel: driftwatch_core-0.1.0-py3-none-any.whl passed
+

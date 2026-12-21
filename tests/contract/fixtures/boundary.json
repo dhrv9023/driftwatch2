@@ -1,0 +1,381 @@
+[
+  {
+    "name": "empty body",
+    "text": "",
+    "errors": [
+      {
+        "code": "malformed_json",
+        "path": "",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "truncated body",
+    "text": "{\"a\":",
+    "errors": [
+      {
+        "code": "malformed_json",
+        "path": "",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "duplicate key",
+    "member": "\"status\":\"success\"",
+    "errors": [
+      {
+        "code": "malformed_json",
+        "path": "",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "duplicate key written with an escape",
+    "member": "\"st\\u0061tus\":\"success\"",
+    "errors": [
+      {
+        "code": "malformed_json",
+        "path": "",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "nested duplicate key",
+    "member": "\"attributes\":{\"k\":1,\"k\":1}",
+    "errors": [
+      {
+        "code": "malformed_json",
+        "path": "",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "invalid UTF-8",
+    "hex": "7b2261223a22ff227d",
+    "errors": [
+      {
+        "code": "malformed_json",
+        "path": "",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "byte order mark in bytes",
+    "hex": "efbbbf7b7d",
+    "errors": [
+      {
+        "code": "malformed_json",
+        "path": "",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "byte order mark in text",
+    "text": "\ufeff{}",
+    "errors": [
+      {
+        "code": "malformed_json",
+        "path": "",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "null body",
+    "text": "null",
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "array body",
+    "text": "[]",
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "string body",
+    "text": "\"a\"",
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "unsupported version",
+    "set": {
+      "schema_version": "2.0"
+    },
+    "errors": [
+      {
+        "code": "unsupported_schema_version",
+        "path": "/schema_version",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "unsupported version hides other errors",
+    "set": {
+      "schema_version": "1.1",
+      "extra": 1
+    },
+    "errors": [
+      {
+        "code": "unsupported_schema_version",
+        "path": "/schema_version",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "NaN duration_ms",
+    "member": "\"duration_ms\":NaN",
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/duration_ms",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "Infinity duration_ms",
+    "member": "\"duration_ms\":Infinity",
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/duration_ms",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "negative infinity duration_ms",
+    "member": "\"duration_ms\":-Infinity",
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/duration_ms",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "overflowing float duration_ms",
+    "member": "\"duration_ms\":1e999",
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/duration_ms",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "integer too large for a double duration_ms",
+    "member": "\"duration_ms\":10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/duration_ms",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "overflowing token count",
+    "member": "\"input_tokens\":1e999",
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/input_tokens",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "NaN attribute",
+    "member": "\"attributes\":{\"k\":NaN}",
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "lone surrogate",
+    "member": "\"model_id\":\"\\ud800\"",
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/model_id",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "lone surrogate in an identifier",
+    "member": "\"content\":{\"citations\":[{\"source_id\":\"\\udfff\"}]}",
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "input_text without capture",
+    "set": {
+      "content": {
+        "input_text": "a"
+      }
+    },
+    "errors": [
+      {
+        "code": "content_capture_disabled",
+        "path": "/content/input_text",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "output_text without capture",
+    "set": {
+      "content": {
+        "output_text": ""
+      }
+    },
+    "errors": [
+      {
+        "code": "content_capture_disabled",
+        "path": "/content/output_text",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages without capture",
+    "set": {
+      "content": {
+        "retrieved_passages": []
+      }
+    },
+    "errors": [
+      {
+        "code": "content_capture_disabled",
+        "path": "/content/retrieved_passages",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "documents without capture",
+    "set": {
+      "content": {
+        "documents": []
+      }
+    },
+    "errors": [
+      {
+        "code": "content_capture_disabled",
+        "path": "/content/documents",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in input_tokens",
+    "member": "\"input_tokens\":@@",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/input_tokens",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in output_tokens",
+    "member": "\"output_tokens\":@@",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/output_tokens",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in total_tokens",
+    "member": "\"total_tokens\":@@",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/total_tokens",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in negative input_tokens",
+    "member": "\"input_tokens\":-@@",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/input_tokens",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in duration_ms",
+    "member": "\"duration_ms\":@@",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/duration_ms",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "4400-digit integer in an attribute value",
+    "member": "\"attributes\":{\"k\":@@}",
+    "digits": 4400,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": null
+      }
+    ]
+  }
+]

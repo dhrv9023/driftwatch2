@@ -1,0 +1,418 @@
+[
+  {
+    "name": "minimal"
+  },
+  {
+    "name": "full",
+    "set": {
+      "event_type": "model_invocation",
+      "occurred_at": "2026-12-20T10:15:30.123456+00:00",
+      "environment": "production",
+      "status": "error",
+      "error_type": "model_not_installed",
+      "trace_id": "0af7651916cd43dd8448eb211c80319c",
+      "span_id": "b7ad6b7169203331",
+      "parent_span_id": "00f067aa0ba902b7",
+      "provider_name": "ollama",
+      "model_id": "qwen2.5:3b",
+      "model_version": "sha256:357c53fb659c",
+      "prompt_id": "answer",
+      "prompt_version": "3",
+      "retrieval_config_version": "r1",
+      "duration_ms": 12.5,
+      "input_tokens": 10,
+      "output_tokens": 0,
+      "total_tokens": 10,
+      "attributes": {
+        "region": "local",
+        "cache.hit": false,
+        "top_k": 5,
+        "score": 0.25
+      },
+      "content": {
+        "input_text": "a",
+        "output_text": "",
+        "retrieved_passages": [
+          {
+            "source_id": "doc-1",
+            "text": "b"
+          }
+        ],
+        "documents": [],
+        "citations": [
+          {
+            "source_id": "doc-1"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
+  },
+  {
+    "name": "every nullable field null",
+    "set": {
+      "parent_span_id": null,
+      "provider_name": null,
+      "model_id": null,
+      "model_version": null,
+      "prompt_id": null,
+      "prompt_version": null,
+      "retrieval_config_version": null,
+      "duration_ms": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null
+    }
+  },
+  {
+    "name": "null content fields need no capture",
+    "set": {
+      "content": {
+        "input_text": null,
+        "output_text": null,
+        "retrieved_passages": null,
+        "documents": null
+      }
+    }
+  },
+  {
+    "name": "empty content object",
+    "set": {
+      "content": {}
+    }
+  },
+  {
+    "name": "citations are not content",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "doc-1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "timeout with error_type",
+    "set": {
+      "status": "timeout",
+      "error_type": "timeout"
+    }
+  },
+  {
+    "name": "cancelled without error_type",
+    "set": {
+      "status": "cancelled"
+    }
+  },
+  {
+    "name": "cancelled with error_type",
+    "set": {
+      "status": "cancelled",
+      "error_type": "other"
+    }
+  },
+  {
+    "name": "trace without span",
+    "set": {
+      "trace_id": "0af7651916cd43dd8448eb211c80319c"
+    }
+  },
+  {
+    "name": "root span with null parent",
+    "set": {
+      "trace_id": "0af7651916cd43dd8448eb211c80319c",
+      "span_id": "b7ad6b7169203331",
+      "parent_span_id": null
+    }
+  },
+  {
+    "name": "leap day",
+    "set": {
+      "occurred_at": "2028-02-29T23:59:59.9Z"
+    }
+  },
+  {
+    "name": "identifier of 128 characters",
+    "set": {
+      "project_id": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+      "request_id": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "name": "operation of 64 characters",
+    "set": {
+      "operation": "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+    }
+  },
+  {
+    "name": "name of 128 characters",
+    "set": {
+      "model_id": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    }
+  },
+  {
+    "name": "integral float token count",
+    "set": {
+      "input_tokens": 3.0
+    }
+  },
+  {
+    "name": "integer duration",
+    "set": {
+      "duration_ms": 0
+    }
+  },
+  {
+    "name": "empty attributes",
+    "set": {
+      "attributes": {}
+    }
+  },
+  {
+    "name": "32 attributes",
+    "set": {
+      "attributes": {
+        "k0": 0,
+        "k1": 1,
+        "k2": 2,
+        "k3": 3,
+        "k4": 4,
+        "k5": 5,
+        "k6": 6,
+        "k7": 7,
+        "k8": 8,
+        "k9": 9,
+        "k10": 10,
+        "k11": 11,
+        "k12": 12,
+        "k13": 13,
+        "k14": 14,
+        "k15": 15,
+        "k16": 16,
+        "k17": 17,
+        "k18": 18,
+        "k19": 19,
+        "k20": 20,
+        "k21": 21,
+        "k22": 22,
+        "k23": 23,
+        "k24": 24,
+        "k25": 25,
+        "k26": 26,
+        "k27": 27,
+        "k28": 28,
+        "k29": 29,
+        "k30": 30,
+        "k31": 31
+      }
+    }
+  },
+  {
+    "name": "attribute key of 64 characters",
+    "set": {
+      "attributes": {
+        "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": true
+      }
+    }
+  },
+  {
+    "name": "attribute string of 256 characters",
+    "set": {
+      "attributes": {
+        "k": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+      }
+    }
+  },
+  {
+    "name": "attribute string of 256 multi-byte code points",
+    "set": {
+      "attributes": {
+        "k": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      }
+    }
+  },
+  {
+    "name": "empty attribute string",
+    "set": {
+      "attributes": {
+        "k": ""
+      }
+    }
+  },
+  {
+    "name": "256 citations",
+    "citations": 256
+  },
+  {
+    "name": "citations source_id of 128 characters",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id of 128 characters",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
+  },
+  {
+    "name": "documents source_id of 128 characters",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
+  },
+  {
+    "name": "citations source_id with non-ASCII letters",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "caf\u00e9-r\u00e9sum\u00e9"
+          },
+          {
+            "source_id": "Stra\u00dfe_\u00dcn\u00efcode"
+          },
+          {
+            "source_id": "\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442-1"
+          },
+          {
+            "source_id": "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac"
+          },
+          {
+            "source_id": "\u6587\u66f8-\u4e8c"
+          },
+          {
+            "source_id": "\u0648\u062b\u064a\u0642\u0629"
+          },
+          {
+            "source_id": "\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c"
+          },
+          {
+            "source_id": "\ud801\udc37"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "retrieved_passages source_id with non-ASCII letters",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "caf\u00e9-r\u00e9sum\u00e9",
+            "text": "t"
+          },
+          {
+            "source_id": "Stra\u00dfe_\u00dcn\u00efcode",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442-1",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+            "text": "t"
+          },
+          {
+            "source_id": "\u6587\u66f8-\u4e8c",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0648\u062b\u064a\u0642\u0629",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c",
+            "text": "t"
+          },
+          {
+            "source_id": "\ud801\udc37",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
+  },
+  {
+    "name": "documents source_id with non-ASCII letters",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "caf\u00e9-r\u00e9sum\u00e9",
+            "text": "t"
+          },
+          {
+            "source_id": "Stra\u00dfe_\u00dcn\u00efcode",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442-1",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+            "text": "t"
+          },
+          {
+            "source_id": "\u6587\u66f8-\u4e8c",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0648\u062b\u064a\u0642\u0629",
+            "text": "t"
+          },
+          {
+            "source_id": "\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c",
+            "text": "t"
+          },
+          {
+            "source_id": "\ud801\udc37",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "capture_allowlist": [
+      "sample-rag"
+    ]
+  }
+]

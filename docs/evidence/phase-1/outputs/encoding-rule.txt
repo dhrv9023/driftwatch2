@@ -1,0 +1,31 @@
+# Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
+
+$ uv run --locked python <capture>\encoding_rule.py <capture>\killcopy
+# UTC: 2026-12-21T14:42:13Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+python-dotenv parser lines that mention the byte order mark:
+self.string = stream.read().removeprefix("\ufeff")
+
+real code
+   new tests: exit 0 | 12 passed, 111 deselected
+   all tests: exit 0 | 926 passed
+
+rule 1, settings source: env_file_encoding="utf-8"
+   new tests: exit 0 | 12 passed, 111 deselected
+   all tests: exit 0 | 926 passed
+
+rule 2, _unparsed_names: read_text(encoding="utf-8")
+   new tests: exit 1 | 4 failed, 8 passed, 111 deselected
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL="{}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL='{}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL {}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[export DRIFTWATCH_LOG_LEVEL {}-mark] - Failed: DID NOT RAISE ConfigurationError
+   all tests: exit 1 | 4 failed, 922 passed
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL="{}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL='{}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL {}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[export DRIFTWATCH_LOG_LEVEL {}-mark] - Failed: DID NOT RAISE ConfigurationError
+
+real code restored
+   new tests: exit 0 | 12 passed, 111 deselected
+   all tests: exit 0 | 926 passed
+

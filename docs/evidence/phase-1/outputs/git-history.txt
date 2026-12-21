@@ -1,0 +1,137 @@
+# Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
+
+$ git log --oneline 4f9d513..HEAD
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+2c84e26 test: Phase 1 step D byte-order-mark tests and a correction to the mutation record
+c6a6630 docs: Phase 1 completion report and saved evidence outputs
+f98de1a fix: Phase 1 step D logging: act on the closing self-audit findings (N1-N6)
+466ee23 docs: Phase 1 step D decisions on the closing self-audit findings
+6acb5c2 docs: Phase 1 step D close F11 by owner attestation and record the last documentation items
+ef76c60 docs: Phase 1 step D complete the test-change disclosure
+cf606f7 docs: Phase 1 step D follow-up evidence and gate matrix
+80b104f fix: Phase 1 step D follow-up: refuse invisible and control characters in source_id (audit F5)
+231ce1c docs: Phase 1 step D follow-up decisions and test-change disclosure
+caf12bb docs: Phase 1 step D remediation evidence and gate matrix
+bf9b963 docs: Phase 1 step D getting the code and command wording (audit R2, F18)
+5c549d1 fix: Phase 1 step D validator and contract: audit F3, F5, F7, F14 and F17
+99445e1 fix: Phase 1 step D logging: audit F1, F2, F4, F6, F15, F16 and R1
+66af96b docs: Phase 1 step D decisions on the audit findings
+c7f0b7c docs: Phase 1 step B5 evidence and gate matrix
+3b8c160 build: Phase 1 step B5: one CI step per check and an LF guard for contract files
+a7b4d24 docs: Phase 1 step B5 decisions
+df449c8 docs: Phase 1 step B4 CI results and visibility decision
+d380b16 feat: Phase 1 step B4: CI, secret scan, wheel check and documentation
+8be5bea docs: Phase 1 step B4 CI decisions and verification facts
+880e389 feat: Phase 1 step B3: settings and logging
+829480f docs: Phase 1 step B3 settings and logging decisions
+0314ae5 feat: Phase 1 step B2: event contract, error codes and validator
+9aae53a docs: Phase 1 step B2 contract decisions and inventory
+6968c3b docs: Phase 1 step B1 evidence
+c0408a2 build: Phase 1 step B1: ADR-0017, uv workspace and toolchain
+
+$ git diff --stat 4f9d513..HEAD
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+ .env.example                                       |   16 +
+ .gitattributes                                     |    2 +
+ .github/workflows/ci.yml                           |  125 +
+ .python-version                                    |    1 +
+ CONTRIBUTING.md                                    |  102 +
+ README.md                                          |  104 +
+ docs/ADR/0017-phase-1-engineering-decisions.md     |  644 +++++
+ docs/ADR/README.md                                 |    3 +-
+ docs/BASELINE_REPORT.md                            |    2 +
+ docs/CONTRACT.md                                   |  174 ++
+ docs/DEVELOPMENT_ENVIRONMENT.md                    |    2 +
+ docs/PHASE_GATES.md                                |   25 +-
+ docs/PROJECT_STATUS.md                             |   65 +-
+ docs/evidence/phase-1/completion-report.md         |  385 +++
+ docs/evidence/phase-1/environment.md               |  173 ++
+ docs/evidence/phase-1/outputs/build.txt            |    9 +
+ docs/evidence/phase-1/outputs/ci-fetch.txt         |   13 +
+ docs/evidence/phase-1/outputs/ci-proof-runs.json   |  436 ++++
+ docs/evidence/phase-1/outputs/ci-runs.json         |  651 +++++
+ docs/evidence/phase-1/outputs/ci_fetch.py.txt      |   34 +
+ docs/evidence/phase-1/outputs/encoding-rule.txt    |   22 +
+ docs/evidence/phase-1/outputs/encoding_rule.py.txt |   54 +
+ docs/evidence/phase-1/outputs/format-check.txt     |    7 +
+ docs/evidence/phase-1/outputs/fresh-clone.txt      |  126 +
+ docs/evidence/phase-1/outputs/gate-tests.txt       |   58 +
+ docs/evidence/phase-1/outputs/git-history.txt      |   87 +
+ docs/evidence/phase-1/outputs/gitleaks.txt         |   21 +
+ docs/evidence/phase-1/outputs/kill-proofs.txt      |   62 +
+ docs/evidence/phase-1/outputs/kill_proofs.py.txt   |   54 +
+ docs/evidence/phase-1/outputs/lint.txt             |    7 +
+ docs/evidence/phase-1/outputs/static.txt           |   69 +
+ docs/evidence/phase-1/outputs/tests.txt            |   55 +
+ docs/evidence/phase-1/outputs/type-check.txt       |    7 +
+ docs/evidence/phase-1/outputs/verify-wheel.txt     |    9 +
+ docs/evidence/phase-1/step-B1.md                   |  254 ++
+ docs/evidence/phase-1/step-B2.md                   |  371 +++
+ docs/evidence/phase-1/step-B3.md                   |  356 +++
+ docs/evidence/phase-1/step-B4.md                   |  383 +++
+ docs/evidence/phase-1/step-B5.md                   |  337 +++
+ docs/evidence/phase-1/step-D.md                    |  499 ++++
+ packages/core/pyproject.toml                       |   16 +
+ packages/core/src/driftwatch_core/__init__.py      |    5 +
+ .../src/driftwatch_core/contracts/errors/v1.json   |  158 ++
+ .../contracts/events/1.0/event.schema.json         |  189 ++
+ packages/core/src/driftwatch_core/errors.py        |   66 +
+ packages/core/src/driftwatch_core/events.py        |  199 ++
+ packages/core/src/driftwatch_core/log_config.py    |  407 ++++
+ packages/core/src/driftwatch_core/py.typed         |    0
+ packages/core/src/driftwatch_core/settings.py      |  132 +
+ packages/core/src/driftwatch_core/validation.py    |  357 +++
+ pyproject.toml                                     |   58 +
+ scripts/verify_wheel.py                            |   91 +
+ tests/contract/fixtures/base_event.json            |   11 +
+ tests/contract/fixtures/boundary.json              |  381 +++
+ tests/contract/fixtures/invalid.json               | 2540 ++++++++++++++++++++
+ tests/contract/fixtures/valid.json                 |  418 ++++
+ tests/contract/test_contract_docs.py               |  146 ++
+ tests/contract/test_error_registry.py              |   66 +
+ tests/contract/test_event_contract.py              |  458 ++++
+ tests/unit/test_log_config.py                      |  947 ++++++++
+ tests/unit/test_settings.py                        |  316 +++
+ tests/unit/test_smoke.py                           |    5 +
+ uv.lock                                            |  530 ++++
+ 63 files changed, 13277 insertions(+), 23 deletions(-)
+
+$ git diff --stat 6acb5c2..HEAD
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+ CONTRIBUTING.md                                    |   2 +-
+ docs/ADR/0017-phase-1-engineering-decisions.md     |  60 ++
+ docs/PHASE_GATES.md                                |   1 +
+ docs/PROJECT_STATUS.md                             |   6 +-
+ docs/evidence/phase-1/completion-report.md         | 385 ++++++++++++
+ docs/evidence/phase-1/outputs/build.txt            |   9 +
+ docs/evidence/phase-1/outputs/ci-fetch.txt         |  13 +
+ docs/evidence/phase-1/outputs/ci-proof-runs.json   | 436 ++++++++++++++
+ docs/evidence/phase-1/outputs/ci-runs.json         | 651 +++++++++++++++++++++
+ docs/evidence/phase-1/outputs/ci_fetch.py.txt      |  34 ++
+ docs/evidence/phase-1/outputs/encoding-rule.txt    |  22 +
+ docs/evidence/phase-1/outputs/encoding_rule.py.txt |  54 ++
+ docs/evidence/phase-1/outputs/format-check.txt     |   7 +
+ docs/evidence/phase-1/outputs/fresh-clone.txt      | 126 ++++
+ docs/evidence/phase-1/outputs/gate-tests.txt       |  58 ++
+ docs/evidence/phase-1/outputs/git-history.txt      |  87 +++
+ docs/evidence/phase-1/outputs/gitleaks.txt         |  21 +
+ docs/evidence/phase-1/outputs/kill-proofs.txt      |  62 ++
+ docs/evidence/phase-1/outputs/kill_proofs.py.txt   |  54 ++
+ docs/evidence/phase-1/outputs/lint.txt             |   7 +
+ docs/evidence/phase-1/outputs/static.txt           |  69 +++
+ docs/evidence/phase-1/outputs/tests.txt            |  55 ++
+ docs/evidence/phase-1/outputs/type-check.txt       |   7 +
+ docs/evidence/phase-1/outputs/verify-wheel.txt     |   9 +
+ docs/evidence/phase-1/step-D.md                    |  41 ++
+ packages/core/src/driftwatch_core/log_config.py    |  80 ++-
+ tests/unit/test_log_config.py                      | 313 ++++++++++
+ tests/unit/test_settings.py                        |  52 ++
+ 28 files changed, 2702 insertions(+), 19 deletions(-)
+
+$ git diff --stat c6a6630..HEAD
+# UTC: 2026-12-21T14:40:56Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+ docs/ADR/0017-phase-1-engineering-decisions.md | 12 ++++++
+ docs/evidence/phase-1/step-D.md                | 37 ++++++++++++++++++
+ tests/unit/test_settings.py                    | 52 ++++++++++++++++++++++++++
+ 3 files changed, 101 insertions(+)
+

@@ -1,0 +1,58 @@
+# Kind: fixture. Machine: home. Path rule: every occurrence of the capture folder path (either slash, any case) is written as <capture>.
+
+$ uv run --locked pytest tests/contract/test_event_contract.py -q
+# UTC: 2026-12-21T14:40:34Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 57%]
+........................................................................ [ 71%]
+........................................................................ [ 85%]
+.......................................................................  [100%]
+503 passed in 11.01s
+
+$ uv run --locked pytest tests/contract/test_error_registry.py tests/contract/test_contract_docs.py -v
+# UTC: 2026-12-21T14:40:46Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+============================= test session starts =============================
+platform win32 -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0 -- <capture>\driftwatch2\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <capture>\driftwatch2
+configfile: pyproject.toml
+collecting ... collected 19 items
+
+tests/contract/test_error_registry.py::test_registry_is_exactly_the_approved_list PASSED [  5%]
+tests/contract/test_error_registry.py::test_codes_are_unique_and_all_have_a_name PASSED [ 10%]
+tests/contract/test_error_registry.py::test_http_status_is_null_only_for_dead_letter_codes PASSED [ 15%]
+tests/contract/test_error_registry.py::test_surface_and_http_status_cannot_disagree[api-None] PASSED [ 21%]
+tests/contract/test_error_registry.py::test_surface_and_http_status_cannot_disagree[dead_letter-500] PASSED [ 26%]
+tests/contract/test_error_registry.py::test_every_field_is_required[code] PASSED [ 31%]
+tests/contract/test_error_registry.py::test_every_field_is_required[surface] PASSED [ 36%]
+tests/contract/test_error_registry.py::test_every_field_is_required[http_status] PASSED [ 42%]
+tests/contract/test_error_registry.py::test_every_field_is_required[retryable] PASSED [ 47%]
+tests/contract/test_error_registry.py::test_every_field_is_required[status] PASSED [ 52%]
+tests/contract/test_error_registry.py::test_every_field_is_required[first_phase] PASSED [ 57%]
+tests/contract/test_error_registry.py::test_every_field_is_required[description] PASSED [ 63%]
+tests/contract/test_contract_docs.py::test_error_table_matches_the_registry PASSED [ 68%]
+tests/contract/test_contract_docs.py::test_field_table_matches_the_schema PASSED [ 73%]
+tests/contract/test_contract_docs.py::test_field_rules_state_the_values_and_lengths_of_the_schema PASSED [ 78%]
+tests/contract/test_contract_docs.py::test_attribute_limits_match_the_schema PASSED [ 84%]
+tests/contract/test_contract_docs.py::test_identifier_limits_match_the_schema PASSED [ 89%]
+tests/contract/test_contract_docs.py::test_the_listed_characters_are_the_ones_refused PASSED [ 94%]
+tests/contract/test_contract_docs.py::test_failure_table_names_every_active_code_and_no_other PASSED [100%]
+
+============================= 19 passed in 0.46s ==============================
+
+$ uv run --locked pytest tests/unit/test_settings.py -q
+# UTC: 2026-12-21T14:40:47Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+........................................................................ [ 58%]
+...................................................                      [100%]
+123 passed in 1.45s
+
+$ uv run --locked pytest tests/unit/test_log_config.py -q
+# UTC: 2026-12-21T14:40:50Z | exit code: 0 | revision: 2c84e26f02f67369b9f06b520d4df1612a7f2011
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 77%]
+................................................................         [100%]
+280 passed in 1.23s
+

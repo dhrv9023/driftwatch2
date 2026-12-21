@@ -35,6 +35,8 @@
 
 ## 3. Home laptop (audit of 2026-12-18; evidence in BASELINE_REPORT.md section 8.2)
 
+> 2026-12-19: the laptop was reset; current state is in docs/evidence/phase-1/environment.md; the figures in this section are historical.
+
 Status words: `VERIFIED` = observed by a command in section 8.2; `UNVERIFIED` = not checked.
 
 | Item | Found | Needed for | Status |

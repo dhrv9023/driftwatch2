@@ -1,0 +1,2540 @@
+[
+  {
+    "name": "missing event_id",
+    "remove": [
+      "event_id"
+    ],
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/event_id",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "missing schema_version",
+    "remove": [
+      "schema_version"
+    ],
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/schema_version",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "missing event_type",
+    "remove": [
+      "event_type"
+    ],
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/event_type",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "missing occurred_at",
+    "remove": [
+      "occurred_at"
+    ],
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/occurred_at",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "missing project_id",
+    "remove": [
+      "project_id"
+    ],
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/project_id",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "missing request_id",
+    "remove": [
+      "request_id"
+    ],
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/request_id",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "missing environment",
+    "remove": [
+      "environment"
+    ],
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/environment",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "missing operation",
+    "remove": [
+      "operation"
+    ],
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/operation",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "missing status",
+    "remove": [
+      "status"
+    ],
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/status",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "several errors are all returned",
+    "set": {
+      "operation": "Bad",
+      "extra": 1
+    },
+    "remove": [
+      "event_id"
+    ],
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/event_id",
+        "keyword": "required"
+      },
+      {
+        "code": "unknown_field",
+        "path": "",
+        "keyword": "additionalProperties"
+      },
+      {
+        "code": "invalid_value",
+        "path": "/operation",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "wrong type event_id",
+    "set": {
+      "event_id": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/event_id",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null event_id",
+    "set": {
+      "event_id": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/event_id",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "wrong type schema_version",
+    "set": {
+      "schema_version": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/schema_version",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null schema_version",
+    "set": {
+      "schema_version": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/schema_version",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "wrong type event_type",
+    "set": {
+      "event_type": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/event_type",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null event_type",
+    "set": {
+      "event_type": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/event_type",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "wrong type occurred_at",
+    "set": {
+      "occurred_at": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/occurred_at",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null occurred_at",
+    "set": {
+      "occurred_at": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/occurred_at",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "wrong type project_id",
+    "set": {
+      "project_id": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/project_id",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null project_id",
+    "set": {
+      "project_id": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/project_id",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "wrong type request_id",
+    "set": {
+      "request_id": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/request_id",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null request_id",
+    "set": {
+      "request_id": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/request_id",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "wrong type environment",
+    "set": {
+      "environment": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/environment",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null environment",
+    "set": {
+      "environment": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/environment",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "wrong type operation",
+    "set": {
+      "operation": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/operation",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null operation",
+    "set": {
+      "operation": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/operation",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "wrong type status",
+    "set": {
+      "status": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/status",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null status",
+    "set": {
+      "status": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/status",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "wrong type provider_name",
+    "set": {
+      "provider_name": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/provider_name",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "empty provider_name",
+    "set": {
+      "provider_name": ""
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/provider_name",
+        "keyword": "minLength"
+      }
+    ]
+  },
+  {
+    "name": "provider_name of 129 characters",
+    "set": {
+      "provider_name": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/provider_name",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "wrong type model_id",
+    "set": {
+      "model_id": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/model_id",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "empty model_id",
+    "set": {
+      "model_id": ""
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/model_id",
+        "keyword": "minLength"
+      }
+    ]
+  },
+  {
+    "name": "model_id of 129 characters",
+    "set": {
+      "model_id": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/model_id",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "wrong type model_version",
+    "set": {
+      "model_version": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/model_version",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "empty model_version",
+    "set": {
+      "model_version": ""
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/model_version",
+        "keyword": "minLength"
+      }
+    ]
+  },
+  {
+    "name": "model_version of 129 characters",
+    "set": {
+      "model_version": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/model_version",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "wrong type prompt_id",
+    "set": {
+      "prompt_id": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/prompt_id",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "empty prompt_id",
+    "set": {
+      "prompt_id": ""
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/prompt_id",
+        "keyword": "minLength"
+      }
+    ]
+  },
+  {
+    "name": "prompt_id of 129 characters",
+    "set": {
+      "prompt_id": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/prompt_id",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "wrong type prompt_version",
+    "set": {
+      "prompt_version": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/prompt_version",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "empty prompt_version",
+    "set": {
+      "prompt_version": ""
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/prompt_version",
+        "keyword": "minLength"
+      }
+    ]
+  },
+  {
+    "name": "prompt_version of 129 characters",
+    "set": {
+      "prompt_version": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/prompt_version",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "wrong type retrieval_config_version",
+    "set": {
+      "retrieval_config_version": 7
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/retrieval_config_version",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "empty retrieval_config_version",
+    "set": {
+      "retrieval_config_version": ""
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/retrieval_config_version",
+        "keyword": "minLength"
+      }
+    ]
+  },
+  {
+    "name": "retrieval_config_version of 129 characters",
+    "set": {
+      "retrieval_config_version": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/retrieval_config_version",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "null trace_id",
+    "set": {
+      "trace_id": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/trace_id",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null span_id",
+    "set": {
+      "trace_id": "0af7651916cd43dd8448eb211c80319c",
+      "span_id": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/span_id",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null error_type",
+    "set": {
+      "status": "cancelled",
+      "error_type": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/error_type",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null attributes",
+    "set": {
+      "attributes": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/attributes",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "attributes as a list",
+    "set": {
+      "attributes": []
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/attributes",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null content",
+    "set": {
+      "content": null
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/content",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "null citations",
+    "set": {
+      "content": {
+        "citations": null
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/content/citations",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "boolean input_tokens",
+    "set": {
+      "input_tokens": true
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/input_tokens",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "string input_tokens",
+    "set": {
+      "input_tokens": "3"
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/input_tokens",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "fractional input_tokens",
+    "set": {
+      "input_tokens": 1.5
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/input_tokens",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "negative input_tokens",
+    "set": {
+      "input_tokens": -1
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/input_tokens",
+        "keyword": "minimum"
+      }
+    ]
+  },
+  {
+    "name": "boolean output_tokens",
+    "set": {
+      "output_tokens": true
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/output_tokens",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "string output_tokens",
+    "set": {
+      "output_tokens": "3"
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/output_tokens",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "fractional output_tokens",
+    "set": {
+      "output_tokens": 1.5
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/output_tokens",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "negative output_tokens",
+    "set": {
+      "output_tokens": -1
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/output_tokens",
+        "keyword": "minimum"
+      }
+    ]
+  },
+  {
+    "name": "boolean total_tokens",
+    "set": {
+      "total_tokens": true
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/total_tokens",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "string total_tokens",
+    "set": {
+      "total_tokens": "3"
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/total_tokens",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "fractional total_tokens",
+    "set": {
+      "total_tokens": 1.5
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/total_tokens",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "negative total_tokens",
+    "set": {
+      "total_tokens": -1
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/total_tokens",
+        "keyword": "minimum"
+      }
+    ]
+  },
+  {
+    "name": "boolean duration_ms",
+    "set": {
+      "duration_ms": true
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/duration_ms",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "string duration_ms",
+    "set": {
+      "duration_ms": "1"
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/duration_ms",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "negative duration_ms",
+    "set": {
+      "duration_ms": -0.5
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/duration_ms",
+        "keyword": "minimum"
+      }
+    ]
+  },
+  {
+    "name": "uppercase event_id",
+    "set": {
+      "event_id": "3F2B8C1E-5D4A-4B6F-9E7D-0A1B2C3D4E5F"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/event_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "event_id with trailing newline",
+    "set": {
+      "event_id": "3f2b8c1e-5d4a-4b6f-9e7d-0a1b2c3d4e5f\n"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/event_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "project_id of 129 characters",
+    "set": {
+      "project_id": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/project_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "project_id starts with punctuation",
+    "set": {
+      "project_id": "-p"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/project_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "request_id of 129 characters",
+    "set": {
+      "request_id": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/request_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "request_id starts with punctuation",
+    "set": {
+      "request_id": "-p"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/request_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "operation of 65 characters",
+    "set": {
+      "operation": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/operation",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "unknown event_type",
+    "set": {
+      "event_type": "metric"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/event_type",
+        "keyword": "enum"
+      }
+    ]
+  },
+  {
+    "name": "unknown environment",
+    "set": {
+      "environment": "staging"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/environment",
+        "keyword": "enum"
+      }
+    ]
+  },
+  {
+    "name": "unknown status",
+    "set": {
+      "status": "ok"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/status",
+        "keyword": "enum"
+      }
+    ]
+  },
+  {
+    "name": "unknown error_type",
+    "set": {
+      "status": "error",
+      "error_type": "oom"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/error_type",
+        "keyword": "enum"
+      }
+    ]
+  },
+  {
+    "name": "uppercase trace_id",
+    "set": {
+      "trace_id": "0AF7651916CD43DD8448EB211C80319C"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/trace_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "all-zero trace_id",
+    "set": {
+      "trace_id": "00000000000000000000000000000000"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/trace_id",
+        "keyword": "not"
+      }
+    ]
+  },
+  {
+    "name": "all-zero span_id",
+    "set": {
+      "trace_id": "0af7651916cd43dd8448eb211c80319c",
+      "span_id": "0000000000000000"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/span_id",
+        "keyword": "not"
+      }
+    ]
+  },
+  {
+    "name": "all-zero parent_span_id",
+    "set": {
+      "trace_id": "0af7651916cd43dd8448eb211c80319c",
+      "span_id": "b7ad6b7169203331",
+      "parent_span_id": "0000000000000000"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/parent_span_id",
+        "keyword": "not"
+      }
+    ]
+  },
+  {
+    "name": "short span_id",
+    "set": {
+      "trace_id": "0af7651916cd43dd8448eb211c80319c",
+      "span_id": "ab"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/span_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "impossible date",
+    "set": {
+      "occurred_at": "2026-02-30T10:15:30Z"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/occurred_at",
+        "keyword": "format"
+      }
+    ]
+  },
+  {
+    "name": "occurred_at second 60",
+    "set": {
+      "occurred_at": "2026-12-20T10:15:60Z"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/occurred_at",
+        "keyword": "pattern"
+      },
+      {
+        "code": "invalid_value",
+        "path": "/occurred_at",
+        "keyword": "format"
+      }
+    ]
+  },
+  {
+    "name": "occurred_at hour 24",
+    "set": {
+      "occurred_at": "2026-12-20T24:00:00Z"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/occurred_at",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "occurred_at offset not UTC",
+    "set": {
+      "occurred_at": "2026-12-20T10:15:30+05:30"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/occurred_at",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "occurred_at no offset",
+    "set": {
+      "occurred_at": "2026-12-20T10:15:30"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/occurred_at",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "occurred_at 7 fraction digits",
+    "set": {
+      "occurred_at": "2026-12-20T10:15:30.1234567Z"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/occurred_at",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "occurred_at space separator",
+    "set": {
+      "occurred_at": "2026-12-20 10:15:30Z"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/occurred_at",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "error without error_type",
+    "set": {
+      "status": "error"
+    },
+    "errors": [
+      {
+        "code": "conditional_field_violation",
+        "path": "/error_type",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "timeout without error_type",
+    "set": {
+      "status": "timeout"
+    },
+    "errors": [
+      {
+        "code": "conditional_field_violation",
+        "path": "/error_type",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "success with error_type",
+    "set": {
+      "error_type": "other"
+    },
+    "errors": [
+      {
+        "code": "conditional_field_violation",
+        "path": "/error_type",
+        "keyword": "not"
+      }
+    ]
+  },
+  {
+    "name": "span without trace",
+    "set": {
+      "span_id": "b7ad6b7169203331"
+    },
+    "errors": [
+      {
+        "code": "conditional_field_violation",
+        "path": "/trace_id",
+        "keyword": "dependentRequired"
+      }
+    ]
+  },
+  {
+    "name": "parent without span",
+    "set": {
+      "trace_id": "0af7651916cd43dd8448eb211c80319c",
+      "parent_span_id": "00f067aa0ba902b7"
+    },
+    "errors": [
+      {
+        "code": "conditional_field_violation",
+        "path": "/span_id",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "unknown field",
+    "set": {
+      "extra": 1
+    },
+    "errors": [
+      {
+        "code": "unknown_field",
+        "path": "",
+        "keyword": "additionalProperties"
+      }
+    ]
+  },
+  {
+    "name": "received_at is server-assigned",
+    "set": {
+      "received_at": "2026-12-20T10:15:30Z"
+    },
+    "errors": [
+      {
+        "code": "unknown_field",
+        "path": "",
+        "keyword": "additionalProperties"
+      }
+    ]
+  },
+  {
+    "name": "capture flag",
+    "set": {
+      "content_capture": true
+    },
+    "errors": [
+      {
+        "code": "unknown_field",
+        "path": "",
+        "keyword": "additionalProperties"
+      }
+    ]
+  },
+  {
+    "name": "capture flag inside content",
+    "set": {
+      "content": {
+        "capture": true
+      }
+    },
+    "errors": [
+      {
+        "code": "unknown_field",
+        "path": "/content",
+        "keyword": "additionalProperties"
+      }
+    ]
+  },
+  {
+    "name": "unknown field in a citation",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "d",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "unknown_field",
+        "path": "/content/citations/0",
+        "keyword": "additionalProperties"
+      }
+    ]
+  },
+  {
+    "name": "33 attributes",
+    "set": {
+      "attributes": {
+        "k0": 0,
+        "k1": 1,
+        "k2": 2,
+        "k3": 3,
+        "k4": 4,
+        "k5": 5,
+        "k6": 6,
+        "k7": 7,
+        "k8": 8,
+        "k9": 9,
+        "k10": 10,
+        "k11": 11,
+        "k12": 12,
+        "k13": 13,
+        "k14": 14,
+        "k15": 15,
+        "k16": 16,
+        "k17": 17,
+        "k18": 18,
+        "k19": 19,
+        "k20": 20,
+        "k21": 21,
+        "k22": 22,
+        "k23": 23,
+        "k24": 24,
+        "k25": 25,
+        "k26": 26,
+        "k27": 27,
+        "k28": 28,
+        "k29": 29,
+        "k30": 30,
+        "k31": 31,
+        "k32": 32
+      }
+    },
+    "errors": [
+      {
+        "code": "attributes_limit_exceeded",
+        "path": "/attributes",
+        "keyword": "maxProperties"
+      }
+    ]
+  },
+  {
+    "name": "attribute key of 65 characters",
+    "set": {
+      "attributes": {
+        "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "attributes_limit_exceeded",
+        "path": "/attributes",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "attribute string of 257 characters",
+    "set": {
+      "attributes": {
+        "k": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+      }
+    },
+    "errors": [
+      {
+        "code": "attributes_limit_exceeded",
+        "path": "/attributes",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "attribute string of 257 multi-byte code points",
+    "set": {
+      "attributes": {
+        "k": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"
+      }
+    },
+    "errors": [
+      {
+        "code": "attributes_limit_exceeded",
+        "path": "/attributes",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "attribute key uppercase",
+    "set": {
+      "attributes": {
+        "Key": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "attribute key empty",
+    "set": {
+      "attributes": {
+        "": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "attribute key leading digit",
+    "set": {
+      "attributes": {
+        "1k": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "attribute key trailing newline",
+    "set": {
+      "attributes": {
+        "k\n": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "attribute value null",
+    "set": {
+      "attributes": {
+        "k": null
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/attributes",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "attribute value object",
+    "set": {
+      "attributes": {
+        "k": {
+          "a": 1
+        }
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/attributes",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "attribute value array",
+    "set": {
+      "attributes": {
+        "k": [
+          1
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/attributes",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "input_text wrong type",
+    "set": {
+      "content": {
+        "input_text": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/content/input_text",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "passage without text",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "d"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "missing_field",
+        "path": "/content/retrieved_passages/0/text",
+        "keyword": "required"
+      }
+    ]
+  },
+  {
+    "name": "document with null text",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "d",
+            "text": ""
+          },
+          {
+            "source_id": "d",
+            "text": null
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_type",
+        "path": "/content/documents/1/text",
+        "keyword": "type"
+      }
+    ]
+  },
+  {
+    "name": "citation with empty source_id",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": ""
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "minLength"
+      }
+    ]
+  },
+  {
+    "name": "source_id of 129 characters",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "257 citations",
+    "citations": 257,
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations",
+        "keyword": "maxItems"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with a space",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with a newline",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\nb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with a tab",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\tb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with a NUL",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u0000b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id with a space",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "a b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id with a newline",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "a\nb",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id with a tab",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "a\tb",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id with a NUL",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "a\u0000b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id of 129 characters",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "documents source_id with a space",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "a b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "documents source_id with a newline",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "a\nb",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "documents source_id with a tab",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "a\tb",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "documents source_id with a NUL",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "a\u0000b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "documents source_id of 129 characters",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": "maxLength"
+      }
+    ]
+  },
+  {
+    "name": "project_id with a space",
+    "set": {
+      "project_id": "sample rag"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/project_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "operation with a hyphen",
+    "set": {
+      "operation": "chat-answer"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/operation",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "attribute key with a later uppercase letter",
+    "set": {
+      "attributes": {
+        "aB": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "attribute key with a later hyphen",
+    "set": {
+      "attributes": {
+        "a-b": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/attributes",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "event_type other",
+    "set": {
+      "event_type": "other"
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/event_type",
+        "keyword": "enum"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+0080",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u0080b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+0085",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u0085b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+009F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u009fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+00A0",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u00a0b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+00AD",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u00adb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+1680",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u1680b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+180E",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u180eb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2000",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2000b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+200A",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u200ab"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+200B",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u200bb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+200F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u200fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2028",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2028b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2029",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2029b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+202A",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u202ab"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+202E",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u202eb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+202F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u202fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+205F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u205fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2060",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2060b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2064",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2064b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+2066",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u2066b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+206F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u206fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+3000",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\u3000b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+FEFF",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\ufeffb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": "pattern"
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+E0000",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\udb40\udc00b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+E0041",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\udb40\udc41b"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "citations source_id with U+E007F",
+    "set": {
+      "content": {
+        "citations": [
+          {
+            "source_id": "a\udb40\udc7fb"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/citations/0/source_id",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "retrieved_passages source_id with U+E0041",
+    "set": {
+      "content": {
+        "retrieved_passages": [
+          {
+            "source_id": "a\udb40\udc41b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/retrieved_passages/0/source_id",
+        "keyword": null
+      }
+    ]
+  },
+  {
+    "name": "documents source_id with U+E0041",
+    "set": {
+      "content": {
+        "documents": [
+          {
+            "source_id": "a\udb40\udc41b",
+            "text": "t"
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "code": "invalid_value",
+        "path": "/content/documents/0/source_id",
+        "keyword": null
+      }
+    ]
+  }
+]
