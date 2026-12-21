@@ -945,3 +945,30 @@ def test_the_repr_of_a_local_is_never_run(log_format: LogFormat, capsys: Capture
         structlog.get_logger("t").exception("failed")
     assert "ValueError" in capsys.readouterr().out
     assert rendered == []
+
+
+# Redaction paths the closing audit found untested (M2).
+
+
+@pytest.mark.parametrize("log_format", ["json", "console"])
+def test_a_str_subclass_standard_library_message_is_written_as_its_own_characters(
+    log_format: LogFormat, capsys: Capture
+) -> None:
+    canary = _canary()
+    configure_logging(Settings(log_format=log_format))
+    logging.getLogger("library").warning(_hidden(canary))
+    captured = capsys.readouterr()
+    assert canary not in captured.out + captured.err
+    assert "shown" in captured.out
+
+
+@pytest.mark.parametrize("log_format", ["json", "console"])
+def test_an_event_passed_through_extra_is_still_redacted(
+    log_format: LogFormat, capsys: Capture
+) -> None:
+    canary = _canary()
+    configure_logging(Settings(log_format=log_format))
+    logging.getLogger("library").warning("message", extra={"event": {"password": canary}})
+    captured = capsys.readouterr()
+    assert canary not in captured.out + captured.err
+    assert REDACTED in captured.out
