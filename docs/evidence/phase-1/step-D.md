@@ -456,3 +456,7 @@ This updates the F11 entries above, which are kept as written. **No gate is clos
 - **CI test counts remain unread:** no job log was supplied.
 - The last run before this step, at `ef76c60`, was 50653466510: success.
 - Documents only: no code, schema, test, fixture, workflow or dependency changed.
+
+## Added 2026-12-21: deviation from PHASE_GATES section 1.1 (self-audit finding N7)
+
+The Phase 1 step files, this one included, record dates in machine local time (+05:30), not UTC, and mostly summarise results instead of saving each command's output and exit code to a file. They are not rewritten. The Phase 1 completion report records evidence in the section 1.1 form, captured fresh.

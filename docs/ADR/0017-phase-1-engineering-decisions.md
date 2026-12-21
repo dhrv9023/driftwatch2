@@ -582,3 +582,51 @@ uv.lock
 15. `backpressure`
 16. `persistence_constraint_violation`
 17. `retries_exhausted`
+
+## Addendum of 2026-12-21 (eighth): findings of the closing self-audit
+
+Decided by the project owner on 2026-12-21, except the items marked *implementation choice*. The text above is unchanged. N1 to N11 are the finding numbers of a self-audit of `6acb5c2`; it was run by the same session that built the fixes, so it is **not** an independent validation.
+
+### L4, correction: which arguments keep their value (N1)
+
+The fifth addendum says that of the arguments to be formatted, "strings, numbers and null are kept". The code kept only `int`, `float` and `bool`, so a `Decimal` or `Fraction` became its type name and `%.2f` failed, replacing the whole record.
+
+- **Decision, replacing that sentence:** a `str` is kept as its own characters; `None` and every `numbers.Number` instance (`int`, `float`, `bool`, `complex`, `Decimal`, `Fraction` and any class registered as a number) are kept as themselves; mappings, named tuples, lists, tuples and sets are cleaned entry by entry; every other object becomes its type name. A non-finite `float` inside a container is written as text. The same rule applies inside containers that are arguments. Fields that are not arguments are unchanged: there a `Decimal` still appears as its type name.
+- **Reason:** `%d` and `%.2f` need the number.
+- **Limit:** a subclass of a number type that defines its own text form is formatted with it.
+- **Rejected:** converting numbers to `float` (loses precision); a list of accepted classes (leaves out other number types).
+- Other objects, such as datetime values and UUIDs, stay type names for safety: their text is produced by their own code and cannot be judged by key. A caller can convert them to `str` first.
+
+### L2 and L4: names without separators (N3)
+
+- **Decision:** key names are compared in lower case with `_`, `-`, `.` and spaces removed, against the listed names treated the same way. `privateKey`, `connectionString` and `inputText` are therefore redacted. Everything redacted before is still redacted.
+- **Accepted over-redaction, failing safe:** matching on parts now also reaches across word boundaries, for example `fields_name` (contains `dsn`). `text`, `query`, `input`, `output` and `response` are still kept.
+- **Rejected:** splitting camelCase into words (misses run-together forms); listing each spelling.
+
+### How a cleaned record is recognised (N4)
+
+- **Decision:** the structlog chain attaches a module-private object to its records, and only a record carrying that object, compared by identity, skips cleaning. The earlier test, the presence of `_logger`, could be met by any caller through `extra=`. `_logger` and `_name` are removed from a standard-library record before it is formatted.
+- *Implementation choice.* **Rejected:** a boolean attribute (a caller can set it); inspecting the type of `msg` (a caller can pass a dictionary).
+
+### A caller field named `exception` (N5)
+
+- **Decision:** only exception data that the logger itself produced is rendered as a traceback. A caller's field keeps its name in JSON. In console format, where the renderer prints `exception` and `stack` as raw text, a caller's field of either name is written as `exception_field` or `stack_field`. If a record has both a real exception and a caller field `exception`, the field is written as `exception_field` in both formats.
+- *Implementation choice:* `stack` has the same fault in console format and is handled with it. **Rejected:** overwriting the caller's field (loses data silently).
+
+### The three mutations that changed nothing observable
+
+| Mutation | Finding | Evidence |
+|---|---|---|
+| Cleaning of the structlog event removed | **Untested behaviour**, not redundant | Without it, a `str` subclass used as the event prints what its `__str__` or `__mod__` returns (console format, or with arguments). A test is added |
+| `show_locals=True` | **Untested behaviour** | The written record is the same, but the `__repr__` of every local then runs during logging. A test is added |
+| `.env` read as `utf-8` instead of `utf-8-sig` by the settings source | **Redundant** with the installed library | python-dotenv's parser removes a leading byte order mark itself. The existing byte-order-mark test passes either way. The code is kept: removing it would rely on a detail of a library |
+
+### Other records
+
+- **N11, accepted:** the cap of 100 entries applies to containers, not to the top-level keyword fields of a record. The budget of 10,000 values still bounds them.
+- **N10:** `print` and handlers that a library attaches itself bypass the redacting pipeline. They have their own Phase 2 row in the TBD register.
+- **N7, deviation:** the step evidence files of Phase 1 do not follow PHASE_GATES section 1.1 in full (local dates, summaries instead of saved output files). They are not rewritten. The completion report follows section 1.1.
+
+### F11, clarification of the seventh addendum (N9)
+
+The attestation covers the file list of the approved plan plus the evidence and remediation files added later by approved steps, and the 17 error codes. It does not cover the plan's other decisions.
