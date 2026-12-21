@@ -630,3 +630,15 @@ The fifth addendum says that of the arguments to be formatted, "strings, numbers
 ### F11, clarification of the seventh addendum (N9)
 
 The attestation covers the file list of the approved plan plus the evidence and remediation files added later by approved steps, and the 17 error codes. It does not cover the plan's other decisions.
+
+## Addendum of 2026-12-21 (ninth): correction on the byte order mark
+
+Decided by the project owner on 2026-12-21. The text above is unchanged.
+
+The eighth addendum calls mutation (c) **redundant**. That mutation changed one of the two places in `settings.py` that read `.env` with `utf-8-sig`: the settings source (`env_file_encoding`). For that line the finding holds: python-dotenv removes a leading mark itself, and no behaviour changes without it.
+
+It was wrong to let that stand for the byte-order-mark rule as a whole. The second place, `_unparsed_names`, is **untested behaviour, not redundant code**, and the owner's decision is that the rule is not redundant.
+
+- **Why python-dotenv does not cover it:** `_unparsed_names` is the project's own check for lines python-dotenv skips with only a warning. It reads the file itself. Read as plain `utf-8`, a leading mark stays in front of the first name, the check does not match it, and a file whose first line is malformed loads silently with defaults. That is a fail-open path in a fail-closed design.
+- **Now guarded by** `test_a_malformed_first_line_stops_startup` in `tests/unit/test_settings.py`, which fails for the four cases with a mark when the line reads plain `utf-8`. `test_a_file_with_or_without_a_mark_loads` and `test_an_unknown_name_on_the_first_line_stops_startup` pin the neighbouring behaviour; they pass either way, because python-dotenv covers them.
+- **Unchanged:** `settings.py`. Both lines are kept.

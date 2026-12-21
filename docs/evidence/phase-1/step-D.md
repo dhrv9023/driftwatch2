@@ -460,3 +460,40 @@ This updates the F11 entries above, which are kept as written. **No gate is clos
 ## Added 2026-12-21: deviation from PHASE_GATES section 1.1 (self-audit finding N7)
 
 The Phase 1 step files, this one included, record dates in machine local time (+05:30), not UTC, and mostly summarise results instead of saving each command's output and exit code to a file. They are not rewritten. The Phase 1 completion report records evidence in the section 1.1 form, captured fresh.
+
+## Added 2026-12-21: byte-order-mark tests, and a correction
+
+Decisions: ADR-0017, ninth addendum. Kind: `fixture`. **No gate is closed.**
+
+The eighth addendum's "redundant" finding covers only the `utf-8-sig` argument of the settings source. The `utf-8-sig` read in `_unparsed_names` was untested behaviour. Tests are added to `tests/unit/test_settings.py` (12 cases; 914 tests before, 926 after). No existing assertion and no production code changed.
+
+Kill proof, run in a throwaway copy of the staged tree:
+
+```text
+python-dotenv parser lines that mention the byte order mark:
+self.string = stream.read().removeprefix("\ufeff")
+
+real code
+   new tests: exit 0 | 12 passed, 111 deselected
+   all tests: exit 0 | 926 passed
+
+rule 1, settings source: env_file_encoding="utf-8"
+   new tests: exit 0 | 12 passed, 111 deselected
+   all tests: exit 0 | 926 passed
+
+rule 2, _unparsed_names: read_text(encoding="utf-8")
+   new tests: exit 1 | 4 failed, 8 passed, 111 deselected
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL="{}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL='{}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL {}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[export DRIFTWATCH_LOG_LEVEL {}-mark] - Failed: DID NOT RAISE ConfigurationError
+   all tests: exit 1 | 4 failed, 922 passed
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL="{}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL='{}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[DRIFTWATCH_LOG_LEVEL {}-mark] - Failed: DID NOT RAISE ConfigurationError
+      FAILED tests/unit/test_settings.py::test_a_malformed_first_line_stops_startup[export DRIFTWATCH_LOG_LEVEL {}-mark] - Failed: DID NOT RAISE ConfigurationError
+
+real code restored
+   new tests: exit 0 | 12 passed, 111 deselected
+   all tests: exit 0 | 926 passed
+```

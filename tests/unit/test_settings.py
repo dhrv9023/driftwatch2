@@ -262,3 +262,55 @@ def test_a_payload_cannot_change_the_allowlist(field: str) -> None:
     result = validate_json_text(event, capture_allowlist=settings.capture_allowlist)
     assert [issue.code for issue in result.errors] == [ErrorCode.UNKNOWN_FIELD]
     assert settings.capture_allowlist == load_settings().capture_allowlist == frozenset()
+
+
+# A byte order mark, as some Windows editors write. python-dotenv removes it for its own parser,
+# but the check for skipped lines reads the file itself, so every case is run with and without.
+
+WITH_AND_WITHOUT_MARK = pytest.mark.parametrize(
+    "mark", [b"\xef\xbb\xbf", b""], ids=["mark", "no-mark"]
+)
+
+
+def _write_env(mark: bytes, text: str) -> None:
+    Path(".env").write_bytes(mark + text.encode("utf-8"))
+
+
+@WITH_AND_WITHOUT_MARK
+def test_a_file_with_or_without_a_mark_loads(mark: bytes) -> None:
+    _write_env(mark, "DRIFTWATCH_LOG_LEVEL=DEBUG\nDRIFTWATCH_LOG_FORMAT=console\n")
+    assert load_settings() == Settings(log_level="DEBUG", log_format="console")
+
+
+@WITH_AND_WITHOUT_MARK
+@pytest.mark.parametrize(
+    "line",
+    [
+        'DRIFTWATCH_LOG_LEVEL="{}',
+        "DRIFTWATCH_LOG_LEVEL='{}",
+        "DRIFTWATCH_LOG_LEVEL {}",
+        "export DRIFTWATCH_LOG_LEVEL {}",
+    ],
+)
+def test_a_malformed_first_line_stops_startup(
+    line: str, mark: bytes, caplog: pytest.LogCaptureFixture, capsys: pytest.CaptureFixture[str]
+) -> None:
+    canary = _canary()
+    _write_env(mark, f"{line.format(canary)}\n")
+    with pytest.raises(ConfigurationError) as caught:
+        load_settings()
+    error = caught.value
+    assert dict(error.problems) == {"DRIFTWATCH_LOG_LEVEL": "could not be parsed"}
+    captured = capsys.readouterr()
+    shown = "".join(traceback.format_exception(error)) + repr(error) + caplog.text
+    assert canary not in (shown + captured.out + captured.err).lower()
+
+
+@WITH_AND_WITHOUT_MARK
+def test_an_unknown_name_on_the_first_line_stops_startup(mark: bytes) -> None:
+    canary = _canary()
+    _write_env(mark, f"DRIFTWATCH_LOG_LEVLE={canary}\n")
+    with pytest.raises(ConfigurationError) as caught:
+        load_settings()
+    assert dict(caught.value.problems) == {"DRIFTWATCH_LOG_LEVLE": "is not a known setting"}
+    assert canary not in str(caught.value).lower()
