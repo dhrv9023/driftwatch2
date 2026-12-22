@@ -165,7 +165,10 @@ class WorkerProcess:
             | {f"DRIFTWATCH_{name}".upper(): value for name, value in settings.items()}
         )
         env = {k: v for k, v in env.items() if not k.startswith("DW_")}
-        flags = subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0
+        # sys.platform, not os.name: mypy checks each branch only on its own platform.
+        flags = 0
+        if sys.platform == "win32":
+            flags = subprocess.CREATE_NEW_PROCESS_GROUP
         # The worker's log (ids and codes only) goes to a temporary file, kept for diagnosis.
         self.log = tempfile.NamedTemporaryFile(  # noqa: SIM115 - closed in _closed()
             prefix="dw-worker-", suffix=".log", delete=False
@@ -191,7 +194,7 @@ class WorkerProcess:
     def stop(self, timeout: float = 30) -> int:
         """The graceful stop: SIGTERM (CTRL_BREAK on Windows), then wait."""
         if self.process.poll() is None:
-            if os.name == "nt":
+            if sys.platform == "win32":
                 self.process.send_signal(signal.CTRL_BREAK_EVENT)
             else:
                 self.process.terminate()

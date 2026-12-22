@@ -57,7 +57,10 @@ filterwarnings = ["error"]
 [tool.poe.tasks]
 format-check = "ruff format --check ."
 lint = "ruff check ."
-types = "mypy"
+# Both platforms on every machine: platform-only names fail only on the other one.
+types-linux = "mypy --platform linux"
+types-windows = "mypy --platform win32"
+types = ["types-linux", "types-windows"]
 # Unit and contract tests. The integration suite needs Docker and runs on its own.
 test = "pytest -m 'not integration'"
 test-integration = "pytest -m integration tests/integration"
