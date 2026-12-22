@@ -6,7 +6,7 @@
 - **Audit and fixes:** an independent closing audit of `6ae3b87` was run and reported to the owner; its report is not in the repository. Its S2 findings (M1, M2) and three S3 findings (M4, M5, M7) were fixed or corrected ([step-F.md](evidence/phase-1/step-F.md)). The fixes were checked by their own kill proofs and by CI, **not by a second independent audit**; they were made in the session that ran the closing audit.
 - **Limitations:** section 9 of the [completion report](evidence/phase-1/completion-report.md) with its dated corrections, and the TBD register (PHASE_GATES.md section 6). Audit finding F11 is closed by owner attestation, not fixed (ADR-0017, seventh addendum).
 - **Phase 2:** not started.
-- **Next step:** the machine is repaired (WSL2, Docker Desktop, Redis and pgvector images proven; [evidence](evidence/phase-2/environment.md)); Phase 2 planning is next. Ollama is deferred to Phase 3.
+- **Next step:** Phase 2 build on branch `phase-2/ingestion`. The plan ([docs/phase-2/PLAN.md](phase-2/PLAN.md)) and ADR-0018 were approved by the owner on 2026-12-22; the machine is repaired ([evidence](evidence/phase-2/environment.md)). No Phase 2 gate is closed. Ollama is deferred to Phase 3.
 
 ## 1. Where the project really is
 

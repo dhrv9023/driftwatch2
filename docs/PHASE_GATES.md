@@ -12,7 +12,7 @@
 3. **Verdicts:** PASS, PASS WITH LIMITATIONS, FAIL. A criterion that was skipped or not run is reported as `NOT RUN`, never as passed.
 4. **Every criterion has an ID** (`P2-3`) and is verified by a command, a test, or an inspected artifact.
 5. **TBD rule.** Every `TBD` is fixed and recorded (in the owner-approved phase plan from Prompt A, or in an ADR) before the implementation that depends on it starts, and before any result that depends on it is seen. A value that an accepted ADR says is chosen by measurement (for example the Redis fsync policy, ADR-0004, and likewise the local models, P3-11 and ADR-0010), is fixed by a recorded measurement step: its procedure and selection criterion are written before the measurement runs, and the chosen value is recorded before dependent implementation. Changing a recorded value later needs a new recorded decision, and earlier results are labelled as obtained under the old value. This exception is recorded in ADR-0016 item 7.
-6. **ADR status.** ADR-0001 to ADR-0017 are Accepted; none is Proposed. A gate that cites an ADR relies on it as accepted. A later ADR that supersedes one changes the gates that cite it in the same change.
+6. **ADR status.** ADR-0001 to ADR-0018 are Accepted; none is Proposed. A gate that cites an ADR relies on it as accepted. A later ADR that supersedes one changes the gates that cite it in the same change.
 
 ### 1.1 Evidence format
 
@@ -416,26 +416,26 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
 | HTTP status mapping of the readiness states ready / degraded / not ready (P1-11) | Phase 1: **closed 2026-12-20 by ADR-0017** (D12: 200 / 200 / 503) |
-| Event size, batch size, rate limits; retry count, backoff, pending-idle time; size guard for the stream | Phase 2 |
-| String size limits for content fields. Together with the event and batch limits above they MUST be set before any HTTP endpoint exists (ADR-0017 addendum A3) | Phase 2 |
-| Explicit JSON nesting-depth cap, set together with the request body-size limit. Until then the threshold depends on the Python build (ADR-0017 second addendum) | Phase 2 |
-| Exception hook at the service entry point that sends uncaught exceptions through the redacting log pipeline (ADR-0017 third addendum) | Phase 2 |
-| Redis fsync policy and resulting loss window; load level for the restart test | Phase 2 |
-| Worker async model; token configuration mechanism | Phase 2 |
-| Outage backoff and dependency probe interval; safeguard for a message-specific failure that surfaces as a connection-type error (ADR-0015) | Phase 2 |
-| Pass criterion of the core-profile re-measurement (P2-17, ADR-0011); the WSL memory cap, whether to set it and its value (proposal in BASELINE_REPORT.md section 8.3) | Phase 2 |
-| Integration test harness, `tests/integration` (roadmap Phase 1 workstream 9; ADR-0017 fifth addendum) | Phase 2 |
-| Cap on the number of errors returned for one invalid payload, set together with the body-size limits (audit F18) | Phase 2 |
-| Cap on the length of each individual string in log output (ADR-0017 sixth addendum) | Phase 2 |
-| Exceptions raised by unusual caller objects during log formatting are not caught: handle them, or keep this documented boundary (ADR-0017 sixth addendum) | Phase 2 |
-| `print` and handlers that a third-party library attaches itself bypass the redacting log pipeline (ADR-0017 third and eighth addenda) | Phase 2 |
-| One character policy for identifier-like string fields (`source_id`, `provider_name`, `model_id`, `model_version`, `prompt_id`, `prompt_version`, `retrieval_config_version`), including whether to move from a blocklist to an allowlist by Unicode category, and how it is enforced for users of the schema alone. Reason: the `source_id` blocklist cannot exclude every look-alike blank character (for example variation selectors, U+034F, U+3164), and the other fields accept the characters `source_id` now refuses (ADR-0017 A7) | Phase 2 |
-| Cap on the number of top-level keys in one log record (S3; closing audit M7; ADR-0017 tenth addendum) | Phase 2 |
-| python-dotenv is used through `dotenv.parser.parse_stream`, an undocumented interface, and is not a declared direct dependency (found while fixing M1). Options: declare it explicitly (needs owner approval) or replace the parser. The M1 tests must stay green on any upgrade (S3) | Phase 2 |
-| Tests for: `hide_input_in_errors`; the `RecursionError` catch of the allowlist; the copy that leaves the caller's record unchanged; the registry duplicate-code check (S3; closing audit M3; its lower-case `.env` line is covered by the M1 tests) | Phase 2 |
-| Console tracebacks have no cap on the length of a cause chain or the number of group members (S3; closing audit M6) | Phase 2 |
-| docs/CONTRACT.md, "Using the schema without the Python validator": say that such users accept a trailing newline on anchored patterns, for example `"p1\n"` (S3; closing audit M8) | Phase 2 |
-| `validate_object` can raise on a 5,000-digit integer or `Decimal("NaN")`, and shared references can take exponential time; no JSON parser produces these (S4; closing audit M10) | Phase 2 |
+| Event size, batch size, rate limits; retry count, backoff, pending-idle time; size guard for the stream | **decided 2026-12-22, ADR-0018 D4, D6, D10, D12** (values as proposed in docs/phase-2/PLAN.md) |
+| String size limits for content fields. Together with the event and batch limits above they MUST be set before any HTTP endpoint exists (ADR-0017 addendum A3) | **decided 2026-12-22, ADR-0018 D4** (a per-event byte limit bounds every string) |
+| Explicit JSON nesting-depth cap, set together with the request body-size limit. Until then the threshold depends on the Python build (ADR-0017 second addendum) | **decided 2026-12-22, ADR-0018 D20** (32 levels) |
+| Exception hook at the service entry point that sends uncaught exceptions through the redacting log pipeline (ADR-0017 third addendum) | **decided 2026-12-22, ADR-0018 D19** |
+| Redis fsync policy and resulting loss window; load level for the restart test | **decided 2026-12-22, ADR-0018 D9**: the policy is fixed by the pre-registered measurement; the value is recorded in the ADR before dependent results. Load level: PLAN section 8.2 |
+| Worker async model; token configuration mechanism | **decided 2026-12-22, ADR-0018 D11 (synchronous) and D5 (hashed tokens in configuration)** |
+| Outage backoff and dependency probe interval; safeguard for a message-specific failure that surfaces as a connection-type error (ADR-0015) | **decided 2026-12-22, ADR-0018 D12** |
+| Pass criterion of the core-profile re-measurement (P2-17, ADR-0011); the WSL memory cap, whether to set it and its value (proposal in BASELINE_REPORT.md section 8.3) | WSL memory cap **decided 2026-12-22, ADR-0018 D28** (4 GB, applied). The P2-17 pass criterion stays open: P2-17 needs Ollama, deferred to Phase 3 (ADR-0018 D1) |
+| Integration test harness, `tests/integration` (roadmap Phase 1 workstream 9; ADR-0017 fifth addendum) | **decided 2026-12-22, ADR-0018 D23** |
+| Cap on the number of errors returned for one invalid payload, set together with the body-size limits (audit F18) | **decided 2026-12-22, ADR-0018 D20** (20 per event, in the API response) |
+| Cap on the length of each individual string in log output (ADR-0017 sixth addendum) | **decided 2026-12-22, ADR-0018 D19** (2,048 characters) |
+| Exceptions raised by unusual caller objects during log formatting are not caught: handle them, or keep this documented boundary (ADR-0017 sixth addendum) | **decided 2026-12-22, ADR-0018 D19** |
+| `print` and handlers that a third-party library attaches itself bypass the redacting log pipeline (ADR-0017 third and eighth addenda) | **decided 2026-12-22, ADR-0018 D19** |
+| One character policy for identifier-like string fields (`source_id`, `provider_name`, `model_id`, `model_version`, `prompt_id`, `prompt_version`, `retrieval_config_version`), including whether to move from a blocklist to an allowlist by Unicode category, and how it is enforced for users of the schema alone. Reason: the `source_id` blocklist cannot exclude every look-alike blank character (for example variation selectors, U+034F, U+3164), and the other fields accept the characters `source_id` now refuses (ADR-0017 A7) | **decided 2026-12-22, ADR-0018 D20: deferred to a later contract version** (a tighter rule is a major version); target Phase 11A at the latest |
+| Cap on the number of top-level keys in one log record (S3; closing audit M7; ADR-0017 tenth addendum) | **decided 2026-12-22, ADR-0018 D19** (64) |
+| python-dotenv is used through `dotenv.parser.parse_stream`, an undocumented interface, and is not a declared direct dependency (found while fixing M1). Options: declare it explicitly (needs owner approval) or replace the parser. The M1 tests must stay green on any upgrade (S3) | **decided 2026-12-22, ADR-0018 D24** (declare 1.2.4 as a direct dependency) |
+| Tests for: `hide_input_in_errors`; the `RecursionError` catch of the allowlist; the copy that leaves the caller's record unchanged; the registry duplicate-code check (S3; closing audit M3; its lower-case `.env` line is covered by the M1 tests) | **decided 2026-12-22, ADR-0018 plan section 6**: written in Stage D |
+| Console tracebacks have no cap on the length of a cause chain or the number of group members (S3; closing audit M6) | Phase 11A (moved 2026-12-22, ADR-0018: not on the ingestion path) |
+| docs/CONTRACT.md, "Using the schema without the Python validator": say that such users accept a trailing newline on anchored patterns, for example `"p1\n"` (S3; closing audit M8) | Phase 11A (moved 2026-12-22, ADR-0018: not on the ingestion path) |
+| `validate_object` can raise on a 5,000-digit integer or `Decimal("NaN")`, and shared references can take exponential time; no JSON parser produces these (S4; closing audit M10) | Phase 11A (moved 2026-12-22, ADR-0018: not on the ingestion path) |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |

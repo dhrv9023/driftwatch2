@@ -1,6 +1,6 @@
 # ADR-0018: Phase 2 ingestion decisions
 
-- **Status:** Proposed, 2026-12-22. Nothing here is decided until the project owner answers; the answer is recorded below with its date.
+- **Status:** Accepted by the project owner, 2026-12-22 (the owner answered "all" to "Approve all, or list the numbers you want changed"; every decision stands as written). Written the same day as Proposed.
 - **Date:** 2026-12-22
 - **Source:** [docs/phase-2/PLAN.md](../phase-2/PLAN.md), which holds the full text, numbers and the proof plan. This ADR keeps the decision, the reason and the rejected alternative for each item (CLAUDE.md).
 - **Relies on (accepted):** ADR-0004, 0008, 0009, 0011, 0015, 0017.
@@ -51,4 +51,4 @@ Phase 2 builds the path `SDK -> API -> Redis Streams -> worker -> PostgreSQL`. E
 
 ## Owner answer
 
-Pending. When the owner answers, this section records the date, the decisions accepted as written and each change (a dated addendum); then the Status line becomes Accepted.
+2026-12-22: the owner approved all decisions D1 to D28 as written, including the two gaps of PLAN section 1.1 (SDK added; P2-17 stays open) and the dependency table of PLAN section 7. No decision was changed. Two items the plan left open were settled by the builder and are reported to the owner: the review-only rows M6, M8 and M10 of the TBD register move to Phase 11A because they are not on the ingestion path; the fsync policy value stays `everysec` until the pre-registered measurement of D9 is run.
