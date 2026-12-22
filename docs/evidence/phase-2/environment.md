@@ -44,7 +44,7 @@
 | `hello-world` | ran in 6.2 s; the container and the image were removed |
 | Disk | install about 3.95 GB (Program Files); data about 1.5 GB in the user profile; both on C: (180 GB free afterwards) |
 | Windows 11 Home | Docker's requirements page lists only Enterprise, Pro and Education for the WSL 2 backend, and says Home runs Linux containers only. Docker Desktop installed and ran on Home without complaint. Treat as working here, not as vendor-supported. |
-| Start at login | the owner was asked to turn it off. At the last check a startup entry was still present (not changed by Claude). |
+| Start at login | the owner turned it off. Docker's own settings file shows `AutoStart` false (checked on 2026-12-22). A leftover Windows startup entry named after Docker Desktop still exists and its Windows state could not be read clearly, so whether Windows starts it at the next sign-in is not verified. |
 
 ## Stage 3: images (2026-12-22)
 
@@ -95,5 +95,5 @@ The first PostgreSQL attempt failed before any container existed, because a scri
 - The 4 GB GPU (owner-stated).
 - Docker's support of Windows 11 Home (it works here; the vendor page does not list it).
 - Image publishers and signatures; image pull times.
-- Whether Docker's start-at-login entry has since been removed.
+- Whether Windows still starts Docker Desktop at sign-in despite `AutoStart` being false (a leftover startup entry exists).
 - Why the default `python` reported 3.14.11 instead of 3.15.3.
