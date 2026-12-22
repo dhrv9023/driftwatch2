@@ -1,5 +1,6 @@
 """The FastAPI application (ADR-0018 D3 to D7, D17)."""
 
+import asyncio
 import time
 import uuid
 from collections.abc import AsyncIterator
@@ -8,14 +9,17 @@ from datetime import UTC, datetime
 
 import structlog
 from driftwatch_core.errors import ErrorCode
+from driftwatch_core.log_config import asyncio_exception_handler
 from driftwatch_core.settings import Settings
+from driftwatch_ingest.metrics import ApiMetrics
 from driftwatch_ingest.queue import AcceptQueue
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from driftwatch_api import intake
 from driftwatch_api.auth import Authenticator, Unauthorized
-from driftwatch_api.middleware import BodyLimitMiddleware
+from driftwatch_api.middleware import BodyLimitMiddleware, MetricsMiddleware
 from driftwatch_api.readiness import PROBE_INTERVAL_S, PostgresProbe, Readiness
 from driftwatch_api.responses import request_rejection
 
@@ -30,10 +34,13 @@ def create_app(
     probe_interval: float = PROBE_INTERVAL_S,
 ) -> FastAPI:
     authenticator = Authenticator(settings)
-    readiness = Readiness(queue, postgres_probe)
+    metrics = ApiMetrics()
+    readiness = Readiness(queue, postgres_probe, metrics)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        # An exception nobody awaited is logged by type and frames, never by message (D19).
+        asyncio.get_running_loop().set_exception_handler(asyncio_exception_handler)
         await readiness.start(probe_interval)
         try:
             yield
@@ -42,7 +49,11 @@ def create_app(
 
     # No interactive documentation: this is a local service and the contract is docs/CONTRACT.md.
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-    app.add_middleware(BodyLimitMiddleware, limit=settings.max_body_bytes)
+    app.add_middleware(
+        BodyLimitMiddleware, limit=settings.max_body_bytes, on_refuse=metrics.rejected_code
+    )
+    app.add_middleware(MetricsMiddleware, metrics=metrics)  # Added last: outermost, sees all.
+    app.state.metrics = metrics
 
     async def ingest(request: Request, *, batch: bool) -> Response:
         received_at = datetime.now(UTC)
@@ -53,6 +64,7 @@ def create_app(
             principal = authenticator.authenticate(request.headers.get("authorization"))
         except Unauthorized:
             log.info("request_rejected", code=ErrorCode.UNAUTHORIZED.value)
+            metrics.rejected_code(ErrorCode.UNAUTHORIZED)
             return _tagged(request_rejection(ErrorCode.UNAUTHORIZED), correlation_id)
         body = await request.body()
         outcome = await intake.accept(
@@ -70,6 +82,7 @@ def create_app(
             queued=outcome.queued,
             rejected_codes=sorted(code.value for code in outcome.rejected_codes),
         )
+        _count(metrics, outcome)
         headers = {"Retry-After": "1"} if outcome.retry_after else {}
         response = JSONResponse(outcome.content, status_code=outcome.status, headers=headers)
         return _tagged(response, correlation_id)
@@ -81,6 +94,10 @@ def create_app(
     @app.post("/v1/events/batch")
     async def post_batch(request: Request) -> Response:
         return await ingest(request, batch=True)
+
+    @app.get("/metrics")
+    async def metrics_endpoint() -> Response:
+        return Response(generate_latest(metrics.registry), media_type=CONTENT_TYPE_LATEST)
 
     @app.get("/livez")
     async def livez() -> dict[str, str]:
@@ -100,6 +117,18 @@ def create_app(
         return JSONResponse({"error": "internal"}, status_code=500)
 
     return app
+
+
+def _count(metrics: ApiMetrics, outcome: intake.Outcome) -> None:
+    metrics.events.labels(outcome="queued").inc(outcome.queued)
+    # Events rejected one by one; a whole-request refusal is counted by its code only.
+    metrics.events.labels(outcome="rejected").inc(int(outcome.content.get("rejected", 0)))
+    for code, times in outcome.rejected_codes.items():
+        for _ in range(times):
+            metrics.rejected_code(code)
+    if outcome.depth is not None:
+        metrics.queue_depth.set(outcome.depth)
+    metrics.backpressure.set(int(ErrorCode.BACKPRESSURE in outcome.rejected_codes))
 
 
 def _tagged(response: Response, correlation_id: str) -> Response:

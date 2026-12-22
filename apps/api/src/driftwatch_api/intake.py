@@ -7,7 +7,7 @@ response says "queued" only after the queue write has returned.
 
 import json
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from typing import Any
 
@@ -30,6 +30,7 @@ class Outcome:
     content: dict[str, Any]
     retry_after: bool = False
     queued: int = 0
+    depth: int | None = None  # Unacknowledged entries, when the request got as far as reading it.
     rejected_codes: Counter[ErrorCode] = field(default_factory=Counter)
 
 
@@ -83,8 +84,9 @@ async def accept(
             project, count, settings.rate_limit_events_per_second, now_second
         ):
             return _whole_request(ErrorCode.RATE_LIMITED)
-        if await queue.depth() >= settings.stream_max_entries:
-            return _whole_request(ErrorCode.BACKPRESSURE)
+        depth = await queue.depth()
+        if depth >= settings.stream_max_entries:
+            return replace(_whole_request(ErrorCode.BACKPRESSURE), depth=depth)
     except QueueUnavailable:
         return _whole_request(ErrorCode.QUEUE_UNAVAILABLE)
 
@@ -120,7 +122,9 @@ async def accept(
     else:
         assert first_rejection is not None  # noqa: S101 - every line was rejected
         status = responses.status_of(first_rejection)
-    return Outcome(status, responses.body(done), queued=len(queued), rejected_codes=codes)
+    return Outcome(
+        status, responses.body(done), queued=len(queued), depth=depth, rejected_codes=codes
+    )
 
 
 def _check_line(

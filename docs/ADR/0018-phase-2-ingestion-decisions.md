@@ -52,3 +52,22 @@ Phase 2 builds the path `SDK -> API -> Redis Streams -> worker -> PostgreSQL`. E
 ## Owner answer
 
 2026-12-22: the owner approved all decisions D1 to D28 as written, including the two gaps of PLAN section 1.1 (SDK added; P2-17 stays open) and the dependency table of PLAN section 7. No decision was changed. Two items the plan left open were settled by the builder and are reported to the owner: the review-only rows M6, M8 and M10 of the TBD register move to Phase 11A because they are not on the ingestion path; the fsync policy value stays `everysec` until the pre-registered measurement of D9 is run.
+
+## Addendum 2026-12-22: D9 measurement result (recorded before any dependent result)
+
+The pre-registered measurement of D9 was run on the home laptop on 2026-12-22, through the API accept path, exactly as written in PLAN D9 (4 clients, batches of 50 events of 1,017 bytes, 2,000 warm-up events, then 3 repeats of 20,000 events per policy; a fresh Compose stack per policy; the rate limit raised for the run only). Script: `scripts/measure_fsync.py`. Output: `docs/evidence/phase-2/outputs/fsync-measurement.json`. Evidence kind: fixture.
+
+| Policy | Repeat 1: events/s, p99 ms | Repeat 2 | Repeat 3 | Meets the criterion in all repeats |
+|---|---|---|---|---|
+| A `everysec` | 538.3, 534.6 | 1,237.2, 485.0 | 541.3, 472.7 | no (repeat 1 p99 above 500 ms) |
+| B `everysec` + `WAITAOF 1 0` | 197.7, 1,086.1 | 198.2, 1,110.1 | 197.7, 1,216.5 | no |
+| C `always` | 1,603.7, 204.3 | 1,654.1, 181.5 | 1,700.4, 162.3 | **yes** |
+
+**Result: `appendfsync always`** (policy C, the smallest loss window, meets p99 ≤ 500 ms and ≥ 200 events/s in all three repeats). It is the Compose default from this addendum on (`DW_REDIS_APPENDFSYNC`, default `always`).
+
+Reading the numbers honestly:
+- At this load the API process (parsing and validation in one Python process), not the disk, sets the pace, so the fsync cost of `always` does not show. A was measured first, on a machine that had just built the image; its slower repeats may include that. The criterion was applied as written and was not re-run.
+- B is slow because `WAITAOF` under `everysec` waits for the next once-a-second fsync (verified on 8.12.2: about 1 s per call; `docs/evidence/phase-2/outputs/redis-commands-8.12.2.txt`). Its option stays in the code, off by default.
+- What `always` gives (STATED from Redis documentation, not testable here): Redis writes and fsyncs the AOF before it answers, so an event answered 202 survives a Redis kill, a clean restart and, as far as the disk honours fsync, a host crash. Under WSL2 the AOF is on a virtual disk; whether the host flushes it on fsync is **UNVERIFIED**. Power loss is not tested (D9); the AOF-tail simulation of scenario 4 remains the honest failure case.
+
+Builder's implementation detail, reported: to measure policy B through the API, a setting `DRIFTWATCH_REDIS_FSYNC_WAIT` (`off` default, or `local`) was added; with `local` the transaction and `WAITAOF` go as one non-transactional pipeline on one connection, because `WAITAOF` covers only its own connection's writes. It is not in the D21 list; it is within the D9 candidate the owner approved.

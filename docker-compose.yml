@@ -1,0 +1,114 @@
+# Local stack (ADR-0008, ADR-0018 D22): Redis, PostgreSQL, a one-shot migration, the API, the worker.
+# Every port binds to 127.0.0.1 only. Passwords come from the environment and are required:
+#   DRIFTWATCH_REDIS_PASSWORD, DRIFTWATCH_DATABASE_PASSWORD (16 characters or more)
+# Names that only Compose reads start with DW_, because the services refuse unknown DRIFTWATCH_ names.
+name: driftwatch
+
+x-app: &app
+  build: .
+  image: driftwatch-app:local
+  restart: unless-stopped
+  environment: &app-env
+    DRIFTWATCH_ENVIRONMENT: ${DW_ENVIRONMENT:-development}
+    DRIFTWATCH_REDIS_HOST: redis
+    DRIFTWATCH_REDIS_PASSWORD: ${DRIFTWATCH_REDIS_PASSWORD:?set DRIFTWATCH_REDIS_PASSWORD}
+    DRIFTWATCH_DATABASE_HOST: postgres
+    DRIFTWATCH_DATABASE_PASSWORD: ${DRIFTWATCH_DATABASE_PASSWORD:?set DRIFTWATCH_DATABASE_PASSWORD}
+    DRIFTWATCH_PROJECT_TOKEN_HASHES: ${DRIFTWATCH_PROJECT_TOKEN_HASHES:?set DRIFTWATCH_PROJECT_TOKEN_HASHES}
+    DRIFTWATCH_AUTH_MODE: ${DW_AUTH_MODE:-token}
+    DRIFTWATCH_REDIS_FSYNC_WAIT: ${DW_REDIS_FSYNC_WAIT:-off}
+    DRIFTWATCH_RATE_LIMIT_EVENTS_PER_SECOND: ${DW_RATE_LIMIT_EVENTS_PER_SECOND:-500}
+
+services:
+  redis:
+    image: redis@sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a
+    restart: unless-stopped
+    # The password is read from the environment inside the container, so it is not in this file.
+    command:
+      - sh
+      - -c
+      - >-
+        exec redis-server --appendonly yes --appendfsync "$$DW_REDIS_APPENDFSYNC"
+        --maxmemory 768mb --maxmemory-policy noeviction
+        --requirepass "$$DRIFTWATCH_REDIS_PASSWORD"
+    environment:
+      DRIFTWATCH_REDIS_PASSWORD: ${DRIFTWATCH_REDIS_PASSWORD:?set DRIFTWATCH_REDIS_PASSWORD}
+      DW_REDIS_APPENDFSYNC: ${DW_REDIS_APPENDFSYNC:-always}
+    ports:
+      - "127.0.0.1:${DW_REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$DRIFTWATCH_REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  postgres:
+    image: pgvector/pgvector@sha256:89879f41d564f67b0c1462a491d16fcbc6de39ac10db17e7a4bba2138a5e0ba5
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: driftwatch
+      POSTGRES_DB: driftwatch
+      POSTGRES_PASSWORD: ${DRIFTWATCH_DATABASE_PASSWORD:?set DRIFTWATCH_DATABASE_PASSWORD}
+    ports:
+      - "127.0.0.1:${DW_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U driftwatch -d driftwatch"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    command: ["python", "-m", "driftwatch_api"]
+    environment:
+      <<: *app-env
+      DRIFTWATCH_API_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:${DW_API_PORT:-8000}:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/livez', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "driftwatch_worker"]
+    # SIGTERM lets the worker finish and acknowledge the batch in hand (ADR-0018 D14).
+    stop_grace_period: 30s
+    environment:
+      <<: *app-env
+      DRIFTWATCH_API_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:${DW_WORKER_METRICS_PORT:-9101}:9101"
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:9101/livez', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  redis-data:
+  postgres-data:

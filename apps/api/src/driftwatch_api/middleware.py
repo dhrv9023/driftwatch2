@@ -4,9 +4,12 @@ This is a plain ASGI middleware. It looks at ``Content-Length`` first, so that a
 is never read, and counts the bytes of a body that has no length (chunked) as they arrive.
 """
 
+import time
+from collections.abc import Callable
 from typing import Final
 
 from driftwatch_core.errors import ErrorCode
+from driftwatch_ingest.metrics import ApiMetrics, endpoint_label, status_class
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from driftwatch_api.responses import request_rejection
@@ -18,10 +21,43 @@ class _TooLarge(Exception):
     """The body is over the limit."""
 
 
+class MetricsMiddleware:
+    """Counts every HTTP request by fixed endpoint name and status class (ADR-0018 D18)."""
+
+    def __init__(self, app: ASGIApp, *, metrics: ApiMetrics) -> None:
+        self._app = app
+        self._metrics = metrics
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self._app(scope, receive, send)
+            return
+        endpoint = endpoint_label(scope["path"])
+        status = 500
+        began = time.perf_counter()
+
+        async def tracked_send(message: Message) -> None:
+            nonlocal status
+            if message["type"] == "http.response.start":
+                status = int(message["status"])
+            await send(message)
+
+        try:
+            await self._app(scope, receive, tracked_send)
+        finally:
+            self._metrics.requests.labels(
+                endpoint=endpoint, status_class=status_class(status)
+            ).inc()
+            self._metrics.duration.labels(endpoint=endpoint).observe(time.perf_counter() - began)
+
+
 class BodyLimitMiddleware:
-    def __init__(self, app: ASGIApp, *, limit: int) -> None:
+    def __init__(
+        self, app: ASGIApp, *, limit: int, on_refuse: Callable[[ErrorCode], None] = lambda _: None
+    ) -> None:
         self._app = app
         self._limit = limit
+        self._on_refuse = on_refuse
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http" or not scope["path"].startswith(LIMITED_PREFIX):
@@ -57,6 +93,7 @@ class BodyLimitMiddleware:
             await self._refuse(scope, receive, send)
 
     async def _refuse(self, scope: Scope, receive: Receive, send: Send) -> None:
+        self._on_refuse(ErrorCode.PAYLOAD_TOO_LARGE)
         response = request_rejection(ErrorCode.PAYLOAD_TOO_LARGE)
         await response(scope, receive, send)
 

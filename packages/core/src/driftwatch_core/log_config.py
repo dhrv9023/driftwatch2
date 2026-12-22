@@ -4,6 +4,7 @@ Redaction is a safety net: it recognises key names, not content. Never log promp
 documents or secrets, and never put them in a message string, where no key identifies them.
 """
 
+import asyncio
 import copy
 import logging
 import math
@@ -11,8 +12,10 @@ import numbers
 import re
 import sys
 import sysconfig
+import threading
 from collections.abc import Mapping
 from pathlib import Path
+from types import TracebackType
 from typing import Any, Final, TextIO
 
 import structlog
@@ -66,6 +69,11 @@ REDACTED_KEY_PARTS: Final = (
 _MAX_DEPTH: Final = 10  # Deeper data does not belong in a log line, and could exhaust the stack.
 _MAX_ITEMS: Final = 100  # Entries kept from one container.
 _MAX_NODES: Final = 10_000  # Values visited in one record.
+# ADR-0018 D19: top-level keys per record, and characters in one string of the output.
+_MAX_KEYS: Final = 64
+_MAX_STRING: Final = 2_048
+DROPPED_KEYS: Final = "_dropped_keys"
+UNREADABLE_VALUES: Final = "_unreadable_values"
 
 # Text the record itself is made of. The node budget never truncates it.
 _RECORD_KEYS: Final = frozenset({"event", "level", "logger", "timestamp"})
@@ -92,7 +100,15 @@ _POSITIONAL: Final = structlog.stdlib.PositionalArgumentsFormatter()
 
 def _squash(name: str) -> str:
     """``private_key``, ``private-key`` and ``privateKey`` become the same name."""
-    return _SEPARATORS.sub("", name.casefold())
+    return _SEPARATORS.sub("", str.casefold(name))  # A subclass cannot override casefold.
+
+
+def _clip(text: str) -> str:
+    """At most _MAX_STRING characters, then a note of how many were cut (ADR-0018 D19)."""
+    text = str.__str__(text)
+    if len(text) <= _MAX_STRING:
+        return text
+    return f"{text[:_MAX_STRING]}...[+{len(text) - _MAX_STRING} chars]"
 
 
 _DENIED_KEYS: Final = frozenset(map(_squash, REDACTED_KEYS))
@@ -193,15 +209,28 @@ class _Walk:
     def __init__(self, *, arguments: bool = False) -> None:
         self.arguments = arguments
         self.nodes = 0
+        self.unreadable = 0
         self.path: set[int] = set()  # Containers being visited, to find cycles.
 
     def value(self, value: Any, depth: int) -> Any:
+        """One value, cleaned. An object whose own code fails while it is read is replaced by
+        ``[unreadable: <type>]`` and counted: logging must never fail, and never show its repr.
+        """
+        try:
+            return self._value(value, depth)
+        except Exception:
+            self.unreadable += 1
+            return f"[unreadable: {type(value).__name__}]"
+
+    def _value(self, value: Any, depth: int) -> Any:
         self.nodes += 1
         if self.nodes > _MAX_NODES:
             return TRUNCATED
         if self.arguments and isinstance(value, str):
             return str.__str__(value)  # "%" would call a subclass's __repr__.
-        if value is None or isinstance(value, str | int):
+        if isinstance(value, str):
+            return _clip(value)
+        if value is None or isinstance(value, int):
             return value
         if isinstance(value, float):
             return value if math.isfinite(value) else str(value)  # NaN is not valid JSON.
@@ -269,14 +298,26 @@ class _Walk:
 
 
 def redact(_: WrappedLogger, __: str, event_dict: EventDict) -> EventDict:
-    """Replace the value of every denylisted key, at any depth, within the record's bounds."""
+    """Replace the value of every denylisted key, at any depth, within the record's bounds.
+
+    At most _MAX_KEYS top-level keys are kept; the record's own keys always are (ADR-0018 D19).
+    """
     walk = _Walk()
     cleaned: dict[str, Any] = {}
+    room = _MAX_KEYS - sum(1 for key in _RECORD_KEYS if key in event_dict)
+    dropped = 0
     for key, value in event_dict.items():
         if key in _RECORD_KEYS and isinstance(value, str):
-            cleaned[key] = value
-        else:
+            cleaned[key] = _clip(value)
+        elif room > 0:
+            room -= 1
             walk.entry(cleaned, key, value, 0)
+        else:
+            dropped += 1
+    if dropped:
+        cleaned[DROPPED_KEYS] = dropped
+    if walk.unreadable:
+        cleaned[UNREADABLE_VALUES] = walk.unreadable
     return cleaned
 
 
@@ -316,6 +357,43 @@ def _format_arguments(logger: WrappedLogger, name: str, event_dict: EventDict) -
         return _POSITIONAL(logger, name, event_dict)
     except _FORMAT_ERRORS as error:
         return _failure(event_dict.get("logger"), event_dict.get("level"), error)
+
+
+def install_exception_hooks() -> None:
+    """Send uncaught exceptions through the pipeline: type and frames, never the message.
+
+    Without this, Python prints an uncaught exception's message to stderr, and a message can
+    quote the value that failed (ADR-0018 D19). Call after configure_logging, at each service
+    entry point. Coroutines need ``asyncio_exception_handler`` on their loop as well.
+    """
+    log = structlog.get_logger("driftwatch.uncaught")
+
+    def on_uncaught(
+        kind: type[BaseException], error: BaseException, trace: TracebackType | None
+    ) -> None:
+        log.critical("uncaught_exception", exc_info=(kind, error, trace))
+
+    def on_thread(args: threading.ExceptHookArgs) -> None:
+        if args.exc_value is None:
+            return
+        log.critical(
+            "uncaught_thread_exception",
+            exc_info=(args.exc_type, args.exc_value, args.exc_traceback),
+        )
+
+    sys.excepthook = on_uncaught
+    threading.excepthook = on_thread
+
+
+def asyncio_exception_handler(_: asyncio.AbstractEventLoop, context: dict[str, Any]) -> None:
+    """For ``loop.set_exception_handler``: the exception's type and frames; asyncio's own
+    message is dropped too, because it can include the repr of a task or a future."""
+    error = context.get("exception")
+    log = structlog.get_logger("driftwatch.uncaught")
+    if isinstance(error, BaseException):
+        log.error("asyncio_exception", exc_info=error)
+    else:
+        log.error("asyncio_error")
 
 
 def _is_denied(key: str) -> bool:

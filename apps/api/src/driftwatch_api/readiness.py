@@ -10,6 +10,7 @@ import contextlib
 from collections.abc import Awaitable, Callable
 from typing import Final, Literal
 
+from driftwatch_ingest.metrics import ApiMetrics
 from driftwatch_ingest.queue import AcceptQueue, QueueUnavailable
 from sqlalchemy import Engine, text
 
@@ -38,9 +39,12 @@ def engine_probe(engine: Engine) -> PostgresProbe:
 
 
 class Readiness:
-    def __init__(self, queue: AcceptQueue, probe: PostgresProbe) -> None:
+    def __init__(
+        self, queue: AcceptQueue, probe: PostgresProbe, metrics: ApiMetrics | None = None
+    ) -> None:
         self._queue = queue
         self._probe = probe
+        self._metrics = metrics
         self.postgres_up = False
         self._task: asyncio.Task[None] | None = None
 
@@ -62,8 +66,10 @@ class Readiness:
     async def _refresh(self) -> None:
         try:
             self.postgres_up = await asyncio.wait_for(self._probe(), PROBE_TIMEOUT_S)
-        except Exception:
+        except Exception:  # A failed or slow probe is "down".
             self.postgres_up = False
+        if self._metrics is not None:
+            self._metrics.dependency_up.labels(dependency="postgres").set(int(self.postgres_up))
 
     async def redis_up(self) -> bool:
         try:
@@ -74,6 +80,8 @@ class Readiness:
 
     async def state(self) -> tuple[State, dict[str, str]]:
         redis_up = await self.redis_up()
+        if self._metrics is not None:
+            self._metrics.dependency_up.labels(dependency="redis").set(int(redis_up))
         parts = {
             "redis": "up" if redis_up else "unavailable",
             "postgres": "up" if self.postgres_up else "unavailable",

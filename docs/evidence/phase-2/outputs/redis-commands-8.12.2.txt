@@ -1,0 +1,24 @@
+# Redis command check on the pinned image (ADR-0018 D9, D11, D14; RISK_REGISTER R-20)
+# Image: redis@sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a
+# Server started with: --appendonly yes --appendfsync everysec --requirepass <generated at runtime>
+# Date: 2026-12-22. Evidence kind: fixture. Output copied as printed; the entry id varies per run.
+version: redis_version:8.12.2
+XGROUP CREATE s g 0 -> OK
+WAITAOF 1 0 1000 ->
+1
+0
+XAUTOCLAIM s g c2 0 0-0 COUNT 10 (first lines) ->
+0-0
+1797959563982-0
+f
+XPENDING s g ->
+1
+1797959563982-0
+1797959563982-0
+c2
+1
+XACK s g <id> -> 1
+XDEL s <id> -> 1
+XLEN s -> 0
+# Reading: WAITAOF returns [local fsynced count, replica count] = [1, 0]; XAUTOCLAIM moved the
+# pending entry to consumer c2; an acknowledged and deleted entry leaves the stream length at 0.

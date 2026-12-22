@@ -73,6 +73,7 @@ def test_defaults_are_safe() -> None:
         "database_name": "driftwatch",
         "database_user": "driftwatch",
         "database_password": None,
+        "redis_fsync_wait": "off",
         "auth_mode": "token",
         "project_token_hashes": {},
         "max_body_bytes": 1_048_576,
@@ -662,3 +663,16 @@ def test_the_example_file_never_holds_a_secret() -> None:
         if not line.startswith("#"):
             assert "PASSWORD" not in line.upper()
     assert all(f"{name}=" not in text for name in SECRET_NAMES)
+
+
+@pytest.mark.parametrize("value", ["off", "local"])
+def test_the_fsync_wait_values(value: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, redis_fsync_wait=value)
+    assert load_settings().redis_fsync_wait == value
+
+
+def test_an_unknown_fsync_wait_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, redis_fsync_wait="always")
+    with pytest.raises(ConfigurationError) as raised:
+        load_settings()
+    assert "DRIFTWATCH_REDIS_FSYNC_WAIT" in str(raised.value)

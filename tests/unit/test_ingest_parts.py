@@ -1,0 +1,80 @@
+"""Keys, the stream entry codec and the table definitions (ADR-0018 D8, D15)."""
+
+from datetime import UTC, datetime
+
+import pytest
+from driftwatch_core.validation import load_event_schema
+from driftwatch_ingest import store
+from driftwatch_ingest.codec import Entry, MalformedEntry, QueuedEvent, decode, encode
+from driftwatch_ingest.keys import GROUP, LOCAL_PROJECT, StreamKeys
+
+SCHEMA = load_event_schema("1.0")
+
+
+def test_every_key_comes_from_the_prefix() -> None:
+    keys = StreamKeys.from_prefix("driftwatch:v1")
+    assert (keys.events, keys.dead, keys.stats, keys.attempts) == (
+        "driftwatch:v1:events",
+        "driftwatch:v1:events:dead",
+        "driftwatch:v1:stats",
+        "driftwatch:v1:attempts",
+    )
+    assert keys.rate("demo", 7) == "driftwatch:v1:rate:demo:7"
+    assert GROUP == "workers"
+
+
+def test_the_local_project_cannot_be_a_real_project_id() -> None:
+    import re
+
+    assert not re.fullmatch(SCHEMA["$defs"]["identifier"]["pattern"], LOCAL_PROJECT)
+
+
+def test_an_entry_round_trips() -> None:
+    moment = datetime(2026, 12, 22, 10, 0, 0, 123456, tzinfo=UTC)
+    fields = encode(QueuedEvent("abc", moment, '{"x":1}'))
+    assert fields == {
+        "v": "1",
+        "event_id": "abc",
+        "received_at": "2026-12-22T10:00:00.123456Z",
+        "event": '{"x":1}',
+    }
+    assert decode("1-0", fields) == Entry("1-0", "abc", moment, '{"x":1}')
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"v": "2", "event_id": "a", "received_at": "2026-12-22T10:00:00Z", "event": "{}"},
+        {"v": "1", "event_id": "a", "event": "{}"},
+        {
+            "v": "1",
+            "event_id": "a",
+            "received_at": "yesterday",
+            "event": "{}",
+        },
+        {"v": "1", "event_id": "a", "received_at": "2026-12-22T10:00:00Z", "event": "{}", "x": ""},
+    ],
+)
+def test_a_malformed_entry_is_refused_without_its_values(fields: dict[str, str]) -> None:
+    with pytest.raises(MalformedEntry) as raised:
+        decode("1-0", fields)
+    assert "yesterday" not in str(raised.value)
+
+
+@pytest.mark.parametrize(
+    ("values", "field"),
+    [
+        (store.EVENT_TYPES, "event_type"),
+        (store.STATUSES, "status"),
+        (store.ENVIRONMENTS, "environment"),
+    ],
+)
+def test_the_table_checks_allow_exactly_the_contract_values(
+    values: tuple[str, ...], field: str
+) -> None:
+    assert list(values) == SCHEMA["properties"][field]["enum"]
+
+
+def test_the_event_id_is_unique_in_the_table() -> None:
+    names = {c.name for c in store.request_observations.constraints}
+    assert "uq_request_observations_event_id" in names

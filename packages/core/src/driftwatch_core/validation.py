@@ -27,6 +27,11 @@ ACCEPTED_SCHEMA_VERSIONS: Final = frozenset({CURRENT_SCHEMA_VERSION})
 CONTENT_FIELDS: Final = ("input_text", "output_text", "retrieved_passages", "documents")
 
 _MAX_ATTRIBUTE_KEY_LENGTH: Final = 64
+# The contract needs at most 4 levels. An explicit cap makes the answer independent of the
+# Python build's recursion limit (ADR-0018 D20).
+MAX_NESTING_DEPTH: Final = 32
+_JSON_STRING: Final = re.compile(r'"(?:[^"\\]|\\.)*"', re.DOTALL)
+_BRACKET: Final = re.compile(r"[\[\]{}]")
 
 # Tag characters lie outside the Basic Multilingual Plane, so the schema's pattern cannot name them
 # in a way that every regular-expression dialect reads alike (ADR-0017 A7).
@@ -78,11 +83,27 @@ def validate_json_text(
     try:
         # json.loads would guess the encoding of bytes; only UTF-8 is accepted.
         text = data if isinstance(data, str) else data.decode("utf-8")
+        if _too_deep(text):
+            return _single(ErrorCode.MALFORMED_JSON)
         # json.loads itself rejects a leading byte order mark.
         payload = json.loads(text, object_pairs_hook=_unique_object, parse_int=_parse_int)
     except UnicodeDecodeError, json.JSONDecodeError, _DuplicateKeyError, RecursionError:
         return _single(ErrorCode.MALFORMED_JSON)
     return validate_object(payload, capture_allowlist=capture_allowlist)
+
+
+def _too_deep(text: str) -> bool:
+    """True if arrays and objects nest deeper than MAX_NESTING_DEPTH, found before parsing.
+
+    String literals are removed first, so a bracket inside a string is not counted. Text that
+    is not valid JSON may be counted loosely; json.loads rejects it afterwards in any case.
+    """
+    depth = 0
+    for bracket in _BRACKET.finditer(_JSON_STRING.sub("", text)):
+        depth += 1 if bracket.group() in "[{" else -1
+        if depth > MAX_NESTING_DEPTH:
+            return True
+    return False
 
 
 def validate_object(

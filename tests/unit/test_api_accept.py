@@ -279,3 +279,18 @@ def test_the_accept_path_does_not_wait_for_postgres(monkeypatch: pytest.MonkeyPa
             return (await client.post("/v1/events", line())).status_code
 
     assert run(go) == 202
+
+
+def test_a_long_error_list_is_cut_to_twenty_and_says_so(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Thirty citations with a wrong type: thirty errors, each at its own path.
+    bad = event(content={"citations": [{"source_id": 123} for _ in range(30)]})
+
+    async def go() -> dict[str, Any]:
+        async with Client(make_settings(monkeypatch), FakeQueue()) as client:
+            return (await client.post("/v1/events", json.dumps(bad).encode())).json()  # type: ignore[no-any-return]
+
+    result = run(go)["results"][0]
+    assert len(result["errors"]) == 20
+    assert result["truncated"] is True
+    assert result["total_errors"] == 30
+    assert "123" not in json.dumps(result)  # The submitted value never appears.

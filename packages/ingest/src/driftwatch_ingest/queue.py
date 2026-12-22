@@ -15,6 +15,8 @@ from driftwatch_ingest.keys import StreamKeys
 
 # The window counter outlives its second by one, so a late increment still lands on a live key.
 _RATE_KEY_TTL_S: Final = 2
+# Under appendfsync everysec a wait lasts up to about one second (measured on 8.12.2).
+_WAITAOF_TIMEOUT_MS: Final = 3000
 _UNAVAILABLE: Final = (
     redis.exceptions.ConnectionError,
     redis.exceptions.TimeoutError,
@@ -51,14 +53,20 @@ class AcceptQueue(Protocol):
 
 
 class RedisAcceptQueue:
-    def __init__(self, client: redis.asyncio.Redis, keys: StreamKeys) -> None:
+    def __init__(
+        self, client: redis.asyncio.Redis, keys: StreamKeys, *, wait_for_fsync: bool = False
+    ) -> None:
         self._redis = client
         self._keys = keys
+        self._wait_for_fsync = wait_for_fsync
 
     async def enqueue(self, events: Sequence[QueuedEvent]) -> None:
         if not events:
             return
         try:
+            if self._wait_for_fsync:
+                await self._enqueue_and_wait(events)
+                return
             async with self._redis.pipeline(transaction=True) as pipe:
                 for event in events:
                     pipe.xadd(self._keys.events, encode(event))  # type: ignore[arg-type]
@@ -70,6 +78,29 @@ class RedisAcceptQueue:
             if "OOM" in str(error):
                 raise QueueFull from error
             raise
+
+    async def _enqueue_and_wait(self, events: Sequence[QueuedEvent]) -> None:
+        """The same transaction, then WAITAOF on the same connection (ADR-0018 D9, policy B).
+
+        WAITAOF covers only the writes of its own connection, and a transactional pipeline
+        releases its connection at once. So MULTI, the writes, EXEC and WAITAOF go as one
+        non-transactional pipeline: one connection, one round trip (verified on 8.12.2).
+        """
+        async with self._redis.pipeline(transaction=False) as pipe:
+            pipe.execute_command("MULTI")
+            for event in events:
+                fields = [item for pair in encode(event).items() for item in pair]
+                pipe.execute_command("XADD", self._keys.events, "*", *fields)
+            pipe.execute_command("HINCRBY", self._keys.stats, "accepted", len(events))
+            pipe.execute_command("EXEC")
+            pipe.execute_command("WAITAOF", 1, 0, _WAITAOF_TIMEOUT_MS)
+            replies = await pipe.execute()
+        if not isinstance(replies[-2], list):  # EXEC did not run the transaction.
+            raise QueueUnavailable
+        # [local fsynced, replicas]. Unconfirmed means the client must not be told "queued";
+        # its retry is safe because the worker ignores a repeated event_id.
+        if int(replies[-1][0]) < 1:
+            raise QueueUnavailable
 
     async def depth(self) -> int:
         try:

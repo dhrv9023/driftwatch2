@@ -41,6 +41,7 @@ _PREFIXED_LINE: Final = re.compile(
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 LogFormat = Literal["json", "console"]
 AuthMode = Literal["token", "disabled"]
+FsyncWait = Literal["off", "local"]
 
 _HOST: Final = StringConstraints(pattern=r"^[A-Za-z0-9._-]{1,253}$")
 _SQL_NAME: Final = StringConstraints(pattern=r"^[A-Za-z_][A-Za-z0-9_]{0,62}$")
@@ -129,6 +130,8 @@ class Settings(BaseModel):
     database_name: Annotated[str, _SQL_NAME] = "driftwatch"
     database_user: Annotated[str, _SQL_NAME] = "driftwatch"
     database_password: _Secret | None = None
+    # local: wait for the write to reach the disk before saying queued (WAITAOF, ADR-0018 D9).
+    redis_fsync_wait: FsyncWait = "off"
 
     # Authentication (D5): per project, the SHA-256 of its token.
     auth_mode: AuthMode = "token"
@@ -152,7 +155,8 @@ class Settings(BaseModel):
     outage_probe_interval_ms: _Whole = _number(100, 600_000, 5000)
     worker_batch_size: _Whole = _number(1, 1000, 100)
 
-    # Where the services listen (loopback unless a container publishes the port).
+    # Where the services listen: api_host is the address of the API and of the worker's metrics
+    # port. Loopback by default; a container sets 0.0.0.0 and publishes only to 127.0.0.1.
     api_host: Annotated[str, _HOST] = "127.0.0.1"
     api_port: _Whole = _number(1, 65535, 8000)
     worker_metrics_port: _Whole = _number(1, 65535, 9101)
