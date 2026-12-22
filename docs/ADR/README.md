@@ -23,6 +23,7 @@ Each ADR records: context, decision, alternatives rejected, consequences. Amendm
 | [0015](0015-postgresql-outage-does-not-consume-retry-budget.md) | A PostgreSQL outage must not consume the event retry budget | Accepted | Phase 0 follow-up (completion report section 10) |
 | [0016](0016-scope-decisions-from-phase-0-remediation.md) | Scope decisions recorded during Phase 0 remediation | Accepted | Phase 0 closing audit |
 | [0017](0017-phase-1-engineering-decisions.md) | Phase 1 engineering decisions | Accepted | Phase 1 planning |
+| [0018](0018-phase-2-ingestion-decisions.md) | Phase 2 ingestion decisions | **Proposed** (not accepted until the owner answers) | Phase 2 planning |
 
 ## Conventions
 
