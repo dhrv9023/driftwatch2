@@ -137,3 +137,7 @@ Workflows are created in Phase 1 and extended per phase. Repository visibility d
 - Lockfiles and pinned image tags are the contract between machines.
 - Performance numbers are valid only for the machine that produced them and must publish its hardware.
 - No secrets, tokens or `.env` contents appear in this file, logs or evidence.
+
+## Note added 2026-12-22: the laptop reset invalidated the Phase 0 software baseline
+
+The home laptop was reset on or before 2026-12-19. The software state recorded in sections 3 and 6 and in docs/BASELINE_REPORT.md sections 8.2 and 8.3 (Docker, Compose, WSL, Ollama and their versions) no longer describes it. The machine was repaired for Phase 2 and re-checked in [docs/evidence/phase-2/environment.md](evidence/phase-2/environment.md): WSL 3.0.5.0, Docker Desktop 4.103.0 with Compose v5.8.1, and two images kept locally. Ollama was not reinstalled (deferred to Phase 3). The text above is left as written.
