@@ -6,7 +6,7 @@ required-version = "==0.13.17"
 python-preference = "only-managed"
 
 [tool.uv.workspace]
-members = ["packages/*"]
+members = ["packages/*", "apps/*"]
 
 [dependency-groups]
 dev = [
@@ -38,7 +38,7 @@ python_version = "3.14"
 strict = true
 warn_unreachable = true
 plugins = ["pydantic.mypy"]
-files = ["packages", "scripts", "tests"]
+files = ["packages", "apps", "scripts", "tests"]
 
 [tool.pytest.ini_options]
 minversion = "9.2"

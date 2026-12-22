@@ -1,0 +1,21 @@
+[project]
+name = "driftwatch-ingest"
+version = "0.1.0"
+description = "DriftWatch stream, queue and database code shared by the API and the worker."
+requires-python = ">=3.14,<3.15"
+# Exact pins (ADR-0017 D2, ADR-0018 D26).
+dependencies = [
+    "driftwatch-core",
+    "redis==8.2.1",
+    "psycopg[binary]==3.3.10",
+    "SQLAlchemy==2.1.10",
+    "alembic==1.20.1",
+    "prometheus-client==0.27.0",
+]
+
+[build-system]
+requires = ["uv_build==0.13.17"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+driftwatch-core = { workspace = true }

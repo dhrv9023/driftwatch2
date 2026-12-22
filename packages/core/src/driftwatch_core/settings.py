@@ -1,4 +1,4 @@
-"""Typed settings that fail closed (gate P1-7, ADR-0017 S1 to S5).
+"""Typed settings that fail closed (gate P1-7, ADR-0017 S1 to S5, ADR-0018 D21).
 
 ``Settings`` is a plain model, so constructing it never reads the environment. ``load_settings``
 is the only code that does.
@@ -8,10 +8,20 @@ import io
 import json
 import re
 from pathlib import Path
-from typing import Annotated, Final, Literal
+from typing import Annotated, Any, Final, Literal
 
 from dotenv.parser import parse_stream
-from pydantic import BaseModel, BeforeValidator, ConfigDict, ValidationError
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    SecretStr,
+    StringConstraints,
+    ValidationError,
+    ValidationInfo,
+    field_validator,
+)
 from pydantic_settings import (
     BaseSettings,
     DotEnvSettingsSource,
@@ -30,6 +40,14 @@ _PREFIXED_LINE: Final = re.compile(
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 LogFormat = Literal["json", "console"]
+AuthMode = Literal["token", "disabled"]
+
+_HOST: Final = StringConstraints(pattern=r"^[A-Za-z0-9._-]{1,253}$")
+_SQL_NAME: Final = StringConstraints(pattern=r"^[A-Za-z_][A-Za-z0-9_]{0,62}$")
+_PREFIX: Final = StringConstraints(pattern=r"^[a-z][a-z0-9:_-]{0,63}$")
+_SHA256_HEX: Final = StringConstraints(pattern=r"^[0-9a-f]{64}$")
+# A password or key is generated at run time; a short one is a mistake (ADR-0018 D21).
+_SECRET_MIN_LENGTH: Final = 16
 
 
 class ConfigurationError(Exception):
@@ -54,8 +72,41 @@ def _json_list(value: object) -> object:
     return decoded
 
 
+def _whole_number(value: object) -> object:
+    """Accept an integer, or text of digits only. The error must not quote the text."""
+    if isinstance(value, bool):
+        raise ValueError("must be a whole number")
+    if isinstance(value, str):
+        if not value.isascii() or not value.isdecimal():
+            raise ValueError("must be a whole number")
+        return int(value)
+    return value
+
+
+def _json_object(value: object) -> object:
+    """Decode the text form of an object. The error must not quote the text."""
+    if not isinstance(value, str):
+        return value
+    try:
+        decoded = json.loads(value)
+    except ValueError, RecursionError:
+        decoded = None
+    if not isinstance(decoded, dict):
+        raise ValueError('must be a JSON object, for example {"project-a": "<64 hex digits>"}')
+    return decoded
+
+
+def _number(low: int, high: int, default: int) -> Any:
+    """A whole-number setting with limits."""
+    return Field(default=default, ge=low, le=high)
+
+
+_Whole = Annotated[int, BeforeValidator(_whole_number)]
+_Secret = Annotated[SecretStr, Field(min_length=_SECRET_MIN_LENGTH)]
+
+
 class Settings(BaseModel):
-    """The complete Phase 1 configuration."""
+    """The complete configuration. Phase 2 added the queue, database, limits and worker names."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
@@ -68,11 +119,90 @@ class Settings(BaseModel):
     log_level: LogLevel = "INFO"
     log_format: LogFormat = "json"
 
+    # Redis and PostgreSQL (D21). A password has no default: the API and worker call
+    # require_secrets() at startup. A SecretStr is masked in repr, dumps and errors.
+    redis_host: Annotated[str, _HOST] = "127.0.0.1"
+    redis_port: _Whole = _number(1, 65535, 6379)
+    redis_password: _Secret | None = None
+    database_host: Annotated[str, _HOST] = "127.0.0.1"
+    database_port: _Whole = _number(1, 65535, 5432)
+    database_name: Annotated[str, _SQL_NAME] = "driftwatch"
+    database_user: Annotated[str, _SQL_NAME] = "driftwatch"
+    database_password: _Secret | None = None
+
+    # Authentication (D5): per project, the SHA-256 of its token.
+    auth_mode: AuthMode = "token"
+    project_token_hashes: Annotated[
+        dict[Identifier, Annotated[str, _SHA256_HEX]], NoDecode, BeforeValidator(_json_object)
+    ] = Field(default_factory=dict)
+
+    # Limits (D4, D6, D10).
+    max_body_bytes: _Whole = _number(1024, 16_777_216, 1_048_576)
+    max_batch_events: _Whole = _number(1, 1000, 50)
+    max_event_bytes: _Whole = _number(1024, 16_777_216, 262_144)
+    rate_limit_events_per_second: _Whole = _number(1, 1_000_000, 500)
+    stream_prefix: Annotated[str, _PREFIX] = "driftwatch:v1"
+    stream_max_entries: _Whole = _number(1, 10_000_000, 100_000)
+
+    # Worker (D11, D12).
+    worker_max_attempts: _Whole = _number(1, 100, 5)
+    retry_backoff_base_ms: _Whole = _number(1, 60_000, 1000)
+    retry_backoff_cap_ms: _Whole = _number(1, 600_000, 30_000)
+    pending_idle_ms: _Whole = _number(100, 3_600_000, 30_000)
+    outage_probe_interval_ms: _Whole = _number(100, 600_000, 5000)
+    worker_batch_size: _Whole = _number(1, 1000, 100)
+
+    # Where the services listen (loopback unless a container publishes the port).
+    api_host: Annotated[str, _HOST] = "127.0.0.1"
+    api_port: _Whole = _number(1, 65535, 8000)
+    worker_metrics_port: _Whole = _number(1, 65535, 9101)
+
+    @field_validator("auth_mode")
+    @classmethod
+    def _no_open_door_in_production(cls, value: str, info: ValidationInfo) -> str:
+        if value == "disabled" and info.data.get("environment") == "production":
+            raise ValueError("must not be disabled when the environment is production")
+        return value
+
+    @field_validator("max_event_bytes")
+    @classmethod
+    def _event_fits_the_body(cls, value: int, info: ValidationInfo) -> int:
+        if value > info.data.get("max_body_bytes", value):
+            raise ValueError("must not be larger than the body limit")
+        return value
+
+    @field_validator("rate_limit_events_per_second")
+    @classmethod
+    def _a_full_batch_fits_the_rate(cls, value: int, info: ValidationInfo) -> int:
+        if value < info.data.get("max_batch_events", value):
+            raise ValueError(
+                "must not be smaller than the batch limit, or a full batch never passes"
+            )
+        return value
+
+    @field_validator("retry_backoff_cap_ms")
+    @classmethod
+    def _cap_not_below_base(cls, value: int, info: ValidationInfo) -> int:
+        if value < info.data.get("retry_backoff_base_ms", value):
+            raise ValueError("must not be smaller than the backoff base")
+        return value
+
 
 class _Source(BaseSettings, Settings):
     """Tells the pydantic-settings sources which names to read. It is never instantiated."""
 
     model_config = SettingsConfigDict(env_prefix=ENV_PREFIX, extra="ignore")
+
+
+def require_secrets(settings: Settings, *names: str) -> None:
+    """Stop startup unless every named secret is set. Reports names only, never a value."""
+    missing = [
+        (f"{ENV_PREFIX}{name}".upper(), "is required")
+        for name in names
+        if getattr(settings, name) is None
+    ]
+    if missing:
+        raise ConfigurationError(missing)
 
 
 def load_settings(env_file: Path | None = Path(".env")) -> Settings:

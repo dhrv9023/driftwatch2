@@ -8,6 +8,8 @@ dependencies = [
     "jsonschema==4.26.0",
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
+    # Used directly by settings.py (ADR-0018 D24); already locked as a dependency of pydantic-settings.
+    "python-dotenv==1.2.4",
     "structlog==26.1.0",
 ]
 
