@@ -20,6 +20,22 @@ gitleaks is a separate program, version 8.30.1. Download it from its [release pa
 
 The same checks run on Linux and Windows for every push ([ci.yml](.github/workflows/ci.yml)). Hosted checks never run a real model.
 
+## Integration tests and the Phase 2 proof
+
+These need Docker Desktop (Linux containers) running. Build the image once after a code change, then run the suite:
+
+```text
+docker build --tag driftwatch-app:local .
+uv run --locked poe test-integration
+uv run --locked poe proof
+```
+
+Each test run starts its own Compose project with a random name, free loopback ports and passwords made at run time, and removes its containers and volumes afterwards, whatever the outcome. `poe proof` runs the 11 scenarios of [docs/phase-2/PLAN.md](docs/phase-2/PLAN.md) section 8.1 and writes their counts to `docs/evidence/phase-2/outputs/scenarios.json`. CI runs the integration suite on Linux only (job `integration (linux)`): hosted Windows runners cannot run Linux containers.
+
+Other tasks: `uv run --locked poe new-token <project_id>` prints a project token and the hash for `DRIFTWATCH_PROJECT_TOKEN_HASHES`; `uv run --locked poe reconcile` prints the reconciliation counts of a running stack (see [docs/phase-2/durability.md](docs/phase-2/durability.md)).
+
+To run the stack yourself, set `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD` (16 characters or more each) and `DRIFTWATCH_PROJECT_TOKEN_HASHES` in your environment, never in a tracked file, then `docker compose up --wait`. The API listens on `127.0.0.1:8000`.
+
 ## Branches and commits
 
 - Work on a branch named after the phase, such as `phase-1/foundation`. Do not commit to `main`, force-push or rewrite history.
@@ -78,9 +94,9 @@ Accepted text is not rewritten. Add a dated addendum, or a new ADR that supersed
 - Tests must not depend on your environment variables or on your `.env`.
 - Text files are stored with LF line endings. JSON files also have LF endings on Windows.
 
-## Health and readiness (convention for later phases)
+## Health and readiness
 
-Phase 1 builds no endpoint. Every service of a later phase follows this convention (ADR-0017 D12):
+Every service follows this convention (ADR-0017 D12); the Phase 2 API implements it ([docs/phase-2/api.md](docs/phase-2/api.md)):
 
 | State | Meaning | HTTP status |
 |---|---|---|
@@ -91,11 +107,12 @@ Phase 1 builds no endpoint. Every service of a later phase follows this conventi
 - The response body names the state and the checks that failed.
 - Liveness, whether the process itself runs, is a separate endpoint.
 
-## Database migrations (convention for later phases)
+## Database migrations
 
-Phase 1 contains no database code. From Phase 2 (ADR-0017 D9; gates P2-8 and P2-12):
+From Phase 2 (ADR-0017 D9; gates P2-8 and P2-12); the migrations are in `migrations/versions/`:
 
 - The database schema changes only through migrations, with Alembic and SQLAlchemy Core.
 - Each migration can be applied and reverted on a clean database, and a test proves both.
 - A pull request that needs a schema change contains its migration.
 - Never edit a migration that has been applied; fix forward with a new migration.
+- The downgrade of the first migration (`0001`) drops every table and all of its data; use it on clean development databases only, never on one that holds events you need.

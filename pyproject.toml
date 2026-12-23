@@ -6,7 +6,7 @@ required-version = "==0.13.17"
 python-preference = "only-managed"
 
 [tool.uv.workspace]
-members = ["packages/*"]
+members = ["packages/*", "apps/*"]
 
 [dependency-groups]
 dev = [
@@ -25,33 +25,49 @@ extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
 # pycodestyle, pyflakes, isort, pyupgrade, bugbear, simplify, bandit, ruff
-select = ["E", "W", "F", "I", "UP", "B", "SIM", "S", "RUF"]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "S", "RUF", "T20"]
 
 [tool.ruff.lint.per-file-ignores]
 # pytest uses bare asserts.
-"tests/**" = ["S101"]
+"tests/**" = ["S101", "T20"]
+# print() is banned in services and libraries (ADR-0018 D19); scripts and examples talk to a person.
+"examples/**" = ["T20"]
 # Starts uv and Python with fixed arguments; uv is found on PATH.
-"scripts/**" = ["S603", "S607"]
+"scripts/**" = ["S603", "S607", "T20"]
 
 [tool.mypy]
 python_version = "3.14"
 strict = true
 warn_unreachable = true
 plugins = ["pydantic.mypy"]
-files = ["packages", "scripts", "tests"]
+files = ["packages", "apps", "scripts", "tests", "examples"]
+# Test helper modules are imported by name, as tests/conftest.py arranges for pytest.
+mypy_path = ["tests/unit", "tests/integration"]
 
 [tool.pytest.ini_options]
 minversion = "9.2"
 testpaths = ["tests"]
 addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+markers = [
+    "integration: needs Docker; starts a throwaway Compose stack (ADR-0018 D23)",
+]
 xfail_strict = true
 filterwarnings = ["error"]
 
 [tool.poe.tasks]
 format-check = "ruff format --check ."
 lint = "ruff check ."
-types = "mypy"
-test = "pytest"
+# Both platforms on every machine: platform-only names fail only on the other one.
+types-linux = "mypy --platform linux"
+types-windows = "mypy --platform win32"
+types = ["types-linux", "types-windows"]
+# Unit and contract tests. The integration suite needs Docker and runs on its own.
+test = "pytest -m 'not integration'"
+test-integration = "pytest -m integration tests/integration"
+# The proof scenarios (PLAN 8.1); writes their counts to the evidence folder.
+proof = { cmd = "pytest -m integration tests/integration/test_scenarios.py", env = { DW_PROOF_OUTPUT = "docs/evidence/phase-2/outputs/scenarios.json" } }
+new-token = "python scripts/new_token.py"
+reconcile = "python scripts/reconcile.py"
 build = "uv build --all-packages"
 # Needs a fresh build in dist/ (ADR-0017 G4).
 verify-wheel = "python scripts/verify_wheel.py"

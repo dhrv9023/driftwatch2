@@ -8,12 +8,35 @@ from pathlib import Path
 
 import pytest
 from driftwatch_core.errors import ErrorCode
-from driftwatch_core.settings import ENV_PREFIX, ConfigurationError, Settings, load_settings
+from driftwatch_core.settings import (
+    ENV_PREFIX,
+    ConfigurationError,
+    Settings,
+    load_settings,
+    require_secrets,
+)
 from driftwatch_core.validation import validate_json_text
 from pydantic import ValidationError
 
 EXAMPLE = Path(__file__).parents[2] / ".env.example"
 NAMES = [f"{ENV_PREFIX}{field}".upper() for field in Settings.model_fields]
+# A password accepts any text of 16 characters or more, so the generic invalid-value tests and the
+# example file (which holds no secret) leave these two out. Their own tests are at the end.
+SECRET_NAMES = ["DRIFTWATCH_REDIS_PASSWORD", "DRIFTWATCH_DATABASE_PASSWORD"]
+PLAIN_NAMES = [name for name in NAMES if name not in SECRET_NAMES]
+# A bare word is a valid value for these, so only the templates that break the pattern apply.
+WORD_NAMES = {
+    f"{ENV_PREFIX}{field}".upper()
+    for field in (
+        "redis_host",
+        "database_host",
+        "database_name",
+        "database_user",
+        "stream_prefix",
+        "api_host",
+    )
+}
+TEMPLATES = ["{}", '["{}!"]', '["{}', '{{"{}": 1}}']
 
 
 @pytest.fixture(autouse=True)
@@ -42,6 +65,32 @@ def test_defaults_are_safe() -> None:
         "capture_allowlist": frozenset(),
         "log_level": "INFO",
         "log_format": "json",
+        "redis_host": "127.0.0.1",
+        "redis_port": 6379,
+        "redis_password": None,
+        "database_host": "127.0.0.1",
+        "database_port": 5432,
+        "database_name": "driftwatch",
+        "database_user": "driftwatch",
+        "database_password": None,
+        "redis_fsync_wait": "off",
+        "auth_mode": "token",
+        "project_token_hashes": {},
+        "max_body_bytes": 1_048_576,
+        "max_batch_events": 50,
+        "max_event_bytes": 262_144,
+        "rate_limit_events_per_second": 500,
+        "stream_prefix": "driftwatch:v1",
+        "stream_max_entries": 100_000,
+        "worker_max_attempts": 5,
+        "retry_backoff_base_ms": 1000,
+        "retry_backoff_cap_ms": 30_000,
+        "pending_idle_ms": 30_000,
+        "outage_probe_interval_ms": 5000,
+        "worker_batch_size": 100,
+        "api_host": "127.0.0.1",
+        "api_port": 8000,
+        "worker_metrics_port": 9101,
     }
 
 
@@ -198,8 +247,15 @@ def test_constructing_settings_directly_reads_nothing(monkeypatch: pytest.Monkey
     assert Settings().log_level == "INFO"
 
 
-@pytest.mark.parametrize("name", [*NAMES, "DRIFTWATCH_UNKNOWN"])
-@pytest.mark.parametrize("template", ["{}", '["{}!"]', '["{}', '{{"{}": 1}}'])
+@pytest.mark.parametrize(
+    ("name", "template"),
+    [
+        (name, template)
+        for name in [*PLAIN_NAMES, "DRIFTWATCH_UNKNOWN"]
+        for template in TEMPLATES
+        if not (name in WORD_NAMES and template == "{}")
+    ],
+)
 def test_an_error_never_contains_the_value(
     name: str, template: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -218,7 +274,7 @@ def test_an_error_never_contains_the_value(
 def test_the_example_file_lists_every_setting_with_its_default() -> None:
     lines = EXAMPLE.read_text(encoding="utf-8").splitlines()
     names = [line.split("=")[0] for line in lines if line and not line.startswith("#")]
-    assert names == NAMES
+    assert names == PLAIN_NAMES
     assert load_settings(EXAMPLE) == Settings()
 
 
@@ -377,3 +433,246 @@ def test_an_empty_or_absent_file_starts_normally(content: bytes | None) -> None:
     if content is not None:
         Path(".env").write_bytes(content)
     assert load_settings() == Settings()
+
+
+# Phase 2 settings (ADR-0018 D21): limits, queue, database, authentication and the worker.
+
+WHOLE_NUMBERS = [
+    # name, lowest accepted, highest accepted
+    ("redis_port", 1, 65535),
+    ("database_port", 1, 65535),
+    ("max_body_bytes", 1024, 16_777_216),
+    ("max_batch_events", 1, 1000),
+    ("max_event_bytes", 1024, 16_777_216),
+    ("rate_limit_events_per_second", 1, 1_000_000),
+    ("stream_max_entries", 1, 10_000_000),
+    ("worker_max_attempts", 1, 100),
+    ("retry_backoff_base_ms", 1, 60_000),
+    ("retry_backoff_cap_ms", 1, 600_000),
+    ("pending_idle_ms", 100, 3_600_000),
+    ("outage_probe_interval_ms", 100, 600_000),
+    ("worker_batch_size", 1, 1000),
+    ("api_port", 1, 65535),
+    ("worker_metrics_port", 1, 65535),
+]
+BOUND_CASES = [
+    (name, value)
+    for name, low, high in WHOLE_NUMBERS
+    for value in (low, high)
+    # The event limit may not exceed the body limit, and the cap may not be below the base.
+    if (name, value) not in {("max_event_bytes", 16_777_216), ("retry_backoff_cap_ms", 1)}
+]
+
+
+def _set(monkeypatch: pytest.MonkeyPatch, **values: object) -> None:
+    for field, value in values.items():
+        monkeypatch.setenv(f"{ENV_PREFIX}{field}".upper(), str(value))
+
+
+@pytest.mark.parametrize(("field", "value"), BOUND_CASES)
+def test_a_limit_accepts_its_boundaries(
+    field: str, value: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _set(monkeypatch, **{field: value})
+    # A larger body limit keeps max_event_bytes below it when the event limit is the one set.
+    if field == "max_event_bytes":
+        _set(monkeypatch, max_body_bytes=16_777_216)
+    # A rate of 1 is only valid with a batch limit of 1: a full batch must be able to pass.
+    if field == "rate_limit_events_per_second":
+        _set(monkeypatch, max_batch_events=1)
+    assert getattr(load_settings(), field) == value
+
+
+def test_a_full_batch_must_fit_the_rate_limit(monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, max_batch_events=50, rate_limit_events_per_second=49)
+    with pytest.raises(ConfigurationError) as raised:
+        load_settings()
+    assert "DRIFTWATCH_RATE_LIMIT_EVENTS_PER_SECOND" in str(raised.value)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        *[(name, low - 1) for name, low, _ in WHOLE_NUMBERS],
+        *[(name, high + 1) for name, _, high in WHOLE_NUMBERS],
+    ],
+)
+def test_a_limit_rejects_values_outside_its_range(
+    field: str, value: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _set(monkeypatch, **{field: value})
+    problems = _problems()
+    assert f"{ENV_PREFIX}{field}".upper() in problems
+
+
+@pytest.mark.parametrize(
+    "text", ["12a", "1.5", "-1", "+5", " 5", "5 ", "1e3", "true", "\u0663", "\uff15"]
+)  # Arabic-Indic and fullwidth digits
+@pytest.mark.parametrize("field", ["redis_port", "max_body_bytes", "worker_batch_size"])
+def test_a_whole_number_must_be_digits_only(
+    field: str, text: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _set(monkeypatch, **{field: text})
+    problems = _problems()
+    assert list(problems) == [f"{ENV_PREFIX}{field}".upper()]
+    assert text not in problems[f"{ENV_PREFIX}{field}".upper()]
+
+
+def test_an_event_may_not_be_larger_than_the_body(monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, max_body_bytes=2048, max_event_bytes=2049)
+    assert list(_problems()) == ["DRIFTWATCH_MAX_EVENT_BYTES"]
+    _set(monkeypatch, max_event_bytes=2048)
+    assert load_settings().max_event_bytes == 2048
+
+
+def test_the_backoff_cap_may_not_be_below_the_base(monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, retry_backoff_base_ms=500, retry_backoff_cap_ms=499)
+    assert list(_problems()) == ["DRIFTWATCH_RETRY_BACKOFF_CAP_MS"]
+    _set(monkeypatch, retry_backoff_cap_ms=500)
+    assert load_settings().retry_backoff_cap_ms == 500
+
+
+def test_authentication_cannot_be_disabled_in_production(monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, environment="production", auth_mode="disabled")
+    assert list(_problems()) == ["DRIFTWATCH_AUTH_MODE"]
+    for environment in ("development", "test"):
+        _set(monkeypatch, environment=environment, auth_mode="disabled")
+        assert load_settings().auth_mode == "disabled"
+    _set(monkeypatch, environment="production", auth_mode="token")
+    assert load_settings().auth_mode == "token"
+
+
+@pytest.mark.parametrize("value", ["", "none", "Token", "off", "true"])
+def test_an_unknown_auth_mode_stops_startup(value: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, auth_mode=value)
+    assert "DRIFTWATCH_AUTH_MODE" in _problems()
+
+
+GOOD_HASH = "a" * 64
+
+
+def test_token_hashes_are_a_json_object_of_project_to_hash(monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, project_token_hashes=json.dumps({"project-a": GOOD_HASH, "b": "0" * 64}))
+    assert load_settings().project_token_hashes == {"project-a": GOOD_HASH, "b": "0" * 64}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "[]",
+        '["project-a"]',
+        "null",
+        "7",
+        "{",
+        '{"project-a": 1}',
+        '{"project-a": null}',
+        json.dumps({"project-a": "A" * 64}),  # upper-case hexadecimal
+        json.dumps({"project-a": "a" * 63}),
+        json.dumps({"project-a": "a" * 65}),
+        json.dumps({"project-a": "g" * 64}),
+        json.dumps({"project a": GOOD_HASH}),  # not an identifier
+        json.dumps({"": GOOD_HASH}),
+    ],
+)
+def test_bad_token_hashes_stop_startup_without_quoting_them(
+    text: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _set(monkeypatch, project_token_hashes=text)
+    problems = _problems()
+    assert list(problems) == ["DRIFTWATCH_PROJECT_TOKEN_HASHES"]
+    assert GOOD_HASH not in problems["DRIFTWATCH_PROJECT_TOKEN_HASHES"]
+
+
+@pytest.mark.parametrize("field", sorted(f.removeprefix(ENV_PREFIX).lower() for f in WORD_NAMES))
+@pytest.mark.parametrize("text", ["a b", "a/b", "a'b", 'a"b', "a;b", "a\\b", "é", "x" * 300])
+def test_names_and_hosts_reject_odd_characters(
+    field: str, text: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _set(monkeypatch, **{field: text})
+    assert f"{ENV_PREFIX}{field}".upper() in _problems()
+
+
+@pytest.mark.parametrize("field", ["database_name", "database_user"])
+def test_a_database_name_must_start_with_a_letter(
+    field: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _set(monkeypatch, **{field: "1abc"})
+    assert f"{ENV_PREFIX}{field}".upper() in _problems()
+
+
+@pytest.mark.parametrize("field", ["redis_password", "database_password"])
+def test_a_secret_is_masked_everywhere_and_too_short_ones_stop_startup(
+    field: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    secret = "s" + secrets.token_hex(12)
+    _set(monkeypatch, **{field: secret})
+    settings = load_settings()
+    value = getattr(settings, field)
+    assert value.get_secret_value() == secret
+    shown = " ".join(
+        [
+            repr(settings),
+            str(settings),
+            str(settings.model_dump()),
+            settings.model_dump_json(),
+            repr(value),
+        ]
+    )
+    assert secret not in shown
+    short = "x" * 15
+    _set(monkeypatch, **{field: short})
+    problems = _problems()
+    assert list(problems) == [f"{ENV_PREFIX}{field}".upper()]
+    assert short not in problems[f"{ENV_PREFIX}{field}".upper()]
+
+
+def test_a_secret_never_appears_in_a_configuration_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    secret = "s" + secrets.token_hex(12)
+    _set(monkeypatch, redis_password=secret, redis_port="not-a-number")
+    with pytest.raises(ConfigurationError) as caught:
+        load_settings()
+    error = caught.value
+    assert secret not in "".join(traceback.format_exception(error)) + repr(error)
+
+
+def test_required_secrets_are_checked_by_name_only(monkeypatch: pytest.MonkeyPatch) -> None:
+    settings = load_settings()
+    with pytest.raises(ConfigurationError) as caught:
+        require_secrets(settings, "redis_password", "database_password")
+    assert dict(caught.value.problems) == {
+        "DRIFTWATCH_REDIS_PASSWORD": "is required",
+        "DRIFTWATCH_DATABASE_PASSWORD": "is required",
+    }
+    _set(monkeypatch, redis_password="r" * 16)
+    with pytest.raises(ConfigurationError) as only_database:
+        require_secrets(load_settings(), "redis_password", "database_password")
+    assert list(dict(only_database.value.problems)) == ["DRIFTWATCH_DATABASE_PASSWORD"]
+    _set(monkeypatch, database_password="d" * 16)
+    require_secrets(load_settings(), "redis_password", "database_password")
+
+
+@pytest.mark.parametrize("name", SECRET_NAMES)
+def test_an_empty_secret_stops_startup(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv(name, "")
+    assert name in _problems()
+
+
+def test_the_example_file_never_holds_a_secret() -> None:
+    text = EXAMPLE.read_text(encoding="utf-8")
+    for line in text.splitlines():
+        if not line.startswith("#"):
+            assert "PASSWORD" not in line.upper()
+    assert all(f"{name}=" not in text for name in SECRET_NAMES)
+
+
+@pytest.mark.parametrize("value", ["off", "local"])
+def test_the_fsync_wait_values(value: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, redis_fsync_wait=value)
+    assert load_settings().redis_fsync_wait == value
+
+
+def test_an_unknown_fsync_wait_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, redis_fsync_wait="always")
+    with pytest.raises(ConfigurationError) as raised:
+        load_settings()
+    assert "DRIFTWATCH_REDIS_FSYNC_WAIT" in str(raised.value)

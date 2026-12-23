@@ -27,6 +27,9 @@ ACCEPTED_SCHEMA_VERSIONS: Final = frozenset({CURRENT_SCHEMA_VERSION})
 CONTENT_FIELDS: Final = ("input_text", "output_text", "retrieved_passages", "documents")
 
 _MAX_ATTRIBUTE_KEY_LENGTH: Final = 64
+# The contract needs at most 4 levels. An explicit cap makes the answer independent of the
+# Python build's recursion limit (ADR-0018 D20).
+MAX_NESTING_DEPTH: Final = 32
 
 # Tag characters lie outside the Basic Multilingual Plane, so the schema's pattern cannot name them
 # in a way that every regular-expression dialect reads alike (ADR-0017 A7).
@@ -78,11 +81,59 @@ def validate_json_text(
     try:
         # json.loads would guess the encoding of bytes; only UTF-8 is accepted.
         text = data if isinstance(data, str) else data.decode("utf-8")
+        if _too_deep(text):
+            return _single(ErrorCode.MALFORMED_JSON)
         # json.loads itself rejects a leading byte order mark.
         payload = json.loads(text, object_pairs_hook=_unique_object, parse_int=_parse_int)
     except UnicodeDecodeError, json.JSONDecodeError, _DuplicateKeyError, RecursionError:
         return _single(ErrorCode.MALFORMED_JSON)
     return validate_object(payload, capture_allowlist=capture_allowlist)
+
+
+def _too_deep(text: str) -> bool:
+    """True if arrays and objects nest deeper than MAX_NESTING_DEPTH, found before parsing.
+
+    One pass over the text, in time proportional to its length. A bracket inside a string
+    literal is not counted. A string that never closes is not a string: its quote is ignored and
+    the brackets after it are counted (text that is not valid JSON may be counted loosely;
+    json.loads rejects it afterwards in any case). An earlier version removed strings with a
+    regular expression that rescanned from every quote of an unterminated string, which took
+    seconds for a 32 KB input (ADR-0018 addendum 2026-12-23).
+    """
+    depth = 0
+    in_string = False
+    escaped = False
+    opened_at = depth_at_open = 0
+    for position, char in enumerate(text):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+        elif char == '"':
+            in_string = True
+            opened_at, depth_at_open = position + 1, depth
+        elif char in "[{":
+            depth += 1
+            if depth > MAX_NESTING_DEPTH:
+                return True
+        elif char in "]}":
+            depth -= 1
+    if not in_string:
+        return False
+    # The last string never closed. Every quote after its opening quote is unterminated too,
+    # so the rest of the text counts as plain text, brackets included.
+    depth = depth_at_open
+    for char in text[opened_at:]:
+        if char in "[{":
+            depth += 1
+            if depth > MAX_NESTING_DEPTH:
+                return True
+        elif char in "]}":
+            depth -= 1
+    return False
 
 
 def validate_object(

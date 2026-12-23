@@ -1,0 +1,250 @@
+{
+  "evidence_kind": "fixture",
+  "scenarios": {
+    "01_happy_path": {
+      "sent": 2000,
+      "accepted": 2000,
+      "persisted_delta": 2000,
+      "rows": 2000,
+      "balanced": true
+    },
+    "02_duplicate_delivery": {
+      "deliveries": 26,
+      "rows": 1,
+      "duplicates_counted": 25,
+      "balanced": true
+    },
+    "03_kill-after-commit": {
+      "sent": 100,
+      "rows_after_kill": 100,
+      "rows_final": 100,
+      "balanced": true
+    },
+    "03_kill-before-commit": {
+      "sent": 100,
+      "rows_after_kill": 0,
+      "rows_final": 100,
+      "balanced": true
+    },
+    "04_aof_tail_simulation": {
+      "label": "SIMULATION: last 3000 bytes of the AOF removed while Redis was stopped",
+      "aof_bytes_before_after": "95503 92503",
+      "client_accepted": 200,
+      "in_stream_after_restart": 150,
+      "missing": 50,
+      "server_counter_accepted": 150,
+      "server_identity_balanced": true
+    },
+    "04_redis_restart_clean": {
+      "sent": 4000,
+      "seconds": 20.0,
+      "accepted": 4000,
+      "failed_after_retries": 0,
+      "sdk_retries": 0,
+      "accepted_rows": 4000,
+      "accepted_delta": 4000,
+      "persisted_delta": 3900,
+      "duplicates_delta": 100,
+      "balanced": true
+    },
+    "04_redis_restart_kill": {
+      "sent": 4000,
+      "seconds": 20.0,
+      "accepted": 4000,
+      "failed_after_retries": 0,
+      "sdk_retries": 0,
+      "accepted_rows": 4000,
+      "accepted_delta": 4000,
+      "persisted_delta": 3950,
+      "duplicates_delta": 50,
+      "balanced": true
+    },
+    "05_redis_unavailable": {
+      "status": 503,
+      "code": "queue_unavailable",
+      "retry_after": "1",
+      "answered_s": 2.04,
+      "readyz": [
+        503,
+        {
+          "state": "not_ready",
+          "redis": "unavailable",
+          "postgres": "up"
+        }
+      ],
+      "accepted_during_outage": 0,
+      "status_after_recovery": 202
+    },
+    "06_postgres_down_60s": {
+      "sent": 1500,
+      "statuses": [
+        202
+      ],
+      "backlog_at_60s": 1501,
+      "attempt_records_during_outage": 0,
+      "drain_seconds": 1.3,
+      "rows": 1500,
+      "dead_lettered_delta": 0,
+      "balanced": true
+    },
+    "07_backpressure": {
+      "guard": 200,
+      "offered": 400,
+      "queued": 200,
+      "refusals": [
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure"
+      ],
+      "in_stream_with_workers_stopped": 200,
+      "queued_after_drain": 200,
+      "balanced": true
+    },
+    "08_poison": {
+      "good": 49,
+      "rows_good": 49,
+      "dead_letter_reason": "persistence_constraint_violation",
+      "attempts": "5",
+      "dead_lettered_delta": 1
+    },
+    "09_invalid_inputs": {
+      "cases": {
+        "malformed_json": [
+          400,
+          [
+            "malformed_json"
+          ]
+        ],
+        "unsupported_schema_version": [
+          422,
+          [
+            "unsupported_schema_version"
+          ]
+        ],
+        "missing_field": [
+          422,
+          [
+            "missing_field"
+          ]
+        ],
+        "invalid_type": [
+          422,
+          [
+            "invalid_type"
+          ]
+        ],
+        "invalid_value": [
+          422,
+          [
+            "invalid_value"
+          ]
+        ],
+        "unknown_field": [
+          422,
+          [
+            "unknown_field"
+          ]
+        ],
+        "conditional_field_violation": [
+          422,
+          [
+            "conditional_field_violation"
+          ]
+        ],
+        "attributes_limit_exceeded": [
+          422,
+          [
+            "attributes_limit_exceeded"
+          ]
+        ],
+        "content_capture_disabled": [
+          422,
+          [
+            "content_capture_disabled"
+          ]
+        ],
+        "payload_too_large": [
+          413,
+          [
+            "payload_too_large"
+          ]
+        ],
+        "batch_too_large": [
+          413,
+          "batch_too_large"
+        ],
+        "unauthorized": [
+          401,
+          "unauthorized"
+        ],
+        "rate_limited": [
+          429,
+          "rate_limited",
+          "1"
+        ]
+      },
+      "canary_in_api_logs": false,
+      "note": "queue_unavailable: scenario 05; backpressure: scenario 07; dead-letter codes: 08"
+    },
+    "10_privacy": {
+      "canaries_found_by_surface": {
+        "error_bodies": [],
+        "api_logs": [],
+        "worker_logs": [],
+        "api_metrics": [],
+        "streams": [],
+        "database": [
+          "attribute"
+        ]
+      },
+      "note": "database/attribute is expected: an attribute value of an accepted event is stored by design; content, field names and unknown values must be found nowhere"
+    },
+    "11_load_1_worker": {
+      "events": 10000,
+      "clients": 4,
+      "batch": 50,
+      "workers": 1,
+      "accept_seconds": 2.7,
+      "accept_events_per_second": 3747.8,
+      "batch_latency_ms": {
+        "p50": 50.3,
+        "p95": 67.8,
+        "p99": 101.1
+      },
+      "queue_depth_max": 9100,
+      "queue_depth_samples": 42,
+      "drain_after_last_accept_s": 18.3,
+      "worker_lag_ms": {
+        "p50": 9577.4,
+        "p95": 17223.2,
+        "p99": 17906.0
+      },
+      "rows": 10000,
+      "caveat": "one laptop, rate limit raised for this run; not a benchmark"
+    },
+    "11_load_2_worker": {
+      "events": 10000,
+      "clients": 4,
+      "batch": 50,
+      "workers": 2,
+      "accept_seconds": 3.0,
+      "accept_events_per_second": 3356.3,
+      "batch_latency_ms": {
+        "p50": 57.6,
+        "p95": 71.9,
+        "p99": 82.9
+      },
+      "queue_depth_max": 8300,
+      "queue_depth_samples": 24,
+      "drain_after_last_accept_s": 8.8,
+      "worker_lag_ms": {
+        "p50": 4901.0,
+        "p95": 8227.2,
+        "p99": 8498.4
+      },
+      "rows": 10000,
+      "caveat": "one laptop, rate limit raised for this run; not a benchmark"
+    }
+  }
+}

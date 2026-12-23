@@ -1,0 +1,11 @@
+# Only what the image needs. A local .env (it may hold secrets) never enters an image.
+**
+!pyproject.toml
+!uv.lock
+!packages/
+!apps/
+!alembic.ini
+!migrations/
+**/__pycache__
+**/*.pyc
+**/.env

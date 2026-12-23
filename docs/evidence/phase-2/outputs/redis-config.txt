@@ -1,0 +1,22 @@
+# Captured 2026-12-23T14:24:58Z, machine home, revision d375659, kind fixture. Project name replaced by <project>.
+$ redis-cli CONFIG GET appendonly
+appendonly
+yes
+$ redis-cli CONFIG GET appendfsync
+appendfsync
+always
+$ redis-cli CONFIG GET appenddirname
+appenddirname
+appendonlydir
+$ redis-cli CONFIG GET maxmemory
+maxmemory
+805306368
+$ redis-cli CONFIG GET maxmemory-policy
+maxmemory-policy
+noeviction
+
+$ redis-cli INFO persistence (AOF lines)
+aof_enabled:1
+aof_rewrite_in_progress:0
+aof_last_bgrewrite_status:ok
+aof_last_write_status:ok

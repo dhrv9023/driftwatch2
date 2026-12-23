@@ -12,7 +12,7 @@
 3. **Verdicts:** PASS, PASS WITH LIMITATIONS, FAIL. A criterion that was skipped or not run is reported as `NOT RUN`, never as passed.
 4. **Every criterion has an ID** (`P2-3`) and is verified by a command, a test, or an inspected artifact.
 5. **TBD rule.** Every `TBD` is fixed and recorded (in the owner-approved phase plan from Prompt A, or in an ADR) before the implementation that depends on it starts, and before any result that depends on it is seen. A value that an accepted ADR says is chosen by measurement (for example the Redis fsync policy, ADR-0004, and likewise the local models, P3-11 and ADR-0010), is fixed by a recorded measurement step: its procedure and selection criterion are written before the measurement runs, and the chosen value is recorded before dependent implementation. Changing a recorded value later needs a new recorded decision, and earlier results are labelled as obtained under the old value. This exception is recorded in ADR-0016 item 7.
-6. **ADR status.** ADR-0001 to ADR-0017 are Accepted; none is Proposed. A gate that cites an ADR relies on it as accepted. A later ADR that supersedes one changes the gates that cite it in the same change.
+6. **ADR status.** ADR-0001 to ADR-0018 are Accepted; none is Proposed. A gate that cites an ADR relies on it as accepted. A later ADR that supersedes one changes the gates that cite it in the same change.
 
 ### 1.1 Evidence format
 
@@ -125,6 +125,30 @@ Decided and closed by the project owner on 2026-12-21, not by the builder or the
 | P2-15 | Integration tests need no paid service | CI run |
 | P2-16 | A runnable API/SDK usage example exists and is exercised by a test | example file, test |
 | P2-17 | **Home-machine re-measurement of the core profile** (ADR-0011 amendment): Redis, PostgreSQL, API and worker, with and without `qwen2.5:3b` loaded (the model installed on the home laptop, VERIFIED 2026-12-18; the Phase 3 model choice of P3-11 is not needed for this gate), using the procedure of BASELINE_REPORT.md section 8.3 written before the run. The pass criterion is `TBD (Phase 2)` and is recorded before the measurement. If it fails, ADR-0011 is revisited before Phase 3 starts | new BASELINE_REPORT.md section, labelled `home`, with commands and real output |
+
+#### Owner decisions on the Phase 2 gates
+
+Decided by the project owner on 2026-12-23, not by the builder or the auditor. Phase verdict: **PASS WITH LIMITATIONS**, with **P2-17 open**. The limitations are in section 9 and the dated notes (sections 17 and 18) of the [completion report](evidence/phase-2/completion-report.md), and in section 6 of this file. The gate wording above is unchanged. Evidence: the build and the closing audit were at `3db8155`; the two S2 audit findings were fixed in `e69b5b0` and `eb1b57a` (kill proofs, a live measurement, CI) and **not re-audited independently**, which the owner accepted under the rule "one independent audit per phase; afterwards only S1 and S2 are fixed". CI run 51379619367 (`e737c4f`) was green on both systems and the Linux integration job (863 unit, 530 contract, 33 integration tests).
+
+| Gate | Decision | Date | Evidence |
+|---|---|---|---|
+| **P2-1** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-1: `test_one_sdk_call_ends_as_one_row`; scenario 1 |
+| **P2-2** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-2: `test_redelivery_is_idempotent`; scenario 2 (26 deliveries) |
+| **P2-3** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-3: kill tests, both variants; scenario 3; [kill-proofs.md](evidence/phase-2/kill-proofs.md), proof 4 |
+| **P2-4** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-4: outage test; scenarios 6 and 8; classification unit tests |
+| **P2-5** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-5: kill tests (reclaim by a second worker) |
+| **P2-6** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-6: API registry-mapping tests; kill proofs 3 and 6 |
+| **P2-7** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-7: scenarios 3, 5, 6, 8, 9; unit tests; [step-F2.md](evidence/phase-2/step-F2.md) (F1 refusal path, 503 `backpressure`) |
+| **P2-8** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-8: `test_compose_starts_all_five_services_from_clean`; [compose-up.txt](evidence/phase-2/outputs/compose-up.txt); CI integration job |
+| **P2-9** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-9: [redis-config.txt](evidence/phase-2/outputs/redis-config.txt); [durability.md](phase-2/durability.md). WSL `fsync` is a backlog row, not verified |
+| **P2-10** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-10: scenario 7; kill proof 5; [step-F2.md](evidence/phase-2/step-F2.md) and [f2-live.json](evidence/phase-2/outputs/f2-live.json) (memory cap: 5 refusals, 0 responses with status 500, nothing trimmed); the owner's review of [durability.md](phase-2/durability.md), ADR-0018 D10 and its addendum |
+| **P2-11** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-11: scenario 4, both variants, balanced; [scenarios.json](evidence/phase-2/outputs/scenarios.json) |
+| **P2-12** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-12: `test_migrations.py` (3 tests) |
+| **P2-13** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-13: limit and rate unit tests; scenario 9; [step-F2.md](evidence/phase-2/step-F2.md) and [f2-live.json](evidence/phase-2/outputs/f2-live.json) (hostile 262,144-byte body refused in 0.026 s, `/livez` at most 0.049 s); the owner's review of [api.md](phase-2/api.md) and the F2 addendum of ADR-0018 |
+| **P2-14** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-14: SDK unit tests |
+| **P2-15** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-15: CI integration job: no secret, no paid service |
+| **P2-16** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-16: `examples/send_one_event.py`, run by a unit test against a mock transport (the example is not run against the stack: backlog row) |
+| **P2-17** | **OPEN** | 2026-12-23 | Not measured: it needs `qwen2.5:3b` loaded on the home laptop, which means Ollama, whose installation is deferred. Its own text says that if it fails, ADR-0011 is revisited before Phase 3 starts. **P2-17 must be closed, or ADR-0011 revisited, before Phase 3 starts.** The procedure and pass criterion are to be written before the run (TBD register) |
 
 **Do not build:** LLM judge, release gate, UI, classical ML.
 
@@ -416,26 +440,47 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
 | HTTP status mapping of the readiness states ready / degraded / not ready (P1-11) | Phase 1: **closed 2026-12-20 by ADR-0017** (D12: 200 / 200 / 503) |
-| Event size, batch size, rate limits; retry count, backoff, pending-idle time; size guard for the stream | Phase 2 |
-| String size limits for content fields. Together with the event and batch limits above they MUST be set before any HTTP endpoint exists (ADR-0017 addendum A3) | Phase 2 |
-| Explicit JSON nesting-depth cap, set together with the request body-size limit. Until then the threshold depends on the Python build (ADR-0017 second addendum) | Phase 2 |
-| Exception hook at the service entry point that sends uncaught exceptions through the redacting log pipeline (ADR-0017 third addendum) | Phase 2 |
-| Redis fsync policy and resulting loss window; load level for the restart test | Phase 2 |
-| Worker async model; token configuration mechanism | Phase 2 |
-| Outage backoff and dependency probe interval; safeguard for a message-specific failure that surfaces as a connection-type error (ADR-0015) | Phase 2 |
-| Pass criterion of the core-profile re-measurement (P2-17, ADR-0011); the WSL memory cap, whether to set it and its value (proposal in BASELINE_REPORT.md section 8.3) | Phase 2 |
-| Integration test harness, `tests/integration` (roadmap Phase 1 workstream 9; ADR-0017 fifth addendum) | Phase 2 |
-| Cap on the number of errors returned for one invalid payload, set together with the body-size limits (audit F18) | Phase 2 |
-| Cap on the length of each individual string in log output (ADR-0017 sixth addendum) | Phase 2 |
-| Exceptions raised by unusual caller objects during log formatting are not caught: handle them, or keep this documented boundary (ADR-0017 sixth addendum) | Phase 2 |
-| `print` and handlers that a third-party library attaches itself bypass the redacting log pipeline (ADR-0017 third and eighth addenda) | Phase 2 |
-| One character policy for identifier-like string fields (`source_id`, `provider_name`, `model_id`, `model_version`, `prompt_id`, `prompt_version`, `retrieval_config_version`), including whether to move from a blocklist to an allowlist by Unicode category, and how it is enforced for users of the schema alone. Reason: the `source_id` blocklist cannot exclude every look-alike blank character (for example variation selectors, U+034F, U+3164), and the other fields accept the characters `source_id` now refuses (ADR-0017 A7) | Phase 2 |
-| Cap on the number of top-level keys in one log record (S3; closing audit M7; ADR-0017 tenth addendum) | Phase 2 |
-| python-dotenv is used through `dotenv.parser.parse_stream`, an undocumented interface, and is not a declared direct dependency (found while fixing M1). Options: declare it explicitly (needs owner approval) or replace the parser. The M1 tests must stay green on any upgrade (S3) | Phase 2 |
-| Tests for: `hide_input_in_errors`; the `RecursionError` catch of the allowlist; the copy that leaves the caller's record unchanged; the registry duplicate-code check (S3; closing audit M3; its lower-case `.env` line is covered by the M1 tests) | Phase 2 |
-| Console tracebacks have no cap on the length of a cause chain or the number of group members (S3; closing audit M6) | Phase 2 |
-| docs/CONTRACT.md, "Using the schema without the Python validator": say that such users accept a trailing newline on anchored patterns, for example `"p1\n"` (S3; closing audit M8) | Phase 2 |
-| `validate_object` can raise on a 5,000-digit integer or `Decimal("NaN")`, and shared references can take exponential time; no JSON parser produces these (S4; closing audit M10) | Phase 2 |
+| Event size, batch size, rate limits; retry count, backoff, pending-idle time; size guard for the stream | **decided 2026-12-22, ADR-0018 D4, D6, D10, D12** (values as proposed in docs/phase-2/PLAN.md) |
+| String size limits for content fields. Together with the event and batch limits above they MUST be set before any HTTP endpoint exists (ADR-0017 addendum A3) | **decided 2026-12-22, ADR-0018 D4** (a per-event byte limit bounds every string) |
+| Explicit JSON nesting-depth cap, set together with the request body-size limit. Until then the threshold depends on the Python build (ADR-0017 second addendum) | **decided 2026-12-22, ADR-0018 D20** (32 levels) |
+| Exception hook at the service entry point that sends uncaught exceptions through the redacting log pipeline (ADR-0017 third addendum) | **decided 2026-12-22, ADR-0018 D19** |
+| Redis fsync policy and resulting loss window; load level for the restart test | **decided 2026-12-22, ADR-0018 D9**: the policy is fixed by the pre-registered measurement; the value is recorded in the ADR before dependent results. Load level: PLAN section 8.2. **Measured 2026-12-22: `appendfsync always`** (ADR-0018 addendum of 2026-12-22) |
+| Worker async model; token configuration mechanism | **decided 2026-12-22, ADR-0018 D11 (synchronous) and D5 (hashed tokens in configuration)** |
+| Outage backoff and dependency probe interval; safeguard for a message-specific failure that surfaces as a connection-type error (ADR-0015) | **decided 2026-12-22, ADR-0018 D12** |
+| Pass criterion of the core-profile re-measurement (P2-17, ADR-0011); the WSL memory cap, whether to set it and its value (proposal in BASELINE_REPORT.md section 8.3) | WSL memory cap **decided 2026-12-22, ADR-0018 D28** (4 GB, applied). The P2-17 pass criterion stays open: P2-17 needs Ollama, deferred to Phase 3 (ADR-0018 D1) |
+| Integration test harness, `tests/integration` (roadmap Phase 1 workstream 9; ADR-0017 fifth addendum) | **decided 2026-12-22, ADR-0018 D23** |
+| Cap on the number of errors returned for one invalid payload, set together with the body-size limits (audit F18) | **decided 2026-12-22, ADR-0018 D20** (20 per event, in the API response) |
+| Cap on the length of each individual string in log output (ADR-0017 sixth addendum) | **decided 2026-12-22, ADR-0018 D19** (2,048 characters) |
+| Exceptions raised by unusual caller objects during log formatting are not caught: handle them, or keep this documented boundary (ADR-0017 sixth addendum) | **decided 2026-12-22, ADR-0018 D19** |
+| `print` and handlers that a third-party library attaches itself bypass the redacting log pipeline (ADR-0017 third and eighth addenda) | **decided 2026-12-22, ADR-0018 D19** |
+| One character policy for identifier-like string fields (`source_id`, `provider_name`, `model_id`, `model_version`, `prompt_id`, `prompt_version`, `retrieval_config_version`), including whether to move from a blocklist to an allowlist by Unicode category, and how it is enforced for users of the schema alone. Reason: the `source_id` blocklist cannot exclude every look-alike blank character (for example variation selectors, U+034F, U+3164), and the other fields accept the characters `source_id` now refuses (ADR-0017 A7) | **decided 2026-12-22, ADR-0018 D20: deferred to a later contract version** (a tighter rule is a major version); target Phase 11A at the latest |
+| Cap on the number of top-level keys in one log record (S3; closing audit M7; ADR-0017 tenth addendum) | **decided 2026-12-22, ADR-0018 D19** (64) |
+| python-dotenv is used through `dotenv.parser.parse_stream`, an undocumented interface, and is not a declared direct dependency (found while fixing M1). Options: declare it explicitly (needs owner approval) or replace the parser. The M1 tests must stay green on any upgrade (S3) | **decided 2026-12-22, ADR-0018 D24** (declare 1.2.4 as a direct dependency) |
+| Tests for: `hide_input_in_errors`; the `RecursionError` catch of the allowlist; the copy that leaves the caller's record unchanged; the registry duplicate-code check (S3; closing audit M3; its lower-case `.env` line is covered by the M1 tests) | **decided 2026-12-22, ADR-0018 plan section 6**: written in Stage D |
+| Console tracebacks have no cap on the length of a cause chain or the number of group members (S3; closing audit M6) | Phase 11A (moved 2026-12-22, ADR-0018: not on the ingestion path) |
+| docs/CONTRACT.md, "Using the schema without the Python validator": say that such users accept a trailing newline on anchored patterns, for example `"p1\n"` (S3; closing audit M8) | Phase 11A (moved 2026-12-22, ADR-0018: not on the ingestion path) |
+| `validate_object` can raise on a 5,000-digit integer or `Decimal("NaN")`, and shared references can take exponential time; no JSON parser produces these (S4; closing audit M10) | Phase 11A (moved 2026-12-22, ADR-0018: not on the ingestion path) |
+| Phase 2 backlog, builder report section 11 (2026-12-23). NUL in an attribute value passes validation and PostgreSQL `jsonb` refuses it; the event is dead-lettered after five attempts and kept (S3). Refusing it at the API needs a contract change | Next contract version, Phase 11A at the latest (proposed target) |
+| Phase 2 backlog, builder report. CONTRACT.md says reserved registry codes are produced by nothing yet; the API and worker now produce them (S3; a status label, not a guarantee) | Next registry version, Phase 11A at the latest (proposed target) |
+| Phase 2 backlog, builder report. One Windows CI run of the unit tests failed once (run 51118116517) and was not reproduced; cause unknown (S4) | Phase 3: investigate if it recurs |
+| Phase 2 backlog, builder report. Whether the host honours `fsync` for `appendfsync always` under WSL2 is unverified; the AOF-tail case is a simulation, not a power-loss test (S3) | Phase 3, with the P2-17 re-measurement |
+| Phase 2 backlog, builder report. Redis image licence (Redis 8 terms) not reviewed for this use; the image holds no Redis licence file (S3; owner decision, no legal advice here) | Owner, before any distribution (Phase 11) |
+| Phase 2 backlog, builder report. `poe verify-wheel` import-checks only the core wheel; the API, ingest, SDK and worker wheels are built but not checked (S4) | Phase 3 |
+| Phase 2 backlog, builder report. A restart scenario whose clients send during the Redis outage (scenario 4 shows the restart only through the worker's redeliveries) (S4) | Phase 3 test pass |
+| Phase 2 backlog, builder report. The usage example is run against a mock transport, not against the stack (S4) | Phase 3 test pass |
+| Phase 2 closing audit F3 (S3). `content` holds JSON `null`, not SQL NULL, in rows without captured content | Phase 4 |
+| Phase 2 closing audit F5 (S3). Limit comparisons are untested at the boundary: single event, per line, declared body, streamed body, rate | Phase 3 test pass |
+| Phase 2 closing audit F6 (S3). Untested: the auth scheme check, the token length cap, SQLSTATE 57P03, and the dead-letter XACK (a dead-letter move that forgets XACK leaves a deleted entry in the pending list) | Phase 3 test pass |
+| Phase 2 closing audit F7 (S3). The capture allowlist cannot be set through Compose, and an API and worker allowlist mismatch dead-letters accepted content events | Phase 3 |
+| Phase 2 closing audit F9 (S4). SIGTERM is ignored during a PostgreSQL outage; the container is SIGKILLed (exit 137); no loss | Phase 3 |
+| Phase 2 closing audit F10 (S4). The Redis-retry test asserts configuration, not behaviour; a refusal takes 2.0 s | Phase 3 |
+| Phase 2 closing audit F11 (S4). The tags `redis:8.12.2` and `python:3.14.11-slim` now resolve to different digests than the pinned ones; define a refresh policy | Phase 3 |
+| Phase 2 closing audit F12 (S4). `/metrics` and `/readyz` are unauthenticated, the server header is sent, and each `/readyz` pings Redis | Before any non-loopback deployment (Phase 11) |
+| Phase 2 closing audit F13 (S4, accepted). A valid token for another project gets a different 401 body size (178 against 124 bytes); only a token holder can see it | Accepted, no target |
+| Phase 2 closing audit F15 (S4, accepted; ADR-0018 D16). After a crash redelivery the `persisted` counter understates rows by the redelivered count | Accepted, no target |
+| Phase 2 closing audit, not verified (S3). A dead-letter write that fails with a non-connection Redis error would crash the worker; SIGTERM during a mid-batch commit; an SQL-injection fuzz with quote characters in names; `appendfsync always` under WSL2 power loss; CI job logs are unreadable without login | Phase 3 |
+| Phase 2 gate P2-17: the measurement procedure and pass criterion must be written and recorded BEFORE the run (BASELINE_REPORT section 8.3); Ollama installation (machine repair stage 5) is a prerequisite. Severity S2 for scheduling; P2-17 blocks the start of Phase 3 | Before Phase 3 planning |
+| Phase 2 F1 follow-up (S4, reported 2026-12-23). Redis error classes that reach the accept path unmapped and answer 500: see docs/evidence/phase-2/step-F2.md. An authentication error is answered 503 `queue_unavailable` | Owner decides; Phase 3 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |

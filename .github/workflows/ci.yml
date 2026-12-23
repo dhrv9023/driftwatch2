@@ -1,5 +1,5 @@
-# Phase 1 checks (ADR-0017 G7 and C1 to C6).
-# Hosted CI never runs live model inference; Phase 1 has none.
+# Phase 1 checks (ADR-0017 G7 and C1 to C6) and the Phase 2 integration suite (ADR-0018 D23).
+# Hosted CI never runs live model inference; Phases 1 and 2 have none.
 name: ci
 
 on:
@@ -77,6 +77,30 @@ jobs:
         run: uv build --all-packages
       - name: Verify wheel
         run: uv run --locked poe verify-wheel
+
+  # Linux only: hosted Windows runners cannot run Linux containers (ADR-0018 D23).
+  integration:
+    name: integration (linux)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.17"
+          enable-cache: false
+      - run: uv sync --locked --all-packages
+      - name: Tool versions
+        run: |
+          docker version --format 'engine {{.Server.Version}}'
+          docker compose version
+      # The tests make their own passwords at run time; the build needs none.
+      - name: Build the image
+        run: docker build --tag driftwatch-app:local .
+      - name: Integration tests
+        run: uv run --locked poe test-integration
 
   secret-scan:
     name: secret-scan (${{ matrix.name }})
