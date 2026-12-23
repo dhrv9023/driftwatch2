@@ -156,6 +156,12 @@ def test_a_postgres_outage_spends_no_budget_and_dead_letters_only_poison(
         stack.redis_cli("HINCRBY", "driftwatch:v1:stats", "accepted", "1")  # As the API would.
         poison = [_event(attributes={"note": "a\u0000b"})]
         _send(stack, poison)
+        # Both are settled before the outage starts: the NUL event spends its whole budget
+        # (0.1 + 0.2 + 0.4 + 0.8 s) against a healthy database, and leaves no attempt record.
+        _until(
+            lambda: _counts(stack, monkeypatch).dead_lettered - before.dead_lettered == 2,
+            what="the two pre-outage poison entries to be dead-lettered",
+        )
         stack.compose("stop", "postgres")
         stack.wait_for("/readyz", "degraded")
         # (a) during the outage: healthy events and the same two poison kinds again.
