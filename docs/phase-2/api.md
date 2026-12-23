@@ -50,6 +50,8 @@ Authenticate, then body size, then batch size, then rate limit, then back-pressu
 
 `rate_limited`, `queue_unavailable` and `backpressure` are retryable (the registry says so); a client should retry them with backoff. The SDK does. Nothing is accepted when a whole-request error is returned.
 
+With Redis unreachable the API answers within about 2 s (measured 2.04 s, proof scenario 05): the Redis client makes one immediate retry, for a pooled connection left stale by a restart, and no more (1 s connect timeout, no backoff). The redis-py default of 10 retries with backoff made the same request wait more than 10 s; retrying belongs to the client.
+
 ## Readiness
 
 | State | Status | When |

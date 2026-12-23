@@ -78,3 +78,18 @@ def test_the_table_checks_allow_exactly_the_contract_values(
 def test_the_event_id_is_unique_in_the_table() -> None:
     names = {c.name for c in store.request_observations.constraints}
     assert "uq_request_observations_event_id" in names
+
+
+def test_redis_clients_fail_fast_with_one_retry_and_no_backoff() -> None:
+    """The library default of 10 retries made an accept wait ~20 s with Redis gone (scenario 05)."""
+    from driftwatch_core.settings import Settings
+    from driftwatch_ingest.connections import REDIS_RETRIES, make_async_redis, make_redis
+    from pydantic import SecretStr
+    from redis.backoff import NoBackoff
+
+    settings = Settings(redis_password=SecretStr("not-a-real-secret"))
+    for client in (make_redis(settings), make_async_redis(settings)):
+        policy = client.get_retry()
+        assert policy is not None
+        assert policy.get_retries() == REDIS_RETRIES == 1
+        assert isinstance(policy._backoff, NoBackoff)

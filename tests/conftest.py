@@ -35,3 +35,10 @@ def pytest_runtest_logreport(report: pytest.TestReport) -> None:
     escaped = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
     stream = sys.__stdout__ or sys.stdout
     stream.write(f"::error title={report.nodeid}::{escaped}\n")
+
+
+def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
+    """Write the proof scenarios' records, when the run asked for them (``poe proof``)."""
+    proof = sys.modules.get("proof")
+    if proof is not None:
+        proof.write_results()

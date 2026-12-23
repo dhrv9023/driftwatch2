@@ -4,12 +4,20 @@ from typing import Final
 
 import redis
 import redis.asyncio
+import redis.asyncio.retry
+import redis.retry
 from driftwatch_core.settings import Settings, require_secrets
+from redis.backoff import NoBackoff
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.engine import URL
 
 SOCKET_TIMEOUT_S: Final = 2.0
 CONNECT_TIMEOUT_S: Final = 1.0
+# One immediate retry: it covers a pooled connection that went stale when Redis restarted. The
+# library default (10 retries with backoff) made an accept wait about 20 s with Redis gone, found
+# by proof scenario 05. Retrying is the job of one layer: the SDK for the API (ADR-0018 D25), the
+# worker's own backoff for the worker (D12).
+REDIS_RETRIES: Final = 1
 
 
 def redis_secret(settings: Settings) -> str:
@@ -26,6 +34,7 @@ def make_async_redis(settings: Settings) -> redis.asyncio.Redis:
         decode_responses=True,
         socket_timeout=SOCKET_TIMEOUT_S,
         socket_connect_timeout=CONNECT_TIMEOUT_S,
+        retry=redis.asyncio.retry.Retry(NoBackoff(), REDIS_RETRIES),
     )
 
 
@@ -37,6 +46,7 @@ def make_redis(settings: Settings) -> redis.Redis:
         decode_responses=True,
         socket_timeout=SOCKET_TIMEOUT_S,
         socket_connect_timeout=CONNECT_TIMEOUT_S,
+        retry=redis.retry.Retry(NoBackoff(), REDIS_RETRIES),
     )
 
 

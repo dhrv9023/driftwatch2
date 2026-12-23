@@ -119,7 +119,8 @@ class Stack:
             with urllib.request.urlopen(self.api + path, timeout=5) as response:  # noqa: S310
                 return response.status, json.loads(response.read())
         except urllib.error.HTTPError as error:
-            return error.code, json.loads(error.read())
+            with error:  # An HTTPError holds an open response; close it.
+                return error.code, json.loads(error.read())
 
     def wait_for(self, path: str, state: str, timeout: float = 30) -> None:
         deadline = time.monotonic() + timeout

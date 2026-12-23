@@ -64,6 +64,8 @@ types = ["types-linux", "types-windows"]
 # Unit and contract tests. The integration suite needs Docker and runs on its own.
 test = "pytest -m 'not integration'"
 test-integration = "pytest -m integration tests/integration"
+# The proof scenarios (PLAN 8.1); writes their counts to the evidence folder.
+proof = { cmd = "pytest -m integration tests/integration/test_scenarios.py", env = { DW_PROOF_OUTPUT = "docs/evidence/phase-2/outputs/scenarios.json" } }
 new-token = "python scripts/new_token.py"
 reconcile = "python scripts/reconcile.py"
 build = "uv build --all-packages"
