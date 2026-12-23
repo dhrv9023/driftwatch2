@@ -11,6 +11,7 @@ HERE = Path(__file__).parent
 for helpers in ("unit", "integration"):
     sys.path.insert(0, str(HERE / helpers))
 
+from ci_annotation import annotation  # noqa: E402
 from stack import Stack  # noqa: E402
 
 
@@ -31,10 +32,8 @@ def pytest_runtest_logreport(report: pytest.TestReport) -> None:
         return
     crash = getattr(report.longrepr, "reprcrash", None)
     reason = str(getattr(crash, "message", "failed"))[:400]
-    text = f"{report.when}: {reason}"
-    escaped = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
     stream = sys.__stdout__ or sys.stdout
-    stream.write(f"::error title={report.nodeid}::{escaped}\n")
+    stream.write(annotation(report.nodeid, f"{report.when}: {reason}"))
 
 
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:

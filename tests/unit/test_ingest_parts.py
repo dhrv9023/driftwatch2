@@ -93,3 +93,12 @@ def test_redis_clients_fail_fast_with_one_retry_and_no_backoff() -> None:
         assert policy is not None
         assert policy.get_retries() == REDIS_RETRIES == 1
         assert isinstance(policy._backoff, NoBackoff)
+
+
+def test_a_ci_annotation_escapes_a_node_id() -> None:
+    """GitHub drops an ::error command whose title holds an unescaped '::' (CI run 51355196412)."""
+    from ci_annotation import annotation
+
+    line = annotation("tests/x.py::test_y[a,b]", "call: assert 1 == 2\nmore")
+    assert line == "::error title=tests/x.py%3A%3Atest_y[a%2Cb]::call: assert 1 == 2%0Amore\n"
+    assert line.count("::") == 2

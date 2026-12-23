@@ -56,6 +56,8 @@ def test_s01_happy_path(stack: Stack, monkeypatch: pytest.MonkeyPatch) -> None:
     worker = WorkerProcess(stack, **FAST)
     try:
         with stores(stack, monkeypatch) as s:
+            # The session stack is shared: an earlier test may have left entries unprocessed.
+            until(lambda: s.depth() == 0, what="entries left by earlier tests")
             before = s.counts()
             senders = Senders(stack)
             senders.run(batches_of(events))
