@@ -1,0 +1,58 @@
+# Captured 2026-12-23T14:24:58Z, machine home, revision d375659, kind fixture. Project name replaced by <project>.
+$ docker compose up --detach --wait --no-build redis postgres migrate api worker
+# exit 0
+ Network <project>_default Creating 
+ Volume <project>_postgres-data Creating 
+ Volume <project>_redis-data Creating 
+ Volume <project>_postgres-data Created 
+ Volume <project>_redis-data Created 
+ Network <project>_default Created 
+ Container <project>-redis-1 Creating 
+ Container <project>-postgres-1 Creating 
+ Container <project>-redis-1 Created 
+ Container <project>-postgres-1 Created 
+ Container <project>-migrate-1 Creating 
+ Container <project>-migrate-1 Created 
+ Container <project>-api-1 Creating 
+ Container <project>-worker-1 Creating 
+ Container <project>-api-1 Created 
+ Container <project>-worker-1 Created 
+ Container <project>-postgres-1 Starting 
+ Container <project>-redis-1 Starting 
+ Container <project>-redis-1 Started 
+ Container <project>-redis-1 Waiting 
+ Container <project>-postgres-1 Started 
+ Container <project>-postgres-1 Waiting 
+ Container <project>-redis-1 Healthy 
+ Container <project>-postgres-1 Healthy 
+ Container <project>-migrate-1 Starting 
+ Container <project>-migrate-1 Started 
+ Container <project>-migrate-1 Waiting 
+ Container <project>-migrate-1 Exited 
+ Container <project>-worker-1 Starting 
+ Container <project>-api-1 Starting 
+ Container <project>-worker-1 Started 
+ Container <project>-api-1 Started 
+ Container <project>-migrate-1 Waiting 
+ Container <project>-api-1 Waiting 
+ Container <project>-worker-1 Waiting 
+ Container <project>-redis-1 Waiting 
+ Container <project>-postgres-1 Waiting 
+ Container <project>-migrate-1 Exited 
+ Container <project>-postgres-1 Healthy 
+ Container <project>-redis-1 Healthy 
+ Container <project>-api-1 Healthy 
+ Container <project>-worker-1 Healthy 
+
+$ docker compose ps --all
+api	running	healthy	127.0.0.1:52809->8000/tcp
+migrate	exited		
+postgres	running	healthy	127.0.0.1:52811->5432/tcp
+redis	running	healthy	127.0.0.1:52810->6379/tcp
+worker	running	healthy	127.0.0.1:52812->9101/tcp
+
+$ SELECT version_num FROM alembic_version
+0001
+
+$ docker inspect <project>-redis-1 (mounts)
+volume <project>_redis-data -> /data

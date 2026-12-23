@@ -1,12 +1,12 @@
 # DriftWatch: Project Status
 
-- **Last updated:** 2026-12-22
+- **Last updated:** 2026-12-23
 - **Privacy scrub (2026-12-19):** personal and workplace identifiers (user name in paths and host name, laptop makes and models, cloud-storage name and workplace wording, another project's name suffix) were removed from the current files. Git history was **not** rewritten: earlier commits still contain them, and commit metadata still carries author details.
 - **Current phase:** Phase 1 (foundation and contracts) is complete: merged into `main` (`e0217c5`) and tagged `phase-1-complete` (contract 1.0 released). The owner closed gates P1-1 to P1-12 on 2026-12-21 with the verdict **PASS WITH LIMITATIONS** (PHASE_GATES.md, Phase 1). Phase 0 was approved as baseline v1.0 on 2026-12-18.
 - **Audit and fixes:** an independent closing audit of `6ae3b87` was run and reported to the owner; its report is not in the repository. Its S2 findings (M1, M2) and three S3 findings (M4, M5, M7) were fixed or corrected ([step-F.md](evidence/phase-1/step-F.md)). The fixes were checked by their own kill proofs and by CI, **not by a second independent audit**; they were made in the session that ran the closing audit.
 - **Limitations:** section 9 of the [completion report](evidence/phase-1/completion-report.md) with its dated corrections, and the TBD register (PHASE_GATES.md section 6). Audit finding F11 is closed by owner attestation, not fixed (ADR-0017, seventh addendum).
-- **Phase 2:** not started.
-- **Next step:** Phase 2 build on branch `phase-2/ingestion`. The plan ([docs/phase-2/PLAN.md](phase-2/PLAN.md)) and ADR-0018 were approved by the owner on 2026-12-22; the machine is repaired ([evidence](evidence/phase-2/environment.md)). No Phase 2 gate is closed. Ollama is deferred to Phase 3.
+- **Phase 2:** built on branch `phase-2/ingestion` (Stages A-F of the approved plan), with a completion report by the author ([completion-report.md](evidence/phase-2/completion-report.md), proposed verdict PASS WITH LIMITATIONS). **No Phase 2 gate is closed.** Not merged, not tagged. P2-17 is open (needs the Phase 3 model).
+- **Next step:** an independent audit of `phase-2/ingestion`, then the owner's gate decisions. The plan ([docs/phase-2/PLAN.md](phase-2/PLAN.md)) and ADR-0018 were approved by the owner on 2026-12-22. Phase 3 is not started; Ollama is deferred to it.
 
 ## 1. Where the project really is
 
@@ -24,7 +24,7 @@
 |---|---|---|
 | 0 Audit and architecture freeze | v1 | Documents complete; P0-8: **approved by the owner as baseline v1.0 on 2026-12-18** |
 | 1 Foundation and contracts | v1 | Complete, gates closed 2026-12-21 (PASS WITH LIMITATIONS); merged and tagged `phase-1-complete` |
-| 2 Database, ingestion, Compose base | v1 | Not started |
+| 2 Database, ingestion, Compose base | v1 | Built on `phase-2/ingestion`; awaiting independent audit; no gate closed |
 | 3 Model gateway, sample RAG, OTel | v1 | Not started |
 | 4 Operational observability | v1 | Not started |
 | 5 Evaluation and judge validation | v1 | Not started |
@@ -38,7 +38,7 @@
 
 ## 3. Decisions recorded
 
-Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to ADR-0016 (approved by the owner in conversation, 2026-12-18; ADR-0011 amended the same day; ADR-0015: a PostgreSQL outage must not consume the retry budget; ADR-0016: scope decisions from the remediation). ADR-0017 (Phase 1 engineering decisions) was approved on 2026-12-20. None is Proposed. Index: docs/ADR/README.md.
+Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to ADR-0016 (approved by the owner in conversation, 2026-12-18; ADR-0011 amended the same day; ADR-0015: a PostgreSQL outage must not consume the retry budget; ADR-0016: scope decisions from the remediation). ADR-0017 (Phase 1 engineering decisions) was approved on 2026-12-20. ADR-0018 (Phase 2 ingestion decisions) was approved on 2026-12-22, with dated addenda of 2026-12-22 (fsync measurement) and 2026-12-23 (Redis client retries). None is Proposed. Index: docs/ADR/README.md.
 
 ## 4. Actions
 

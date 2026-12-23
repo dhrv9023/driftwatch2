@@ -71,3 +71,11 @@ Reading the numbers honestly:
 - What `always` gives (STATED from Redis documentation, not testable here): Redis writes and fsyncs the AOF before it answers, so an event answered 202 survives a Redis kill, a clean restart and, as far as the disk honours fsync, a host crash. Under WSL2 the AOF is on a virtual disk; whether the host flushes it on fsync is **UNVERIFIED**. Power loss is not tested (D9); the AOF-tail simulation of scenario 4 remains the honest failure case.
 
 Builder's implementation detail, reported: to measure policy B through the API, a setting `DRIFTWATCH_REDIS_FSYNC_WAIT` (`off` default, or `local`) was added; with `local` the transaction and `WAITAOF` go as one non-transactional pipeline on one connection, because `WAITAOF` covers only its own connection's writes. It is not in the D21 list; it is within the D9 candidate the owner approved.
+
+## Addendum 2026-12-23: Redis client retries (builder's implementation detail, reported)
+
+Proof scenario 05 found that with Redis stopped the API did not answer within 10 s, though D17 and P2-7 require a fast, retryable refusal. Cause: redis-py 8.2.1 retries each command 10 times with jittered backoff by default, on top of the 1 s connect timeout. Both Redis clients (`driftwatch_ingest/connections.py`) now make **one immediate retry with no backoff**. The one retry covers a pooled connection left stale by a Redis restart. Measured afterwards: 503 `queue_unavailable` in 2.04 s (`docs/evidence/phase-2/outputs/scenarios.json`, `05_redis_unavailable`).
+- Reason: retrying is the job of one layer, the SDK for clients (D25) and the worker's own backoff (D12); a hidden second layer multiplies waits and holds requests open.
+- Rejected: the library default (requests held about 20 s); zero retries (every first request after a Redis restart would fail on a stale connection); a per-request `asyncio.wait_for` around the accept (cancels a write whose outcome is then unknown).
+- No decision of this ADR changes. The owner may reject this detail at the audit.
+

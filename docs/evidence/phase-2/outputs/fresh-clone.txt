@@ -1,0 +1,35 @@
+# Captured 2026-12-23T14:26:19Z, machine home, kind fixture (static checks and unit/contract tests). Clone into a temporary folder; its path is not recorded.
+$ git clone --branch phase-2/ingestion https://github.com/dhrv9023/driftwatch2.git
+# exit 0
+$ git rev-parse HEAD
+d37565990132b7f9c411e6146a5c56da42d31b15
+$ uv sync --locked --all-packages
+# exit 0
+$ uv run --locked poe check
+All checks passed!
+Success: no issues found in 62 source files
+Success: no issues found in 62 source files
+tests\contract\test_error_registry.py ............                       [  1%]
+==================== 1366 passed, 31 deselected in 13.41s =====================
+# exit 0
+$ uv run --locked poe build
+Successfully built dist\driftwatch_api-0.1.0.tar.gz
+Successfully built dist\driftwatch_api-0.1.0-py3-none-any.whl
+Successfully built dist\driftwatch_core-0.1.0.tar.gz
+Successfully built dist\driftwatch_core-0.1.0-py3-none-any.whl
+Successfully built dist\driftwatch_ingest-0.1.0.tar.gz
+Successfully built dist\driftwatch_ingest-0.1.0-py3-none-any.whl
+Successfully built dist\driftwatch_sdk-0.1.0.tar.gz
+Successfully built dist\driftwatch_sdk-0.1.0-py3-none-any.whl
+Successfully built dist\driftwatch_worker-0.1.0.tar.gz
+Successfully built dist\driftwatch_worker-0.1.0-py3-none-any.whl
+# exit 0
+$ uv run --locked poe verify-wheel
+imported: driftwatch_core.errors, driftwatch_core.events, driftwatch_core.log_config, driftwatch_core.settings, driftwatch_core.validation
+contract files: event schema valid, 17 error codes
+verify-wheel: driftwatch_core-0.1.0-py3-none-any.whl passed
+# exit 0
+$ gitleaks git . --redact
+7:56PM INF scanned ~1362232 bytes (1.36 MB) in 215ms
+7:56PM INF no leaks found
+# exit 0
