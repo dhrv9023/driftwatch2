@@ -151,3 +151,11 @@ Run 51358664745 at `23f661bd65aedd9fcbeea96409e7fd807f0105bc`: checks (linux), c
 - **2026-12-23, D10 memory-cap path.** Section 4 and the documents it cites said that a Redis out-of-memory refusal is a 503 `backpressure`. That was false for the memory-cap path until finding F1 was fixed on 2026-12-23 (ADR-0018 addendum of that date; [step-F2.md](step-F2.md)).
 - **2026-12-23, backlog.** The rows of section 11 were not in any register. They are now in the TBD register of docs/PHASE_GATES.md section 6, with the audit's rows.
 
+
+## 18. Closeout note, 2026-12-23
+
+- **Owner decisions.** The owner closed gates P2-1 to P2-16 on 2026-12-23 and left P2-17 open (it needs `qwen2.5:3b` loaded on the home laptop, so Ollama; it must be closed, or ADR-0011 revisited, before Phase 3 starts). Verdict: **PASS WITH LIMITATIONS**. The decisions and evidence pointers are in the owner-decisions table for Phase 2 in docs/PHASE_GATES.md. The "No gate is closed" line of section 12 and the "not a gate closure" wording of section 1 describe the report as first written; they are superseded by that table.
+- **Audit.** The independent closing audit was of `3db8155`: no S1, two S2 findings (F1, F2), verdict READY AFTER FURTHER REMEDIATION. Its report is not in the repository.
+- **Fixes.** F1 and F2 were fixed in `e69b5b0` and `eb1b57a`; evidence in [step-F2.md](step-F2.md) and [outputs/f2-live.json](outputs/f2-live.json). The fixes were checked by kill proofs, a live measurement and CI, and were **not re-audited independently**; the owner accepted this.
+- **State at the time of the decisions.** Head `e737c4f`: 863 unit, 530 contract and 33 integration tests; CI run 51379619367 green on both systems and the Linux integration job. The commit that carries this note and the status documents has a later hash; the final hash is in the branch history.
+- **Open items.** P2-17, and the rows in the TBD register (docs/PHASE_GATES.md section 6).

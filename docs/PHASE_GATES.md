@@ -126,6 +126,30 @@ Decided and closed by the project owner on 2026-12-21, not by the builder or the
 | P2-16 | A runnable API/SDK usage example exists and is exercised by a test | example file, test |
 | P2-17 | **Home-machine re-measurement of the core profile** (ADR-0011 amendment): Redis, PostgreSQL, API and worker, with and without `qwen2.5:3b` loaded (the model installed on the home laptop, VERIFIED 2026-12-18; the Phase 3 model choice of P3-11 is not needed for this gate), using the procedure of BASELINE_REPORT.md section 8.3 written before the run. The pass criterion is `TBD (Phase 2)` and is recorded before the measurement. If it fails, ADR-0011 is revisited before Phase 3 starts | new BASELINE_REPORT.md section, labelled `home`, with commands and real output |
 
+#### Owner decisions on the Phase 2 gates
+
+Decided by the project owner on 2026-12-23, not by the builder or the auditor. Phase verdict: **PASS WITH LIMITATIONS**, with **P2-17 open**. The limitations are in section 9 and the dated notes (sections 17 and 18) of the [completion report](evidence/phase-2/completion-report.md), and in section 6 of this file. The gate wording above is unchanged. Evidence: the build and the closing audit were at `3db8155`; the two S2 audit findings were fixed in `e69b5b0` and `eb1b57a` (kill proofs, a live measurement, CI) and **not re-audited independently**, which the owner accepted under the rule "one independent audit per phase; afterwards only S1 and S2 are fixed". CI run 51379619367 (`e737c4f`) was green on both systems and the Linux integration job (863 unit, 530 contract, 33 integration tests).
+
+| Gate | Decision | Date | Evidence |
+|---|---|---|---|
+| **P2-1** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-1: `test_one_sdk_call_ends_as_one_row`; scenario 1 |
+| **P2-2** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-2: `test_redelivery_is_idempotent`; scenario 2 (26 deliveries) |
+| **P2-3** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-3: kill tests, both variants; scenario 3; [kill-proofs.md](evidence/phase-2/kill-proofs.md), proof 4 |
+| **P2-4** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-4: outage test; scenarios 6 and 8; classification unit tests |
+| **P2-5** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-5: kill tests (reclaim by a second worker) |
+| **P2-6** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-6: API registry-mapping tests; kill proofs 3 and 6 |
+| **P2-7** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-7: scenarios 3, 5, 6, 8, 9; unit tests; [step-F2.md](evidence/phase-2/step-F2.md) (F1 refusal path, 503 `backpressure`) |
+| **P2-8** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-8: `test_compose_starts_all_five_services_from_clean`; [compose-up.txt](evidence/phase-2/outputs/compose-up.txt); CI integration job |
+| **P2-9** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-9: [redis-config.txt](evidence/phase-2/outputs/redis-config.txt); [durability.md](phase-2/durability.md). WSL `fsync` is a backlog row, not verified |
+| **P2-10** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-10: scenario 7; kill proof 5; [step-F2.md](evidence/phase-2/step-F2.md) and [f2-live.json](evidence/phase-2/outputs/f2-live.json) (memory cap: 5 refusals, 0 responses with status 500, nothing trimmed); the owner's review of [durability.md](phase-2/durability.md), ADR-0018 D10 and its addendum |
+| **P2-11** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-11: scenario 4, both variants, balanced; [scenarios.json](evidence/phase-2/outputs/scenarios.json) |
+| **P2-12** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-12: `test_migrations.py` (3 tests) |
+| **P2-13** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-13: limit and rate unit tests; scenario 9; [step-F2.md](evidence/phase-2/step-F2.md) and [f2-live.json](evidence/phase-2/outputs/f2-live.json) (hostile 262,144-byte body refused in 0.026 s, `/livez` at most 0.049 s); the owner's review of [api.md](phase-2/api.md) and the F2 addendum of ADR-0018 |
+| **P2-14** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-14: SDK unit tests |
+| **P2-15** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-15: CI integration job: no secret, no paid service |
+| **P2-16** | CLOSED | 2026-12-23 | [completion report](evidence/phase-2/completion-report.md) section 12, P2-16: `examples/send_one_event.py`, run by a unit test against a mock transport (the example is not run against the stack: backlog row) |
+| **P2-17** | **OPEN** | 2026-12-23 | Not measured: it needs `qwen2.5:3b` loaded on the home laptop, which means Ollama, whose installation is deferred. Its own text says that if it fails, ADR-0011 is revisited before Phase 3 starts. **P2-17 must be closed, or ADR-0011 revisited, before Phase 3 starts.** The procedure and pass criterion are to be written before the run (TBD register) |
+
 **Do not build:** LLM judge, release gate, UI, classical ML.
 
 ### Phase 3: Local model gateway, sample RAG application and OpenTelemetry traces (v1)
@@ -455,6 +479,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 2 closing audit F13 (S4, accepted). A valid token for another project gets a different 401 body size (178 against 124 bytes); only a token holder can see it | Accepted, no target |
 | Phase 2 closing audit F15 (S4, accepted; ADR-0018 D16). After a crash redelivery the `persisted` counter understates rows by the redelivered count | Accepted, no target |
 | Phase 2 closing audit, not verified (S3). A dead-letter write that fails with a non-connection Redis error would crash the worker; SIGTERM during a mid-batch commit; an SQL-injection fuzz with quote characters in names; `appendfsync always` under WSL2 power loss; CI job logs are unreadable without login | Phase 3 |
+| Phase 2 gate P2-17: the measurement procedure and pass criterion must be written and recorded BEFORE the run (BASELINE_REPORT section 8.3); Ollama installation (machine repair stage 5) is a prerequisite. Severity S2 for scheduling; P2-17 blocks the start of Phase 3 | Before Phase 3 planning |
 | Phase 2 F1 follow-up (S4, reported 2026-12-23). Redis error classes that reach the accept path unmapped and answer 500: see docs/evidence/phase-2/step-F2.md. An authentication error is answered 503 `queue_unavailable` | Owner decides; Phase 3 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
