@@ -79,3 +79,19 @@ Proof scenario 05 found that with Redis stopped the API did not answer within 10
 - Rejected: the library default (requests held about 20 s); zero retries (every first request after a Redis restart would fail on a stale connection); a per-request `asyncio.wait_for` around the accept (cancels a write whose outcome is then unknown).
 - No decision of this ADR changes. The owner may reject this detail at the audit.
 
+## Addendum 2026-12-23: D10 for the memory-cap path (found by the Phase 2 closing audit; fixed)
+
+D10, `docs/phase-2/durability.md` and `docs/phase-2/api.md` say that a Redis out-of-memory refusal (`maxmemory 768mb`, `noeviction`) is returned as 503 `backpressure`. **That was false until the fix of 2026-12-23.**
+
+- **Before:** `RedisAcceptQueue.enqueue` tested `"OOM" in str(error)`. redis-py removes the `OOM` code from the message when it builds `redis.exceptions.OutOfMemoryError`, so the test never matched and `QueueFull` was never raised. The API answered 500 `{"error":"internal"}`. The auditor filled the 768 MB cap with events of about 135 KB (valid for any project, because citations are identifiers): 4,900 events were queued, then 1,278 requests received 500. The cap is reached long before the 100,000-entry guard for such events. No event was lost and nothing was acknowledged falsely; the worker drained afterwards. The unit test could not fail, because its fake queue raised `QueueFull` itself.
+- **After:** the class `OutOfMemoryError` is caught and raised as `QueueFull`, so the answer is 503 `backpressure` with `Retry-After: 1`, nothing is queued, trimmed or logged beyond the exception type. A text test (`startswith("OOM ")`) stays only for a plain `ResponseError` that still carries the code, for example from a proxy or another client version.
+- **Tests:** the real redis-py class through `RedisAcceptQueue` and through the API (unit), and an integration test with a lowered `maxmemory` (500 never returned, depth unchanged by refusals, accepts resume after the drain). Evidence: `docs/evidence/phase-2/step-F2.md`.
+- No decision, limit or default changes. Other Redis error classes that reach the accept path unmapped are listed in step-F2.md and in the backlog; the owner decides.
+
+## Addendum 2026-12-23: the validator's CPU was not bounded by the size limits (found by the Phase 2 closing audit; fixed)
+
+D4 and D20 bound the size of what the API reads, and D20 says that the validator's cost is bounded by the per-event byte limit. **For the nesting-depth scan that was false until the fix of 2026-12-23.** `_too_deep` removed string literals with the regular expression `"(?:[^"\\]|\\.)*"`, which rescans from every quote of an unterminated string. Measured in process on the audit machine: a body of `{"a": "` followed by repeated `\"` took 0.06 s at 4 KB, 0.97 s at 16 KB, 3.99 s at 32 KB and 15.7 s at 64 KB; through the live API a 32 KB body took 3.1 s and `/livez` stalled for 3.06 s, because validation runs on the event loop. A body at the per-event limit (256 KiB) would have taken minutes. It needed a valid project token.
+
+- **After:** `_too_deep` makes one pass over the text, with the same answers (exhaustive differential test over all texts of up to 8 characters from a 5-character alphabet, and 4,000 random texts, against the old expression kept in the test only). A 256 KiB hostile input takes about 0.02 s; through the live API the same body is answered in 0.03 s and `/livez` stays under 0.05 s (step-F2.md).
+- The other regular expressions on the accept and validation path were examined and none is super-linear (step-F2.md). The nesting cap, its registry code (`malformed_json`) and the public functions are unchanged; no contract file changed.
+

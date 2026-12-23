@@ -5,8 +5,8 @@
 - **Current phase:** Phase 1 (foundation and contracts) is complete: merged into `main` (`e0217c5`) and tagged `phase-1-complete` (contract 1.0 released). The owner closed gates P1-1 to P1-12 on 2026-12-21 with the verdict **PASS WITH LIMITATIONS** (PHASE_GATES.md, Phase 1). Phase 0 was approved as baseline v1.0 on 2026-12-18.
 - **Audit and fixes:** an independent closing audit of `6ae3b87` was run and reported to the owner; its report is not in the repository. Its S2 findings (M1, M2) and three S3 findings (M4, M5, M7) were fixed or corrected ([step-F.md](evidence/phase-1/step-F.md)). The fixes were checked by their own kill proofs and by CI, **not by a second independent audit**; they were made in the session that ran the closing audit.
 - **Limitations:** section 9 of the [completion report](evidence/phase-1/completion-report.md) with its dated corrections, and the TBD register (PHASE_GATES.md section 6). Audit finding F11 is closed by owner attestation, not fixed (ADR-0017, seventh addendum).
-- **Phase 2:** built on branch `phase-2/ingestion` (Stages A-F of the approved plan), with a completion report by the author ([completion-report.md](evidence/phase-2/completion-report.md), proposed verdict PASS WITH LIMITATIONS). **No Phase 2 gate is closed.** Not merged, not tagged. P2-17 is open (needs the Phase 3 model).
-- **Next step:** an independent audit of `phase-2/ingestion`, then the owner's gate decisions. The plan ([docs/phase-2/PLAN.md](phase-2/PLAN.md)) and ADR-0018 were approved by the owner on 2026-12-22. Phase 3 is not started; Ollama is deferred to it.
+- **Phase 2:** built on branch `phase-2/ingestion` (Stages A-F of the approved plan) and independently audited on 2026-12-23: no S1, two S2 findings (Redis out-of-memory answered as 500; a quadratic regex in the nesting scan). Both are fixed on the branch (commits after `3db8155`; [step-F2.md](evidence/phase-2/step-F2.md)). The audit's other findings and the builder's backlog are in the TBD register (PHASE_GATES.md section 6). **No Phase 2 gate is closed.** Not merged, not tagged. P2-17 is open: it needs Ollama with `qwen2.5:3b` on the home laptop (Ollama is deferred), not the Phase 3 model choice.
+- **Next step:** the owner's closeout decisions on the Phase 2 gates. Phase 3 is not started; Ollama is deferred to it.
 
 ## 1. Where the project really is
 
@@ -24,7 +24,7 @@
 |---|---|---|
 | 0 Audit and architecture freeze | v1 | Documents complete; P0-8: **approved by the owner as baseline v1.0 on 2026-12-18** |
 | 1 Foundation and contracts | v1 | Complete, gates closed 2026-12-21 (PASS WITH LIMITATIONS); merged and tagged `phase-1-complete` |
-| 2 Database, ingestion, Compose base | v1 | Built on `phase-2/ingestion`; awaiting independent audit; no gate closed |
+| 2 Database, ingestion, Compose base | v1 | Built and audited; S2 findings fixed on `phase-2/ingestion`; awaiting owner closeout; no gate closed |
 | 3 Model gateway, sample RAG, OTel | v1 | Not started |
 | 4 Operational observability | v1 | Not started |
 | 5 Evaluation and judge validation | v1 | Not started |

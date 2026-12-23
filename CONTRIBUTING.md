@@ -115,3 +115,4 @@ From Phase 2 (ADR-0017 D9; gates P2-8 and P2-12); the migrations are in `migrati
 - Each migration can be applied and reverted on a clean database, and a test proves both.
 - A pull request that needs a schema change contains its migration.
 - Never edit a migration that has been applied; fix forward with a new migration.
+- The downgrade of the first migration (`0001`) drops every table and all of its data; use it on clean development databases only, never on one that holds events you need.

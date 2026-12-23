@@ -436,6 +436,26 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Console tracebacks have no cap on the length of a cause chain or the number of group members (S3; closing audit M6) | Phase 11A (moved 2026-12-22, ADR-0018: not on the ingestion path) |
 | docs/CONTRACT.md, "Using the schema without the Python validator": say that such users accept a trailing newline on anchored patterns, for example `"p1\n"` (S3; closing audit M8) | Phase 11A (moved 2026-12-22, ADR-0018: not on the ingestion path) |
 | `validate_object` can raise on a 5,000-digit integer or `Decimal("NaN")`, and shared references can take exponential time; no JSON parser produces these (S4; closing audit M10) | Phase 11A (moved 2026-12-22, ADR-0018: not on the ingestion path) |
+| Phase 2 backlog, builder report section 11 (2026-12-23). NUL in an attribute value passes validation and PostgreSQL `jsonb` refuses it; the event is dead-lettered after five attempts and kept (S3). Refusing it at the API needs a contract change | Next contract version, Phase 11A at the latest (proposed target) |
+| Phase 2 backlog, builder report. CONTRACT.md says reserved registry codes are produced by nothing yet; the API and worker now produce them (S3; a status label, not a guarantee) | Next registry version, Phase 11A at the latest (proposed target) |
+| Phase 2 backlog, builder report. One Windows CI run of the unit tests failed once (run 51118116517) and was not reproduced; cause unknown (S4) | Phase 3: investigate if it recurs |
+| Phase 2 backlog, builder report. Whether the host honours `fsync` for `appendfsync always` under WSL2 is unverified; the AOF-tail case is a simulation, not a power-loss test (S3) | Phase 3, with the P2-17 re-measurement |
+| Phase 2 backlog, builder report. Redis image licence (Redis 8 terms) not reviewed for this use; the image holds no Redis licence file (S3; owner decision, no legal advice here) | Owner, before any distribution (Phase 11) |
+| Phase 2 backlog, builder report. `poe verify-wheel` import-checks only the core wheel; the API, ingest, SDK and worker wheels are built but not checked (S4) | Phase 3 |
+| Phase 2 backlog, builder report. A restart scenario whose clients send during the Redis outage (scenario 4 shows the restart only through the worker's redeliveries) (S4) | Phase 3 test pass |
+| Phase 2 backlog, builder report. The usage example is run against a mock transport, not against the stack (S4) | Phase 3 test pass |
+| Phase 2 closing audit F3 (S3). `content` holds JSON `null`, not SQL NULL, in rows without captured content | Phase 4 |
+| Phase 2 closing audit F5 (S3). Limit comparisons are untested at the boundary: single event, per line, declared body, streamed body, rate | Phase 3 test pass |
+| Phase 2 closing audit F6 (S3). Untested: the auth scheme check, the token length cap, SQLSTATE 57P03, and the dead-letter XACK (a dead-letter move that forgets XACK leaves a deleted entry in the pending list) | Phase 3 test pass |
+| Phase 2 closing audit F7 (S3). The capture allowlist cannot be set through Compose, and an API and worker allowlist mismatch dead-letters accepted content events | Phase 3 |
+| Phase 2 closing audit F9 (S4). SIGTERM is ignored during a PostgreSQL outage; the container is SIGKILLed (exit 137); no loss | Phase 3 |
+| Phase 2 closing audit F10 (S4). The Redis-retry test asserts configuration, not behaviour; a refusal takes 2.0 s | Phase 3 |
+| Phase 2 closing audit F11 (S4). The tags `redis:8.12.2` and `python:3.14.11-slim` now resolve to different digests than the pinned ones; define a refresh policy | Phase 3 |
+| Phase 2 closing audit F12 (S4). `/metrics` and `/readyz` are unauthenticated, the server header is sent, and each `/readyz` pings Redis | Before any non-loopback deployment (Phase 11) |
+| Phase 2 closing audit F13 (S4, accepted). A valid token for another project gets a different 401 body size (178 against 124 bytes); only a token holder can see it | Accepted, no target |
+| Phase 2 closing audit F15 (S4, accepted; ADR-0018 D16). After a crash redelivery the `persisted` counter understates rows by the redelivered count | Accepted, no target |
+| Phase 2 closing audit, not verified (S3). A dead-letter write that fails with a non-connection Redis error would crash the worker; SIGTERM during a mid-batch commit; an SQL-injection fuzz with quote characters in names; `appendfsync always` under WSL2 power loss; CI job logs are unreadable without login | Phase 3 |
+| Phase 2 F1 follow-up (S4, reported 2026-12-23). Redis error classes that reach the accept path unmapped and answer 500: see docs/evidence/phase-2/step-F2.md. An authentication error is answered 503 `queue_unavailable` | Owner decides; Phase 3 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |

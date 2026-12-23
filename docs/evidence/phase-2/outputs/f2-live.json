@@ -1,0 +1,31 @@
+{
+  "evidence_kind": "fixture",
+  "scenarios": {
+    "12_memory_cap": {
+      "maxmemory_headroom_bytes": 6291456,
+      "large_event_bytes": 134710,
+      "requests": 11,
+      "queued_events": 36,
+      "refusals": [
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure"
+      ],
+      "status_500": 0,
+      "stream_depth_at_first_refusal": 36,
+      "stream_depth_after_refusals": 36
+    },
+    "13_hostile_body_live": {
+      "single_body_bytes": 262144,
+      "single_status": 400,
+      "single_answer_s": 0.026,
+      "batch_lines": 4,
+      "batch_status": 400,
+      "batch_answer_s": 0.072,
+      "livez_polls": 36,
+      "livez_max_latency_s": 0.049
+    }
+  }
+}

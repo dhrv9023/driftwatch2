@@ -143,3 +143,11 @@ This report; [outputs/](outputs/); [kill-proofs.md](kill-proofs.md); [environmen
 ## 16. CI for the Stage E head
 
 Run 51358664745 at `23f661bd65aedd9fcbeea96409e7fd807f0105bc`: checks (linux), checks (windows), secret-scan (linux), secret-scan (windows) and integration (linux, all 31 integration tests) concluded **success**, read from GitHub's public API on 2026-12-23. The run for the Stage F commit (documents only) is reported in conversation, not here.
+
+## 17. Dated notes after the independent audit
+
+- **2026-12-23, P2-13 evidence pointer.** The evidence for P2-13 (row above: limit and rate unit tests, scenario 9) showed that sizes are limited, not that the validator's CPU is bounded by them. The closing audit found that a 32 KB hostile body blocked the API's event loop for about 3 s (finding F2); it was fixed on 2026-12-23. Evidence for the fix: [step-F2.md](step-F2.md). The gate text is unchanged and no gate is closed.
+- **2026-12-23, P2-17 correction.** Sections 1, 10 and 12 say that P2-17 needs the Phase 3 model. That was imprecise. The gate text needs `qwen2.5:3b` loaded on the home laptop, which means Ollama, and says in so many words that the Phase 3 model choice (P3-11) is not needed. It stays open only because the owner deferred installing Ollama.
+- **2026-12-23, D10 memory-cap path.** Section 4 and the documents it cites said that a Redis out-of-memory refusal is a 503 `backpressure`. That was false for the memory-cap path until finding F1 was fixed on 2026-12-23 (ADR-0018 addendum of that date; [step-F2.md](step-F2.md)).
+- **2026-12-23, backlog.** The rows of section 11 were not in any register. They are now in the TBD register of docs/PHASE_GATES.md section 6, with the audit's rows.
+
