@@ -30,8 +30,6 @@ _MAX_ATTRIBUTE_KEY_LENGTH: Final = 64
 # The contract needs at most 4 levels. An explicit cap makes the answer independent of the
 # Python build's recursion limit (ADR-0018 D20).
 MAX_NESTING_DEPTH: Final = 32
-_JSON_STRING: Final = re.compile(r'"(?:[^"\\]|\\.)*"', re.DOTALL)
-_BRACKET: Final = re.compile(r"[\[\]{}]")
 
 # Tag characters lie outside the Basic Multilingual Plane, so the schema's pattern cannot name them
 # in a way that every regular-expression dialect reads alike (ADR-0017 A7).
@@ -95,14 +93,46 @@ def validate_json_text(
 def _too_deep(text: str) -> bool:
     """True if arrays and objects nest deeper than MAX_NESTING_DEPTH, found before parsing.
 
-    String literals are removed first, so a bracket inside a string is not counted. Text that
-    is not valid JSON may be counted loosely; json.loads rejects it afterwards in any case.
+    One pass over the text, in time proportional to its length. A bracket inside a string
+    literal is not counted. A string that never closes is not a string: its quote is ignored and
+    the brackets after it are counted (text that is not valid JSON may be counted loosely;
+    json.loads rejects it afterwards in any case). An earlier version removed strings with a
+    regular expression that rescanned from every quote of an unterminated string, which took
+    seconds for a 32 KB input (ADR-0018 addendum 2026-12-23).
     """
     depth = 0
-    for bracket in _BRACKET.finditer(_JSON_STRING.sub("", text)):
-        depth += 1 if bracket.group() in "[{" else -1
-        if depth > MAX_NESTING_DEPTH:
-            return True
+    in_string = False
+    escaped = False
+    opened_at = depth_at_open = 0
+    for position, char in enumerate(text):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+        elif char == '"':
+            in_string = True
+            opened_at, depth_at_open = position + 1, depth
+        elif char in "[{":
+            depth += 1
+            if depth > MAX_NESTING_DEPTH:
+                return True
+        elif char in "]}":
+            depth -= 1
+    if not in_string:
+        return False
+    # The last string never closed. Every quote after its opening quote is unterminated too,
+    # so the rest of the text counts as plain text, brackets included.
+    depth = depth_at_open
+    for char in text[opened_at:]:
+        if char in "[{":
+            depth += 1
+            if depth > MAX_NESTING_DEPTH:
+                return True
+        elif char in "]}":
+            depth -= 1
     return False
 
 
