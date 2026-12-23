@@ -74,8 +74,14 @@ class RedisAcceptQueue:
                 await pipe.execute()
         except _UNAVAILABLE as error:
             raise QueueUnavailable from error
+        except redis.exceptions.OutOfMemoryError as error:
+            # redis-py removes the "OOM" code from the message, so the class is the only reliable
+            # sign (ADR-0018 addendum 2026-12-23). Nothing was written; nothing is logged here.
+            raise QueueFull from error
         except redis.exceptions.RedisError as error:
-            if "OOM" in str(error):
+            # A proxy or another client version may deliver the same refusal as a plain
+            # ResponseError that still carries the code.
+            if str(error).startswith("OOM "):
                 raise QueueFull from error
             raise
 
