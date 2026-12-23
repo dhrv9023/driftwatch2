@@ -25,6 +25,7 @@ class FakeQueue:
     def __init__(self) -> None:
         self.entries: list[QueuedEvent] = []
         self.down = False
+        self.write_down = False  # Only the stream write fails: every check before it passes.
         self.full = False
         self.depth_value: int | None = None
         self.rate_used: dict[tuple[str, int], int] = {}
@@ -32,7 +33,7 @@ class FakeQueue:
 
     async def enqueue(self, events: Sequence[QueuedEvent]) -> None:
         self.enqueue_calls += 1
-        if self.down:
+        if self.down or self.write_down:
             raise QueueUnavailable
         if self.full:
             raise QueueFull

@@ -294,3 +294,63 @@ def test_a_long_error_list_is_cut_to_twenty_and_says_so(monkeypatch: pytest.Monk
     assert result["truncated"] is True
     assert result["total_errors"] == 30
     assert "123" not in json.dumps(result)  # The submitted value never appears.
+
+
+def test_content_is_refused_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Capture is off unless the project is on the allowlist (ADR-0017 G5); enforced at the API."""
+    queue = FakeQueue()
+    canary = "canary-content-" + "q" * 8
+
+    async def go() -> tuple[int, str]:
+        async with Client(make_settings(monkeypatch), queue) as client:
+            response = await client.post("/v1/events", line(content={"input_text": canary}))
+            return response.status_code, response.text
+
+    status, text = run(go)
+    assert status == _status(ErrorCode.CONTENT_CAPTURE_DISABLED)
+    assert '"content_capture_disabled"' in text
+    assert canary not in text
+    assert queue.entries == []
+
+
+def test_content_is_queued_for_an_allowlisted_project(monkeypatch: pytest.MonkeyPatch) -> None:
+    queue = FakeQueue()
+
+    async def go() -> int:
+        settings = make_settings(monkeypatch, capture_allowlist=json.dumps([event()["project_id"]]))
+        async with Client(settings, queue) as client:
+            response = await client.post("/v1/events", line(content={"input_text": "allowed"}))
+            return response.status_code
+
+    assert run(go) == 202
+    assert len(queue.entries) == 1
+
+
+@pytest.mark.parametrize("code", [c for c, e in error_registry().items() if e.surface == "api"])
+def test_every_api_code_maps_to_its_registry_status(code: ErrorCode) -> None:
+    """Rule 3: the status comes from the registry, never from a second table."""
+    from driftwatch_api.responses import request_rejection, status_of
+
+    entry = error_registry()[code]
+    assert status_of(code) == entry.http_status
+    response = request_rejection(code)
+    assert response.status_code == entry.http_status
+    assert ("retry-after" in response.headers) == entry.retryable
+
+
+def test_a_failed_stream_write_is_never_reported_as_queued(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Rule 6: 202 only after the stream write has returned. Here every check passes and only
+    the write itself fails."""
+    queue = FakeQueue()
+    queue.write_down = True
+
+    async def go() -> tuple[int, dict[str, Any]]:
+        async with Client(make_settings(monkeypatch), queue) as client:
+            response = await client.post("/v1/events/batch", line() + b"\n" + line())
+            return response.status_code, response.json()
+
+    status, body = run(go)
+    assert queue.enqueue_calls == 1
+    assert status == _status(ErrorCode.QUEUE_UNAVAILABLE)
+    assert body["accepted"] == 0
+    assert "results" not in body
