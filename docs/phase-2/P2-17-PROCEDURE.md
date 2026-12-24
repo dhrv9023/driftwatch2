@@ -2,7 +2,7 @@
 
 - **Gate:** P2-17 (docs/PHASE_GATES.md, Phase 2). Text, quoted: "Home-machine re-measurement of the core profile (ADR-0011 amendment): Redis, PostgreSQL, API and worker, with and without `qwen2.5:3b` loaded (the model installed on the home laptop, VERIFIED 2026-12-18; the Phase 3 model choice of P3-11 is not needed for this gate), using the procedure of BASELINE_REPORT.md section 8.3 written before the run. The pass criterion is `TBD (Phase 2)` and is recorded before the measurement. If it fails, ADR-0011 is revisited before Phase 3 starts."
 - **Written:** 2026-12-24, before any measurement run. No P2-17 run has been made when this file is first committed. Every output file under `docs/evidence/phase-2/p2-17/outputs/` must carry a time later than that commit.
-- **Status of the criterion:** PROPOSED, waiting for the owner. After approval it is marked APPROVED BY OWNER with the date, and it is **not edited after the first measurement run**.
+- **Status of the criterion:** **APPROVED BY OWNER on 2026-12-24** (see "Approval record"). It is **not edited after the first measurement run**.
 - **Machine:** `home`. Coarse facts only: Windows 11 Home, about 15 GB RAM, 6 cores and 12 threads, a 4 GB NVIDIA GPU (plus an integrated GPU that Ollama does not use), Docker Desktop on WSL2 with `.wslconfig` `memory=4GB`, `swap=2GB` (ADR-0018 D28, applied on 2026-12-22). The limit is recorded and **not changed** during this gate.
 - **Model runtime:** Ollama 0.40.25, installed by the owner (installer checksum not verified, installed by the owner), serving on 127.0.0.1:11434 only. Models: `qwen2.5:3b` (Q4_K_M, 3.1B parameters, 1.80 GB, digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`, pulled on 2026-12-24 with the owner's approval; Ollama checked the SHA-256 of each layer during the pull) and `qwen2.5:7b` (Q4_K_M, 7.6B, 4.36 GB, digest `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`, installed by the owner).
 - **Evidence kinds:** `fixture` for condition A (no model), `live-model` for B, C and D. Every output names its kind in its header.
@@ -168,7 +168,7 @@ The builder runs the procedure and reports PASS, FAIL or INCONCLUSIVE against th
 
 ## PASS CRITERION (proposed, to be approved by the owner before any run)
 
-Status: **PROPOSED 2026-12-24.** Not approved yet. No measurement run has happened.
+Status: **APPROVED BY OWNER, 2026-12-24**, as written (no item changed), before any measurement run. Frozen from the first measurement run onwards.
 
 ### Where the numbers come from
 
@@ -214,4 +214,8 @@ Items C1 to C7 and C11 apply to **every valid run of A, B and C, one by one** (o
 
 ### Approval record
 
-*(To be filled after the owner answers: the date, "APPROVED BY OWNER", and a dated edit note for every item changed.)*
+- **2026-12-24: APPROVED BY OWNER**, in chat, in answer to "Approve the criterion as written, or list the items you want changed." Answer: "approved". No item was changed. The same answer covered the Stage 2 prerequisites listed with the question: starting Docker Desktop for the sequence, building the app image if it is missing, the owner closing the browser, chat and media apps and stopping other containers, and a short dated BASELINE_REPORT.md section 8.5 that points to the results.
+
+### Edit notes (procedure sections only; the criterion above is unchanged)
+
+- **2026-12-24, before any run, section 5 step 3 and section 9:** the Windows counters listed for `typeperf` are read by the script through the Windows performance-counter API (`pdh.dll`, English counter names, through Python's standard `ctypes`) instead of the `typeperf` program, at the same 1 s interval. The counters are the same. Reasons: `typeperf` writes timestamps in the machine's locale format and puts the computer name in its column headers, and it expands a process wildcard only once at start, so it would miss the Ollama runner process that starts when a model loads. Windows available memory for the 1,024 MB abort guard is read every 0.5 s with `GlobalMemoryStatusEx` (also `ctypes`). The antivirus CPU-seconds come from the counter `\Process(MsMpEng)\% Processor Time`, integrated over the run.
