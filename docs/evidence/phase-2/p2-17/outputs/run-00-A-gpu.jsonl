@@ -1,0 +1,93 @@
+{"header": {"evidence_kind": "fixture", "machine": "home", "run": 0, "condition": "A", "note": "warm-up, excluded from medians"}}
+{"t": 0.45, "vram_mib": 0.0, "util_pct": 0.0, "temp_c": 49.31, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 2.05, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 3.24, "vram_mib": 0.0, "util_pct": 0.0, "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 4.82, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 6.39, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 7.98, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 9.56, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 11.16, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 12.74, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 14.31, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 15.89, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 17.47, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 19.07, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 20.66, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 22.24, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 23.82, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 25.41, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 26.98, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 28.56, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 30.15, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 31.73, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 33.29, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 34.85, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 36.39, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 37.95, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 39.51, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 41.08, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 42.66, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 44.23, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 45.78, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 47.34, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 48.89, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 50.43, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 51.5, "vram_mib": 0.0, "util_pct": 0.0, "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 52.64, "vram_mib": 0.0, "util_pct": 0.0, "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 54.18, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 55.73, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 57.27, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 58.83, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 60.4, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 61.97, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 63.54, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 65.09, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 66.64, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 68.19, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 69.74, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 70.81, "vram_mib": 0.0, "util_pct": 0.0, "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 72.36, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 73.93, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 75.5, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 77.05, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 78.61, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 80.16, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 81.7, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 82.86, "vram_mib": 0.0, "util_pct": 0.0, "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 84.4, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 85.94, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 87.5, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 89.05, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 90.62, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 92.19, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 93.75, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 94.81, "vram_mib": 0.0, "util_pct": 0.0, "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 95.94, "vram_mib": 0.0, "util_pct": 0.0, "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 97.51, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 99.08, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 100.64, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 102.2, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 103.75, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 105.3, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 106.85, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 108.41, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 109.97, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 111.55, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 113.12, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 114.68, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 116.21, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 117.76, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 119.3, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 120.86, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 122.42, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 123.99, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 125.55, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 127.09, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 128.64, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 130.18, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 131.76, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 133.32, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 134.9, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 136.46, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 138.04, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 139.6, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}

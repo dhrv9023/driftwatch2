@@ -284,6 +284,18 @@ def resource_exhaustion_events(since: datetime) -> int | None:
         return None
 
 
+class LASTINPUTINFO(ctypes.Structure):
+    _fields_ = [("cbSize", wintypes.UINT), ("dwTime", wintypes.DWORD)]
+
+
+def seconds_since_input() -> float:
+    """Seconds since the last keyboard or mouse input in this session."""
+    info = LASTINPUTINFO()
+    info.cbSize = ctypes.sizeof(LASTINPUTINFO)
+    ctypes.windll.user32.GetLastInputInfo(ctypes.byref(info))
+    return float((ctypes.windll.kernel32.GetTickCount() - info.dwTime) & 0xFFFFFFFF) / 1000
+
+
 def process_counts() -> dict[str, int]:
     names = [
         line.split('","')[0].strip('"')
@@ -884,6 +896,7 @@ def run_once(
         return record
 
     run_began = datetime.now()
+    run_began_mono = time.monotonic()
     stack = Stack()
     abort = threading.Event()
     reasons: list[str] = []
@@ -1014,6 +1027,11 @@ def run_once(
         or (power_end["power_mode_overlay_guid"] != power["power_mode_overlay_guid"])
     ):
         invalid.append("power state changed")
+    idle_input_s = seconds_since_input()
+    if idle_input_s < time.monotonic() - run_began_mono:
+        invalid.append("keyboard or mouse input during the run")
+    if counts_end["browser"]:
+        invalid.append(f"{counts_end['browser']} browser processes at the end of the run")
     if counts_end["windows_update"]:
         invalid.append("a Windows Update worker appeared")
     av_cpu_s = sum((r.get("antivirus_cpu_pct") or 0) / 100 for r in samplers.host)
@@ -1028,6 +1046,7 @@ def run_once(
     )
     if cpu_throttled or gpu_throttled:
         invalid.append("throttling detected")
+    record["seconds_since_last_input_at_end"] = round(idle_input_s, 1)
     record["resource_exhaustion_events"] = resource_exhaustion_events(run_began)
     record["post_run"] = {
         "power": power_end,
