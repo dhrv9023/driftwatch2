@@ -1,0 +1,22 @@
+{"header": {"evidence_kind": "fixture", "machine": "home", "run": 99, "condition": "A", "note": "dry run, not a measurement"}}
+{"t": 3.58, "service": "redis-1", "mem_mib": 5.9, "cpu_pct": 3.96}
+{"t": 3.58, "service": "postgres-1", "mem_mib": 40.2, "cpu_pct": 37.97}
+{"t": 6.72, "service": "migrate-1", "mem_mib": 0.0, "cpu_pct": 0.0}
+{"t": 6.72, "service": "redis-1", "mem_mib": 5.7, "cpu_pct": 0.23}
+{"t": 6.72, "service": "postgres-1", "mem_mib": 41.9, "cpu_pct": 6.08}
+{"t": 9.87, "service": "api-1", "mem_mib": 84.1, "cpu_pct": 2.9}
+{"t": 9.87, "service": "worker-1", "mem_mib": 67.6, "cpu_pct": 0.09}
+{"t": 9.87, "service": "redis-1", "mem_mib": 5.5, "cpu_pct": 0.29}
+{"t": 9.87, "service": "postgres-1", "mem_mib": 44.5, "cpu_pct": 5.67}
+{"t": 13.02, "service": "api-1", "mem_mib": 80.7, "cpu_pct": 23.66}
+{"t": 13.02, "service": "worker-1", "mem_mib": 79.2, "cpu_pct": 10.78}
+{"t": 13.02, "service": "redis-1", "mem_mib": 5.7, "cpu_pct": 0.25}
+{"t": 13.02, "service": "postgres-1", "mem_mib": 44.8, "cpu_pct": 5.47}
+{"t": 16.16, "service": "api-1", "mem_mib": 80.4, "cpu_pct": 0.33}
+{"t": 16.16, "service": "worker-1", "mem_mib": 68.1, "cpu_pct": 22.38}
+{"t": 16.16, "service": "redis-1", "mem_mib": 6.1, "cpu_pct": 4.17}
+{"t": 16.16, "service": "postgres-1", "mem_mib": 45.0, "cpu_pct": 0.1}
+{"t": 19.3, "service": "api-1", "mem_mib": 80.7, "cpu_pct": 35.87}
+{"t": 19.3, "service": "worker-1", "mem_mib": 68.1, "cpu_pct": 99.07}
+{"t": 19.3, "service": "redis-1", "mem_mib": 7.0, "cpu_pct": 2.56}
+{"t": 19.3, "service": "postgres-1", "mem_mib": 47.2, "cpu_pct": 7.92}

@@ -1,0 +1,20 @@
+{"header": {"evidence_kind": "fixture", "machine": "home", "run": 99, "condition": "A", "note": "dry run, not a measurement"}}
+{"t": 0.47, "mem_total_kib": 4010772, "mem_available_kib": 3163124, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 1.48, "mem_total_kib": 4010772, "mem_available_kib": 3122496, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 2.48, "mem_total_kib": 4010772, "mem_available_kib": 3140884, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 3.48, "mem_total_kib": 4010772, "mem_available_kib": 3136856, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 4.49, "mem_total_kib": 4010772, "mem_available_kib": 3083264, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 5.49, "mem_total_kib": 4010772, "mem_available_kib": 3114640, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 6.49, "mem_total_kib": 4010772, "mem_available_kib": 3017564, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 7.49, "mem_total_kib": 4010772, "mem_available_kib": 2996540, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 8.5, "mem_total_kib": 4010772, "mem_available_kib": 2977844, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 9.5, "mem_total_kib": 4010772, "mem_available_kib": 2977848, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 10.5, "mem_total_kib": 4010772, "mem_available_kib": 2968028, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 11.5, "mem_total_kib": 4010772, "mem_available_kib": 2967580, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 12.51, "mem_total_kib": 4010772, "mem_available_kib": 2953448, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 13.51, "mem_total_kib": 4010772, "mem_available_kib": 2953000, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 14.51, "mem_total_kib": 4010772, "mem_available_kib": 2949936, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 15.52, "mem_total_kib": 4010772, "mem_available_kib": 2947724, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 16.52, "mem_total_kib": 4010772, "mem_available_kib": 2945912, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 17.52, "mem_total_kib": 4010772, "mem_available_kib": 2939864, "swap_used_kib": 0, "oom_kill": 0}
+{"t": 18.52, "mem_total_kib": 4010772, "mem_available_kib": 2938584, "swap_used_kib": 0, "oom_kill": 0}

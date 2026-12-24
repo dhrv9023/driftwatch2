@@ -1,0 +1,13 @@
+{"header": {"evidence_kind": "fixture", "machine": "home", "run": 99, "condition": "A", "note": "dry run, not a measurement"}}
+{"t": 0.45, "vram_mib": 0.0, "util_pct": 0.0, "temp_c": 52.72, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 2.04, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 3.63, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 5.23, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 6.81, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 8.39, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 9.98, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 11.56, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 13.14, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 14.72, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 16.31, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
+{"t": 17.88, "vram_mib": 0.0, "util_pct": "[Unknown Error]", "temp_c": 45.6, "sm_mhz": 1320.0, "hw_thermal_slowdown": "Not Active", "sw_thermal_slowdown": "Not Active"}
