@@ -296,6 +296,39 @@ def seconds_since_input() -> float:
     return float((ctypes.windll.kernel32.GetTickCount() - info.dwTime) & 0xFFFFFFFF) / 1000
 
 
+GIN_LINE = re.compile(
+    r"\[GIN\] (\d{4}/\d\d/\d\d) - (\d\d:\d\d:\d\d) \|.*?\| *(GET|POST|DELETE|HEAD) +\"([^\"]+)\""
+)
+
+
+def ollama_foreign_requests(
+    began: datetime, ended: datetime, mine_generate: bool
+) -> dict[str, int]:
+    """Ollama requests in a time window that this script did not send (from its server log).
+
+    This script sends only POST /api/generate (in B, C and D) and GET /api/ps, /api/tags and
+    /api/version. Any other POST, or any POST /api/generate during an A run, is another client.
+    """
+    log = Path(os.environ.get("LOCALAPPDATA", "")) / "Ollama" / "server.log"
+    found: dict[str, int] = {}
+    try:
+        lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return {"server_log_unreadable": 1}
+    for line in lines[-20000:]:
+        match = GIN_LINE.search(line)
+        if not match:
+            continue
+        stamp = datetime.strptime(f"{match.group(1)} {match.group(2)}", "%Y/%m/%d %H:%M:%S")
+        if not began.replace(microsecond=0) <= stamp <= ended:
+            continue
+        method, path = match.group(3), match.group(4)
+        if method != "POST" or (path == "/api/generate" and mine_generate):
+            continue
+        found[f"{method} {path}"] = found.get(f"{method} {path}", 0) + 1
+    return found
+
+
 def process_counts() -> dict[str, int]:
     names = [
         line.split('","')[0].strip('"')
@@ -842,7 +875,14 @@ def summed(rows: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
 
 
 def run_once(
-    number: int, condition: str, note: str, events_n: int, idle_s: float, out_dir: Path, dry: bool
+    number: int,
+    condition: str,
+    note: str,
+    events_n: int,
+    idle_s: float,
+    out_dir: Path,
+    dry: bool,
+    repeat: bool = False,
 ) -> dict[str, Any]:
     kind = "fixture" if condition == "A" else "live-model"
     model = MODELS.get(condition)
@@ -853,6 +893,7 @@ def run_once(
         "run": number,
         "condition": condition,
         "note": "dry run, not a measurement" if dry else note,
+        "repeat_of_invalid_run": number if repeat else None,
         "model": model,
         "workload": {
             "events": events_n,
@@ -1034,6 +1075,14 @@ def run_once(
         invalid.append(f"{counts_end['browser']} browser processes at the end of the run")
     if counts_end["windows_update"]:
         invalid.append("a Windows Update worker appeared")
+    foreign = ollama_foreign_requests(run_began, datetime.now(), mine_generate=bool(model))
+    record["ollama_foreign_requests"] = foreign
+    if foreign:
+        invalid.append(f"another client used Ollama during the run: {foreign}")
+    ps_end = record.get("ollama_ps_at_end", []) if model else ollama_ps()
+    strangers = [m for m in ps_end if m["name"] != model or m["context_length"] != NUM_CTX]
+    if strangers:
+        invalid.append(f"{len(strangers)} model(s) loaded by another client at the end of the run")
     av_cpu_s = sum((r.get("antivirus_cpu_pct") or 0) / 100 for r in samplers.host)
     if av_cpu_s > ANTIVIRUS_INVALID_CPU_S:
         invalid.append(f"antivirus used {av_cpu_s:.0f} CPU-seconds")
@@ -1064,13 +1113,14 @@ def run_once(
     record["phases_s"] = phases
 
     # Raw series.
-    stem = out_dir / f"run-{number:02d}-{condition}"
+    stem = out_dir / f"run-{number:02d}{'r' if repeat else ''}-{condition}"
     header = {
         "evidence_kind": kind,
         "machine": "home",
         "run": number,
         "condition": condition,
         "note": record["note"],
+        "repeat_of_invalid_run": record["repeat_of_invalid_run"],
     }
     write_jsonl(stem.with_name(stem.name + "-host.jsonl"), header, samplers.host)
     write_jsonl(
@@ -1288,6 +1338,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true", help="one short condition-A run")
     parser.add_argument("--runs", type=int, nargs="*", help="run numbers from the sequence")
+    parser.add_argument("--repeat", type=int, nargs="*", default=[], help="repeat invalid runs")
+    parser.add_argument(
+        "--record-sequence", choices=["both", "start", "end", "none"], default="both"
+    )
+    parser.add_argument("--no-cool-down", action="store_true", help="the caller cools down")
     args = parser.parse_args()
 
     if args.dry_run:
@@ -1298,17 +1353,23 @@ def main() -> int:
         return 0 if record.get("started_run") else 1
 
     OUT.mkdir(parents=True, exist_ok=True)
-    chosen = [s for s in SEQUENCE if args.runs is None or s[0] in args.runs]
-    start = sequence_record(OUT, "start")
-    for index, (number, condition, note) in enumerate(chosen):
-        record = run_once(number, condition, note, 10_000, 120, OUT, dry=False)
+    plan = [(n, c, note, False) for n, c, note in SEQUENCE if args.runs is None or n in args.runs]
+    if args.runs is not None and not args.runs:
+        plan = []
+    plan += [(n, c, "repeat of an invalid run", True) for n, c, _ in SEQUENCE if n in args.repeat]
+    start: dict[str, Any] = {}
+    if args.record_sequence in ("both", "start"):
+        start = sequence_record(OUT, "start")
+    for index, (number, condition, note, repeat) in enumerate(plan):
+        record = run_once(number, condition, note, 10_000, 120, OUT, dry=False, repeat=repeat)
         if not record.get("started_run"):
             print("sequence paused: a pre-run check failed; the owner decides", flush=True)
             return 3
-        if index < len(chosen) - 1:
+        if index < len(plan) - 1 and not args.no_cool_down:
             seconds = cool_down(start.get("gpu_temperature_c"))
             print(f"cool-down {seconds} s", flush=True)
-    sequence_record(OUT, "end")
+    if args.record_sequence in ("both", "end"):
+        sequence_record(OUT, "end")
     return 0
 
 
