@@ -270,6 +270,20 @@ class Pdh:
         return values
 
 
+def resource_exhaustion_events(since: datetime) -> int | None:
+    """Count of System-log event 2004 (Resource-Exhaustion-Detector) since a time (C5, A1)."""
+    stamp = since.strftime("%Y-%m-%dT%H:%M:%S")
+    script = (
+        "$f=@{LogName='System';ProviderName='Microsoft-Windows-Resource-Exhaustion-Detector';"
+        f"Id=2004;StartTime=[datetime]'{stamp}'}};"
+        "@(Get-WinEvent -FilterHashtable $f -ErrorAction SilentlyContinue).Count"
+    )
+    try:
+        return int(run(["powershell", "-NoProfile", "-Command", script]).strip())
+    except RuntimeError, ValueError:
+        return None
+
+
 def process_counts() -> dict[str, int]:
     names = [
         line.split('","')[0].strip('"')
@@ -869,6 +883,7 @@ def run_once(
         print(f"run {number}: NOT STARTED: {problems}", flush=True)
         return record
 
+    run_began = datetime.now()
     stack = Stack()
     abort = threading.Event()
     reasons: list[str] = []
@@ -1013,6 +1028,7 @@ def run_once(
     )
     if cpu_throttled or gpu_throttled:
         invalid.append("throttling detected")
+    record["resource_exhaustion_events"] = resource_exhaustion_events(run_began)
     record["post_run"] = {
         "power": power_end,
         "process_counts": counts_end,
