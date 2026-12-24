@@ -1277,9 +1277,10 @@ def sequence_record(out_dir: Path, stage: str) -> dict[str, Any]:
             record["docker_to_host_ollama_http"] = run(
                 ["docker", "run", "--rm", "driftwatch-app:local", "python", "-c", probe]
             ).strip()
-    (out_dir / f"sequence-{stage}.json").write_text(
-        json.dumps(record, indent=2) + "\n", encoding="utf-8"
-    )
+    target = out_dir / f"sequence-{stage}.json"
+    if target.exists():  # a resumed sequence keeps the earlier record
+        target = out_dir / f"sequence-{stage}-{datetime.now():%H%M%S}.json"
+    target.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return record
 
 
