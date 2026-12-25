@@ -55,3 +55,7 @@ Migration `0002` adds a schema and an extension and changes no existing table.
 ## Addendum 2026-12-25: models (P3-11)
 
 Chosen by the pre-registered procedure: chat `qwen2.5:1.5b` (the only candidate with a permissive licence that fits the GPU completely), embedding `nomic-embed-text:v1.5` (20 of 20 questions). Rejected: `granite4:3b`, `phi4-mini` and `qwen2.5:7b` (parts run on the CPU), `qwen2.5:3b` (licence for research only; it scored 0.95 against 0.88), `all-minilm:l6-v2` (refuses passages of the chosen size). The timed filters F4 to F7 are measured separately. Evidence: [model-selection.md](../evidence/phase-3/model-selection.md).
+
+## Addendum 2026-12-26: measurement block (P3-11, proposed P3-12)
+
+The chat model also passed F4 to F7, so its choice is final under the procedure. The VM-memory re-measurement passed its delegated criterion: at least 2,670 MiB of the VM and 3,004 MB of Windows memory stayed available, with the core and sample profiles and both models running. D19 (one optional profile for the Collector and the sample application) therefore stays as it is. Evidence: [results.md](../evidence/phase-3/p3-12/results.md).

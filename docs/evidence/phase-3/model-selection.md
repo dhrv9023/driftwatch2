@@ -4,7 +4,7 @@ Procedure and thresholds: [MODEL-SELECTION.md](../../phase-3/MODEL-SELECTION.md)
 
 ## Choice
 
-- **Chat: `qwen2.5:1.5b`**, digest `65ec06548149...`. The only candidate that passed F1 to F3. **Provisional** until F4 to F7 are measured on a quiet machine (Stage H).
+- **Chat: `qwen2.5:1.5b`**, digest `65ec06548149...`. The only candidate that passed F1 to F3. It then also passed F4 to F7 on a quiet machine ([results.md](p3-12/results.md)): p95 answer time 0.91 s, lowest Windows memory 3,004 MB, lowest VM memory 2,670 MiB, throughput 0.913 and latency 1.164 of the run without a model.
 - **Embedding: `nomic-embed-text:v1.5`**, digest `0a109f422b47...`.
 
 The application's default was `granite4:3b` before this measurement and is now `qwen2.5:1.5b`.

@@ -177,6 +177,8 @@ Decided by the project owner on 2026-12-23, not by the builder or the auditor. P
 
 **Dated note, 2026-12-25 (builder; not a decision, every Phase 3 gate stays OPEN).** Evidence for P3-1 to P3-11: [completion report](evidence/phase-3/completion-report.md) section 4. Retention (P3-6) is 30 days. **Proposed gate P3-12:** VM memory of the core profile, and of the core and sample profiles together, re-measured with a sampler that proves it kept sampling and with the chosen model ([VM-REMEASUREMENT.md](phase-3/VM-REMEASUREMENT.md)). The owner decides whether the row is added.
 
+**Dated note, 2026-12-26 (builder; not a decision, every Phase 3 gate stays OPEN).** The measurement for the proposed P3-12 gave PASS against its delegated criterion, and the chat model passed its remaining filters (P3-11): [results.md](evidence/phase-3/p3-12/results.md). The owner decides whether this meets the condition attached to P2-17.
+
 ### Phase 4: Operational observability: latency, usage, cost and Grafana (v1)
 
 | ID | Acceptance criterion | Evidence |

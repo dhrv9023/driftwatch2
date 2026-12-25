@@ -8,7 +8,7 @@
 
 ## 1. Verdict
 
-**Built, awaiting an independent audit and the owner's closeout.** P3-1 to P3-11 have supporting evidence, with the limits in section 9. The VM-memory re-measurement (proposed gate P3-12) and the timed filters of P3-11 are reported in section 13.
+**Built, awaiting an independent audit and the owner's closeout.** P3-1 to P3-11 and the proposed P3-12 have supporting evidence, with the limits in section 9. The VM-memory re-measurement passed its pre-registered criterion (section 13).
 
 ## 2. What was built
 
@@ -31,7 +31,9 @@ Contract 1.0, the error registry, CLAUDE.md, the roadmap and the text of earlier
 | C Application | `ad0cdb9` | 51802776576 | green |
 | D Backlog | `adf221f`, `8aa2a92` | 51805659888 | green |
 | E Integration proof | `6562424`, `1280c77`, `9b72bea` | 51809802490 | green |
-| F Model choice | `72cb99f` | with stage G, section 13 | |
+| F Model choice | `72cb99f` | with stage G | |
+| G Records | `b002aa2` | 51812048501 | green |
+| H Measurement | the commit that adds `p3-12/results.md` | [PROGRESS.md](../../phase-3/PROGRESS.md) | measurement PASS |
 
 ## 4. Gate matrix
 
@@ -49,8 +51,8 @@ Contract 1.0, the error registry, CLAUDE.md, the roadmap and the text of earlier
 | P3-8 corpus, licence, ids, questions | supported; **the reference answers await the owner's review** | [corpus](../../../apps/sample-rag/src/driftwatch_sample_rag/), `test_sample_corpus.py` | fixture |
 | P3-9 pinned versions, mapping contract test | supported | `uv.lock`; `test_genai_mapping.py` against the attribute list of conventions v0.1.0 | stub |
 | P3-10 Compose and the path to Ollama | supported for clean containers and volumes; **not on a freshly installed machine** | live proof (HTTP 200 from inside the container); `poe test-integration` | live-model, stub |
-| P3-11 models chosen by measurement | supported; timed filters in section 13 | [model-selection.md](model-selection.md) | live-model |
-| P3-12 (proposed) VM memory | section 13 | [VM-REMEASUREMENT.md](../../phase-3/VM-REMEASUREMENT.md) | live-model |
+| P3-11 models chosen by measurement | supported; all seven filters passed | [model-selection.md](model-selection.md), [results.md](p3-12/results.md) | live-model |
+| P3-12 (proposed) VM memory | supported: PASS against the delegated criterion | [results.md](p3-12/results.md); [criterion](../../phase-3/VM-REMEASUREMENT.md) | live-model |
 
 ## 5. Commands (home; exit code 0 each)
 
@@ -128,11 +130,11 @@ All of D1 to D23 ([PLAN.md](../../phase-3/PLAN.md) section 2, [ADR-0019](../../A
 | 8 | F7 allowlist through Compose | done |
 | 9, 10, 11 | F9 stop request, F10 retry, F11 digest policy | done |
 | 12 | Audit items not verified | done, except power loss (row 2) |
-| 13 | VM-memory re-measurement | section 13 |
+| 13 | VM-memory re-measurement | done: PASS, section 13 |
 | 14 | Sampler | done, replaced and proven |
 | 15 | Unmapped Redis errors | done (D21) |
-| 16 | Models, chunking, top-k, corpus, retention, redaction, trace backend | done; model filters in section 13 |
-| 17 | Compose membership of Collector and sample app | done (D19); memory in section 13 |
+| 16 | Models, chunking, top-k, corpus, retention, redaction, trace backend | done |
+| 17 | Compose membership of Collector and sample app | done (D19); memory measured with both running, section 13 |
 
 Details: [backlog.md](backlog.md).
 
@@ -150,4 +152,15 @@ Details: [backlog.md](backlog.md).
 
 ## 13. Measurement block
 
-Not run at the time of this version. The results follow in `p3-12/results.md`, and this section is then updated.
+Run on 2026-12-25 (UTC) at `b002aa2`, unattended, no browser open. **Verdict: PASS** on every item. Every run, including the invalid one, is in [results.md](p3-12/results.md).
+
+| Figure | Result | Limit |
+|---|---|---|
+| Lowest VM memory, any run | 2,670 MiB of 3,917 | at least 400 |
+| Lowest Windows memory, any run | 3,004 MB | at least 1,536 |
+| Throughput beside the chat model | 0.913 of the run without a model | at least 0.80 |
+| p95 batch latency beside the chat model | 1.164 times | at most 1.50 |
+| p95 of a whole answer | 0.91 s | at most 20 s |
+| Events lost, containers restarted, out-of-memory kills | 0 | 0 |
+
+One of 13 runs was invalid because a Windows Update worker appeared; it was repeated once, as the procedure says. The load lasts seconds, so this is no statement about hours of use. The owner's condition from P2-17 asked for this re-measurement; whether it is met is the owner's decision.

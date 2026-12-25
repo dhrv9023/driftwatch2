@@ -8,10 +8,10 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | G (records) done; H (measurement block) next |
+| Stage | H (measurement block) done; all stages done |
 | Base commit | `54c7cdf` (`main`) |
 | Delegated decisions so far | D1 to D23 (PLAN section 2) |
-| Next action | Stage H on a quiet laptop: `uv run python scripts/measure_p3_12.py --chat-model qwen2.5:1.5b`, then `p3-12/results.md` and section 13 of the completion report |
+| Next action | none for the builder. The owner: independent audit, decisions of section 10 of the completion report, gates, merge |
 
 ## Stages
 
@@ -23,9 +23,9 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 | C Core | done: corpus, chunking, index, sample application, spans, events, API redaction, content retention, sample service in Compose; 9 kill proofs | `ad0cdb9` | 51802776576, green (all five jobs) |
 | D Backlog | done: rows 3 to 7, 9 to 12, 14, 15; two Phase 2 defects found and fixed ([backlog.md](../evidence/phase-3/backlog.md)) | `8aa2a92` | 51805659888, green (all five jobs) |
 | E Integration proof | done: stub and live proof pass; the live run found that the sample app did not answer `/livez` while a real model built the index, fixed in `1280c77` | `6562424`, `1280c77`, `9b72bea` | 51809802490, green (all five jobs) |
-| F Model choice | done, provisional until the timed filters: chat `qwen2.5:1.5b`, embedding `nomic-embed-text:v1.5` ([model-selection.md](../evidence/phase-3/model-selection.md)) | `72cb99f` | see stage G |
-| G Records | done: [completion report](../evidence/phase-3/completion-report.md), PROJECT_STATUS, notes in PHASE_GATES | this commit | see stage H |
-| H Measurement block | not started | | |
+| F Model choice | done, confirmed by the timed filters in Stage H: chat `qwen2.5:1.5b`, embedding `nomic-embed-text:v1.5` ([model-selection.md](../evidence/phase-3/model-selection.md)) | `72cb99f` | with stage G |
+| G Records | done: [completion report](../evidence/phase-3/completion-report.md), PROJECT_STATUS, notes in PHASE_GATES | `b002aa2` | 51812048501, green (all five jobs) |
+| H Measurement block | done: PASS, 13 runs, one invalid and repeated ([results.md](../evidence/phase-3/p3-12/results.md)) | this commit | see the last section |
 
 ## First check (2026-12-25)
 
