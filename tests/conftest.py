@@ -34,6 +34,7 @@ def pytest_runtest_logreport(report: pytest.TestReport) -> None:
     reason = str(getattr(crash, "message", "failed"))[:400]
     stream = sys.__stdout__ or sys.stdout
     stream.write(annotation(report.nodeid, f"{report.when}: {reason}"))
+    stream.flush()
 
 
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:

@@ -100,5 +100,6 @@ def test_a_ci_annotation_escapes_a_node_id() -> None:
     from ci_annotation import annotation
 
     line = annotation("tests/x.py::test_y[a,b]", "call: assert 1 == 2\nmore")
-    assert line == "::error title=tests/x.py%3A%3Atest_y[a%2Cb]::call: assert 1 == 2%0Amore\n"
+    # The leading newline: after pytest's progress dots GitHub ignored it (run 51779021479).
+    assert line == "\n::error title=tests/x.py%3A%3Atest_y[a%2Cb]::call: assert 1 == 2%0Amore\n"
     assert line.count("::") == 2
