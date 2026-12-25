@@ -22,7 +22,7 @@ from driftwatch_ingest.classify import Kind, classify
 from driftwatch_ingest.codec import Entry, MalformedEntry, decode, format_time
 from driftwatch_ingest.keys import GROUP, StreamKeys
 from driftwatch_ingest.metrics import WorkerMetrics
-from driftwatch_ingest.persist import store_event
+from driftwatch_ingest.persist import clear_expired_content, store_event
 from sqlalchemy import Engine, text
 
 log = structlog.get_logger("driftwatch.worker")
@@ -30,6 +30,9 @@ log = structlog.get_logger("driftwatch.worker")
 # The same entry failing with a connection-type error while the probe succeeds (D12 safeguard).
 CONNECTION_STRIKES: Final = 3
 _CONFLICT_PAUSE_S: Final = 0.05
+# How often content past its retention is cleared, and how many rows one transaction may touch.
+RETENTION_INTERVAL_S: Final = 3600.0
+_RETENTION_BATCH: Final = 1000
 
 
 @dataclass(slots=True)
@@ -58,7 +61,7 @@ class Worker:
         self._clock = clock
         self._sleep = sleep
         self._strikes: dict[str, int] = {}
-        self._last_claim = 0.0
+        self._next_retention = 0.0  # At start, then every RETENTION_INTERVAL_S.
         # Test seam (D14): runs between COMMIT and the acknowledgement. Empty in production.
         self._after_commit: Callable[[Sequence[Entry]], None] = lambda entries: None
 
@@ -77,6 +80,7 @@ class Worker:
         log.info("worker_started", consumer=self.consumer)
         while not stop.is_set():
             self._call_redis(lambda: self.step(block_ms=1000), stop)
+            self.apply_retention()
         log.info("worker_stopped", consumer=self.consumer)
 
     def _call_redis(self, action: Callable[[], object], stop: threading.Event) -> None:
@@ -102,6 +106,30 @@ class Worker:
             self._process(due)
         self._update_pending_gauges()
         return len(due)
+
+    # ----- retention
+
+    def apply_retention(self) -> int:
+        """Clear captured content older than the retention (ADR-0019 D17). Returns the rows changed.
+
+        One bounded transaction per call, so that a large backlog never stops the ingestion loop.
+        A database failure is left for the next interval: the loop itself handles outages.
+        """
+        now = self._clock()
+        if now < self._next_retention:
+            return 0
+        days = self.settings.content_retention_days
+        try:
+            with self.engine.begin() as connection:
+                cleared = clear_expired_content(connection, days, _RETENTION_BATCH)
+        except Exception as error:
+            log.warning("retention_failed", error_type=type(error).__name__)
+            cleared = 0
+        # A full batch means that more may be waiting: continue on the next turn of the loop.
+        self._next_retention = now if cleared == _RETENTION_BATCH else now + RETENTION_INTERVAL_S
+        if cleared:
+            log.info("content_cleared", rows=cleared, retention_days=days)
+        return cleared
 
     # ----- reading
 

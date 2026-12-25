@@ -3,3 +3,5 @@
 * text=auto
 # Packaged contract files must be byte-identical on every platform (ADR-0017).
 *.json text eol=lf
+# The sample corpus is checked by SHA-256, so its bytes must be the same everywhere (Phase 3).
+apps/sample-rag/src/driftwatch_sample_rag/data/** text eol=lf

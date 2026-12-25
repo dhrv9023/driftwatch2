@@ -46,6 +46,13 @@ class Stack:
     redis_port: int = field(default_factory=free_port)
     postgres_port: int = field(default_factory=free_port)
     worker_metrics_port: int = field(default_factory=free_port)
+    sample_port: int = field(default_factory=free_port)
+    jaeger_port: int = field(default_factory=free_port)
+    otlp_port: int = field(default_factory=free_port)
+    otel_health_port: int = field(default_factory=free_port)
+    # Project ids whose content may be captured, and DW_ names for the sample application.
+    capture: tuple[str, ...] = ()
+    extra: dict[str, str] = field(default_factory=dict)
 
     @property
     def env(self) -> dict[str, str]:
@@ -63,6 +70,13 @@ class Stack:
             "DW_REDIS_PORT": str(self.redis_port),
             "DW_POSTGRES_PORT": str(self.postgres_port),
             "DW_WORKER_METRICS_PORT": str(self.worker_metrics_port),
+            "DRIFTWATCH_SAMPLE_API_TOKEN": self.token,
+            "DW_CAPTURE_ALLOWLIST": json.dumps(list(self.capture)),
+            "DW_SAMPLE_PORT": str(self.sample_port),
+            "DW_JAEGER_PORT": str(self.jaeger_port),
+            "DW_OTLP_PORT": str(self.otlp_port),
+            "DW_OTEL_HEALTH_PORT": str(self.otel_health_port),
+            **self.extra,
         }
 
     def settings_env(self) -> dict[str, str]:
@@ -80,7 +94,8 @@ class Stack:
         docker = shutil.which("docker")
         assert docker is not None, "docker is not on PATH"
         result = subprocess.run(  # noqa: S603 - fixed program, arguments from this module
-            [docker, "compose", "--project-name", self.name, *args],
+            # The profile only makes its services known; ``up`` still names what to start.
+            [docker, "compose", "--project-name", self.name, "--profile", "sample", *args],
             cwd=ROOT,
             env=self.env,
             capture_output=True,

@@ -1,5 +1,6 @@
 # Local stack (ADR-0008, ADR-0018 D22): Redis, PostgreSQL, a one-shot migration, the API, the worker.
-# The optional profile "sample" adds a trace collector and Jaeger (ADR-0019 D19):
+# The optional profile "sample" adds the sample application, a trace collector and Jaeger
+# (ADR-0019 D19); it also needs DRIFTWATCH_SAMPLE_API_TOKEN, the token of project sample-rag:
 #   docker compose --profile sample up --wait
 # Every port binds to 127.0.0.1 only. Passwords come from the environment and are required:
 #   DRIFTWATCH_REDIS_PASSWORD, DRIFTWATCH_DATABASE_PASSWORD (16 characters or more)
@@ -110,6 +111,42 @@ services:
         condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:9101/livez', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  sample-app:
+    <<: *app
+    profiles: [sample]
+    command: ["python", "-m", "driftwatch_sample_rag"]
+    environment:
+      <<: *app-env
+      DRIFTWATCH_API_HOST: 0.0.0.0
+      DRIFTWATCH_SAMPLE_API_URL: http://api:8000
+      # Not marked as required here: Compose would then ask for it without the profile as well. The
+      # application itself refuses to start without it.
+      DRIFTWATCH_SAMPLE_API_TOKEN: ${DRIFTWATCH_SAMPLE_API_TOKEN:-}
+      DRIFTWATCH_TRACE_EXPORT: ${DW_TRACE_EXPORT:-on}
+      DRIFTWATCH_OTLP_URL: http://otel-collector:4318
+      # stub needs no model. ollama uses the Ollama of the host, which stays bound to 127.0.0.1.
+      DRIFTWATCH_MODEL_PROVIDER: ${DW_MODEL_PROVIDER:-stub}
+      DRIFTWATCH_OLLAMA_URL: ${DW_OLLAMA_URL:-http://host.docker.internal:11434}
+      DRIFTWATCH_CHAT_MODEL: ${DW_CHAT_MODEL:-granite4:3b}
+      DRIFTWATCH_EMBEDDING_MODEL: ${DW_EMBEDDING_MODEL:-nomic-embed-text:v1.5}
+      DRIFTWATCH_MODEL_TIMEOUT_MS: ${DW_MODEL_TIMEOUT_MS:-120000}
+      DRIFTWATCH_RETRIEVAL_TOP_K: ${DW_RETRIEVAL_TOP_K:-4}
+    mem_limit: 384m
+    ports:
+      - "127.0.0.1:${DW_SAMPLE_PORT:-8100}:8100"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8100/livez', timeout=2)"]
       interval: 2s
       timeout: 3s
       retries: 30

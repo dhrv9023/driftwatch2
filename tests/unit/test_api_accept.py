@@ -1,6 +1,7 @@
 """The accept path: statuses, bodies, ordering and the no-leak rule (ADR-0018 D3 to D7)."""
 
 import json
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -199,12 +200,18 @@ def test_a_token_for_another_project_is_unauthorized_at_project_id(
 
 
 def test_the_rate_limit_returns_429_with_retry_after(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The limit counts per wall-clock second, so the test holds the clock still."""
+    now = [1000.9]
+    monkeypatch.setattr("driftwatch_api.app.time", SimpleNamespace(time=lambda: now[0]))
+
     async def go() -> tuple[int, str | None]:
         settings = make_settings(monkeypatch, rate_limit_events_per_second="50")
         async with Client(settings, FakeQueue()) as client:
             first = await client.post("/v1/events/batch", b"\n".join([line()] * 50))
             assert first.status_code == 202
             second = await client.post("/v1/events", line())
+            now[0] = 1001.0  # The next second has its own allowance.
+            assert (await client.post("/v1/events", line())).status_code == 202
             return second.status_code, second.headers.get("retry-after")
 
     status, retry_after = run(go)
@@ -324,6 +331,32 @@ def test_content_is_queued_for_an_allowlisted_project(monkeypatch: pytest.Monkey
 
     assert run(go) == 202
     assert len(queue.entries) == 1
+
+
+def test_credentials_in_captured_content_never_reach_the_queue(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Redis writes its stream to disk, so the text is redacted before it is queued (P3-6)."""
+
+    async def test() -> None:
+        queue = FakeQueue()
+        secret = "ghp_" + "a1B2" * 8
+        settings = make_settings(monkeypatch, capture_allowlist=json.dumps([event()["project_id"]]))
+        passage = {"source_id": "s#1", "text": "from someone@example.org"}
+        content = {"input_text": f"my key is {secret}", "retrieved_passages": [passage]}
+        clean = line(content={"input_text": "nothing to hide"})
+        async with Client(settings, queue) as client:
+            assert (await client.post("/v1/events", line(content=content))).status_code == 202
+            assert (await client.post("/v1/events", clean)).status_code == 202
+        stored = json.loads(queue.entries[0].text)["content"]
+        assert stored["input_text"] == "my key is [REDACTED:api_key]"
+        assert stored["retrieved_passages"][0] == {
+            "source_id": "s#1",
+            "text": "from [REDACTED:email]",
+        }
+        assert queue.entries[1].text == clean.decode()  # Untouched when nothing was found.
+
+    run(test)
 
 
 @pytest.mark.parametrize("code", [c for c, e in error_registry().items() if e.surface == "api"])

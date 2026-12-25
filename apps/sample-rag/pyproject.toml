@@ -1,0 +1,27 @@
+[project]
+name = "driftwatch-sample-rag"
+version = "0.1.0"
+description = "Sample question answering over a fixed document collection, observed by DriftWatch."
+requires-python = ">=3.14,<3.15"
+# Exact pins (ADR-0017 D2, ADR-0018 D26). OpenTelemetry: ADR-0019 D20.
+dependencies = [
+    "driftwatch-core",
+    "driftwatch-providers",
+    "driftwatch-sdk",
+    "fastapi==0.168.4",
+    "uvicorn==0.58.0",
+    "psycopg[binary]==3.3.10",
+    "SQLAlchemy==2.1.10",
+    "opentelemetry-api==1.46.2",
+    "opentelemetry-sdk==1.46.2",
+    "opentelemetry-exporter-otlp-json-http==0.67b2",
+]
+
+[build-system]
+requires = ["uv_build==0.13.17"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+driftwatch-core = { workspace = true }
+driftwatch-providers = { workspace = true }
+driftwatch-sdk = { workspace = true }

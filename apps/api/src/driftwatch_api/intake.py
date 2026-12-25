@@ -12,6 +12,7 @@ from datetime import datetime
 from typing import Any
 
 from driftwatch_core.errors import ErrorCode
+from driftwatch_core.redaction import redact_event
 from driftwatch_core.settings import Settings
 from driftwatch_core.validation import validate_json_text
 from driftwatch_ingest.codec import QueuedEvent
@@ -104,7 +105,8 @@ async def accept(
             codes.update({ErrorCode(item["code"]) for item in errors})
             first_rejection = first_rejection or ErrorCode(errors[0]["code"])
         else:
-            queued.append(QueuedEvent(errors, received_at, line.decode("utf-8")))
+            event_id, text = errors
+            queued.append(QueuedEvent(event_id, received_at, text))
             queued_at.append(index)
 
     try:
@@ -129,8 +131,12 @@ async def accept(
 
 def _check_line(
     line: bytes, principal: Principal, settings: Settings
-) -> list[dict[str, Any]] | str:
-    """The event's errors, or its event_id when it may be queued."""
+) -> list[dict[str, Any]] | tuple[str, str]:
+    """The event's errors, or its event_id and the text to queue.
+
+    The text is the accepted text. Only captured content in which a credential or an address was
+    found is rewritten, and that happens here because Redis writes its stream to disk (P3-6).
+    """
     if len(line) > settings.max_event_bytes:
         return [responses.error_item(ErrorCode.PAYLOAD_TOO_LARGE)]
     result = validate_json_text(line, capture_allowlist=settings.capture_allowlist)
@@ -139,4 +145,4 @@ def _check_line(
     event = json.loads(line)  # Safe: the text has just been validated.
     if principal.project is not None and event["project_id"] != principal.project:
         return [responses.error_item(ErrorCode.UNAUTHORIZED, "/project_id")]
-    return str(event["event_id"])
+    return str(event["event_id"]), redact_event(event, line.decode("utf-8"))

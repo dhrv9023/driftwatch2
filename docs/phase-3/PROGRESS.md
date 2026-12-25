@@ -8,10 +8,10 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | B (foundations) built |
+| Stage | C (core deliverables) built |
 | Base commit | `54c7cdf` (`main`) |
 | Delegated decisions so far | D1 to D23 (PLAN section 2) |
-| Next action | Stage C: corpus, chunking, retrieval, sample application, spans, events |
+| Next action | Stage D: backlog rows marked "do" in PLAN section 4 |
 
 ## Stages
 
@@ -19,8 +19,9 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 |---|---|---|---|
 | 0 Recon | done | `6356dfb` | 51799377553, green (all five jobs) |
 | A Plan | done | `1366fc4` | see the next stage's entry |
-| B Foundations | done: settings, redaction, providers (stub, Ollama), Collector and Jaeger profile, capture allowlist through Compose (F7) | this commit | see the next stage's entry |
-| C to H | not started | | |
+| B Foundations | done: settings, redaction, providers (stub, Ollama), Collector and Jaeger profile, capture allowlist through Compose (F7) | `1cca512` | 51800902574, **red**: two timing-dependent tests, see below |
+| C Core | done: corpus, chunking, index, sample application, spans, events, API redaction, content retention, sample service in Compose; 9 kill proofs | this commit | see the next stage's entry |
+| D to H | not started | | |
 
 ## First check (2026-12-25)
 
@@ -32,6 +33,13 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 2. `test_redis_runs_with_the_planned_durability_settings` read `CONFIG GET *` and paired the lines. Redis lists settings in a new order at each start, 40 of 235 have an empty value, and the helper strips the output, so an empty last value was lost. Reproduced: 9 of 60 starts. Fixed in `6356dfb` by asking for the four settings by name.
 
 Earlier red runs (51610872627, 51776050968, 51778237690, 51779021479) failed in the same step but did not name a test, so that they had the same cause is likely, not proven. They were more frequent than the reproduced rate suggests.
+
+## Stage B CI failure (run 51800902574), fixed in the tests
+
+Both tests existed before Phase 3 and depend on the limit of 500 (or 50) events per wall-clock second. No product code or default was changed.
+
+1. `test_the_rate_limit_returns_429_with_retry_after`: when the two requests fall on either side of a second boundary, the second is rightly accepted. The test now holds the clock still, and also checks that the next second accepts again.
+2. `test_s07_backpressure_never_trims`: if the drain ends within the same second, 400 of 500 events are already used, so only 100 more are accepted. Reproduced with the clock held still: `assert 100 >= 200`, the same numbers as in CI. The test, which is about back-pressure, now raises the rate limit for its own API.
 
 ## Stage 0 findings (home, 2026-12-25)
 

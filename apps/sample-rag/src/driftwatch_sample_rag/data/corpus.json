@@ -1,0 +1,82 @@
+{
+  "title": "Prometheus documentation",
+  "release": "v3.17.0",
+  "commit": "09044a3c117f4690a75518ae0ef591a9c7181939",
+  "repository": "https://github.com/prometheus/prometheus",
+  "path": "docs/",
+  "licence": "Apache-2.0",
+  "changes": "none",
+  "retrieved": "2026-12-25",
+  "documents": [
+    {
+      "document_id": "prom/configuration/alerting_rules",
+      "file": "corpus/configuration/alerting_rules.md",
+      "sha256": "aeffc2b8b730e1b4b0f770e5a57cda8096c71b6dd3e3b838dbb6c11f25262857"
+    },
+    {
+      "document_id": "prom/configuration/https",
+      "file": "corpus/configuration/https.md",
+      "sha256": "040a4c570d2ab63a18869622336a2ac028abd6020dd3bf654a836232df8081fb"
+    },
+    {
+      "document_id": "prom/configuration/promtool",
+      "file": "corpus/configuration/promtool.md",
+      "sha256": "700eff634f0300ec9a7e3cff8432c3a377432028a636cfb0788a6c6419d0ec27"
+    },
+    {
+      "document_id": "prom/configuration/recording_rules",
+      "file": "corpus/configuration/recording_rules.md",
+      "sha256": "e9dafdfee281e9196e77f7aae7fb8d20674bdc0205a4053a064b1f55c726c919"
+    },
+    {
+      "document_id": "prom/configuration/template_examples",
+      "file": "corpus/configuration/template_examples.md",
+      "sha256": "531c3375e7f2db9ce062a03cc1221c221fbcdb7f926b4fbd873dfe4e351a7e34"
+    },
+    {
+      "document_id": "prom/configuration/unit_testing_rules",
+      "file": "corpus/configuration/unit_testing_rules.md",
+      "sha256": "91cce055d270e16897eb65e173a66156f7e3a95dd210440e02e7dbba165dab5e"
+    },
+    {
+      "document_id": "prom/federation",
+      "file": "corpus/federation.md",
+      "sha256": "b699d8d7252b54b992701003e54cc43215723a788887b7ad5675eb302fe7fda5"
+    },
+    {
+      "document_id": "prom/getting_started",
+      "file": "corpus/getting_started.md",
+      "sha256": "35f1ca984c717bc61410247001d3a9940331086c0def14c2ce2e0225ef8bc9e0"
+    },
+    {
+      "document_id": "prom/http_sd",
+      "file": "corpus/http_sd.md",
+      "sha256": "9255979c36d0e4ea246adfe0f3108fae19e91099b407ea55ef398d2b140d541a"
+    },
+    {
+      "document_id": "prom/installation",
+      "file": "corpus/installation.md",
+      "sha256": "4eedb13f2285ba3ae4690f15ec3ee5a42e66ada856be848f59bfdeaae05ea703"
+    },
+    {
+      "document_id": "prom/prometheus_agent",
+      "file": "corpus/prometheus_agent.md",
+      "sha256": "abf7b0659be4073613d01929e2ac21063b4132bb970ebbdc29c2832e85d9869c"
+    },
+    {
+      "document_id": "prom/querying/examples",
+      "file": "corpus/querying/examples.md",
+      "sha256": "09a64f435df8f06242d6b1cdce5d5d1a5d47c66955feb191e92b6d3808f79c48"
+    },
+    {
+      "document_id": "prom/stability",
+      "file": "corpus/stability.md",
+      "sha256": "c8c3cc59afb62ea729fe805f0dafd9b848d37d3828945259f9b98b0c8b72610e"
+    },
+    {
+      "document_id": "prom/storage",
+      "file": "corpus/storage.md",
+      "sha256": "bb84f1a3002a61e7eb8edb388039aafb85c4705b89fca3dc70f68848e4e8436c"
+    }
+  ]
+}

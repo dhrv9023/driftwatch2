@@ -12,6 +12,7 @@ from typing import Any, Final
 
 from driftwatch_core.validation import CONTENT_FIELDS, parse_utc_timestamp
 from sqlalchemy import Connection, literal_column, select
+from sqlalchemy import text as sql
 from sqlalchemy.dialects.postgresql import insert
 
 from driftwatch_ingest.store import model_versions, projects, prompt_versions, request_observations
@@ -61,6 +62,25 @@ def store_event(connection: Connection, text: str, received_at: datetime) -> boo
         .returning(literal_column("1"))
     )
     return result.first() is not None
+
+
+def clear_expired_content(connection: Connection, days: int, limit: int) -> int:
+    """Clear captured content received more than ``days`` days ago, at most ``limit`` rows.
+
+    The row, its figures and its citations stay (ADR-0019 D17). A row without content holds the
+    JSON value null (closing audit F3), so both forms of "nothing" are skipped.
+    """
+    result: Any = connection.execute(
+        sql(
+            "UPDATE request_observations SET content = NULL WHERE id IN ("
+            "SELECT id FROM request_observations"
+            " WHERE received_at < now() - make_interval(days => :days)"
+            " AND content IS NOT NULL AND content <> 'null'::jsonb"
+            " ORDER BY id LIMIT :limit FOR UPDATE SKIP LOCKED)"
+        ),
+        {"days": days, "limit": limit},
+    )
+    return int(result.rowcount)
 
 
 def _model_version(connection: Connection, event: dict[str, Any]) -> int | None:
