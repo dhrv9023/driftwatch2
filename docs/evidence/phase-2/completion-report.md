@@ -159,3 +159,9 @@ Run 51358664745 at `23f661bd65aedd9fcbeea96409e7fd807f0105bc`: checks (linux), c
 - **Fixes.** F1 and F2 were fixed in `e69b5b0` and `eb1b57a`; evidence in [step-F2.md](step-F2.md) and [outputs/f2-live.json](outputs/f2-live.json). The fixes were checked by kill proofs, a live measurement and CI, and were **not re-audited independently**; the owner accepted this.
 - **State at the time of the decisions.** Head `e737c4f`: 863 unit, 530 contract and 33 integration tests; CI run 51379619367 green on both systems and the Linux integration job. The commit that carries this note and the status documents has a later hash; the final hash is in the branch history.
 - **Open items.** P2-17, and the rows in the TBD register (docs/PHASE_GATES.md section 6).
+
+## 19. Dated note, 2026-12-25: P2-17 measured
+
+- **What was done.** Gate P2-17 was measured on the home laptop on 2026-12-24 and 2026-12-25 under [docs/phase-2/P2-17-PROCEDURE.md](../../phase-2/P2-17-PROCEDURE.md). Its pass criterion was approved by the owner on 2026-12-24 before any run, amended once (A1, item C5) before the first measurement run, and not edited afterwards.
+- **Result, as the criterion produces it: INCONCLUSIVE.** No item is FAIL. C8 for B (throughput) is INCONCLUSIVE because the noise of the A runs exceeds its tolerance. C6 and the VM out-of-memory part of C3 are UNMEASURED in most runs because the measurement script's VM sampler failed (cause unknown; backlog row in the TBD register, target Phase 3 planning). All other items are PASS. `qwen2.5:7b` was measured as information only. Details: [p2-17/results.md](p2-17/results.md).
+- **Gate state.** P2-17 stays **open**; the owner decides what follows. Sections 10 and 12 above ("not measured", "open") describe the state when the report was written; this note adds the measurement, not a decision.

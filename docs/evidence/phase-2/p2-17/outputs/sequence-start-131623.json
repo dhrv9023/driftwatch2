@@ -1,0 +1,42 @@
+{
+  "stage": "start",
+  "time": "2026-12-25T13:16:20+05:30",
+  "docker_version": "29.10.2 / 29.10.2",
+  "compose_version": "5.8.1",
+  "docker_info": {
+    "cpus": 12,
+    "memory_bytes": 4107026432,
+    "server": "29.10.2"
+  },
+  "docker_system_df": [
+    "{\"Active\":\"0\",\"Reclaimable\":\"939.3MB (88%)\",\"Size\":\"1.057GB\",\"TotalCount\":\"3\",\"Type\":\"Images\"}",
+    "{\"Active\":\"0\",\"Reclaimable\":\"0B\",\"Size\":\"0B\",\"TotalCount\":\"0\",\"Type\":\"Containers\"}",
+    "{\"Active\":\"0\",\"Reclaimable\":\"0B\",\"Size\":\"0B\",\"TotalCount\":\"0\",\"Type\":\"Local Volumes\"}",
+    "{\"Active\":\"0\",\"Reclaimable\":\"5.866GB\",\"Size\":\"6.066GB\",\"TotalCount\":\"103\",\"Type\":\"Build Cache\"}"
+  ],
+  "ollama_version": {
+    "version": "0.40.25"
+  },
+  "models": [
+    {
+      "name": "qwen2.5:3b",
+      "size_bytes": 1929912432,
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "quantization": "Q4_K_M"
+    },
+    {
+      "name": "qwen2.5:7b",
+      "size_bytes": 4683087332,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantization": "Q4_K_M"
+    }
+  ],
+  "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+  },
+  "gpu_temperature_c": 40.91,
+  "docker_to_host_ollama_http": "200"
+}

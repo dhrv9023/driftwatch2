@@ -1,0 +1,2 @@
+{"header": {"evidence_kind": "live-model", "machine": "home", "run": 13, "condition": "D", "note": "informational", "repeat_of_invalid_run": null}}
+{"t": 2.04, "mem_total_kib": 4010768, "mem_available_kib": 3586248, "swap_used_kib": 0, "oom_kill": 0}
