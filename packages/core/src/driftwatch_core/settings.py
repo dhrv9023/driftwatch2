@@ -175,7 +175,7 @@ class Settings(BaseModel):
     # Models (ADR-0010, ADR-0019 D3 to D5). The stub needs no model and is the default.
     model_provider: ProviderName = "stub"
     ollama_url: Annotated[str, _LOCAL_URL] = "http://127.0.0.1:11434"
-    chat_model: Annotated[str, _MODEL_TAG] = "granite4:3b"
+    chat_model: Annotated[str, _MODEL_TAG] = "qwen2.5:1.5b"
     embedding_model: Annotated[str, _MODEL_TAG] = "nomic-embed-text:v1.5"
     model_timeout_ms: _Whole = _number(100, 600_000, 120_000)
     model_context_tokens: _Whole = _number(512, 131_072, 4096)

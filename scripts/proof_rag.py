@@ -219,7 +219,7 @@ def _connectivity(stack: Stack) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Phase 3 integration proof")
     parser.add_argument("--live", action="store_true", help="use Ollama instead of the stub")
-    parser.add_argument("--chat-model", default="granite4:3b")
+    parser.add_argument("--chat-model", default="qwen2.5:1.5b")
     parser.add_argument("--embedding-model", default="nomic-embed-text:v1.5")
     options = parser.parse_args()
     kind = "live-model" if options.live else "stub"

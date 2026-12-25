@@ -51,3 +51,7 @@ Models are chosen by the procedure in [MODEL-SELECTION.md](../phase-3/MODEL-SELE
 ## Migration path
 
 Migration `0002` adds a schema and an extension and changes no existing table.
+
+## Addendum 2026-12-25: models (P3-11)
+
+Chosen by the pre-registered procedure: chat `qwen2.5:1.5b` (the only candidate with a permissive licence that fits the GPU completely), embedding `nomic-embed-text:v1.5` (20 of 20 questions). Rejected: `granite4:3b`, `phi4-mini` and `qwen2.5:7b` (parts run on the CPU), `qwen2.5:3b` (licence for research only; it scored 0.95 against 0.88), `all-minilm:l6-v2` (refuses passages of the chosen size). The timed filters F4 to F7 are measured separately. Evidence: [model-selection.md](../evidence/phase-3/model-selection.md).

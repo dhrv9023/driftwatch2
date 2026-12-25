@@ -131,7 +131,7 @@ services:
       # stub needs no model. ollama uses the Ollama of the host, which stays bound to 127.0.0.1.
       DRIFTWATCH_MODEL_PROVIDER: ${DW_MODEL_PROVIDER:-stub}
       DRIFTWATCH_OLLAMA_URL: ${DW_OLLAMA_URL:-http://host.docker.internal:11434}
-      DRIFTWATCH_CHAT_MODEL: ${DW_CHAT_MODEL:-granite4:3b}
+      DRIFTWATCH_CHAT_MODEL: ${DW_CHAT_MODEL:-qwen2.5:1.5b}
       DRIFTWATCH_EMBEDDING_MODEL: ${DW_EMBEDDING_MODEL:-nomic-embed-text:v1.5}
       DRIFTWATCH_MODEL_TIMEOUT_MS: ${DW_MODEL_TIMEOUT_MS:-120000}
       DRIFTWATCH_RETRIEVAL_TOP_K: ${DW_RETRIEVAL_TOP_K:-4}

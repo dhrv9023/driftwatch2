@@ -298,7 +298,7 @@ def filters(run: Run) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Stage H measurements")
-    parser.add_argument("--chat-model", default="granite4:3b")
+    parser.add_argument("--chat-model", default="qwen2.5:1.5b")
     parser.add_argument("--embedding-model", default="nomic-embed-text:v1.5")
     parser.add_argument("--dry-run", action="store_true", help="one short run of every condition")
     parser.add_argument("--only", nargs="*", help="run these conditions once, for example M")

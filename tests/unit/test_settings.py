@@ -101,7 +101,7 @@ def test_defaults_are_safe() -> None:
         "content_retention_days": 30,
         "model_provider": "stub",
         "ollama_url": "http://127.0.0.1:11434",
-        "chat_model": "granite4:3b",
+        "chat_model": "qwen2.5:1.5b",
         "embedding_model": "nomic-embed-text:v1.5",
         "model_timeout_ms": 120_000,
         "model_context_tokens": 4096,

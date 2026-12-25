@@ -39,7 +39,7 @@ uv run --locked poe proof-rag
 uv run --locked poe proof-rag-live
 ```
 
-The second one needs Ollama with the two default models (`ollama pull granite4:3b` and `ollama pull nomic-embed-text:v1.5`). The sample application is described in [docs/phase-3/sample-rag.md](docs/phase-3/sample-rag.md).
+The second one needs Ollama with the two default models (`ollama pull qwen2.5:1.5b` and `ollama pull nomic-embed-text:v1.5`). The sample application is described in [docs/phase-3/sample-rag.md](docs/phase-3/sample-rag.md).
 
 Other tasks: `uv run --locked poe new-token <project_id>` prints a project token and the hash for `DRIFTWATCH_PROJECT_TOKEN_HASHES`; `uv run --locked poe reconcile` prints the reconciliation counts of a running stack (see [docs/phase-2/durability.md](docs/phase-2/durability.md)).
 

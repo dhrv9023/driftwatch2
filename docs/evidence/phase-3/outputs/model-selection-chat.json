@@ -1,0 +1,135 @@
+{
+ "evidence_kind": "live-model",
+ "part": "chat",
+ "started": "2026-12-25T15:49:42+00:00",
+ "commit": "9b72bea",
+ "ollama": "0.40.25",
+ "resident_before": {},
+ "embedding_model": "nomic-embed-text:v1.5",
+ "models": {
+  "granite4:3b": {
+   "tag": "granite4:3b",
+   "digest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+   "size_bytes": 2099521385,
+   "licence": "Apache-2.0",
+   "F1_licence": true,
+   "load_s": 4.88,
+   "tokens_per_s": 31.4,
+   "gpu_share": 0.849,
+   "F2_fits_gpu": false,
+   "stopped": "does not fit the GPU (procedure section 1)"
+  },
+  "phi4-mini": {
+   "tag": "phi4-mini",
+   "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+   "size_bytes": 2491876774,
+   "licence": "MIT",
+   "F1_licence": true,
+   "load_s": 26.76,
+   "tokens_per_s": 20.2,
+   "gpu_share": 0.635,
+   "F2_fits_gpu": false,
+   "stopped": "does not fit the GPU (procedure section 1)"
+  },
+  "qwen2.5:1.5b": {
+   "tag": "qwen2.5:1.5b",
+   "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+   "size_bytes": 986061892,
+   "licence": "Apache-2.0",
+   "F1_licence": true,
+   "load_s": 2.83,
+   "tokens_per_s": 90.9,
+   "gpu_share": 1.0,
+   "F2_fits_gpu": true,
+   "gpu_share_with_embedding_model": {
+    "qwen2.5:1.5b": 1.0,
+    "nomic-embed-text:v1.5": 1.0
+   },
+   "well_formed": "60 of 60",
+   "F3_structured_output": true,
+   "score_per_repetition": [
+    0.8833,
+    0.8833,
+    0.8833
+   ],
+   "score_median": 0.8833,
+   "facts_per_repetition": [
+    0.8333,
+    0.8333,
+    0.8333
+   ],
+   "citations_per_repetition": [
+    1,
+    1,
+    1
+   ],
+   "questions_below_full_facts": [
+    "q07",
+    "q15",
+    "q17",
+    "q18"
+   ],
+   "seconds_informational": {
+    "median": 0.64,
+    "p95": 0.94,
+    "max": 1.1
+   }
+  },
+  "qwen2.5:7b": {
+   "tag": "qwen2.5:7b",
+   "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "size_bytes": 4683087332,
+   "licence": "Apache-2.0",
+   "F1_licence": true,
+   "load_s": 6.52,
+   "tokens_per_s": 7.1,
+   "gpu_share": 0.448,
+   "F2_fits_gpu": false,
+   "stopped": "does not fit the GPU (procedure section 1)"
+  },
+  "qwen2.5:3b": {
+   "tag": "qwen2.5:3b",
+   "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+   "size_bytes": 1929912432,
+   "licence": "Qwen Research",
+   "F1_licence": false,
+   "load_s": 3.33,
+   "tokens_per_s": 50.3,
+   "gpu_share": 1.0,
+   "F2_fits_gpu": true,
+   "gpu_share_with_embedding_model": {
+    "qwen2.5:3b": 1.0,
+    "nomic-embed-text:v1.5": 1.0
+   },
+   "well_formed": "60 of 60",
+   "F3_structured_output": true,
+   "score_per_repetition": [
+    0.9358,
+    0.9533,
+    0.9533
+   ],
+   "score_median": 0.9533,
+   "facts_per_repetition": [
+    0.9083,
+    0.9333,
+    0.9333
+   ],
+   "citations_per_repetition": [
+    1,
+    1,
+    1
+   ],
+   "questions_below_full_facts": [
+    "q06",
+    "q07",
+    "q17"
+   ],
+   "seconds_informational": {
+    "median": 1.23,
+    "p95": 2.42,
+    "max": 2.72
+   }
+  }
+ },
+ "resident_after": {}
+}

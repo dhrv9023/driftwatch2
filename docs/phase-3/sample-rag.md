@@ -25,7 +25,7 @@ The default provider is `stub`: no model, always the same answer. For a real mod
 | Variable | Default | Meaning |
 |---|---|---|
 | `DW_MODEL_PROVIDER` | `stub` | `stub` or `ollama` |
-| `DW_CHAT_MODEL` | `granite4:3b` | Ollama tag of the chat model |
+| `DW_CHAT_MODEL` | `qwen2.5:1.5b` | Ollama tag of the chat model |
 | `DW_EMBEDDING_MODEL` | `nomic-embed-text:v1.5` | Ollama tag of the embedding model |
 | `DW_OLLAMA_URL` | `http://host.docker.internal:11434` | Only this host or loopback is accepted, so a typing error cannot send a prompt to another machine |
 | `DW_CAPTURE_ALLOWLIST` | `[]` | JSON list of project ids whose content may be stored. `["sample-rag"]` turns capture on for this application |
