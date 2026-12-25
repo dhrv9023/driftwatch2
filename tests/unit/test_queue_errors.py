@@ -39,6 +39,12 @@ class _Pipe:
     def xadd(self, *args: Any, **kwargs: Any) -> None:
         return None
 
+    def incrby(self, *args: Any, **kwargs: Any) -> None:
+        return None
+
+    def expire(self, *args: Any, **kwargs: Any) -> None:
+        return None
+
     def hincrby(self, *args: Any, **kwargs: Any) -> None:
         return None
 
@@ -92,6 +98,18 @@ def test_an_out_of_memory_text_in_another_error_class_still_becomes_queue_full()
 
     with pytest.raises(QueueFull):
         run(go)
+
+
+def test_a_refusal_to_count_the_rate_is_back_pressure_too() -> None:
+    """INCRBY needs memory and comes before the write (ADR-0019 D21)."""
+
+    async def go(error: BaseException) -> None:
+        await _queue(error).take_rate("p", 1, 10, 0)
+
+    with pytest.raises(QueueFull):
+        run(lambda: go(server_error(SERVER_REPLY)))
+    with pytest.raises(redis.exceptions.NoPermissionError):  # A set-up fault stays internal.
+        run(lambda: go(server_error("NOPERM this user has no permissions")))
 
 
 def test_an_unrelated_response_error_is_not_back_pressure() -> None:

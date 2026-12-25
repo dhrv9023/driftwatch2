@@ -1,9 +1,10 @@
 """Test-only worker launcher with fault injection (ADR-0018 D14, D23). Never used in production.
 
-    python run_worker.py [normal | kill-after-commit | kill-before-commit]
+    python run_worker.py [normal | kill-after-commit | kill-before-commit | stop-after-commit]
 
 kill-after-commit ends the process between COMMIT and the acknowledgement (the _after_commit
 seam); kill-before-commit ends it after the entries were read and before anything is stored.
+stop-after-commit sends the process its own stop signal at the first of these two points.
 Settings come from the environment that the test passes in.
 """
 
@@ -42,6 +43,8 @@ def main(mode: str) -> None:
 
         worker._store_batch = die_before_commit  # type: ignore[method-assign]
         del original
+    elif mode == "stop-after-commit":
+        worker._after_commit = lambda entries: signal.raise_signal(signal.SIGTERM)
     stop = threading.Event()
     signal.signal(signal.SIGTERM, lambda *_: stop.set())
     if sys.platform == "win32":  # The test sends CTRL_BREAK_EVENT for a clean stop.

@@ -34,6 +34,18 @@ class QueueFull(Exception):
     """Redis refused the write because it is out of memory. Nothing was accepted."""
 
 
+def refused_for_memory(error: BaseException) -> bool:
+    """Whether Redis refused a command because it is out of memory.
+
+    redis-py removes the "OOM" code from the message, so the class is the reliable sign (ADR-0018
+    addendum 2026-12-23). A proxy or another client version may deliver the same refusal as a
+    plain error that still carries the code.
+    """
+    return isinstance(error, redis.exceptions.OutOfMemoryError) or (
+        isinstance(error, redis.exceptions.RedisError) and str(error).startswith("OOM ")
+    )
+
+
 class AcceptQueue(Protocol):
     async def enqueue(self, events: Sequence[QueuedEvent]) -> None:
         """Append the events in one transaction, and count them. All or none."""
@@ -44,7 +56,10 @@ class AcceptQueue(Protocol):
         ...
 
     async def take_rate(self, project: str, count: int, limit: int, second: int) -> bool:
-        """Count ``count`` events against the project's window. False if that exceeds ``limit``."""
+        """Count ``count`` events against the project's window. False if that exceeds ``limit``.
+
+        Raises QueueFull when Redis has no memory left to count with.
+        """
         ...
 
     async def ping(self) -> None:
@@ -74,14 +89,8 @@ class RedisAcceptQueue:
                 await pipe.execute()
         except _UNAVAILABLE as error:
             raise QueueUnavailable from error
-        except redis.exceptions.OutOfMemoryError as error:
-            # redis-py removes the "OOM" code from the message, so the class is the only reliable
-            # sign (ADR-0018 addendum 2026-12-23). Nothing was written; nothing is logged here.
-            raise QueueFull from error
         except redis.exceptions.RedisError as error:
-            # A proxy or another client version may deliver the same refusal as a plain
-            # ResponseError that still carries the code.
-            if str(error).startswith("OOM "):
+            if refused_for_memory(error):  # Nothing was written; nothing is logged here.
                 raise QueueFull from error
             raise
 
@@ -126,6 +135,12 @@ class RedisAcceptQueue:
                 return False
         except _UNAVAILABLE as error:
             raise QueueUnavailable from error
+        except redis.exceptions.RedisError as error:
+            # Counting needs memory as well, and it comes before the write (ADR-0019 D21). Every
+            # other refusal is a fault of this service or its set-up and stays an internal error.
+            if refused_for_memory(error):
+                raise QueueFull from error
+            raise
         return True
 
     async def ping(self) -> None:

@@ -90,6 +90,8 @@ async def accept(
             return replace(_whole_request(ErrorCode.BACKPRESSURE), depth=depth)
     except QueueUnavailable:
         return _whole_request(ErrorCode.QUEUE_UNAVAILABLE)
+    except QueueFull:
+        return _whole_request(ErrorCode.BACKPRESSURE)
 
     lines = split_lines(body) if batch else [body]
     results: list[dict[str, Any] | None] = [None] * len(lines)
