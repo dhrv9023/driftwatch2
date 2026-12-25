@@ -8,10 +8,10 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | C (core deliverables) built |
+| Stage | D (backlog) built |
 | Base commit | `54c7cdf` (`main`) |
 | Delegated decisions so far | D1 to D23 (PLAN section 2) |
-| Next action | Stage D: backlog rows marked "do" in PLAN section 4 |
+| Next action | Stage E: proof script with stub and live model |
 
 ## Stages
 
@@ -20,8 +20,9 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 | 0 Recon | done | `6356dfb` | 51799377553, green (all five jobs) |
 | A Plan | done | `1366fc4` | see the next stage's entry |
 | B Foundations | done: settings, redaction, providers (stub, Ollama), Collector and Jaeger profile, capture allowlist through Compose (F7) | `1cca512` | 51800902574, **red**: two timing-dependent tests, see below |
-| C Core | done: corpus, chunking, index, sample application, spans, events, API redaction, content retention, sample service in Compose; 9 kill proofs | this commit | see the next stage's entry |
-| D to H | not started | | |
+| C Core | done: corpus, chunking, index, sample application, spans, events, API redaction, content retention, sample service in Compose; 9 kill proofs | `ad0cdb9` | 51802776576, green (all five jobs) |
+| D Backlog | done: rows 3 to 7, 9 to 12, 14, 15; two Phase 2 defects found and fixed ([backlog.md](../evidence/phase-3/backlog.md)) | this commit | see the next stage's entry |
+| E to H | not started | | |
 
 ## First check (2026-12-25)
 

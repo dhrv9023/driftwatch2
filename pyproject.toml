@@ -42,7 +42,7 @@ warn_unreachable = true
 plugins = ["pydantic.mypy"]
 files = ["packages", "apps", "scripts", "tests", "examples"]
 # Test helper modules are imported by name, as tests/conftest.py arranges for pytest.
-mypy_path = ["tests/unit", "tests/integration"]
+mypy_path = ["tests/unit", "tests/integration", "scripts"]
 
 [tool.pytest.ini_options]
 minversion = "9.2"

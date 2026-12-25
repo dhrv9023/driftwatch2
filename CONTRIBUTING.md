@@ -109,6 +109,14 @@ Every service follows this convention (ADR-0017 D12); the Phase 2 API implements
 - The response body names the state and the checks that failed.
 - Liveness, whether the process itself runs, is a separate endpoint.
 
+## Container images
+
+Images are pinned by digest in `docker-compose.yml` and the `Dockerfile`, because a tag can move. A pinned image also stops receiving security fixes, so the digests are refreshed by hand (ADR-0019 D22):
+
+- once per phase, before its measurements, and at once when an advisory affects how DriftWatch uses the image;
+- one image per commit, with the old and the new digest and the reason in the commit message;
+- `poe test-integration` must pass before the next image is changed. A new major version needs a decision record.
+
 ## Database migrations
 
 From Phase 2 (ADR-0017 D9; gates P2-8 and P2-12); the migrations are in `migrations/versions/`:

@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 HERE = Path(__file__).parent
-for helpers in ("unit", "integration"):
-    sys.path.insert(0, str(HERE / helpers))
+for helpers in (HERE / "unit", HERE / "integration", HERE.parent / "scripts"):
+    sys.path.insert(0, str(helpers))
 
 from ci_annotation import annotation  # noqa: E402
 from stack import Stack  # noqa: E402
