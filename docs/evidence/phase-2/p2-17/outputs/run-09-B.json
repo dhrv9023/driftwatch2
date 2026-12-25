@@ -1,0 +1,272 @@
+{
+  "evidence_kind": "live-model",
+  "machine": "home",
+  "procedure": "docs/phase-2/P2-17-PROCEDURE.md",
+  "run": 9,
+  "condition": "B",
+  "note": "",
+  "repeat_of_invalid_run": null,
+  "model": "qwen2.5:3b",
+  "workload": {
+    "events": 10000,
+    "clients": 4,
+    "batch": 50,
+    "workers": 1,
+    "rate_limit_events_per_s": 1000000,
+    "idle_window_s": 120
+  },
+  "started": "2026-12-25T14:38:27+05:30",
+  "pre_run": {
+    "power": {
+      "on_mains": true,
+      "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+      "plan_name": "Balanced",
+      "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+    },
+    "process_counts": {
+      "browser": 0,
+      "editor": 12,
+      "docker_wsl": 10,
+      "ollama": 2,
+      "antivirus": 3,
+      "indexing": 1,
+      "sync": 1,
+      "chat_media": 0,
+      "windows_update": 0,
+      "processes_total": 273
+    },
+    "other_containers": 0,
+    "models_loaded": 0,
+    "available_mb": 7835,
+    "gpu_temperature_c": 44.31
+  },
+  "counters_missing": [],
+  "gpu_fields": [
+    "memory.used",
+    "utilization.gpu",
+    "temperature.gpu",
+    "clocks.sm",
+    "clocks_event_reasons.hw_thermal_slowdown",
+    "clocks_event_reasons.sw_thermal_slowdown"
+  ],
+  "model_load": {
+    "status": 200,
+    "ok": true,
+    "seconds": 2.54,
+    "load_duration_s": 0.0
+  },
+  "ollama_ps_after_load": [
+    {
+      "name": "qwen2.5:3b",
+      "size_bytes": 2159374499,
+      "size_vram_bytes": 2159374499,
+      "gpu_share": 1.0,
+      "context_length": 4096
+    }
+  ],
+  "accept_seconds": 2.75,
+  "drain_seconds": 8.04,
+  "ollama_ps_at_end": [
+    {
+      "name": "qwen2.5:3b",
+      "size_bytes": 2159374499,
+      "size_vram_bytes": 2159374499,
+      "gpu_share": 1.0,
+      "context_length": 4096
+    }
+  ],
+  "model_unload_status": 200,
+  "reconcile": {
+    "exit": 0,
+    "counts": {
+      "accepted": 10000,
+      "in_stream": 0,
+      "pending": 0,
+      "persisted": 10000,
+      "duplicates_ignored": 0,
+      "dead_lettered": 0,
+      "dead_letter_stream": 0,
+      "rows": 10000,
+      "balanced": true
+    }
+  },
+  "rows": 10000,
+  "containers": [
+    {
+      "service": "api-1",
+      "restarts": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "migrate-1",
+      "restarts": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "postgres-1",
+      "restarts": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "redis-1",
+      "restarts": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "worker-1",
+      "restarts": 0,
+      "oom_killed": false
+    }
+  ],
+  "error_log_lines": 0,
+  "leftovers_after_down": {
+    "containers": 0,
+    "volumes": 0
+  },
+  "ended": "2026-12-25T14:40:58+05:30",
+  "ollama_foreign_requests": {},
+  "seconds_since_last_input_at_end": 4590.2,
+  "resource_exhaustion_events": 0,
+  "post_run": {
+    "power": {
+      "on_mains": true,
+      "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+      "plan_name": "Balanced",
+      "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+    },
+    "process_counts": {
+      "browser": 0,
+      "editor": 12,
+      "docker_wsl": 17,
+      "ollama": 2,
+      "antivirus": 3,
+      "indexing": 2,
+      "sync": 1,
+      "chat_media": 0,
+      "windows_update": 0,
+      "processes_total": 291
+    },
+    "antivirus_cpu_seconds": 4.2
+  },
+  "throttling": {
+    "cpu": false,
+    "gpu": false
+  },
+  "aborted": false,
+  "abort_reasons": [],
+  "valid": true,
+  "invalid_reasons": [],
+  "phases_s": {
+    "stack_up_begin": 0.38,
+    "stack_up_done": 12.76,
+    "model_loaded": 15.32,
+    "idle_begin": 15.32,
+    "idle_end": 135.33,
+    "load_begin": 135.38,
+    "last_accept": 138.13,
+    "drained": 146.2
+  },
+  "started_run": true,
+  "ingestion": {
+    "accepted": 10000,
+    "rejected": 0,
+    "failed_batches": 0,
+    "accepted_events_per_s": 3636.4,
+    "batch_latency_ms": {
+      "p50": 53.6,
+      "p95": 83.4,
+      "p99": 93.1
+    },
+    "http_status_counts": {
+      "202": 200
+    },
+    "retries": 0,
+    "status_5xx": 0,
+    "status_429": 0
+  },
+  "readiness": {
+    "samples": 130,
+    "not_ready_samples": 0,
+    "states_seen": [
+      "ready"
+    ]
+  },
+  "host": {
+    "available_mb_guard": {
+      "min": 4601.0,
+      "median": 4637.0,
+      "max": 7422.6
+    },
+    "available_mb_steady": 4624.5,
+    "available_mb_lowest": 4600.0,
+    "free_mb_steady": 414.7,
+    "free_mb_lowest": 376.8,
+    "commit_pct_peak": 96.9,
+    "commit_gb_peak": 21.28,
+    "commit_limit_gb": 21.95,
+    "pages_per_s": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 3773.7
+    },
+    "pagefile_usage_pct_peak": 11.4,
+    "cpu_pct_steady": 5.8,
+    "cpu_pct_load": {
+      "min": 9.4,
+      "median": 14.5,
+      "max": 30.2
+    },
+    "cpu_performance_pct": {
+      "min": 97.8,
+      "median": 102.9,
+      "max": 106.6
+    },
+    "thermal_passive_limit_pct_lowest": 100.0,
+    "heartbeat_max_late_s": 0.0
+  },
+  "wsl_vm": {
+    "vmmem_working_set_mb_steady": 2242.3,
+    "vmmem_working_set_mb_peak": 2257.8,
+    "vmmem_private_mb_peak": 2267.8,
+    "mem_total_mib": null,
+    "mem_available_mib_steady": null,
+    "mem_available_mib_lowest": null,
+    "swap_used_mib_peak": null,
+    "oom_kill_delta": null
+  },
+  "containers_memory": {
+    "api-1": {
+      "mem_mib_steady": 81.5,
+      "mem_mib_peak": 94.0,
+      "cpu_pct_peak": 30.5
+    },
+    "postgres-1": {
+      "mem_mib_steady": 81.5,
+      "mem_mib_peak": 88.7,
+      "cpu_pct_peak": 48.0
+    },
+    "redis-1": {
+      "mem_mib_steady": 17.7,
+      "mem_mib_peak": 21.6,
+      "cpu_pct_peak": 6.1
+    },
+    "worker-1": {
+      "mem_mib_steady": 69.5,
+      "mem_mib_peak": 83.3,
+      "cpu_pct_peak": 80.6
+    }
+  },
+  "model_resources": {
+    "ollama_working_set_mb_steady": 55.3,
+    "ollama_working_set_mb_peak": 230.5,
+    "ollama_private_mb_peak": 434.2,
+    "vram_mib_steady": 2143.0,
+    "vram_mib_peak": 2143.0,
+    "gpu_util_pct_load": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "gpu_temperature_c_peak": 54.0
+  }
+}

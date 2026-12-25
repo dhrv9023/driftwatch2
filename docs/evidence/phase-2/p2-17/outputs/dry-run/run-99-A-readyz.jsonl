@@ -1,0 +1,16 @@
+{"header": {"evidence_kind": "fixture", "machine": "home", "run": 99, "condition": "A", "note": "dry run, not a measurement"}}
+{"t": 3.44, "status": null, "state": "no_answer", "ms": 2034.9}
+{"t": 6.0, "status": null, "state": "no_answer", "ms": 1552.1}
+{"t": 7.03, "status": 200, "state": "ready", "ms": 20.3}
+{"t": 8.05, "status": 200, "state": "ready", "ms": 18.8}
+{"t": 9.09, "status": 200, "state": "ready", "ms": 17.8}
+{"t": 10.12, "status": 200, "state": "ready", "ms": 17.8}
+{"t": 11.15, "status": 200, "state": "ready", "ms": 17.4}
+{"t": 12.17, "status": 200, "state": "ready", "ms": 17.6}
+{"t": 13.19, "status": 200, "state": "ready", "ms": 3.2}
+{"t": 14.2, "status": 200, "state": "ready", "ms": 3.3}
+{"t": 15.23, "status": 200, "state": "ready", "ms": 17.7}
+{"t": 16.27, "status": 200, "state": "ready", "ms": 18.1}
+{"t": 17.29, "status": 200, "state": "ready", "ms": 16.9}
+{"t": 18.3, "status": 200, "state": "ready", "ms": 3.9}
+{"t": 19.33, "status": 200, "state": "ready", "ms": 17.9}

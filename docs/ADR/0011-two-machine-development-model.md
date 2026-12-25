@@ -68,3 +68,15 @@ A WSL memory cap (proposed in BASELINE_REPORT.md section 8.3) is **not** decided
 - On the measured evidence the home laptop can host the core profile plus a 3B model today; it is **not shown** to host the full v1 stack. That claim cannot be made until the two re-measurements pass.
 - Developers (and CI) rarely need a live model, which keeps the home laptop's scarce RAM for the services.
 - Two measurement gates add work at the end of Phases 2 and 4.
+
+## Addendum of 2026-12-25: outcome of the Phase 2 re-measurement (P2-17)
+
+This addendum records an outcome. It changes none of the decisions above.
+
+- **Measurement.** P2-17 was measured on the home laptop on 2026-12-24 and 2026-12-25 under docs/phase-2/P2-17-PROCEDURE.md, whose pass criterion the owner approved before any run (one amendment, A1 for item C5, before the first measurement run; not edited afterwards). Results: docs/evidence/phase-2/p2-17/results.md.
+- **Verdict: INCONCLUSIVE** (not PASS, not FAIL). No criterion item failed. B throughput (C8) was inconclusive because the noise of the no-model runs exceeded its tolerance. WSL VM headroom (C6) and the VM out-of-memory part of C3 were unmeasured in most runs because the measurement script's VM sampler failed (cause unknown).
+- **Decision 5 did not trigger.** "If a gate fails, this ADR is revisited" applies to a failed gate; the criterion did not fail.
+- **Owner decision, 2026-12-25.** The owner closed P2-17 **by risk acceptance**, accepting the unmeasured memory items and the inconclusive B-throughput item for reasons recorded as the owner's (no event lost and reconciliation balanced in every condition; no 5xx or 429; readiness always ready; zero container restarts and zero out-of-memory kills; host memory headroom held; condition C within tolerance on throughput, p95 latency and drain; the VM's memory peak measured from Windows about 2.4 GB of 4 GB). The gate decision is in docs/PHASE_GATES.md, Phase 2 owner decisions.
+- **Condition for Phase 3.** The Phase 3 plan must include a VM-memory re-measurement with a fixed sampler and the chosen model, as an explicit gate or plan item, before the Phase 3 evaluation engine is declared complete.
+- **What this does not show.** The first consequence of the amendment above said that hosting the stack could not be claimed "until the two re-measurements pass". P2-17 did not pass; it was closed by risk acceptance. The core profile beside `qwen2.5:3b` is supported by the measured items, not by a PASS, and VM headroom with a model loaded remains unmeasured for most runs.
+- **Model choice.** The informational `qwen2.5:7b` runs (throughput and latency about three times worse than without a model; the model was split between GPU and CPU) are an input to the Phase 3 model choice (P3-11), not a result of this gate.

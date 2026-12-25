@@ -159,3 +159,15 @@ Run 51358664745 at `23f661bd65aedd9fcbeea96409e7fd807f0105bc`: checks (linux), c
 - **Fixes.** F1 and F2 were fixed in `e69b5b0` and `eb1b57a`; evidence in [step-F2.md](step-F2.md) and [outputs/f2-live.json](outputs/f2-live.json). The fixes were checked by kill proofs, a live measurement and CI, and were **not re-audited independently**; the owner accepted this.
 - **State at the time of the decisions.** Head `e737c4f`: 863 unit, 530 contract and 33 integration tests; CI run 51379619367 green on both systems and the Linux integration job. The commit that carries this note and the status documents has a later hash; the final hash is in the branch history.
 - **Open items.** P2-17, and the rows in the TBD register (docs/PHASE_GATES.md section 6).
+
+## 19. Dated note, 2026-12-25: P2-17 measured
+
+- **What was done.** Gate P2-17 was measured on the home laptop on 2026-12-24 and 2026-12-25 under [docs/phase-2/P2-17-PROCEDURE.md](../../phase-2/P2-17-PROCEDURE.md). Its pass criterion was approved by the owner on 2026-12-24 before any run, amended once (A1, item C5) before the first measurement run, and not edited afterwards.
+- **Result, as the criterion produces it: INCONCLUSIVE.** No item is FAIL. C8 for B (throughput) is INCONCLUSIVE because the noise of the A runs exceeds its tolerance. C6 and the VM out-of-memory part of C3 are UNMEASURED in most runs because the measurement script's VM sampler failed (cause unknown; backlog row in the TBD register, target Phase 3 planning). All other items are PASS. `qwen2.5:7b` was measured as information only. Details: [p2-17/results.md](p2-17/results.md).
+- **Gate state.** P2-17 stays **open**; the owner decides what follows. Sections 10 and 12 above ("not measured", "open") describe the state when the report was written; this note adds the measurement, not a decision.
+
+## 20. Dated note, 2026-12-25: owner decision on P2-17
+
+- **Decision.** The owner closed P2-17 on 2026-12-25 **by risk acceptance**. The measurement verdict was **INCONCLUSIVE** (not PASS, not FAIL); results: [p2-17/results.md](p2-17/results.md). The decision, the owner's reasons and the evidence pointers are in the Phase 2 owner-decisions table of docs/PHASE_GATES.md; the outcome is also in the ADR-0011 addendum of 2026-12-25. The gate's "if it fails, ADR-0011 is revisited" did not trigger, because the criterion did not fail.
+- **Condition.** The Phase 3 plan must include a VM-memory re-measurement with a fixed sampler and the chosen model, as an explicit gate or plan item, before the Phase 3 evaluation engine is declared complete (TBD register row).
+- **Effect on this report.** With P2-17 closed, all 17 Phase 2 gates are closed. Note 19 ("P2-17 stays open") and section 18 ("Open items: P2-17") describe the state before this decision.

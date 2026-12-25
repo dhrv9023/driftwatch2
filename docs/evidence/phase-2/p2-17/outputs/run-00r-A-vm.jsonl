@@ -1,0 +1,2 @@
+{"header": {"evidence_kind": "fixture", "machine": "home", "run": 0, "condition": "A", "note": "repeat of an invalid run", "repeat_of_invalid_run": 0}}
+{"t": 2.01, "mem_total_kib": 4010772, "mem_available_kib": 3575928, "swap_used_kib": 0, "oom_kill": 0}

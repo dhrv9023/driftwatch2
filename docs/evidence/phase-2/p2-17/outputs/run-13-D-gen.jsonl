@@ -1,0 +1,5 @@
+{"header": {"evidence_kind": "live-model", "machine": "home", "run": 13, "condition": "D", "note": "informational", "repeat_of_invalid_run": null}}
+{"status": 200, "wall_s": 9.339, "load_duration_s": 0.006, "prompt_eval_count": 42, "prompt_eval_duration_s": 0.713, "eval_count": 64, "eval_duration_s": 8.608, "tokens_per_s": 7.4, "total_duration_s": 9.332}
+{"status": 200, "wall_s": 9.479, "load_duration_s": 0.004, "prompt_eval_count": 42, "prompt_eval_duration_s": 0.146, "eval_count": 64, "eval_duration_s": 9.321, "tokens_per_s": 6.9, "total_duration_s": 9.477}
+{"status": 200, "wall_s": 9.456, "load_duration_s": 0.005, "prompt_eval_count": 42, "prompt_eval_duration_s": 0.144, "eval_count": 64, "eval_duration_s": 9.282, "tokens_per_s": 6.9, "total_duration_s": 9.434}
+{"status": 200, "wall_s": 9.45, "load_duration_s": 0.006, "prompt_eval_count": 42, "prompt_eval_duration_s": 0.15, "eval_count": 64, "eval_duration_s": 9.267, "tokens_per_s": 6.9, "total_duration_s": 9.426}
