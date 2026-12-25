@@ -17,8 +17,8 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Stage | Status | Commit | CI run |
 |---|---|---|---|
-| 0 Recon | done | `6356dfb` | see "First check" |
-| A Plan | written | this commit | pending |
+| 0 Recon | done | `6356dfb` | 51799377553, green (all five jobs) |
+| A Plan | done | `1366fc4` | see the next stage's entry |
 | B to H | not started | | |
 
 ## First check (2026-12-25)
