@@ -33,7 +33,7 @@ Contract 1.0, the error registry, CLAUDE.md, the roadmap and the text of earlier
 | E Integration proof | `6562424`, `1280c77`, `9b72bea` | 51809802490 | green |
 | F Model choice | `72cb99f` | with stage G | |
 | G Records | `b002aa2` | 51812048501 | green |
-| H Measurement | the commit that adds `p3-12/results.md` | [PROGRESS.md](../../phase-3/PROGRESS.md) | measurement PASS |
+| H Measurement | `7f4bec8` | 51850867204 | green; measurement PASS |
 
 ## 4. Gate matrix
 
@@ -61,6 +61,7 @@ Contract 1.0, the error registry, CLAUDE.md, the roadmap and the text of earlier
 | `pytest tests/unit tests/contract` | content of `72cb99f` | 1,806 passed |
 | `pytest -m integration`, in two halves at the same time | `72cb99f` | 23 and 37 passed |
 | `ruff format`, `ruff check`, `mypy` for Linux and Windows | content of `72cb99f` | no issue |
+| All checks again in a fresh clone, with build, wheels, secret scan and all 60 integration tests | `7f4bec8` | passed: [fresh-clone.txt](outputs/fresh-clone.txt) |
 | `poe proof-rag` | `1280c77` | 12 of 12 checks; 71 events accepted, stored and counted |
 | `poe proof-rag-live` | `72cb99f` | 15 of 15 checks; 77 events accepted, stored and counted |
 

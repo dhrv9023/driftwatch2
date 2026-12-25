@@ -25,7 +25,7 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 | E Integration proof | done: stub and live proof pass; the live run found that the sample app did not answer `/livez` while a real model built the index, fixed in `1280c77` | `6562424`, `1280c77`, `9b72bea` | 51809802490, green (all five jobs) |
 | F Model choice | done, confirmed by the timed filters in Stage H: chat `qwen2.5:1.5b`, embedding `nomic-embed-text:v1.5` ([model-selection.md](../evidence/phase-3/model-selection.md)) | `72cb99f` | with stage G |
 | G Records | done: [completion report](../evidence/phase-3/completion-report.md), PROJECT_STATUS, notes in PHASE_GATES | `b002aa2` | 51812048501, green (all five jobs) |
-| H Measurement block | done: PASS, 13 runs, one invalid and repeated ([results.md](../evidence/phase-3/p3-12/results.md)) | this commit | see the last section |
+| H Measurement block | done: PASS, 13 runs, one invalid and repeated ([results.md](../evidence/phase-3/p3-12/results.md)) | `7f4bec8` | 51850867204, green (all five jobs); checks of a fresh clone: [fresh-clone.txt](../evidence/phase-3/outputs/fresh-clone.txt) |
 
 ## First check (2026-12-25)
 
@@ -58,4 +58,4 @@ Both tests existed before Phase 3 and depend on the limit of 500 (or 50) events 
 
 ## Open issues
 
-None that blocks a stage.
+None that blocks a stage. The commit that adds this line changes documents only; its CI run is named in the final report to the owner.
