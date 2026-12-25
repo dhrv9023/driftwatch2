@@ -34,7 +34,7 @@ The default provider is `stub`: no model, always the same answer. For a real mod
 
 **From a container to Ollama.** With Docker Desktop, `host.docker.internal` reaches a server on the host's loopback address, so Ollama stays bound to `127.0.0.1` and is not opened to the network. On Linux without Docker Desktop that name does not exist by default; that setup is not tested here.
 
-The first question, or `/readyz`, builds the index: every document is cut into chunks and embedded once. A restart uses the stored index.
+The first question, or `/readyz`, builds the index: every document is cut into chunks and embedded once. A restart uses the stored index. With a real embedding model the first build took about 70 s on the home laptop, most of it loading the model; it runs in the background, and questions asked meanwhile wait for it.
 
 ## HTTP
 
@@ -42,7 +42,7 @@ The first question, or `/readyz`, builds the index: every document is cut into c
 |---|---|
 | `POST /v1/ask` with `{"question": "..."}`, 1 to 1,000 characters | 200 with `answer`, `citations`, `retrieved` (source ids and similarity), `model`, `prompt_version`, `retrieval_config_version`, `request_id`, `trace_id` |
 | `GET /livez` | 200 while the process runs |
-| `GET /readyz` | 200 `ready`; 200 `degraded` when the last events did not reach DriftWatch; 503 `not_ready` when the model or the index is missing |
+| `GET /readyz` | 200 `ready`; 200 `degraded` when the last events did not reach DriftWatch; 503 `not_ready` when the model or the index is missing. While the index is built, `index` is `building` |
 
 A W3C `traceparent` header is continued. If no passage is found, the answer says so and no model is called.
 

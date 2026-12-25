@@ -136,6 +136,8 @@ class Pipeline:
             parts["model"] = "ok"
         except ProviderError as error:
             parts["model"] = error.kind
+        if self._index_lock.locked():  # Do not make every readiness check wait for the build.
+            return parts | {"index": "building"}
         try:
             self.ensure_index()
             parts["index"] = "ok"

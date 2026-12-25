@@ -1,6 +1,7 @@
 """The HTTP service: ``POST /v1/ask``, ``/livez`` and ``/readyz`` (docs/phase-3/sample-rag.md)."""
 
 import json
+import threading
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from typing import Final
@@ -26,7 +27,9 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         # Build the index early if everything is up. If not, the first question or /readyz will.
-        log.info("sample_started", **await run_in_threadpool(pipeline.check))
+        # In the background: loading a real embedding model can take a minute, and /livez must
+        # answer meanwhile. A daemon thread, so that a slow model cannot hold up the shutdown.
+        threading.Thread(target=_first_check, args=(pipeline,), daemon=True).start()
         try:
             yield
         finally:
@@ -81,6 +84,13 @@ def create_app(
         return _refused(500, "internal", "internal error")
 
     return app
+
+
+def _first_check(pipeline: Pipeline) -> None:
+    try:
+        log.info("sample_started", **pipeline.check())
+    except Exception as error:
+        log.error("internal_error", error_type=type(error).__name__)
 
 
 def _question(body: bytes) -> str | None:

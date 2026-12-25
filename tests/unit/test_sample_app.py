@@ -1,7 +1,9 @@
 """The sample application: one question from HTTP to answer, spans and events (P3-1 to P3-6)."""
 
+import asyncio
 import json
 import threading
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, get_args
 
@@ -16,14 +18,15 @@ from driftwatch_providers import (
     StubProvider,
     Usage,
 )
+from driftwatch_providers.base import Purpose
 from driftwatch_sample_rag import mapping, prompt
-from driftwatch_sample_rag.app import MAX_BODY_BYTES, MAX_QUESTION_CHARS
+from driftwatch_sample_rag.app import MAX_BODY_BYTES, MAX_QUESTION_CHARS, create_app
 from driftwatch_sample_rag.main import build
 from driftwatch_sample_rag.pipeline import NOT_FOUND
 from driftwatch_sample_rag.telemetry import Tracing
 from opentelemetry.sdk.trace.export import SpanExporter, SpanExportResult
 from pydantic import SecretStr
-from sample_support import SampleRig
+from sample_support import Http, SampleRig
 
 QUESTION = "How long does Prometheus keep samples by default?"
 MARKER = "zebra-7731"  # A word that is in no document.
@@ -389,6 +392,42 @@ def test_livez_and_readyz() -> None:
         "index": "ok",
         "events": {"queued": 0, "failed": 0},
     }
+
+
+class SlowToLoad(StubProvider):
+    """An embedding model that is still being loaded."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.asked, self.loaded = threading.Event(), threading.Event()
+
+    def embed(self, texts: Sequence[str], purpose: Purpose) -> EmbeddingResult:
+        self.asked.set()
+        assert self.loaded.wait(10)
+        return super().embed(texts, purpose)
+
+
+def test_the_service_is_alive_while_a_slow_model_builds_the_index() -> None:
+    provider = SlowToLoad()
+    rig = SampleRig(provider)
+    app = create_app(rig.pipeline, rig.sender)
+    client = Http(app)
+
+    async def start_and_stop() -> None:
+        async with app.router.lifespan_context(app):  # Must not wait for the model.
+            assert await asyncio.to_thread(provider.asked.wait, 10)
+            assert (await asyncio.to_thread(client.get, "/livez")).status_code == 200
+            building = await asyncio.to_thread(client.get, "/readyz")
+            assert building.status_code == 503
+            assert building.json()["index"] == "building"
+            provider.loaded.set()
+            # A question asked meanwhile waits for the index instead of failing or building twice.
+            answer = await asyncio.to_thread(client.post, "/v1/ask", json={"question": QUESTION})
+            assert answer.status_code == 200
+
+    asyncio.run(start_and_stop())
+    assert client.get("/readyz").json()["state"] == "ready"
+    assert rig.store.saves == 1
 
 
 # ----- versions and assembly
