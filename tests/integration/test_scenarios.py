@@ -303,6 +303,8 @@ def test_s07_backpressure_never_trims(stack: Stack, monkeypatch: pytest.MonkeyPa
         monkeypatch,
         DRIFTWATCH_STREAM_PREFIX=prefix,
         DRIFTWATCH_STREAM_MAX_ENTRIES="200",
+        # Not under test here: 800 events can fall into one second when the drain is fast.
+        DRIFTWATCH_RATE_LIMIT_EVENTS_PER_SECOND="100000",
         DRIFTWATCH_PROJECT_TOKEN_HASHES=stack.env["DRIFTWATCH_PROJECT_TOKEN_HASHES"],
     )
     keys = StreamKeys.from_prefix(prefix)
@@ -360,6 +362,7 @@ def test_s07_backpressure_never_trims(stack: Stack, monkeypatch: pytest.MonkeyPa
     assert result["codes"] and set(result["codes"]) == {"backpressure"}
     assert in_stream == len(result["queued"])  # Nothing trimmed.
     assert stored_ids == set(ids(result["queued"]))
+    assert set(resumed["codes"]) <= {"backpressure"}
     assert len(resumed["queued"]) >= 200
     assert counts.balanced
 
