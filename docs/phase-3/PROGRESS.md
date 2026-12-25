@@ -8,10 +8,10 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | A (plan) written |
+| Stage | B (foundations) built |
 | Base commit | `54c7cdf` (`main`) |
 | Delegated decisions so far | D1 to D23 (PLAN section 2) |
-| Next action | Stage B: dependencies, settings, provider package, Compose profile |
+| Next action | Stage C: corpus, chunking, retrieval, sample application, spans, events |
 
 ## Stages
 
@@ -19,7 +19,8 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 |---|---|---|---|
 | 0 Recon | done | `6356dfb` | 51799377553, green (all five jobs) |
 | A Plan | done | `1366fc4` | see the next stage's entry |
-| B to H | not started | | |
+| B Foundations | done: settings, redaction, providers (stub, Ollama), Collector and Jaeger profile, capture allowlist through Compose (F7) | this commit | see the next stage's entry |
+| C to H | not started | | |
 
 ## First check (2026-12-25)
 

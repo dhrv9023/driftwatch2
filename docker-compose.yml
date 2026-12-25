@@ -1,4 +1,6 @@
 # Local stack (ADR-0008, ADR-0018 D22): Redis, PostgreSQL, a one-shot migration, the API, the worker.
+# The optional profile "sample" adds a trace collector and Jaeger (ADR-0019 D19):
+#   docker compose --profile sample up --wait
 # Every port binds to 127.0.0.1 only. Passwords come from the environment and are required:
 #   DRIFTWATCH_REDIS_PASSWORD, DRIFTWATCH_DATABASE_PASSWORD (16 characters or more)
 # Names that only Compose reads start with DW_, because the services refuse unknown DRIFTWATCH_ names.
@@ -18,6 +20,9 @@ x-app: &app
     DRIFTWATCH_AUTH_MODE: ${DW_AUTH_MODE:-token}
     DRIFTWATCH_REDIS_FSYNC_WAIT: ${DW_REDIS_FSYNC_WAIT:-off}
     DRIFTWATCH_RATE_LIMIT_EVENTS_PER_SECOND: ${DW_RATE_LIMIT_EVENTS_PER_SECOND:-500}
+    # One variable for every service, so that they cannot disagree (ADR-0019 D14). Off by default.
+    DRIFTWATCH_CAPTURE_ALLOWLIST: ${DW_CAPTURE_ALLOWLIST:-[]}
+    DRIFTWATCH_CONTENT_RETENTION_DAYS: ${DW_CONTENT_RETENTION_DAYS:-30}
 
 services:
   redis:
@@ -108,6 +113,35 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+
+  # Neither image has a shell or a client, so neither has a health check here.
+  otel-collector:
+    image: otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83
+    profiles: [sample]
+    restart: unless-stopped
+    command: ["--config=/etc/otelcol/driftwatch.yaml"]
+    configs:
+      - source: otel-collector
+        target: /etc/otelcol/driftwatch.yaml
+    mem_limit: 128m
+    ports:
+      - "127.0.0.1:${DW_OTLP_PORT:-4318}:4318"
+      - "127.0.0.1:${DW_OTEL_HEALTH_PORT:-13133}:13133"
+    depends_on:
+      - jaeger
+
+  # Traces are kept in memory and are lost when the container stops.
+  jaeger:
+    image: jaegertracing/jaeger@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e
+    profiles: [sample]
+    restart: unless-stopped
+    mem_limit: 256m
+    ports:
+      - "127.0.0.1:${DW_JAEGER_PORT:-16686}:16686"
+
+configs:
+  otel-collector:
+    file: ./infra/otel-collector.yaml
 
 volumes:
   redis-data:

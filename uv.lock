@@ -7,6 +7,7 @@ members = [
     "driftwatch-api",
     "driftwatch-core",
     "driftwatch-ingest",
+    "driftwatch-providers",
     "driftwatch-sdk",
     "driftwatch-worker",
 ]
@@ -225,6 +226,21 @@ requires-dist = [
     { name = "psycopg", extras = ["binary"], specifier = "==3.3.10" },
     { name = "redis", specifier = "==8.2.1" },
     { name = "sqlalchemy", specifier = "==2.1.10" },
+]
+
+[[package]]
+name = "driftwatch-providers"
+version = "0.1.0"
+source = { editable = "packages/providers" }
+dependencies = [
+    { name = "driftwatch-core" },
+    { name = "httpx" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "driftwatch-core", editable = "packages/core" },
+    { name = "httpx", specifier = "==0.29.0" },
 ]
 
 [[package]]

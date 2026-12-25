@@ -1,0 +1,49 @@
+# OpenTelemetry Collector of the "sample" profile (ADR-0019 D18). It receives OTLP over HTTP from
+# the sample application and forwards traces to Jaeger.
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 96
+    spike_limit_mib: 24
+  # The second line of the privacy rule (P3-6). The application puts no content in a span; if one
+  # ever did, only the attributes named here would pass. A status or exception text is dropped.
+  transform:
+    error_mode: propagate
+    trace_statements:
+      - context: span
+        statements:
+          - >-
+            keep_matching_keys(span.attributes, "^(gen_ai\\.(operation\\.name|provider\\.name|request\\.(model|max_tokens|temperature|seed)|response\\.(model|finish_reasons)|usage\\.(input|output)_tokens|output\\.type|prompt\\.(name|version)|embeddings\\.dimension\\.count|retrieval\\.top_k)|driftwatch\\.[a-z_.]+|error\\.type|http\\.(request\\.method|response\\.status_code|route))$")
+          - set(span.status.message, "")
+      - context: spanevent
+        statements:
+          - keep_matching_keys(spanevent.attributes, "^exception\\.type$")
+  batch:
+    timeout: 1s
+
+exporters:
+  otlp_grpc/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true  # Inside the Compose network only.
+
+service:
+  extensions: [health_check]
+  telemetry:
+    metrics:
+      level: none
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, transform, batch]
+      exporters: [otlp_grpc/jaeger]
