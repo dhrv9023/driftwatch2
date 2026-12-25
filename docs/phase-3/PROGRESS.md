@@ -8,10 +8,10 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | D (backlog) built |
+| Stage | E (integration proof) done; F started |
 | Base commit | `54c7cdf` (`main`) |
 | Delegated decisions so far | D1 to D23 (PLAN section 2) |
-| Next action | Stage E: proof script with stub and live model |
+| Next action | Stage F: model comparison (`scripts/select_model.py`) |
 
 ## Stages
 
@@ -21,8 +21,9 @@ Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md)
 | A Plan | done | `1366fc4` | see the next stage's entry |
 | B Foundations | done: settings, redaction, providers (stub, Ollama), Collector and Jaeger profile, capture allowlist through Compose (F7) | `1cca512` | 51800902574, **red**: two timing-dependent tests, see below |
 | C Core | done: corpus, chunking, index, sample application, spans, events, API redaction, content retention, sample service in Compose; 9 kill proofs | `ad0cdb9` | 51802776576, green (all five jobs) |
-| D Backlog | done: rows 3 to 7, 9 to 12, 14, 15; two Phase 2 defects found and fixed ([backlog.md](../evidence/phase-3/backlog.md)) | this commit | see the next stage's entry |
-| E to H | not started | | |
+| D Backlog | done: rows 3 to 7, 9 to 12, 14, 15; two Phase 2 defects found and fixed ([backlog.md](../evidence/phase-3/backlog.md)) | `8aa2a92` | 51805659888, green (all five jobs) |
+| E Integration proof | done: stub and live proof pass; the live run found that the sample app did not answer `/livez` while a real model built the index, fixed in `1280c77` | `6562424`, `1280c77` | see the next stage's entry |
+| F to H | F started | | |
 
 ## First check (2026-12-25)
 

@@ -1,0 +1,405 @@
+[
+ {
+  "traceID": "c228abfd30f1e2775139970ce54bffe9",
+  "spanID": "16f46346411ff034",
+  "operationName": "embeddings stub-embedding",
+  "references": [
+   {
+    "refType": "CHILD_OF",
+    "traceID": "c228abfd30f1e2775139970ce54bffe9",
+    "spanID": "31cd3ccbb50413e8"
+   }
+  ],
+  "startTime": 1798213482405829,
+  "duration": 87,
+  "tags": [
+   {
+    "key": "otel.scope.name",
+    "type": "string",
+    "value": "driftwatch-sample-rag"
+   },
+   {
+    "key": "otel.scope.version",
+    "type": "string",
+    "value": "0.1.0"
+   },
+   {
+    "key": "driftwatch.model.digest",
+    "type": "string",
+    "value": "stub-1"
+   },
+   {
+    "key": "driftwatch.request_id",
+    "type": "string",
+    "value": "req-cd836c110ee8422689ca3e1d1b8de449"
+   },
+   {
+    "key": "gen_ai.embeddings.dimension.count",
+    "type": "int64",
+    "value": 256
+   },
+   {
+    "key": "gen_ai.operation.name",
+    "type": "string",
+    "value": "embeddings"
+   },
+   {
+    "key": "gen_ai.provider.name",
+    "type": "string",
+    "value": "stub"
+   },
+   {
+    "key": "gen_ai.request.model",
+    "type": "string",
+    "value": "stub-embedding"
+   },
+   {
+    "key": "gen_ai.usage.input_tokens",
+    "type": "int64",
+    "value": 8
+   },
+   {
+    "key": "span.kind",
+    "type": "string",
+    "value": "client"
+   }
+  ],
+  "logs": [],
+  "processID": "p1",
+  "warnings": null
+ },
+ {
+  "traceID": "c228abfd30f1e2775139970ce54bffe9",
+  "spanID": "31cd3ccbb50413e8",
+  "operationName": "retrieval",
+  "references": [
+   {
+    "refType": "CHILD_OF",
+    "traceID": "c228abfd30f1e2775139970ce54bffe9",
+    "spanID": "356bdd88f94d2c9c"
+   }
+  ],
+  "startTime": 1798213482405566,
+  "duration": 1859,
+  "tags": [
+   {
+    "key": "otel.scope.name",
+    "type": "string",
+    "value": "driftwatch-sample-rag"
+   },
+   {
+    "key": "otel.scope.version",
+    "type": "string",
+    "value": "0.1.0"
+   },
+   {
+    "key": "driftwatch.model.digest",
+    "type": "string",
+    "value": "stub-1"
+   },
+   {
+    "key": "driftwatch.request_id",
+    "type": "string",
+    "value": "req-cd836c110ee8422689ca3e1d1b8de449"
+   },
+   {
+    "key": "driftwatch.retrieval.best_similarity",
+    "type": "float64",
+    "value": 0.280674
+   },
+   {
+    "key": "driftwatch.retrieval.config_version",
+    "type": "string",
+    "value": "rc1-be8f58d69991d848"
+   },
+   {
+    "key": "driftwatch.retrieval.passages_returned",
+    "type": "int64",
+    "value": 4
+   },
+   {
+    "key": "gen_ai.operation.name",
+    "type": "string",
+    "value": "retrieval"
+   },
+   {
+    "key": "gen_ai.provider.name",
+    "type": "string",
+    "value": "stub"
+   },
+   {
+    "key": "gen_ai.request.model",
+    "type": "string",
+    "value": "stub-embedding"
+   },
+   {
+    "key": "gen_ai.retrieval.top_k",
+    "type": "int64",
+    "value": 4
+   },
+   {
+    "key": "gen_ai.usage.input_tokens",
+    "type": "int64",
+    "value": 8
+   },
+   {
+    "key": "span.kind",
+    "type": "string",
+    "value": "internal"
+   }
+  ],
+  "logs": [],
+  "processID": "p1",
+  "warnings": null
+ },
+ {
+  "traceID": "c228abfd30f1e2775139970ce54bffe9",
+  "spanID": "3e570e5cabb7e982",
+  "operationName": "prompt_construction",
+  "references": [
+   {
+    "refType": "CHILD_OF",
+    "traceID": "c228abfd30f1e2775139970ce54bffe9",
+    "spanID": "356bdd88f94d2c9c"
+   }
+  ],
+  "startTime": 1798213482407559,
+  "duration": 12,
+  "tags": [
+   {
+    "key": "otel.scope.name",
+    "type": "string",
+    "value": "driftwatch-sample-rag"
+   },
+   {
+    "key": "otel.scope.version",
+    "type": "string",
+    "value": "0.1.0"
+   },
+   {
+    "key": "driftwatch.request_id",
+    "type": "string",
+    "value": "req-cd836c110ee8422689ca3e1d1b8de449"
+   },
+   {
+    "key": "gen_ai.prompt.name",
+    "type": "string",
+    "value": "sample-rag-answer"
+   },
+   {
+    "key": "gen_ai.prompt.version",
+    "type": "string",
+    "value": "1"
+   },
+   {
+    "key": "span.kind",
+    "type": "string",
+    "value": "internal"
+   }
+  ],
+  "logs": [],
+  "processID": "p1",
+  "warnings": null
+ },
+ {
+  "traceID": "c228abfd30f1e2775139970ce54bffe9",
+  "spanID": "5a349b06bd16b980",
+  "operationName": "chat stub-chat",
+  "references": [
+   {
+    "refType": "CHILD_OF",
+    "traceID": "c228abfd30f1e2775139970ce54bffe9",
+    "spanID": "356bdd88f94d2c9c"
+   }
+  ],
+  "startTime": 1798213482407593,
+  "duration": 159,
+  "tags": [
+   {
+    "key": "otel.scope.name",
+    "type": "string",
+    "value": "driftwatch-sample-rag"
+   },
+   {
+    "key": "otel.scope.version",
+    "type": "string",
+    "value": "0.1.0"
+   },
+   {
+    "key": "driftwatch.model.digest",
+    "type": "string",
+    "value": "stub-1"
+   },
+   {
+    "key": "driftwatch.request_id",
+    "type": "string",
+    "value": "req-cd836c110ee8422689ca3e1d1b8de449"
+   },
+   {
+    "key": "gen_ai.operation.name",
+    "type": "string",
+    "value": "chat"
+   },
+   {
+    "key": "gen_ai.output.type",
+    "type": "string",
+    "value": "json"
+   },
+   {
+    "key": "gen_ai.prompt.name",
+    "type": "string",
+    "value": "sample-rag-answer"
+   },
+   {
+    "key": "gen_ai.prompt.version",
+    "type": "string",
+    "value": "1"
+   },
+   {
+    "key": "gen_ai.provider.name",
+    "type": "string",
+    "value": "stub"
+   },
+   {
+    "key": "gen_ai.request.max_tokens",
+    "type": "int64",
+    "value": 512
+   },
+   {
+    "key": "gen_ai.request.model",
+    "type": "string",
+    "value": "stub-chat"
+   },
+   {
+    "key": "gen_ai.response.finish_reasons",
+    "type": "string",
+    "value": "[\"stop\"]"
+   },
+   {
+    "key": "gen_ai.usage.input_tokens",
+    "type": "int64",
+    "value": 404
+   },
+   {
+    "key": "gen_ai.usage.output_tokens",
+    "type": "int64",
+    "value": 33
+   },
+   {
+    "key": "span.kind",
+    "type": "string",
+    "value": "client"
+   }
+  ],
+  "logs": [],
+  "processID": "p1",
+  "warnings": null
+ },
+ {
+  "traceID": "c228abfd30f1e2775139970ce54bffe9",
+  "spanID": "bd6c153672ae7e55",
+  "operationName": "response_completion",
+  "references": [
+   {
+    "refType": "CHILD_OF",
+    "traceID": "c228abfd30f1e2775139970ce54bffe9",
+    "spanID": "356bdd88f94d2c9c"
+   }
+  ],
+  "startTime": 1798213482407781,
+  "duration": 88,
+  "tags": [
+   {
+    "key": "otel.scope.name",
+    "type": "string",
+    "value": "driftwatch-sample-rag"
+   },
+   {
+    "key": "otel.scope.version",
+    "type": "string",
+    "value": "0.1.0"
+   },
+   {
+    "key": "driftwatch.answer.unknown_citations",
+    "type": "int64",
+    "value": 0
+   },
+   {
+    "key": "driftwatch.request_id",
+    "type": "string",
+    "value": "req-cd836c110ee8422689ca3e1d1b8de449"
+   },
+   {
+    "key": "span.kind",
+    "type": "string",
+    "value": "internal"
+   }
+  ],
+  "logs": [],
+  "processID": "p1",
+  "warnings": null
+ },
+ {
+  "traceID": "c228abfd30f1e2775139970ce54bffe9",
+  "spanID": "356bdd88f94d2c9c",
+  "operationName": "POST /v1/ask",
+  "references": [],
+  "startTime": 1798213482405519,
+  "duration": 2361,
+  "tags": [
+   {
+    "key": "otel.scope.name",
+    "type": "string",
+    "value": "driftwatch-sample-rag"
+   },
+   {
+    "key": "otel.scope.version",
+    "type": "string",
+    "value": "0.1.0"
+   },
+   {
+    "key": "driftwatch.request_id",
+    "type": "string",
+    "value": "req-cd836c110ee8422689ca3e1d1b8de449"
+   },
+   {
+    "key": "driftwatch.retrieval.config_version",
+    "type": "string",
+    "value": "rc1-be8f58d69991d848"
+   },
+   {
+    "key": "gen_ai.prompt.name",
+    "type": "string",
+    "value": "sample-rag-answer"
+   },
+   {
+    "key": "gen_ai.prompt.version",
+    "type": "string",
+    "value": "1"
+   },
+   {
+    "key": "http.request.method",
+    "type": "string",
+    "value": "POST"
+   },
+   {
+    "key": "http.status_code",
+    "type": "int64",
+    "value": 200
+   },
+   {
+    "key": "http.route",
+    "type": "string",
+    "value": "/v1/ask"
+   },
+   {
+    "key": "span.kind",
+    "type": "string",
+    "value": "server"
+   }
+  ],
+  "logs": [],
+  "processID": "p1",
+  "warnings": null
+ }
+]

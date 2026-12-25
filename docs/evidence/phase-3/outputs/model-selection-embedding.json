@@ -1,0 +1,25 @@
+{
+ "evidence_kind": "live-model",
+ "part": "embedding",
+ "started": "2026-12-25T15:48:27+00:00",
+ "commit": "1280c77",
+ "ollama": "0.40.25",
+ "resident_before": {},
+ "models": {
+  "nomic-embed-text:v1.5": {
+   "tag": "nomic-embed-text:v1.5",
+   "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+   "size_bytes": 274302450,
+   "hit_rate_at_4": 1.0,
+   "missed": [],
+   "second_pass_identical": true
+  },
+  "all-minilm:l6-v2": {
+   "tag": "all-minilm:l6-v2",
+   "digest": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef",
+   "size_bytes": 45960996,
+   "failed": "invalid_request: Ollama refused the request (400)"
+  }
+ },
+ "resident_after": {}
+}

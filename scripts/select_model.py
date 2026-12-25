@@ -31,7 +31,7 @@ from driftwatch_sample_rag.pipeline import Pipeline  # noqa: E402
 from driftwatch_sample_rag.store import PgStore, make_engine  # noqa: E402
 from driftwatch_sample_rag.telemetry import EventSender, Tracing  # noqa: E402
 from pydantic import SecretStr  # noqa: E402
-from sample_client import http  # noqa: E402
+from sample_client import http, until  # noqa: E402
 from stack import Stack  # noqa: E402
 
 OUT = ROOT / "docs" / "evidence" / "phase-3" / "outputs"
@@ -264,6 +264,14 @@ def main() -> int:
         "resident_before": foreign,
     }
     with Stack(services=("postgres", "migrate")) as stack:
+        # No service here depends on the migration, so Compose does not wait for its end.
+        head = "SELECT version_num FROM alembic_version WHERE version_num >= '0002'"
+        until(
+            lambda: (
+                (stack.compose("ps", "-q", "migrate").strip() == "" and stack.psql(head)) or None
+            ),
+            "db",
+        )
         if options.part == "embedding":
             record["models"] = compare_embeddings(stack)
         else:

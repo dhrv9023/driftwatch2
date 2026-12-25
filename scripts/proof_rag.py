@@ -13,6 +13,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -183,6 +184,21 @@ def _loaded() -> dict[str, float]:
     return {m["name"]: round(m["size_vram"] / m["size"], 3) for m in models}
 
 
+def _unload(mine: set[str]) -> None:
+    """Asks until they are gone: a request that was cut off can still be loading its model."""
+    deadline = time.monotonic() + 60
+    quiet = 0
+    while quiet < 3 and time.monotonic() < deadline:
+        left = {name for name in _loaded() if name.removesuffix(":latest") in mine}
+        for name in left:
+            path = "embed" if "embed" in name or "minilm" in name else "generate"
+            http(f"{OLLAMA}/api/{path}", {"model": name, "keep_alive": 0, "input": ""})
+        quiet = 0 if left else quiet + 1
+        time.sleep(1)
+    if quiet < 3:
+        print("WARNING: a model of this proof is still loaded", file=sys.stderr)
+
+
 def _commit() -> str:
     def git(*args: str) -> str:
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout
@@ -252,9 +268,8 @@ def main() -> int:
             proof.check("counts are balanced", record["reconciliation"]["balanced"])
             proof.check("nothing was dead-lettered", not record["reconciliation"]["dead_lettered"])
     finally:
-        for name in set(_loaded()) - set(before) if options.live else set():
-            path = "embed" if name == options.embedding_model else "generate"
-            http(f"{OLLAMA}/api/{path}", {"model": name, "keep_alive": 0, "input": ""})
+        if options.live:
+            _unload({options.chat_model, options.embedding_model} - set(before))
     record["checks"] = proof.checks
     record["passed"] = all(proof.checks.values())
     OUT.mkdir(parents=True, exist_ok=True)
