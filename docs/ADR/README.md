@@ -24,6 +24,7 @@ Each ADR records: context, decision, alternatives rejected, consequences. Amendm
 | [0016](0016-scope-decisions-from-phase-0-remediation.md) | Scope decisions recorded during Phase 0 remediation | Accepted | Phase 0 closing audit |
 | [0017](0017-phase-1-engineering-decisions.md) | Phase 1 engineering decisions | Accepted | Phase 1 planning |
 | [0018](0018-phase-2-ingestion-decisions.md) | Phase 2 ingestion decisions | Accepted (2026-12-22) | Phase 2 planning |
+| [0019](0019-phase-3-decisions.md) | Phase 3 decisions | Accepted under standing delegation, owner review pending (2026-12-25) | Phase 3 planning |
 
 ## Conventions
 
@@ -31,4 +32,4 @@ Each ADR records: context, decision, alternatives rejected, consequences. Amendm
 - Statuses: Proposed, Accepted, Superseded (with a link to the replacing ADR), Rejected.
 - Numeric parameters that are not yet decided are written `TBD (Phase N)` and are never given placeholder values.
 - The roadmap file is `docs/ROADMAP.md` and the standing rules file is `CLAUDE.md`. Both were renamed from lowercase on 2026-12-18 (ADR-0012).
-- Accepted ADRs 0001-0016 were approved by the project owner (0001-0008 as amendments A1-A8 on 2026-12-14; 0009-0016 in conversation on 2026-12-18). ADR-0017 was approved in conversation on 2026-12-20. No ADR is Proposed.
+- Accepted ADRs 0001-0016 were approved by the project owner (0001-0008 as amendments A1-A8 on 2026-12-14; 0009-0016 in conversation on 2026-12-18). ADR-0017 was approved in conversation on 2026-12-20. ADR-0019 awaits the owner's review; no other ADR is Proposed.

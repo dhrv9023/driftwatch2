@@ -2,43 +2,47 @@
 
 ## How to resume
 
-Read this file, then docs/PHASE_GATES.md (Phase 3 gates and TBD register) and the ADRs. Work only on branch `phase-3/implementation`. Repeat the first check below. If it passes, finish the open Stage 0 items and start Stage A (docs/phase-3/PLAN.md and a Proposed ADR-0019). No Phase 3 code, plan or decision exists yet.
+Work only on branch `phase-3/implementation`. Read this file, [PLAN.md](PLAN.md) and [ADR-0019](../ADR/0019-phase-3-decisions.md). Check that the last pushed commit has green CI, then continue with "Next action". Never push `main`, tag, merge or open a pull request. Before Docker or model work, check that no other project is using ports 5432, 6379 or 8000, or holds a model in Ollama.
 
 ## State
 
 | Item | Value |
 |---|---|
-| Stage | 0 (recon), **stopped at the first check** on 2026-12-25 |
+| Stage | A (plan) written |
 | Base commit | `54c7cdf` (`main`) |
-| Delegated decisions so far | none |
-| Next action | The owner re-runs the failed CI job on `main`, or decides how to proceed |
+| Delegated decisions so far | D1 to D23 (PLAN section 2) |
+| Next action | Stage B: dependencies, settings, provider package, Compose profile |
 
-## First check
+## Stages
 
-| Condition | Result |
-|---|---|
-| `origin/main` contains the merge of `phase-2/p2-17` | yes (`54c7cdf`) |
-| CI on `main` is green | **no**: run 51778237690, job `integration (linux)` failed in the step "Integration tests"; the other four jobs passed |
+| Stage | Status | Commit | CI run |
+|---|---|---|---|
+| 0 Recon | done | `6356dfb` | see "First check" |
+| A Plan | written | this commit | pending |
+| B to H | not started | | |
 
-What is known about the failure:
+## First check (2026-12-25)
 
-- The merge commit has exactly the same files as `78ff3c0`, whose run 51777211216 passed. Since the last green `main` run (51388704672, `7c03b3a`), the only change outside docs/ is the added file `scripts/measure_p2_17.py`, which no integration test uses. This suggests an intermittent failure; it is not proven.
-- The failing test is **unknown**. The public annotations hold only "Process completed with exit code 1", with no test name, and the job log needs a login. `tests/conftest.py` is meant to write an annotation for each failed test; why none appeared is also unknown.
-- Run 51776050968 (`bdfb6b1`, a one-line documentation change) also failed. Its failing job was not read (public API rate limit), so whether the cause is the same is unknown.
+`origin/main` contains the P2-17 merge (`54c7cdf`). CI on `main` was **red** (run 51778237690), so work stopped. The owner then approved fixing the failure on this branch and continuing while `main` stays red. `main` stays red until the owner merges the fix.
 
-## Stage 0 findings
+**Cause, found and fixed (tests only, no product code):**
+
+1. CI never named the failing test, because the `::error` line was written after pytest's progress dots, and GitHub reads it only at the start of a line. Fixed in `0cadac7`. Run 51798361442 then named the test.
+2. `test_redis_runs_with_the_planned_durability_settings` read `CONFIG GET *` and paired the lines. Redis lists settings in a new order at each start, 40 of 235 have an empty value, and the helper strips the output, so an empty last value was lost. Reproduced: 9 of 60 starts. Fixed in `6356dfb` by asking for the four settings by name.
+
+Earlier red runs (51610872627, 51776050968, 51778237690, 51779021479) failed in the same step but did not name a test, so that they had the same cause is likely, not proven. They were more frequent than the reproduced rate suggests.
+
+## Stage 0 findings (home, 2026-12-25)
 
 | Item | Result |
 |---|---|
-| Unit tests | 863 passed (home, 2026-12-25) |
-| Contract tests | 530 passed (home, 2026-12-25) |
-| Integration tests | **NOT RUN**: the Docker engine was stopped, and it was not started because another project was using the GPU and most of the RAM |
-| Versions | Git 2.56.1, uv 0.13.17, Docker client 29.10.2, Compose 5.8.1, Ollama 0.40.25 |
-| Models present | `qwen2.5:3b` (`357c53fb659c`), `qwen2.5:7b` (`845dbda0ea48`) |
-| Memory and disk | 15.2 GB RAM, 1.5 GB free at the check; 130 GB and 42 GB free on the two drives |
-| Not checked | power state; whether Docker is runnable |
+| Tests before any change | 863 unit, 530 contract, 33 integration: all passed |
+| Versions | Git 2.56.1, uv 0.13.17, Docker 29.10.2, Compose 5.8.1, Ollama 0.40.25 |
+| Models present | `qwen2.5:3b` (`357c53fb659c`), `qwen2.5:7b` (`845dbda0ea48`); none loaded |
+| Memory and disk | 15.2 GB RAM, 3.1 GB free; 130 GB and 42 GB free on the two drives |
+| Power | mains |
+| Other project | finished: its ports are free and no model is loaded |
 
 ## Open issues
 
-1. CI on `main` is red (above). It blocks every later stage.
-2. Before Docker, model or measurement work: the other project's session must be finished, with no model loaded by it.
+None that blocks a stage.
