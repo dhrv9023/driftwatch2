@@ -2,11 +2,11 @@
 
 - **Last updated:** 2026-12-25
 - **Privacy scrub (2026-12-19):** personal and workplace identifiers (user name in paths and host name, laptop makes and models, cloud-storage name and workplace wording, another project's name suffix) were removed from the current files. Git history was **not** rewritten: earlier commits still contain them, and commit metadata still carries author details.
-- **Current phase:** Phase 2 is merged into `main` (`7c03b3a`) and tagged `phase-2-complete`; all 17 Phase 2 gates are closed, P2-17 **by owner risk acceptance with the measurement verdict INCONCLUSIVE** (below). Phase 3 is not started. Phase 1 (foundation and contracts) is complete: merged into `main` (`e0217c5`) and tagged `phase-1-complete` (contract 1.0 released). The owner closed gates P1-1 to P1-12 on 2026-12-21 with the verdict **PASS WITH LIMITATIONS** (PHASE_GATES.md, Phase 1). Phase 0 was approved as baseline v1.0 on 2026-12-18.
+- **Current phase:** Phase 2 is merged into `main` (`7c03b3a`) and tagged `phase-2-complete`; all 17 Phase 2 gates are closed, P2-17 **by owner risk acceptance with the measurement verdict INCONCLUSIVE** (below). **Phase 3 is built on branch `phase-3/implementation` and awaits an independent audit and the owner's closeout; no Phase 3 gate is closed** ([completion report](evidence/phase-3/completion-report.md)). Phase 1 (foundation and contracts) is complete: merged into `main` (`e0217c5`) and tagged `phase-1-complete` (contract 1.0 released). The owner closed gates P1-1 to P1-12 on 2026-12-21 with the verdict **PASS WITH LIMITATIONS** (PHASE_GATES.md, Phase 1). Phase 0 was approved as baseline v1.0 on 2026-12-18.
 - **Audit and fixes:** an independent closing audit of `6ae3b87` was run and reported to the owner; its report is not in the repository. Its S2 findings (M1, M2) and three S3 findings (M4, M5, M7) were fixed or corrected ([step-F.md](evidence/phase-1/step-F.md)). The fixes were checked by their own kill proofs and by CI, **not by a second independent audit**; they were made in the session that ran the closing audit.
 - **Limitations:** section 9 of the [completion report](evidence/phase-1/completion-report.md) with its dated corrections, and the TBD register (PHASE_GATES.md section 6). Audit finding F11 is closed by owner attestation, not fixed (ADR-0017, seventh addendum).
 - **Phase 2:** merged into `main` by the owner (`7c03b3a`, "Merge Phase 2 ingestion") and tagged `phase-2-complete`. The owner closed gates P2-1 to P2-16 on 2026-12-23 with the verdict **PASS WITH LIMITATIONS** (PHASE_GATES.md, Phase 2). An independent audit found no S1 and two S2 defects (Redis out-of-memory answered as 500; a quadratic regex in the nesting scan). Both are fixed and checked by kill proofs, a live measurement and CI ([step-F2.md](evidence/phase-2/step-F2.md)), but the fixes were **not re-audited independently**. **Phase 2 is fully closed: all 17 gates.** P2-17 was closed on 2026-12-25 **by owner risk acceptance; its measurement verdict was INCONCLUSIVE** (not PASS, not FAIL): no item failed, B throughput was inconclusive because of the no-model runs' noise, and C6 and the VM out-of-memory part of C3 were unmeasured in most runs because the measurement script's VM sampler failed. The owner accepted that residual risk on the measured items, with a condition for Phase 3 (below). Evidence: [results.md](evidence/phase-2/p2-17/results.md); decision: PHASE_GATES.md, Phase 2 owner decisions; ADR-0011 addendum of 2026-12-25. The limitations are in the [completion report](evidence/phase-2/completion-report.md) and the TBD register (PHASE_GATES.md section 6). Phase 3 is not started.
-- **Next step:** Phase 3 planning (Phase 3 is not started and not authorised). The plan must include (1) a VM-memory re-measurement with a fixed sampler and the chosen model, as an explicit gate or plan item, before the Phase 3 evaluation engine is declared complete (owner condition from P2-17), and (2) the model choice P3-11, informed by the informational `qwen2.5:7b` observation (about three times worse throughput and latency, model split between GPU and CPU).
+- **Next step:** an independent audit of Phase 3, then the owner's closeout. CI on `main` is red because of a test defect that is fixed on the Phase 3 branch. Phase 4 is not authorised. The owner's conditions for the Phase 3 plan were (1) a VM-memory re-measurement with a fixed sampler and the chosen model, as an explicit gate or plan item, before the Phase 3 evaluation engine is declared complete (owner condition from P2-17), and (2) the model choice P3-11, informed by the informational `qwen2.5:7b` observation (about three times worse throughput and latency, model split between GPU and CPU).
 
 ## 1. Where the project really is
 
@@ -25,7 +25,7 @@
 | 0 Audit and architecture freeze | v1 | Documents complete; P0-8: **approved by the owner as baseline v1.0 on 2026-12-18** |
 | 1 Foundation and contracts | v1 | Complete, gates closed 2026-12-21 (PASS WITH LIMITATIONS); merged and tagged `phase-1-complete` |
 | 2 Database, ingestion, Compose base | v1 | **Closed, all 17 gates**; merged (`7c03b3a`) and tagged `phase-2-complete`. P2-1 to P2-16 closed 2026-12-23 (PASS WITH LIMITATIONS); **P2-17 closed 2026-12-25 by owner risk acceptance, measurement verdict INCONCLUSIVE** |
-| 3 Model gateway, sample RAG, OTel | v1 | Not started |
+| 3 Model gateway, sample RAG, OTel | v1 | Built on `phase-3/implementation` (2026-12-25); awaiting independent audit and owner closeout; **no gate closed**. P2-17 follow-up (VM memory): see section 13 of the [completion report](evidence/phase-3/completion-report.md) |
 | 4 Operational observability | v1 | Not started |
 | 5 Evaluation and judge validation | v1 | Not started |
 | 6 Versioning and release gate | v1 | Not started |
@@ -38,7 +38,7 @@
 
 ## 3. Decisions recorded
 
-Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to ADR-0016 (approved by the owner in conversation, 2026-12-18; ADR-0011 amended the same day; ADR-0015: a PostgreSQL outage must not consume the retry budget; ADR-0016: scope decisions from the remediation). ADR-0017 (Phase 1 engineering decisions) was approved on 2026-12-20. ADR-0018 (Phase 2 ingestion decisions) was approved on 2026-12-22, with dated addenda of 2026-12-22 (fsync measurement) and 2026-12-23 (Redis client retries; the memory-cap path, finding F1; validator CPU, finding F2). None is Proposed. Index: docs/ADR/README.md.
+Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to ADR-0016 (approved by the owner in conversation, 2026-12-18; ADR-0011 amended the same day; ADR-0015: a PostgreSQL outage must not consume the retry budget; ADR-0016: scope decisions from the remediation). ADR-0017 (Phase 1 engineering decisions) was approved on 2026-12-20. ADR-0018 (Phase 2 ingestion decisions) was approved on 2026-12-22, with dated addenda of 2026-12-22 (fsync measurement) and 2026-12-23 (Redis client retries; the memory-cap path, finding F1; validator CPU, finding F2). ADR-0019 (Phase 3 decisions) was accepted under standing delegation on 2026-12-25; **the owner's review is pending**. Index: docs/ADR/README.md.
 
 ## 4. Actions
 
@@ -58,7 +58,9 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 | Closeout: decide gates P2-1 to P2-17 | Done: P2-1 to P2-16 closed 2026-12-23; P2-17 closed 2026-12-25 by owner risk acceptance (verdict INCONCLUSIVE) | Owner |
 | Closeout: merge Phase 2 into `main`, tag, clean up | Merged (`7c03b3a`) and tagged `phase-2-complete`; branch cleanup not verified | Owner |
 | P2-17: write the procedure and pass criterion before the run, install Ollama (machine repair stage 5), measure | Done: criterion approved 2026-12-24; measured 2026-12-25, verdict INCONCLUSIVE ([results.md](evidence/phase-2/p2-17/results.md)); closed by owner risk acceptance 2026-12-25 | Owner |
-| Phase 3 planning: include the VM-memory re-measurement with a fixed sampler and the chosen model (owner condition from P2-17) and the model choice P3-11 | Open | Owner, then Claude in an approved step |
+| Phase 3 planning: include the VM-memory re-measurement with a fixed sampler and the chosen model (owner condition from P2-17) and the model choice P3-11 | Planned and built; results in section 13 of the Phase 3 completion report | Claude, then owner review |
+| Phase 3: review the delegated decisions (completion report section 10), the 20 reference answers, and take the screenshot for P3-2 | Open | Owner |
+| Phase 3: independent audit, gate decisions, merge | Open | Owner |
 | Docker licence applicability (plan is `personal`) | Open | Owner |
 | Confirm policy on installing software on the office laptop | Open (UNVERIFIED) | Owner |
 
@@ -86,7 +88,8 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 | Phase 0 documents approved by the owner | **Approved as baseline v1.0** (all Phase 0 documents and ADR-0001 to ADR-0016, as amended by the closing changes of 2026-12-18) |
 | Date / note | 2026-12-18; the approval was given by the owner in conversation, not in a separate signed record. Phase 1 is not authorised. Baseline v1.0 means: the state of these documents when the owner commits them; later changes are new versions |
 | Phase 1 gates P1-1 to P1-12 | **Closed by the owner on 2026-12-21**, verdict PASS WITH LIMITATIONS (PHASE_GATES.md, Phase 1). The owner confirmed P1-11 and P1-12 explicitly and added the rule that applied migrations are never edited (ADR-0017, eleventh addendum). Phase 2 was not authorised at that date |
-| Phase 2 gates P2-1 to P2-17 | **P2-1 to P2-16 closed by the owner on 2026-12-23**, verdict PASS WITH LIMITATIONS; **P2-17 closed by the owner on 2026-12-25 by risk acceptance, measurement verdict INCONCLUSIVE** (PHASE_GATES.md, Phase 2). Phase 3 is not authorised |
+| Phase 2 gates P2-1 to P2-17 | **P2-1 to P2-16 closed by the owner on 2026-12-23**, verdict PASS WITH LIMITATIONS; **P2-17 closed by the owner on 2026-12-25 by risk acceptance, measurement verdict INCONCLUSIVE** (PHASE_GATES.md, Phase 2). Phase 3 was authorised afterwards by the owner's Phase 3 prompt (2026-12-25) |
+| Phase 3 gates P3-1 to P3-11 | **Open.** Evidence exists (completion report section 4); the owner decides |
 
 ## Phase 0 snapshot (historical, as written on 2026-12-18; not current)
 

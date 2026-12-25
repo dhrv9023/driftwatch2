@@ -41,6 +41,8 @@ CORE = ("redis", "postgres", "migrate", "api", "worker")
 SEQUENCE = ("A", "A", "A", "C", "R", "A", "R", "C", "C", "R", "A", "M")
 IDLE_S = 60.0
 COOL_DOWN_S = 60.0
+QUIET_S = 120.0  # Without keyboard or mouse input before a run may start.
+MAX_WAIT_S = 8 * 3600
 MAX_ANSWER_P95_S = 20.0  # F4
 
 
@@ -115,6 +117,8 @@ def not_ready() -> list[str]:
         found.append("other containers are running")
     if old.ollama_ps():
         found.append("a model is loaded")
+    if old.seconds_since_input() < QUIET_S:
+        found.append("the laptop is in use")
     return found
 
 
@@ -321,9 +325,10 @@ def main() -> int:
     def go(number: int, condition: str) -> Run:
         waited = 0
         while (reasons := not_ready()) and not options.dry_run:
-            if waited >= 900:
+            if waited >= MAX_WAIT_S:
                 raise SystemExit(f"run {number} not started: {reasons}")
-            print(f"run {number} waits: {reasons}", flush=True)
+            if waited % 600 == 0:
+                print(f"run {number} waits: {reasons}", flush=True)
             time.sleep(30)
             waited += 30
         run = run_once(

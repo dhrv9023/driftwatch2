@@ -12,7 +12,7 @@ Home laptop, 2026-12-25. Coarse facts only: no user name, host name, path, addre
 
 ## Models
 
-Both proofs in `outputs/` were run from commit `1280c77`. The live one is marked `+changes`: only PROGRESS.md and this file had changed.
+The stub proof in `outputs/` was run from commit `1280c77`, the live proof with the chosen model from `72cb99f`.
 
 Pulled from the official Ollama library on 2026-12-25; the digests were read back from `/api/tags` and match PLAN section 3.3. 5.90 GB is new (limit 6 GB).
 

@@ -1,17 +1,17 @@
 [
  {
-  "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-  "spanID": "ad6d2350da6caf19",
+  "traceID": "3b587f677df3ed3f0773072e421c353f",
+  "spanID": "a23852236ab1fab6",
   "operationName": "embeddings nomic-embed-text:v1.5",
   "references": [
    {
     "refType": "CHILD_OF",
-    "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-    "spanID": "7e378ca8fa027942"
+    "traceID": "3b587f677df3ed3f0773072e421c353f",
+    "spanID": "c6bfd361ed76b8c7"
    }
   ],
-  "startTime": 1798213602708789,
-  "duration": 15274,
+  "startTime": 1798214269480512,
+  "duration": 16406,
   "tags": [
    {
     "key": "otel.scope.name",
@@ -31,7 +31,7 @@
    {
     "key": "driftwatch.request_id",
     "type": "string",
-    "value": "req-ef9a90ccd2d44f7691b4d16ffce45081"
+    "value": "req-e86fc425a6d74022a0e415a9984d3492"
    },
    {
     "key": "gen_ai.embeddings.dimension.count",
@@ -69,18 +69,18 @@
   "warnings": null
  },
  {
-  "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-  "spanID": "7e378ca8fa027942",
+  "traceID": "3b587f677df3ed3f0773072e421c353f",
+  "spanID": "c6bfd361ed76b8c7",
   "operationName": "retrieval",
   "references": [
    {
     "refType": "CHILD_OF",
-    "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-    "spanID": "12e61442c1e1cd50"
+    "traceID": "3b587f677df3ed3f0773072e421c353f",
+    "spanID": "0e8cce118232327f"
    }
   ],
-  "startTime": 1798213602708511,
-  "duration": 18114,
+  "startTime": 1798214269480222,
+  "duration": 19216,
   "tags": [
    {
     "key": "otel.scope.name",
@@ -100,7 +100,7 @@
    {
     "key": "driftwatch.request_id",
     "type": "string",
-    "value": "req-ef9a90ccd2d44f7691b4d16ffce45081"
+    "value": "req-e86fc425a6d74022a0e415a9984d3492"
    },
    {
     "key": "driftwatch.retrieval.best_similarity",
@@ -153,18 +153,18 @@
   "warnings": null
  },
  {
-  "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-  "spanID": "c2756bb1e5b571bc",
+  "traceID": "3b587f677df3ed3f0773072e421c353f",
+  "spanID": "7cae5520a9ec9f98",
   "operationName": "prompt_construction",
   "references": [
    {
     "refType": "CHILD_OF",
-    "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-    "spanID": "12e61442c1e1cd50"
+    "traceID": "3b587f677df3ed3f0773072e421c353f",
+    "spanID": "0e8cce118232327f"
    }
   ],
-  "startTime": 1798213602726926,
-  "duration": 38,
+  "startTime": 1798214269499695,
+  "duration": 17,
   "tags": [
    {
     "key": "otel.scope.name",
@@ -179,7 +179,7 @@
    {
     "key": "driftwatch.request_id",
     "type": "string",
-    "value": "req-ef9a90ccd2d44f7691b4d16ffce45081"
+    "value": "req-e86fc425a6d74022a0e415a9984d3492"
    },
    {
     "key": "gen_ai.prompt.name",
@@ -202,18 +202,18 @@
   "warnings": null
  },
  {
-  "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-  "spanID": "98581e6256b26633",
-  "operationName": "chat granite4:3b",
+  "traceID": "3b587f677df3ed3f0773072e421c353f",
+  "spanID": "9b4271ad1e7d2f17",
+  "operationName": "chat qwen2.5:1.5b",
   "references": [
    {
     "refType": "CHILD_OF",
-    "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-    "spanID": "12e61442c1e1cd50"
+    "traceID": "3b587f677df3ed3f0773072e421c353f",
+    "spanID": "0e8cce118232327f"
    }
   ],
-  "startTime": 1798213602727031,
-  "duration": 1135309,
+  "startTime": 1798214269499741,
+  "duration": 440310,
   "tags": [
    {
     "key": "otel.scope.name",
@@ -228,12 +228,12 @@
    {
     "key": "driftwatch.model.digest",
     "type": "string",
-    "value": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f"
+    "value": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
    },
    {
     "key": "driftwatch.request_id",
     "type": "string",
-    "value": "req-ef9a90ccd2d44f7691b4d16ffce45081"
+    "value": "req-e86fc425a6d74022a0e415a9984d3492"
    },
    {
     "key": "gen_ai.operation.name",
@@ -268,7 +268,7 @@
    {
     "key": "gen_ai.request.model",
     "type": "string",
-    "value": "granite4:3b"
+    "value": "qwen2.5:1.5b"
    },
    {
     "key": "gen_ai.response.finish_reasons",
@@ -278,12 +278,12 @@
    {
     "key": "gen_ai.usage.input_tokens",
     "type": "int64",
-    "value": 1077
+    "value": 1095
    },
    {
     "key": "gen_ai.usage.output_tokens",
     "type": "int64",
-    "value": 28
+    "value": 22
    },
    {
     "key": "span.kind",
@@ -296,18 +296,18 @@
   "warnings": null
  },
  {
-  "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-  "spanID": "6ec0c1655ace4935",
+  "traceID": "3b587f677df3ed3f0773072e421c353f",
+  "spanID": "2af354489a36d07b",
   "operationName": "response_completion",
   "references": [
    {
     "refType": "CHILD_OF",
-    "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-    "spanID": "12e61442c1e1cd50"
+    "traceID": "3b587f677df3ed3f0773072e421c353f",
+    "spanID": "0e8cce118232327f"
    }
   ],
-  "startTime": 1798213603862478,
-  "duration": 416,
+  "startTime": 1798214269940123,
+  "duration": 219,
   "tags": [
    {
     "key": "otel.scope.name",
@@ -327,7 +327,7 @@
    {
     "key": "driftwatch.request_id",
     "type": "string",
-    "value": "req-ef9a90ccd2d44f7691b4d16ffce45081"
+    "value": "req-e86fc425a6d74022a0e415a9984d3492"
    },
    {
     "key": "span.kind",
@@ -340,12 +340,12 @@
   "warnings": null
  },
  {
-  "traceID": "da3f0f46bca9574966c5e0aeb69c1b26",
-  "spanID": "12e61442c1e1cd50",
+  "traceID": "3b587f677df3ed3f0773072e421c353f",
+  "spanID": "0e8cce118232327f",
   "operationName": "POST /v1/ask",
   "references": [],
-  "startTime": 1798213602708464,
-  "duration": 1154471,
+  "startTime": 1798214269480176,
+  "duration": 460190,
   "tags": [
    {
     "key": "otel.scope.name",
@@ -360,7 +360,7 @@
    {
     "key": "driftwatch.request_id",
     "type": "string",
-    "value": "req-ef9a90ccd2d44f7691b4d16ffce45081"
+    "value": "req-e86fc425a6d74022a0e415a9984d3492"
    },
    {
     "key": "driftwatch.retrieval.config_version",

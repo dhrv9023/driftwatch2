@@ -175,6 +175,8 @@ Decided by the project owner on 2026-12-23, not by the builder or the auditor. P
 
 **Do not build:** multiple cloud providers, agents, tools, complex orchestration.
 
+**Dated note, 2026-12-25 (builder; not a decision, every Phase 3 gate stays OPEN).** Evidence for P3-1 to P3-11: [completion report](evidence/phase-3/completion-report.md) section 4. Retention (P3-6) is 30 days. **Proposed gate P3-12:** VM memory of the core profile, and of the core and sample profiles together, re-measured with a sampler that proves it kept sampling and with the chosen model ([VM-REMEASUREMENT.md](phase-3/VM-REMEASUREMENT.md)). The owner decides whether the row is added.
+
 ### Phase 4: Operational observability: latency, usage, cost and Grafana (v1)
 
 | ID | Acceptance criterion | Evidence |
@@ -440,6 +442,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 1 workstream 9, integration test harness | ADR-0017 fifth addendum (deferred to Phase 2) |
 
 ## 6. TBD register (no values invented in Phase 0)
+
+**Dated note, 2026-12-25 (builder).** The outcome of every row below whose target is Phase 3 or Phase 3 planning is in section 11 of the [Phase 3 completion report](evidence/phase-3/completion-report.md); its new rows are in section 12. One row was not done: the `fsync` guarantee under WSL2, proposed for Phase 11A.
 
 | Parameter | Set in |
 |---|---|
