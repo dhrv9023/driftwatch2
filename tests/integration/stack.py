@@ -134,7 +134,10 @@ class Stack:
         raise TimeoutError(f"{path} never reached {state}")
 
     def redis_cli(self, *args: str) -> str:
-        """A Redis command in the container; the password goes by environment, not argument."""
+        """A Redis command in the container; the password goes by environment, not argument.
+
+        The output is stripped, so a reply that ends in an empty value loses that value.
+        """
         script = 'REDISCLI_AUTH="$DRIFTWATCH_REDIS_PASSWORD" exec redis-cli "$@"'
         return self.compose("exec", "-T", "redis", "sh", "-c", script, "redis-cli", *args).strip()
 

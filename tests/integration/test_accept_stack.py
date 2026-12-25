@@ -15,7 +15,11 @@ def _event(**fields: Any) -> str:
 
 
 def test_redis_runs_with_the_planned_durability_settings(stack: Stack) -> None:
-    config = stack.redis_cli("CONFIG", "GET", "*").splitlines()
+    # By name, not "*": Redis lists settings in a new order at each start, 40 of the 235 have an
+    # empty value, and redis_cli() strips the output, so an empty last value was lost (CI run
+    # 51798361442). "*" also returns the password.
+    names = ("appendonly", "appendfsync", "maxmemory-policy", "maxmemory")
+    config = stack.redis_cli("CONFIG", "GET", *names).splitlines()
     pairs = dict(zip(config[::2], config[1::2], strict=True))
     assert pairs["appendonly"] == "yes"
     assert pairs["appendfsync"] == "always"  # ADR-0018 addendum: the D9 measurement result.
