@@ -8,11 +8,11 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | E (backlog items) done, F next |
+| Stage | F (integration proof) done, G next |
 | Base commit | `03efd7d` (`main`, tag `phase-3-complete`) |
 | Delegated decisions so far | D1 to D24 (PLAN section 3), B1 to B17 (PLAN section 6) |
 | Open issues | none |
-| Next action | Stage F: both proofs of Phase 4, `poe proof`, `poe proof-rag` and `poe proof-rag-live`, random order, isolation, outputs and MANIFEST; the privacy matrix is extended already |
+| Next action | Stage G: write docs/evidence/phase-4/self-review.md (AR by AR), 10 mutations, fresh-clone run of README and CONTRIBUTING; then H and I |
 
 ## Stages
 
@@ -23,12 +23,16 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 | B Redaction (B2, B8) | done; hard rule of P3-6 lifted for code from this branch onwards (dated note in PHASE_GATES) | `1f762e4` | 51909698462, green |
 | C Foundations: 3 settings, migration 0003 (B1), profile `observe` with Prometheus and Grafana | done; no new Python dependency, 2 new images | `f81746e` | 51910589963, green |
 | D Core: metrics, monitor, pricing, 3 query endpoints, 4 dashboards, 10 alert rules, `metrics.md`, `query-api.md` | done; 2,308 unit and contract tests and 86 integration tests passed; kill proofs KD1 to KD5 | `52878bf` | 51913172520, green |
-| E Backlog: B3 to B7, B9 to B11, B13 to B16, stale texts, `poe check-docs`, `DW_TEST_SEED`, README | done; 93 integration tests passed; kill proofs KE1 to KE8, KF1, KF2 | see the next stage's entry | see the next stage's entry |
+| E Backlog: B3 to B7, B9 to B11, B13 to B16, stale texts, `poe check-docs`, `DW_TEST_SEED`, README | done; 93 integration tests passed; kill proofs KE1 to KE8, KF1, KF2 | `b080b3d` | 51915647392: four jobs green, integration red (a race in S02, below); green with `1c28eb4` |
+| F Proof: both proofs of Phase 4 (stub, live), Phase 2 scenarios and Phase 3 proofs again, privacy matrix, random order, isolation, clean start | done; all proofs passed; [test runs](../evidence/phase-4/outputs/test-runs.txt) | `1c28eb4` and the next | 51920062635, green |
 
 ## Changes to audited tests
 
 - **`test_s09_invalid_inputs` (stage B): faster client, same assertions.** The step that must reach the rate limit failed in one full run and in one of three runs alone. It needs more than 500 events in one second, which was 11 new connections one after another; measured rates were 8 to 22 a second with the old code and the new code alike. Four senders now keep their connections. The limit, the 5 s deadline and all checks are unchanged; 5 of 5 runs alone passed afterwards.
 - Check that stage B did not slow the API: both images side by side, 600 alternating pairs. New minus old, mean with 95 % interval: 1 event 0.48 ± 0.49 ms; 50 events −0.06 ± 1.17 ms.
+
+- **`test_s02_duplicate_delivery` (stage F): waits one second first.** On the fast CI runner the test before it had used up the 500 events of the same second, and S02's first event got 429. The product was right, the race was in the test since Phase 2.
+- **`test_sample_stack.py` (stage F): the test that turns capture off turns it on again**, so the others no longer depend on the order. Assertions are unchanged; a failed question now shows its answer.
 
 ## Found by our own checks
 

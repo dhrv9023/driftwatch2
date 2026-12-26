@@ -1,0 +1,20 @@
+# Evidence kind: stub. Machine: home. Clean start of all profiles: new project, empty volumes.
+# UTC 2026-12-26 08:17, commit 1c28eb4
+# Command: docker compose --profile sample --profile observe up --detach --wait (images built before)
+
+up --wait returned after 16 s
+
+api            driftwatch-app:local                      running  healthy  exit 0  host 127.0.0.1->8000 only
+grafana        grafana/grafana                           running  healthy  exit 0  host 127.0.0.1->3000 only
+jaeger         jaegertracing/jaeger                      running  -        exit 0  host 127.0.0.1->16686 only
+migrate        driftwatch-app:local                      exited   -        exit 0  
+otel-collector otel/opentelemetry-collector              running  -        exit 0  host 127.0.0.1->13133 only host 127.0.0.1->4318 only
+postgres       pgvector/pgvector                         running  healthy  exit 0  host 127.0.0.1->5432 only
+prometheus     prom/prometheus                           running  healthy  exit 0  host 127.0.0.1->9090 only
+redis          redis                                     running  healthy  exit 0  host 127.0.0.1->6379 only
+sample-app     driftwatch-app:local                      running  healthy  exit 0  host 127.0.0.1->8100 only
+worker         driftwatch-app:local                      running  healthy  exit 0  host 127.0.0.1->9101 only
+
+Prometheus targets: api up, worker up
+Alert rules loaded: 10
+Grafana dashboards: DriftWatch: AI workload health, DriftWatch: API health, DriftWatch: database health, DriftWatch: worker and queue health
