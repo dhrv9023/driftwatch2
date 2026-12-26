@@ -228,6 +228,17 @@ HOSTILE = [
 ]
 
 
+@pytest.mark.parametrize(
+    ("length", "code"),
+    [(1023, "unknown_field"), (1024, "unknown_field"), (1025, "invalid_value")],
+)
+def test_the_query_string_limit_is_exact(ask: Ask, length: int, code: str) -> None:
+    """Up to the limit the names are read; beyond it nothing is."""
+    answer = ask(FakeReader(), "/v1/summary?" + "x=".ljust(length, "a"))
+    assert answer.status_code == 422
+    assert answer.json()["errors"][0]["code"] == code
+
+
 @pytest.mark.parametrize("query", HOSTILE)
 @pytest.mark.parametrize("path", ["/v1/summary", "/v1/timeseries"])
 def test_a_bad_parameter_is_refused_and_not_repeated(ask: Ask, path: str, query: str) -> None:

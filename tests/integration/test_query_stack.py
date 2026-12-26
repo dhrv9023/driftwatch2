@@ -227,6 +227,26 @@ def test_content_beyond_one_mebibyte_is_omitted_and_other_states(api: Api) -> No
     assert states == ["none"] * 6
 
 
+@pytest.mark.parametrize(("extra", "last"), [(-1, "available"), (0, "available"), (1, "omitted")])
+def test_the_content_limit_is_exactly_one_mebibyte(api: Api, extra: int, last: str) -> None:
+    request = f"r-{secrets.token_hex(6)}"
+    empty = len('{"input_text": ""}[]')  # The two stored texts of a row, as PostgreSQL writes them.
+    part = 1_048_576 // 5
+    sizes = [part] * 4 + [1_048_576 - 4 * part + extra]
+    api.store(
+        *(
+            _made(
+                T0 + timedelta(days=5, seconds=number),
+                request_id=request,
+                content={"input_text": ("a b " * 60_000)[: size - empty]},
+            )
+            for number, size in enumerate(sizes)
+        )
+    )
+    events = api.get(f"/v1/requests/{request}").json()["events"]
+    assert [item["content_state"] for item in events] == ["available"] * 4 + [last]
+
+
 MANY_ROWS = """
 INSERT INTO projects (project_id) SELECT 'many-' || n FROM generate_series(0, 19) n;
 INSERT INTO request_observations (event_id, project_id, event_type, occurred_at, received_at,

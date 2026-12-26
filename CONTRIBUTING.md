@@ -16,7 +16,7 @@ gitleaks dir --redact .
 
 The parts of `uv run --locked poe check` can be run alone: `uv run --locked poe format-check`, `uv run --locked poe lint`, `uv run --locked poe types`, `uv run --locked poe check-docs` (numbers, names and links in the documents against the code) and `uv run --locked poe test`. To format the code, run `uv run --locked ruff format .`.
 
-gitleaks is a separate program, version 8.30.1. Download it from its [release page](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) and compare the SHA-256 with the vendor's checksum file. Always use `--redact`, so that a secret it finds is not printed.
+gitleaks is a separate program, version 8.30.1. Download it from its [release page](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) and compare the SHA-256 with the vendor's checksum file. Always use `--redact`, so that a secret it finds is not printed. With an installed `.venv`, `gitleaks dir` ends with exit status 1 and two false findings in the package `sqlalchemy` (`orm/mapped_collection.py`, `orm/unitofwork.py`); any other finding is a real question. CI scans a checkout without `.venv`.
 
 The same checks run on Linux and Windows for every push ([ci.yml](.github/workflows/ci.yml)). Hosted checks never run a real model.
 

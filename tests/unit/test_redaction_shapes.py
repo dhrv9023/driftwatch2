@@ -188,7 +188,7 @@ def test_random_texts_lose_nothing_that_the_old_patterns_removed() -> None:
         "eyJaaaaaaaa.",
         "x" * 63 + "@",
         "://" + "a" * 250 + ":",
-        "-----BEGIN PGP " + KEY + " BLOCK-----",
+        pytest.param("-----BEGIN PGP " + KEY + " BLOCK-----", id="pgp"),
     ],
 )
 def test_hostile_text_takes_linear_time(unit: str) -> None:

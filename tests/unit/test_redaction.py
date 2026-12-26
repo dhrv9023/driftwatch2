@@ -110,7 +110,7 @@ def test_an_event_with_a_finding_is_rewritten() -> None:
         "a@",
         "a.",
         "1.",
-        "-----BEGIN PRIVATE KEY-----",
+        pytest.param("-----BEGIN PRIVATE KEY-----", id="pem"),
         "password=",
         "bearer ",
         "eyJa.",
