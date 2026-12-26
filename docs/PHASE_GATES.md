@@ -199,6 +199,8 @@ Decided by the project owner on 2026-12-26, not by the builder or the auditor. P
 
 **Dated note, 2026-12-26 (builder; not a decision, every Phase 3 gate stays OPEN).** The measurement for the proposed P3-12 gave PASS against its delegated criterion, and the chat model passed its remaining filters (P3-11): [results.md](evidence/phase-3/p3-12/results.md). The owner decides whether this meets the condition attached to P2-17.
 
+**Dated note, 2026-12-26 (builder, under standing delegation; owner review pending). The hard rule of P3-6 is lifted for code from branch `phase-4/implementation` onwards.** The redaction gaps of audit F1 are fixed: every shape the audit named is removed, with a test per shape, seven kill proofs and a privacy matrix (50 shapes, ten output channels, no secret found; [redaction.md](phase-4/redaction.md), [kill-proofs.md](evidence/phase-4/kill-proofs.md)). Code from before that branch, `main` included until the merge, stays under the rule. Redaction is still best effort: redaction.md lists what it does not find. Gate P3-6 itself is unchanged.
+
 ### Phase 4: Operational observability: latency, usage, cost and Grafana (v1)
 
 | ID | Acceptance criterion | Evidence |
@@ -521,13 +523,13 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 2 F1 follow-up (S4, reported 2026-12-23). Redis error classes that reach the accept path unmapped and answer 500: see docs/evidence/phase-2/step-F2.md. An authentication error is answered 503 `queue_unavailable` | Owner decides; Phase 3 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
-| Phase 3 closing audit F1 (S3). Redaction misses common credential shapes: `DB_PASSWORD=`, `AWS_SECRET_ACCESS_KEY=`, `client_secret=`, `redis://:password@host`, PGP key blocks, and the body of PEM keys with `Proc-Type`/`DEK-Info` lines. Cause: `\b` does not match after an underscore, and `[^-]` stops at the first hyphen. **Hard rule until the redaction gaps (audit F1) are fixed: no non-public text may be captured. The capture allowlist may contain only the public-corpus sample project (`sample-rag`).** (condition of gate P3-6) | Phase 4, before any non-public capture |
+| Phase 3 closing audit F1 (S3). Redaction misses common credential shapes: `DB_PASSWORD=`, `AWS_SECRET_ACCESS_KEY=`, `client_secret=`, `redis://:password@host`, PGP key blocks, and the body of PEM keys with `Proc-Type`/`DEK-Info` lines. Cause: `\b` does not match after an underscore, and `[^-]` stops at the first hyphen. **Hard rule until the redaction gaps (audit F1) are fixed: no non-public text may be captured. The capture allowlist may contain only the public-corpus sample project (`sample-rag`).** (condition of gate P3-6) | **Done 2026-12-26, Phase 4 stage B** (ADR-0020 B2); see the dated note after the Phase 3 gates |
 | Phase 3 closing audit F2 (S3). A model answer with a lone surrogate gives an unhandled 500 `internal` and no event; `parse_answer` should treat it as a malformed answer | Phase 4 |
 | Phase 3 closing audit F4 (S3). The VM memory measurement saved one summary per run, not the samples, so the lowest value cannot be recomputed | Phase 4, before gate P4-11 |
 | Phase 3 closing audit F6 (S3). No unit or contract test fails when the Collector's removal of status text, or the retention filter that skips rows without content, is taken out (checked 2026-12-26; the integration suite was not run against these changes) | Phase 4 |
 | Phase 3 closing audit F7 (S4). The text of a caller's `tracestate` header reaches Jaeger | Phase 4 |
 | Phase 3 closing audit F8 (S4). A stalled sampler can be reported as `procedure failure: KeyError` instead of a sampler problem. The run is still invalid | Phase 4 |
-| Phase 3 closing audit F10 (S4). Redaction runs on the API's event loop and can make an event larger than it was when its size was checked | Phase 4 |
+| Phase 3 closing audit F10 (S4). Redaction runs on the API's event loop and can make an event larger than it was when its size was checked | **Done 2026-12-26, Phase 4 stage B** (ADR-0020 B8): checks run beside the event loop; the limit holds after redaction |
 | Phase 3 closing audit F11 (S4). `reconcile` decides "balanced" from the counters only, so a missing dead-letter entry is not noticed | Phase 4 |
 | Phase 3 backlog, builder report (S3). Contract 1.0 has no field for top-k, similarity scores or the embedding model; they are in `attributes` or in the model fields of the `retrieval` event | Next contract version |
 | Phase 3 backlog, builder report (S3). Retention does not cover captured content in dead-letter entries | Phase 4 |

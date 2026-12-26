@@ -1,12 +1,16 @@
 """The accept path: statuses, bodies, ordering and the no-leak rule (ADR-0018 D3 to D7)."""
 
+import asyncio
 import json
+import time
+from functools import partial
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
 from accept_support import TOKEN, Client, FakeQueue, event, line, make_settings, run
 from driftwatch_core.errors import ErrorCode, error_registry
+from driftwatch_core.redaction import redact_text
 
 
 def _status(code: ErrorCode) -> int:
@@ -387,3 +391,80 @@ def test_a_failed_stream_write_is_never_reported_as_queued(monkeypatch: pytest.M
     assert status == _status(ErrorCode.QUEUE_UNAVAILABLE)
     assert body["accepted"] == 0
     assert "results" not in body
+
+
+def _with_input(text: str) -> bytes:
+    return line(content={"input_text": text})
+
+
+def test_the_event_limit_holds_after_redaction(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A marker can be longer than what it replaces (closing audit F10): limit-1, limit, limit+1."""
+    secret = "://:" + "p" + "@"  # One character becomes [REDACTED:url_credentials].
+    text = secret * 40
+    grown = len(_with_input(redact_text(text)))
+    assert grown > len(_with_input(text)) + 500
+
+    async def go(limit: int) -> tuple[int, dict[str, Any], int]:
+        queue = FakeQueue()
+        settings = make_settings(
+            monkeypatch,
+            capture_allowlist=json.dumps([event()["project_id"]]),
+            max_event_bytes=str(limit),
+        )
+        async with Client(settings, queue) as client:
+            response = await client.post("/v1/events", _with_input(text))
+        return response.status_code, response.json(), len(queue.entries)
+
+    # The queued text is written without spaces, so measure it once with room to spare.
+    queue = FakeQueue()
+
+    async def measure() -> None:
+        settings = make_settings(monkeypatch, capture_allowlist=json.dumps([event()["project_id"]]))
+        async with Client(settings, queue) as client:
+            await client.post("/v1/events", _with_input(text))
+
+    run(measure)
+    size = len(queue.entries[0].text.encode())
+    assert size > len(_with_input(text))
+    for limit, status in ((size - 1, 413), (size, 202), (size + 1, 202)):
+        got, body, queued = run(partial(go, limit))
+        assert (got, queued) == (status, int(status == 202))
+        if status == 413:
+            assert body["results"][0]["errors"][0]["code"] == "payload_too_large"
+
+
+def test_a_slow_check_does_not_block_the_event_loop(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Validation and redaction run beside the loop (closing audit F10)."""
+    from driftwatch_api import intake
+
+    def slow(*_: object) -> tuple[str, str]:
+        time.sleep(0.5)
+        return "id", "{}"
+
+    monkeypatch.setattr(intake, "_check_line", slow)
+
+    async def go() -> tuple[int, float]:
+        async with Client(make_settings(monkeypatch), FakeQueue()) as client:
+            waiting = asyncio.create_task(client.post("/v1/events", line()))
+            await asyncio.sleep(0.05)
+            began = time.perf_counter()
+            await client.get("/livez")
+            took = time.perf_counter() - began
+            return (await waiting).status_code, took
+
+    status, took = run(go)
+    assert status == 202
+    assert took < 0.3  # Blocked, it would wait about 0.45 s.
+
+
+def test_a_lone_surrogate_in_content_is_refused_not_an_internal_error(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    body = _with_input("x").replace(b'"x"', b'"\\ud800 password=abcdefgh"')
+
+    async def go() -> int:
+        settings = make_settings(monkeypatch, capture_allowlist=json.dumps([event()["project_id"]]))
+        async with Client(settings, FakeQueue()) as client:
+            return (await client.post("/v1/events", body)).status_code
+
+    assert run(go) in (400, 422)

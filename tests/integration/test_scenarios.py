@@ -8,6 +8,7 @@ import asyncio
 import json
 import secrets
 import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import httpx
@@ -441,10 +442,16 @@ def test_s09_invalid_inputs(stack: Stack) -> None:
     assert r.status_code == _status(ErrorCode.UNAUTHORIZED) and canary not in r.text
     limited = None
     deadline = time.monotonic() + 5
-    while limited is None and time.monotonic() < deadline:
-        r = _post(stack, "/v1/events/batch", "\n".join(event() for _ in range(50)).encode())
-        if r.status_code == 429:
-            limited = r
+    # The limit is 500 events in one second. One new connection per batch is too slow to pass it
+    # reliably on the home laptop, so four senders keep their connections.
+    headers = {"Authorization": f"Bearer {stack.token}"}
+    with httpx.Client(headers=headers, timeout=10) as client, ThreadPoolExecutor(4) as senders:
+        while limited is None and time.monotonic() < deadline:
+            batches = ["\n".join(event() for _ in range(50)).encode() for _ in range(4)]
+            answers = senders.map(
+                lambda body: client.post(stack.api + "/v1/events/batch", content=body), batches
+            )
+            limited = next((r for r in list(answers) if r.status_code == 429), None)
     assert limited is not None
     seen["rate_limited"] = [
         limited.status_code,

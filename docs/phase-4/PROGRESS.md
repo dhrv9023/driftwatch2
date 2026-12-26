@@ -8,18 +8,24 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | A (plan) done, B next |
+| Stage | B (redaction) done, C next |
 | Base commit | `03efd7d` (`main`, tag `phase-3-complete`) |
 | Delegated decisions so far | D1 to D24 (PLAN section 3), B1 to B17 (PLAN section 6) |
 | Open issues | none |
-| Next action | Stage B: redaction fix (B2, B8), kill proofs, privacy matrix |
+| Next action | Stage C: settings, migration 0003 with apply and revert tests, Compose profile with Prometheus and Grafana |
 
 ## Stages
 
 | Stage | Status | Commit | CI run |
 |---|---|---|---|
 | 0 Recon | done | with stage A | with stage A |
-| A Plan | done | see the next stage's entry | see the next stage's entry |
+| A Plan | done | `8bfb07e` | 51906077923, green |
+| B Redaction (B2, B8) | done; hard rule of P3-6 lifted for code from this branch onwards (dated note in PHASE_GATES) | see the next stage's entry | see the next stage's entry |
+
+## Changes to audited tests
+
+- **`test_s09_invalid_inputs` (stage B): faster client, same assertions.** The step that must reach the rate limit failed in one full run and in one of three runs alone. It needs more than 500 events in one second, which was 11 new connections one after another; measured rates were 8 to 22 a second with the old code and the new code alike. Four senders now keep their connections. The limit, the 5 s deadline and all checks are unchanged; 5 of 5 runs alone passed afterwards.
+- Check that stage B did not slow the API: both images side by side, 600 alternating pairs. New minus old, mean with 95 % interval: 1 event 0.48 ± 0.49 ms; 50 events −0.06 ± 1.17 ms.
 
 ## First check (2026-12-26)
 

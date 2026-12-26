@@ -70,3 +70,7 @@ The owner reviewed and accepted D1 to D23 on 2026-12-26. This includes the chat 
 - **D19 (Compose profile):** built before the measurement that ADR-0011 asks for, and confirmed by it afterwards (note of 2026-12-26 in PHASE_GATES section 6).
 
 Statements above that the owner's review is pending describe the state before this addendum.
+
+## Addendum, 2026-12-26 (builder, under standing delegation; owner review pending)
+
+- **D15 (redaction):** the credential shapes of audit F1 are fixed on branch `phase-4/implementation` (ADR-0020, row B2). The hard rule above is lifted for code from that branch onwards; earlier code stays under it. What redaction does not find: [redaction.md](../phase-4/redaction.md).
