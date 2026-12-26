@@ -74,3 +74,5 @@ Statements above that the owner's review is pending describe the state before th
 ## Addendum, 2026-12-26 (builder, under standing delegation; owner review pending)
 
 - **D15 (redaction):** the credential shapes of audit F1 are fixed on branch `phase-4/implementation` (ADR-0020, row B2). The hard rule above is lifted for code from that branch onwards; earlier code stays under it. What redaction does not find: [redaction.md](../phase-4/redaction.md).
+
+**Note, 2026-12-26:** the owner confirmed the lifting of the hard rule, with a caveat: ADR-0020, addendum "accepted by the owner".

@@ -5,6 +5,8 @@
 - **Evidence kinds:** `stub` (stub provider), `fixture` (no model involved), `live-model` (Ollama, home laptop only).
 - **Requirements and their tests:** [RTM.md](RTM.md).
 
+**Note of 2026-12-26:** the owner accepted these decisions (ADR-0020, addendum). "Review pending" above describes the state before.
+
 ## 1. Scope
 
 Metrics, dashboards, alert rules, a pricing catalog, and three read-only query endpoints for the ingestion service and the sample workload. Before them, the fix of the redaction gaps (owner condition C1); beside them, the register rows of section 6.

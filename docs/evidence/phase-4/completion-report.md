@@ -160,3 +160,18 @@ Limits, retries, back-pressure, defaults and codes are unchanged. Three audited 
 ## 12. New rows in the register
 
 Registered in PHASE_GATES section 6: digest refresh (S4), names of query errors (S4), contract gaps for estimated counts and billed cost (S4), the unexplained 503 (S4), alert delivery (S4), query limit with several API processes (S4).
+
+## 13. Dated note, 2026-12-26: audit and closeout
+
+Earlier sections that call a gate open, or the audit or the review pending, describe the state before this note.
+
+- **Audit.** An independent closing audit of `b1e4a74` found no S1 and one S2 (F1). Its verdict was READY AFTER FURTHER REMEDIATION. **The audit report is not in the repository.** The fixes below were not audited again.
+- **F1 (S2), fixed, test only.** The test of a locked table passed even without the statement timeout, because the API gives up by itself 2 s later. It now needs an answer within 4.5 s and no statement left running in PostgreSQL. [Kill proof](outputs/closeout-f1-kill-proof.txt).
+- **F2, fixed, behaviour.** Some figures were partial and looked complete: `local_compute_ms` when a duration was missing or more than 100 events existed, and `duration_ms` with more than 100 events. They are now `null` ([before and after](outputs/closeout-f2-figures.txt)). **This changes what an existing endpoint answers.** Decision D25: [ADR-0020](../../ADR/0020-phase-4-decisions.md). Token totals, costs, counts, percentiles and success rates were examined and needed no change.
+- **Commit and CI.** Both fixes are in `d4516fe`; CI run 51975125687 is green. Local: 2,436 unit and contract tests passed.
+- **Correction to sections 5 and 7: what `poe check-docs` covers.** It does **not** validate every number in the documents. It compares ten numbers in three documents (the query API's limits, the two series counts, the retention days) and the 1 MiB limit with the code. It also compares the names of metrics and alerts, the settings table and image pins of the plan, `poe` task names, links in the README, CONTRIBUTING and the Phase 4 documents, and the tests named in the RTM. In the audit it missed 5 of 8 altered numbers: in metrics.md, results.md, the baseline report, an alert threshold and the README (F13). Found by the audit; the coverage above was read from `scripts/check_docs.py`.
+- **Correction to the measurement records.** Raw samples exist **for memory only**. Throughput and latency are saved as one figure per run, so their medians can be recomputed, but not the figures of a run.
+- **Correction to section 10.** Event attributes are not redacted when they are accepted (F3), and the list of missed secret forms was incomplete (F5): [redaction.md](../../phase-4/redaction.md).
+- **Owner's decisions.** Phase verdict **PASS WITH LIMITATIONS**, closed by the owner. P4-1 to P4-11 and P3-2 are closed; P4-1 and P3-2 by the owner's attestation of screenshots that are kept outside the repository. ADR-0020 is accepted, D24 ratified, and the hard rule of P3-6 lifted with a caveat. Table: docs/PHASE_GATES.md, Phase 4.
+- **RTM.** With the two screenshots attested, all 79 rows are verified.
+- **Register.** The audit's other findings, the items it could not verify and the owner's tasks are in PHASE_GATES section 6. First task of Phase 5: the new registry version and contract 1.1.

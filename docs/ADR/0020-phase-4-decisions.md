@@ -1,6 +1,6 @@
 # ADR-0020: Phase 4 decisions (operational observability)
 
-- **Status:** Proposed. Accepted under standing delegation, owner review pending.
+- **Status:** **Accepted by the owner** (2026-12-26; see the addendum of that date). Written the same day under standing delegation.
 - **Date:** 2026-12-26
 - **Deciders:** the builder, under the owner's delegation for Phase 4
 - **Affected gates:** P4-1 to P4-11, P3-6 (its condition)
@@ -42,3 +42,17 @@ Decided by the builder under delegation, in the closeout that the owner ordered.
 - **Rejected alternative:** changing the document to describe partial sums. The documented guarantee is the one that later phases rely on, and a sum that is too small looks like a fast system.
 - **Reversal:** cheap before Phase 10A, costly afterwards, because the UI will read these fields.
 - **Evidence:** [figures before and after](../evidence/phase-4/outputs/closeout-f2-figures.txt).
+
+## Addendum, 2026-12-26: accepted by the owner
+
+The owner accepted this ADR and the delegated decisions D1 to D24 and B1 to B17 on 2026-12-26. D25 carries out the owner's order to fix F2. Named in particular:
+
+- **D10:** the three query endpoints.
+- **D16:** ingestion tokens may also read their own project. **To be reconsidered before any shared or non-loopback deployment.**
+- **D21:** anonymous, read-only Grafana, on loopback only. **To be changed before any shared or non-loopback deployment.**
+- **D24:** ratified. The six older digests were not refreshed because Phase 4 could add only two images; the refresh is a Phase 5 task.
+- **B17:** the criterion of P4-11, as registered in OBSERVABILITY-MEASUREMENT.md section 5.
+- **D18 and contract 1.1:** a new error-registry version with `not_found`, `database_unavailable`, `query_timeout` and `query_busy`, and contract 1.1 with estimated token counts and a billed cost, are approved as the **first task of Phase 5**. Nothing is edited now, and the released 1.0 files are never edited.
+- **Hard rule of P3-6 (ADR-0019 addendum):** lifted. Caveat: unusual forms of secrets can still be stored (closing audit F5), so capture should be limited to text that the owner could afford to expose.
+
+Statements above that the review is pending describe the state before this addendum.

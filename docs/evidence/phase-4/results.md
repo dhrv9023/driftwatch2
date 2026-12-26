@@ -2,6 +2,8 @@
 
 **Verdict by the pre-registered criterion: PASS.** No item failed and none was inconclusive. The criterion was written under delegation (ADR-0020 B17), so **the owner still has to review it; gate P4-11 is not closed**.
 
+**Note, 2026-12-26:** the owner accepted the criterion and closed P4-11 (PHASE_GATES, Phase 4). Only memory has raw samples; throughput and latency are kept as one figure per run.
+
 - **Machine:** `home`: Windows 11 Home, about 15 GB RAM, 4 GB GPU, mains power, power plan Balanced. Docker VM of 3,917 MiB. Docker 29.10.2, Compose 5.8.1, Ollama 0.40.25, Python 3.14.11.
 - **Kind:** `fixture` for A and O (no model), `live-model` for M (`qwen2.5:1.5b`, entirely on the GPU).
 - **Load per run:** 60 s idle, then 10,000 events from 4 clients in batches of 50. The sending itself takes about 3 s, the whole run about 90 s.

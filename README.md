@@ -107,7 +107,8 @@ Settings come from environment variables or an optional `.env` file. [.env.examp
 ## Privacy
 
 - Prompts, responses and documents are rejected unless content capture is switched on for that project. It is off by default, and an event cannot switch it on.
-- Captured text is redacted before it is queued. Redaction [finds shapes, not secrets](docs/phase-4/redaction.md). Content is deleted after 30 days.
+- Captured text is redacted before it is queued. Redaction [finds shapes, not secrets](docs/phase-4/redaction.md). The worker clears stored content after 30 days. Database backups, the PostgreSQL write-ahead log and, until Redis rewrites it, the append-only file of Redis are not covered.
+- **Never put a secret into an event's `attributes`.** They are meant for non-sensitive metadata. They are stored as sent, in PostgreSQL and in the Redis file, without redaction; only the answers of the query API hide known shapes.
 - Validation and configuration errors never contain the submitted value.
 - Logs replace the values of sensitive field names. This is a safety net: it cannot recognise a secret inside a message.
 - Secrets are never committed. The CI workflow scans for them.

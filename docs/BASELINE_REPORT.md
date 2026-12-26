@@ -321,6 +321,6 @@ Real output of the script (valid judged runs; the lowest available memory of the
 | O: A plus Prometheus, Grafana, Collector, Jaeger | 3 | 2,596 MiB | 4,163 MB | 3,437 (0.973 of A) | 80.1 ms (1.041) |
 | M: O plus `qwen2.5:1.5b` generating | 3 | 2,576 MiB | 3,501 MB | 3,242 (0.918 of A) | 85.3 ms (1.109) |
 
-Noise of A: 0.029 for throughput, 0.040 for p95. No event was lost, nothing ran out of memory, no alert fired. **Verdict: PASS by a criterion set under delegation; owner review pending, gate not closed.**
+Noise of A: 0.029 for throughput, 0.040 for p95. No event was lost, nothing ran out of memory, no alert fired. **Verdict: PASS by a criterion set under delegation; owner review pending, gate not closed.** Note, 2026-12-26: the owner accepted the criterion and closed P4-11.
 
 This answers the open point of section 8.3 for the services that exist now: the core profile, the observability services and a 1.5B model fit together on this laptop, **with an idle desktop, no browser and a load of seconds**. The frontend and the detector runner do not exist yet.

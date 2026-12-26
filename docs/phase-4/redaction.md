@@ -18,14 +18,27 @@ It runs in the sample application before an event is built, in the API before th
 
 A value may be quoted (then it may hold spaces, line breaks and escaped quotes), unquoted, or a YAML block on the next line. A quote that is never closed ends where the next name with a quoted value begins. The words before a name stay: `DB_PASSWORD=x...` becomes `DB_[REDACTED:credentials]`.
 
+## What is not redacted at all: attributes
+
+**The `attributes` of an event are stored as they were sent**, in PostgreSQL and in the Redis file on disk, whether or not content capture is on (closing audit F3). The contract calls them non-sensitive metadata. The query API hides known shapes when it shows them, but the stored text stays. **Never put a secret or personal data into an attribute.**
+
 ## What is not found
 
 - A secret without a recognisable name or form: "the password is hunter22", a bare random word, `--password hunter22`, `<password>...</password>`.
+- Session cookies (`Cookie: sessionid=...`, `Set-Cookie: ...`).
+- `Authorization` with another scheme than `Bearer` or `Basic` (`Token`, `ApiKey`, `Digest`) or with none.
+- The key forms of GitLab (`glpat-`), npm (`npm_`), Hugging Face (`hf_`), Google (`AIza`, `ya29.`), SendGrid (`SG.`) and PyPI (`pypi-`), and Slack webhook addresses, when no known name stands before them.
+- Names outside the list above: `MASTER_KEY=`, `auth_key=`, `passcode=`, `SECRET_BLOB=`, `secret_b64:`.
+- Separators of another kind: full-width `＝` and `：`, no-break spaces, five or more spaces, a line break (other than a YAML block), a zero-width character inside the name.
+- Values in another wrapping: a JSON list (`"passwords": ["..."]`), URL-encoded or twice-escaped JSON, triple quotes, `<...>`, an unquoted value with a quotation mark in it, a Markdown table or bold name.
+- Command lines and SQL: `curl -u user:...`, `mysql -p...`, `IDENTIFIED BY '...'`.
 - An unquoted value of fewer than 4 characters, or the part of an unquoted value after a space.
 - The part after the first space of a quoted value longer than 4,096 characters.
 - PuTTY keys and SSH2 key files, which use other frames.
 - IPv6 addresses, names, telephone numbers, postal addresses.
 - Text glued together so that one name covers another. Every tested shape is found directly beside every other shape, with eight separators. A comparison over 40,000 random texts allows one word in 2,000 that the old patterns found and the new ones do not.
+
+The list was completed on 2026-12-26 from the closing audit (F5), each form tried against the code. It names what was tried; other forms can exist.
 
 It also removes some harmless text: "basic authentication", `max_token=4096`.
 

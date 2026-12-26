@@ -71,7 +71,7 @@ Redaction finds shapes, not secrets: [redaction.md](redaction.md).
 | 503 | `error` `query_timeout`, with `Retry-After` | the statement ran longer than `DRIFTWATCH_QUERY_TIMEOUT_MS` (3,000) |
 | 503 | `error` `query_busy`, with `Retry-After` | four queries are running and none ended within a second |
 
-`error` names are not codes of the released error registry; they are proposed for its next version. No answer repeats a submitted value or an unknown name.
+`error` names are not codes of the released error registry; the owner approved them for its next version, the first task of Phase 5. No answer repeats a submitted value or an unknown name.
 
 ### Which exception becomes which answer
 
