@@ -50,7 +50,7 @@ def sample() -> Iterator[Stack]:
 
 def test_the_trace_and_the_rows_describe_the_same_request(sample: Stack) -> None:
     status, body = ask(sample)
-    assert status == 200
+    assert status == 200, body
     assert body["citations"]
     rows = rows_of(sample, body["request_id"])
     spans = {span["operationName"]: span for span in trace_of(sample, body["trace_id"])}
@@ -164,7 +164,7 @@ def test_the_collector_is_down(sample: Stack) -> None:
     try:
         started = time.monotonic()
         status, body = ask(sample)
-        assert status == 200
+        assert status == 200, body
         assert time.monotonic() - started < 5
         assert len(rows_of(sample, body["request_id"])) == 3
     finally:
@@ -176,8 +176,8 @@ def test_the_collector_is_down(sample: Stack) -> None:
 def test_redis_is_down_then_restarts(sample: Stack) -> None:
     sample.compose("stop", "--timeout", "10", "redis")
     try:
-        status, _ = ask(sample)
-        assert status == 200
+        status, body = ask(sample)
+        assert status == 200, body
         degraded = until(
             lambda: r if (r := ready(sample))["state"] == "degraded" else None, "degraded"
         )
@@ -186,7 +186,7 @@ def test_redis_is_down_then_restarts(sample: Stack) -> None:
         sample.up("redis")
     sample.wait_for("/readyz", "ready")
     status, body = ask(sample)
-    assert status == 200
+    assert status == 200, body
     assert len(rows_of(sample, body["request_id"])) == 3
 
 
@@ -196,7 +196,7 @@ def test_redis_is_down_then_restarts(sample: Stack) -> None:
 def test_captured_content_is_redacted_everywhere_and_never_traced(sample: Stack) -> None:
     question = f"{CANARY} write to someone@example.org with {SECRET}. {QUESTION}"
     status, body = ask(sample, question)
-    assert status == 200
+    assert status == 200, body
     rows = rows_of(sample, body["request_id"])
     content = rows["request"]["content"]
     assert content["input_text"].startswith(
@@ -243,19 +243,24 @@ def test_old_content_is_cleared_and_the_row_stays(sample: Stack) -> None:
 
 def test_capture_for_another_project_leaves_this_one_off(sample: Stack) -> None:
     """The same containers with another allowlist: no text is stored, queued, traced or logged."""
+    allowed = sample.capture
     sample.capture = ("another-project",)
-    sample.up("api", "worker", "sample-app")
-    word = "okapi-9023"
-    status, body = ask(sample, f"{word} {QUESTION}")
-    assert status == 200
-    rows = rows_of(sample, body["request_id"])
-    assert all(row["content"] is None for row in rows.values())
-    assert rows["request"]["citations"]
-    assert word not in json.dumps(rows) + json.dumps(trace_of(sample, body["trace_id"]))
-    assert word not in read_logs(sample)
-    keys = StreamKeys.from_prefix("driftwatch:v1")
-    for key in (keys.events, keys.dead):
-        assert word not in sample.redis_cli("XRANGE", key, "-", "+")
+    try:
+        sample.up("api", "worker", "sample-app")
+        word = "okapi-9023"
+        status, body = ask(sample, f"{word} {QUESTION}")
+        assert status == 200, body
+        rows = rows_of(sample, body["request_id"])
+        assert all(row["content"] is None for row in rows.values())
+        assert rows["request"]["citations"]
+        assert word not in json.dumps(rows) + json.dumps(trace_of(sample, body["trace_id"]))
+        assert word not in read_logs(sample)
+        keys = StreamKeys.from_prefix("driftwatch:v1")
+        for key in (keys.events, keys.dead):
+            assert word not in sample.redis_cli("XRANGE", key, "-", "+")
+    finally:  # The tests share the stack, and their order is not fixed.
+        sample.capture = allowed
+        sample.up("api", "worker", "sample-app")
 
 
 def test_no_unfinished_or_dead_entries_are_left(sample: Stack) -> None:

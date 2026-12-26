@@ -85,6 +85,7 @@ def test_s02_duplicate_delivery(stack: Stack, monkeypatch: pytest.MonkeyPatch) -
     worker = WorkerProcess(stack, **FAST)
     try:
         with stores(stack, monkeypatch) as s:
+            time.sleep(1)  # An earlier test may have used up the events of this second.
             before = s.counts()
             for _ in range(25):
                 assert _post(stack, "/v1/events", one.encode()).status_code == 202

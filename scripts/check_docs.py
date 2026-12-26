@@ -9,7 +9,7 @@ import json
 import re
 import sys
 import tomllib
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 from typing import Final
 
@@ -22,6 +22,19 @@ ROOT: Final = Path(__file__).resolve().parents[1]
 PHASE4: Final = ROOT / "docs" / "phase-4"
 STATUSES: Final = frozenset({"planned", "built", "verified", "open"})
 REGISTER_ROWS: Final = 17
+NEW_TEST_FILES: Final = (  # the test files that Phase 4 added
+    "contract/test_docs_check.py",
+    "integration/test_dead_letter_retention.py",
+    "integration/test_observability_stack.py",
+    "integration/test_privacy_matrix.py",
+    "integration/test_query_stack.py",
+    "unit/test_monitor.py",
+    "unit/test_observability_files.py",
+    "unit/test_p4_11_verdict.py",
+    "unit/test_pricing.py",
+    "unit/test_query_api.py",
+    "unit/test_redaction_shapes.py",
+)
 _LINK: Final = re.compile(r"\]\((?!https?:|#|mailto:)([^)#\s]+)(?:#[^)]*)?\)")
 
 
@@ -35,9 +48,9 @@ def _rows(text: str) -> Iterator[list[str]]:
             yield [cell.strip() for cell in re.split(r"(?<!\\)\|", line)[1:-1]]
 
 
-def _test_names() -> set[str]:
+def _test_names(paths: Iterable[Path]) -> set[str]:
     names: set[str] = set()
-    for path in (ROOT / "tests").rglob("test_*.py"):
+    for path in paths:
         text = path.read_text(encoding="utf-8")
         names |= set(re.findall(r"^\s*(?:async )?def (test_\w+)", text, re.M))
     return names
@@ -48,7 +61,7 @@ def _test_names() -> set[str]:
 
 def matrix() -> Iterator[str]:
     """Every row of the RTM has known tests and an allowed status."""
-    tests = _test_names()
+    tests = _test_names((ROOT / "tests").rglob("test_*.py"))
     found = 0
     for row in _rows(_read("docs/phase-4/RTM.md")):
         if len(row) != 10 or row[0] == "Id":
@@ -63,6 +76,14 @@ def matrix() -> Iterator[str]:
             yield f"RTM {row[0]}: verified, but no test and no reason for that"
     if found < 60:
         yield f"RTM: only {found} rows were understood"
+
+
+def tests_have_rows() -> Iterator[str]:
+    """No new test is without a row of the RTM."""
+    text = _read("docs/phase-4/RTM.md")
+    for name in sorted(_test_names(ROOT / "tests" / path for path in NEW_TEST_FILES)):
+        if f"`{name}`" not in text:
+            yield f"RTM: {name} belongs to no row"
 
 
 def register() -> Iterator[str]:
@@ -213,6 +234,7 @@ def stale_reviews() -> Iterator[str]:
 
 CHECKS: Final = (
     matrix,
+    tests_have_rows,
     register,
     figures,
     metric_names,

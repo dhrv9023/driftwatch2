@@ -1,0 +1,567 @@
+{
+ "evidence_kind": "stub",
+ "started": "2026-12-26T07:29:27+00:00",
+ "commit": "b080b3d",
+ "models_resident_before": {},
+ "questions": [
+  {
+   "question_id": "q01",
+   "status": 200,
+   "request_id": "req-8039e3cd56d84f6fbdb73030a29c31e8",
+   "trace_id": "e641f6b2e3c37033ad28ef6b705d2ce0",
+   "error": null,
+   "retrieved": [
+    "prom/configuration/promtool#1",
+    "prom/configuration/recording_rules#6",
+    "prom/http_sd#4",
+    "prom/http_sd#1"
+   ],
+   "cited": [
+    "prom/configuration/promtool#1"
+   ],
+   "tokens": {
+    "input": 584,
+    "output": 33,
+    "total": 617
+   },
+   "duration_ms": {
+    "request": 13.996,
+    "retrieval": 12.195,
+    "model_invocation": 0.609
+   }
+  },
+  {
+   "question_id": "q02",
+   "status": 200,
+   "request_id": "req-1ca0d35e99d04b5bb2ba727dbc4d13cd",
+   "trace_id": "7f70ee7a4e84bb743ca82c54869f41f4",
+   "error": null,
+   "retrieved": [
+    "prom/storage#9",
+    "prom/configuration/alerting_rules#8",
+    "prom/installation#3",
+    "prom/installation#1"
+   ],
+   "cited": [
+    "prom/storage#9"
+   ],
+   "tokens": {
+    "input": 476,
+    "output": 43,
+    "total": 519
+   },
+   "duration_ms": {
+    "request": 71.004,
+    "retrieval": 41.043,
+    "model_invocation": 9.757
+   }
+  },
+  {
+   "question_id": "q03",
+   "status": 200,
+   "request_id": "req-b04520f487f949b08d1da05599d64315",
+   "trace_id": "2525cfbce47e984cbed65bd873dc49ee",
+   "error": null,
+   "retrieved": [
+    "prom/installation#1",
+    "prom/stability#2",
+    "prom/stability#1",
+    "prom/storage#3"
+   ],
+   "cited": [
+    "prom/installation#1"
+   ],
+   "tokens": {
+    "input": 643,
+    "output": 34,
+    "total": 677
+   },
+   "duration_ms": {
+    "request": 11.45,
+    "retrieval": 10.006,
+    "model_invocation": 0.304
+   }
+  },
+  {
+   "question_id": "q04",
+   "status": 200,
+   "request_id": "req-a4e7f15d846e46bf944765cbbe933e2a",
+   "trace_id": "eb6da1bcbc16297187a4f3d2a675da00",
+   "error": null,
+   "retrieved": [
+    "prom/storage#2",
+    "prom/prometheus_agent#5",
+    "prom/storage#7",
+    "prom/configuration/alerting_rules#8"
+   ],
+   "cited": [
+    "prom/storage#2"
+   ],
+   "tokens": {
+    "input": 299,
+    "output": 25,
+    "total": 324
+   },
+   "duration_ms": {
+    "request": 12.407,
+    "retrieval": 11.329,
+    "model_invocation": 0.212
+   }
+  },
+  {
+   "question_id": "q05",
+   "status": 200,
+   "request_id": "req-89766de47cc84b958908b000cc1804f1",
+   "trace_id": "a1e5bf0de9fcc2628ecb1cec58376fc4",
+   "error": null,
+   "retrieved": [
+    "prom/storage#12",
+    "prom/storage#8",
+    "prom/storage#9",
+    "prom/storage#19"
+   ],
+   "cited": [
+    "prom/storage#12"
+   ],
+   "tokens": {
+    "input": 697,
+    "output": 40,
+    "total": 737
+   },
+   "duration_ms": {
+    "request": 4.283,
+    "retrieval": 3.022,
+    "model_invocation": 0.427
+   }
+  },
+  {
+   "question_id": "q06",
+   "status": 200,
+   "request_id": "req-658710582e4341f9947d79fccaee1aba",
+   "trace_id": "dff4a6e217ea1e6d334fcb2243e37639",
+   "error": null,
+   "retrieved": [
+    "prom/prometheus_agent#6",
+    "prom/prometheus_agent#7",
+    "prom/getting_started#5",
+    "prom/federation#2"
+   ],
+   "cited": [
+    "prom/prometheus_agent#6"
+   ],
+   "tokens": {
+    "input": 505,
+    "output": 39,
+    "total": 544
+   },
+   "duration_ms": {
+    "request": 8.052,
+    "retrieval": 6.683,
+    "model_invocation": 0.375
+   }
+  },
+  {
+   "question_id": "q07",
+   "status": 200,
+   "request_id": "req-dbf8f5b3f4e2439ea7af2e5267fb879b",
+   "trace_id": "69ba419bcea3f06abee3353837e29ff5",
+   "error": null,
+   "retrieved": [
+    "prom/prometheus_agent#6",
+    "prom/prometheus_agent#7",
+    "prom/prometheus_agent#4",
+    "prom/prometheus_agent#3"
+   ],
+   "cited": [
+    "prom/prometheus_agent#6"
+   ],
+   "tokens": {
+    "input": 592,
+    "output": 39,
+    "total": 631
+   },
+   "duration_ms": {
+    "request": 165.815,
+    "retrieval": 145.501,
+    "model_invocation": 4.828
+   }
+  },
+  {
+   "question_id": "q08",
+   "status": 200,
+   "request_id": "req-3f356821e2ca4e1e80743052f3cd7b8c",
+   "trace_id": "182124b88bece1e2a41f625078542c28",
+   "error": null,
+   "retrieved": [
+    "prom/http_sd#1",
+    "prom/http_sd#3",
+    "prom/http_sd#7",
+    "prom/federation#2"
+   ],
+   "cited": [
+    "prom/http_sd#1"
+   ],
+   "tokens": {
+    "input": 350,
+    "output": 33,
+    "total": 383
+   },
+   "duration_ms": {
+    "request": 7.257,
+    "retrieval": 5.498,
+    "model_invocation": 0.323
+   }
+  },
+  {
+   "question_id": "q09",
+   "status": 200,
+   "request_id": "req-a008cba461ac43be8bddb4a6286ccf97",
+   "trace_id": "0123b4a288e2ab4506096d5e35690e51",
+   "error": null,
+   "retrieved": [
+    "prom/http_sd#1",
+    "prom/http_sd#7",
+    "prom/http_sd#4",
+    "prom/http_sd#3"
+   ],
+   "cited": [
+    "prom/http_sd#1"
+   ],
+   "tokens": {
+    "input": 491,
+    "output": 33,
+    "total": 524
+   },
+   "duration_ms": {
+    "request": 9.007,
+    "retrieval": 6.949,
+    "model_invocation": 0.452
+   }
+  },
+  {
+   "question_id": "q10",
+   "status": 200,
+   "request_id": "req-dd9c4b70ac234b23a5dc62a96c0cf813",
+   "trace_id": "e56e8ccb9a0ba6c75be35bc8667f0698",
+   "error": null,
+   "retrieved": [
+    "prom/federation#3",
+    "prom/federation#1",
+    "prom/federation#4",
+    "prom/federation#5"
+   ],
+   "cited": [
+    "prom/federation#3"
+   ],
+   "tokens": {
+    "input": 628,
+    "output": 34,
+    "total": 662
+   },
+   "duration_ms": {
+    "request": 13.397,
+    "retrieval": 9.9,
+    "model_invocation": 1.662
+   }
+  },
+  {
+   "question_id": "q11",
+   "status": 200,
+   "request_id": "req-bb6ad9b995d04d7cb6e37407fe83ccf0",
+   "trace_id": "e75ac15ea6ea7b9acbf89d51adfbe7c2",
+   "error": null,
+   "retrieved": [
+    "prom/http_sd#4",
+    "prom/storage#10",
+    "prom/storage#3",
+    "prom/federation#5"
+   ],
+   "cited": [
+    "prom/http_sd#4"
+   ],
+   "tokens": {
+    "input": 809,
+    "output": 39,
+    "total": 848
+   },
+   "duration_ms": {
+    "request": 4.898,
+    "retrieval": 3.517,
+    "model_invocation": 0.521
+   }
+  },
+  {
+   "question_id": "q12",
+   "status": 200,
+   "request_id": "req-bd3553f98db649a8ac8a91d4f54585b4",
+   "trace_id": "37e433aca916698009dd2e2454a2d196",
+   "error": null,
+   "retrieved": [
+    "prom/configuration/recording_rules#8",
+    "prom/configuration/alerting_rules#3",
+    "prom/configuration/recording_rules#4",
+    "prom/querying/examples#6"
+   ],
+   "cited": [
+    "prom/configuration/recording_rules#8"
+   ],
+   "tokens": {
+    "input": 563,
+    "output": 39,
+    "total": 602
+   },
+   "duration_ms": {
+    "request": 16.7,
+    "retrieval": 15.126,
+    "model_invocation": 0.31
+   }
+  },
+  {
+   "question_id": "q13",
+   "status": 200,
+   "request_id": "req-28c935abad534504beea0a8e4927e113",
+   "trace_id": "c3a97de97c13c5905a05525fbbe29380",
+   "error": null,
+   "retrieved": [
+    "prom/configuration/alerting_rules#7",
+    "prom/configuration/alerting_rules#3",
+    "prom/configuration/alerting_rules#2",
+    "prom/configuration/promtool#1"
+   ],
+   "cited": [
+    "prom/configuration/alerting_rules#7"
+   ],
+   "tokens": {
+    "input": 680,
+    "output": 38,
+    "total": 718
+   },
+   "duration_ms": {
+    "request": 13.828,
+    "retrieval": 12.143,
+    "model_invocation": 0.516
+   }
+  },
+  {
+   "question_id": "q14",
+   "status": 200,
+   "request_id": "req-b835262008654462b3777c627a8da8c0",
+   "trace_id": "a0c92c4e340fac2e5740b845760715d3",
+   "error": null,
+   "retrieved": [
+    "prom/configuration/alerting_rules#8",
+    "prom/federation#3",
+    "prom/getting_started#2",
+    "prom/getting_started#1"
+   ],
+   "cited": [
+    "prom/configuration/alerting_rules#8"
+   ],
+   "tokens": {
+    "input": 403,
+    "output": 38,
+    "total": 441
+   },
+   "duration_ms": {
+    "request": 20.431,
+    "retrieval": 18.594,
+    "model_invocation": 0.283
+   }
+  },
+  {
+   "question_id": "q15",
+   "status": 200,
+   "request_id": "req-51f3273584c14725a07c95a65d3c3f07",
+   "trace_id": "2237b0f0aac97901b698a45bd07506b1",
+   "error": null,
+   "retrieved": [
+    "prom/configuration/recording_rules#2",
+    "prom/installation#1",
+    "prom/configuration/promtool#2",
+    "prom/storage#22"
+   ],
+   "cited": [
+    "prom/configuration/recording_rules#2"
+   ],
+   "tokens": {
+    "input": 362,
+    "output": 37,
+    "total": 399
+   },
+   "duration_ms": {
+    "request": 18.311,
+    "retrieval": 17.223,
+    "model_invocation": 0.233
+   }
+  },
+  {
+   "question_id": "q16",
+   "status": 200,
+   "request_id": "req-ac4253c50c674d98a5b1278062d9f618",
+   "trace_id": "295c89389f24b738561c8d449bf17d07",
+   "error": null,
+   "retrieved": [
+    "prom/configuration/recording_rules#10",
+    "prom/configuration/promtool#1",
+    "prom/configuration/recording_rules#3",
+    "prom/configuration/recording_rules#6"
+   ],
+   "cited": [
+    "prom/configuration/recording_rules#10"
+   ],
+   "tokens": {
+    "input": 614,
+    "output": 39,
+    "total": 653
+   },
+   "duration_ms": {
+    "request": 22.435,
+    "retrieval": 20.648,
+    "model_invocation": 0.555
+   }
+  },
+  {
+   "question_id": "q17",
+   "status": 200,
+   "request_id": "req-06a59011af084167ac4e2b6fcbe80cb5",
+   "trace_id": "8d677fe66179892606a4e66d884f9eae",
+   "error": null,
+   "retrieved": [
+    "prom/configuration/promtool#5",
+    "prom/configuration/promtool#3",
+    "prom/configuration/https#1",
+    "prom/configuration/unit_testing_rules#3"
+   ],
+   "cited": [
+    "prom/configuration/promtool#5"
+   ],
+   "tokens": {
+    "input": 762,
+    "output": 34,
+    "total": 796
+   },
+   "duration_ms": {
+    "request": 6.913,
+    "retrieval": 5.339,
+    "model_invocation": 0.383
+   }
+  },
+  {
+   "question_id": "q18",
+   "status": 200,
+   "request_id": "req-e57132890fc042ac947cd7b15de2d580",
+   "trace_id": "d8263b3bf65553b750f06b2c26dd7b7e",
+   "error": null,
+   "retrieved": [
+    "prom/configuration/unit_testing_rules#15",
+    "prom/configuration/unit_testing_rules#13",
+    "prom/configuration/unit_testing_rules#3",
+    "prom/configuration/recording_rules#6"
+   ],
+   "cited": [
+    "prom/configuration/unit_testing_rules#15"
+   ],
+   "tokens": {
+    "input": 476,
+    "output": 38,
+    "total": 514
+   },
+   "duration_ms": {
+    "request": 47.856,
+    "retrieval": 34.15,
+    "model_invocation": 11.837
+   }
+  },
+  {
+   "question_id": "q19",
+   "status": 200,
+   "request_id": "req-af8713cbab4040ccb80e04a2d24faaae",
+   "trace_id": "0c68fe21eba465791476ac29c2d1e6d2",
+   "error": null,
+   "retrieved": [
+    "prom/configuration/template_examples#1",
+    "prom/installation#6",
+    "prom/federation#1",
+    "prom/storage#3"
+   ],
+   "cited": [
+    "prom/configuration/template_examples#1"
+   ],
+   "tokens": {
+    "input": 575,
+    "output": 38,
+    "total": 613
+   },
+   "duration_ms": {
+    "request": 83.563,
+    "retrieval": 81.854,
+    "model_invocation": 0.414
+   }
+  },
+  {
+   "question_id": "q20",
+   "status": 200,
+   "request_id": "req-24125bdc85f2407f88a9d31b6b2769c8",
+   "trace_id": "4783838a3f47205a27d6afb811392b8d",
+   "error": null,
+   "retrieved": [
+    "prom/getting_started#4",
+    "prom/getting_started#16",
+    "prom/installation#7",
+    "prom/http_sd#6"
+   ],
+   "cited": [
+    "prom/getting_started#4"
+   ],
+   "tokens": {
+    "input": 363,
+    "output": 27,
+    "total": 390
+   },
+   "duration_ms": {
+    "request": 57.878,
+    "retrieval": 34.545,
+    "model_invocation": 0.492
+   }
+  }
+ ],
+ "model": {
+  "provider": "stub",
+  "model": "stub-chat",
+  "digest": "stub-1"
+ },
+ "retrieval_config_version": "rc1-be8f58d69991d848",
+ "failures": [
+  {
+   "case": "Ollama is not running",
+   "status": 503,
+   "error": "model_unavailable",
+   "request_id": "req-ca480b62e1eb4c9d9dd831c33fb89a05",
+   "trace_id": "aa1dafa2faa90b2ef88430717c35742d",
+   "event_status": "error",
+   "event_error_type": "unavailable"
+  }
+ ],
+ "reconciliation": {
+  "accepted": 71,
+  "persisted": 71,
+  "dead_lettered": 0,
+  "rows": 71,
+  "balanced": true
+ },
+ "checks": {
+  "every question is answered": true,
+  "rows and spans have the same request, trace and span ids": true,
+  "token counts are recorded": true,
+  "the event names the model that answered": true,
+  "only retrieved passages are cited": true,
+  "a question with an address is answered": true,
+  "captured content is stored and redacted": true,
+  "no content in traces and logs": true,
+  "without the allowlist no content is stored": true,
+  "failure: Ollama is not running": true,
+  "counts are balanced": true,
+  "nothing was dead-lettered": true
+ },
+ "passed": true
+}

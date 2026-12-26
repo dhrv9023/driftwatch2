@@ -134,7 +134,7 @@ Thresholds are the builder's judgement; no source gives a number.
 
 ### 3.4 Migration
 
-`0003` turns JSON `null` in `content` into SQL NULL (B1). Its downgrade changes nothing: both forms mean "no content", and the old code reads both. **No index is added:** detail queries use the index on `request_id`, the others the one on project and time. The query plans are part of the evidence.
+`0003` turns JSON `null` in `content` into SQL NULL (B1). Its downgrade changes nothing: both forms mean "no content", and the old code reads both. **No index is added:** detail queries use the index on `request_id`, the others the one on project and time or the one on time only, whichever PostgreSQL finds cheaper for its statistics (found in stage F: with rows stored in the order of time both cost about the same). Neither reads the whole table. The query plans are part of the evidence.
 
 ### 3.5 Gaps of contract 1.0 (recorded, not changed)
 

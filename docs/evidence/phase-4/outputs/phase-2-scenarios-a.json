@@ -1,0 +1,91 @@
+{
+  "evidence_kind": "fixture",
+  "scenarios": {
+    "01_happy_path": {
+      "sent": 2000,
+      "accepted": 2000,
+      "persisted_delta": 2000,
+      "rows": 2000,
+      "balanced": true
+    },
+    "02_duplicate_delivery": {
+      "deliveries": 26,
+      "rows": 1,
+      "duplicates_counted": 25,
+      "balanced": true
+    },
+    "03_kill-after-commit": {
+      "sent": 100,
+      "rows_after_kill": 100,
+      "rows_final": 100,
+      "balanced": true
+    },
+    "03_kill-before-commit": {
+      "sent": 100,
+      "rows_after_kill": 0,
+      "rows_final": 100,
+      "balanced": true
+    },
+    "04_aof_tail_simulation": {
+      "label": "SIMULATION: last 3000 bytes of the AOF removed while Redis was stopped",
+      "aof_bytes_before_after": "95503 92503",
+      "client_accepted": 200,
+      "in_stream_after_restart": 150,
+      "missing": 50,
+      "server_counter_accepted": 150,
+      "server_identity_balanced": true
+    },
+    "04_redis_restart_clean": {
+      "sent": 4000,
+      "seconds": 22.8,
+      "accepted": 4000,
+      "failed_after_retries": 0,
+      "sdk_retries": 250,
+      "accepted_rows": 4000,
+      "accepted_delta": 4000,
+      "persisted_delta": 4000,
+      "duplicates_delta": 0,
+      "balanced": true
+    },
+    "04_redis_restart_kill": {
+      "sent": 4000,
+      "seconds": 20.2,
+      "accepted": 4000,
+      "failed_after_retries": 0,
+      "sdk_retries": 200,
+      "accepted_rows": 4000,
+      "accepted_delta": 4000,
+      "persisted_delta": 3900,
+      "duplicates_delta": 100,
+      "balanced": true
+    },
+    "05_redis_unavailable": {
+      "status": 503,
+      "code": "queue_unavailable",
+      "retry_after": "1",
+      "answered_s": 2.05,
+      "readyz": [
+        503,
+        {
+          "state": "not_ready",
+          "redis": "unavailable",
+          "postgres": "up"
+        }
+      ],
+      "accepted_during_outage": 0,
+      "status_after_recovery": 202
+    },
+    "06_postgres_down_60s": {
+      "sent": 1450,
+      "statuses": [
+        202
+      ],
+      "backlog_at_60s": 1451,
+      "attempt_records_during_outage": 0,
+      "drain_seconds": 7.3,
+      "rows": 1450,
+      "dead_lettered_delta": 0,
+      "balanced": true
+    }
+  }
+}

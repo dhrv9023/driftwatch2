@@ -1,0 +1,164 @@
+{
+  "evidence_kind": "fixture",
+  "scenarios": {
+    "07_backpressure": {
+      "guard": 200,
+      "offered": 400,
+      "queued": 200,
+      "refusals": [
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure"
+      ],
+      "in_stream_with_workers_stopped": 200,
+      "queued_after_drain": 200,
+      "balanced": true
+    },
+    "08_poison": {
+      "good": 49,
+      "rows_good": 49,
+      "dead_letter_reason": "persistence_constraint_violation",
+      "attempts": "5",
+      "dead_lettered_delta": 1
+    },
+    "09_invalid_inputs": {
+      "cases": {
+        "malformed_json": [
+          400,
+          [
+            "malformed_json"
+          ]
+        ],
+        "unsupported_schema_version": [
+          422,
+          [
+            "unsupported_schema_version"
+          ]
+        ],
+        "missing_field": [
+          422,
+          [
+            "missing_field"
+          ]
+        ],
+        "invalid_type": [
+          422,
+          [
+            "invalid_type"
+          ]
+        ],
+        "invalid_value": [
+          422,
+          [
+            "invalid_value"
+          ]
+        ],
+        "unknown_field": [
+          422,
+          [
+            "unknown_field"
+          ]
+        ],
+        "conditional_field_violation": [
+          422,
+          [
+            "conditional_field_violation"
+          ]
+        ],
+        "attributes_limit_exceeded": [
+          422,
+          [
+            "attributes_limit_exceeded"
+          ]
+        ],
+        "content_capture_disabled": [
+          422,
+          [
+            "content_capture_disabled"
+          ]
+        ],
+        "payload_too_large": [
+          413,
+          [
+            "payload_too_large"
+          ]
+        ],
+        "batch_too_large": [
+          413,
+          "batch_too_large"
+        ],
+        "unauthorized": [
+          401,
+          "unauthorized"
+        ],
+        "rate_limited": [
+          429,
+          "rate_limited",
+          "1"
+        ]
+      },
+      "canary_in_api_logs": false,
+      "note": "queue_unavailable: scenario 05; backpressure: scenario 07; dead-letter codes: 08"
+    },
+    "10_privacy": {
+      "canaries_found_by_surface": {
+        "error_bodies": [],
+        "api_logs": [],
+        "worker_logs": [],
+        "api_metrics": [],
+        "streams": [],
+        "database": [
+          "attribute"
+        ]
+      },
+      "note": "database/attribute is expected: an attribute value of an accepted event is stored by design; content, field names and unknown values must be found nowhere"
+    },
+    "11_load_1_worker": {
+      "events": 10000,
+      "clients": 4,
+      "batch": 50,
+      "workers": 1,
+      "accept_seconds": 28.4,
+      "accept_events_per_second": 352.5,
+      "batch_latency_ms": {
+        "p50": 356.1,
+        "p95": 1690.9,
+        "p99": 2103.9
+      },
+      "queue_depth_max": 9000,
+      "queue_depth_samples": 171,
+      "drain_after_last_accept_s": 60.4,
+      "worker_lag_ms": {
+        "p50": 53151.4,
+        "p95": 60464.5,
+        "p99": 60860.1
+      },
+      "rows": 10000,
+      "caveat": "one laptop, rate limit raised for this run; not a benchmark"
+    },
+    "11_load_2_worker": {
+      "events": 10000,
+      "clients": 4,
+      "batch": 50,
+      "workers": 2,
+      "accept_seconds": 7.0,
+      "accept_events_per_second": 1432.4,
+      "batch_latency_ms": {
+        "p50": 132.1,
+        "p95": 209.5,
+        "p99": 257.3
+      },
+      "queue_depth_max": 8100,
+      "queue_depth_samples": 61,
+      "drain_after_last_accept_s": 24.1,
+      "worker_lag_ms": {
+        "p50": 12341.0,
+        "p95": 21182.8,
+        "p99": 22684.5
+      },
+      "rows": 10000,
+      "caveat": "one laptop, rate limit raised for this run; not a benchmark"
+    }
+  }
+}

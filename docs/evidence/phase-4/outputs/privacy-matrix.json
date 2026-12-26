@@ -1,0 +1,138 @@
+{
+  "evidence_kind": "stub",
+  "shapes": 50,
+  "hits": {
+    "capture on": {
+      "logs": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "api_metrics": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "worker_metrics": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "redis_disk": {
+        "marker": 140,
+        "secrets": 0
+      },
+      "redis_stream": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "dead_letter": {
+        "marker": 45,
+        "secrets": 0
+      },
+      "postgres_dump": {
+        "marker": 50,
+        "secrets": 0
+      },
+      "http_answers": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "http_errors": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "jaeger": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "query_detail": {
+        "marker": 50,
+        "secrets": 0
+      },
+      "query_figures": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "query_errors": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "prometheus": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "grafana": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "observe_logs": {
+        "marker": 0,
+        "secrets": 0
+      }
+    },
+    "capture off": {
+      "logs": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "api_metrics": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "worker_metrics": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "redis_disk": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "redis_stream": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "dead_letter": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "postgres_dump": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "http_answers": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "http_errors": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "jaeger": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "query_detail": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "query_figures": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "query_errors": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "prometheus": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "grafana": {
+        "marker": 0,
+        "secrets": 0
+      },
+      "observe_logs": {
+        "marker": 0,
+        "secrets": 0
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import random
+import re
 import secrets
 import statistics
 import threading
@@ -266,8 +267,9 @@ def test_the_queries_use_their_indexes(api: Api) -> None:
         ):
             explain = text("EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF) " + statement.text)
             plans[name] = "\n".join(connection.scalars(explain, values))
-    assert "ix_request_observations_project_time" in plans["summary"]
-    assert "ix_request_observations_project_time" in plans["series"]
+    # Which of the two indexes on time is cheaper depends on the statistics; both are bounded.
+    assert re.search(r"ix_request_observations_(project_)?time", plans["summary"]), plans["summary"]
+    assert re.search(r"ix_request_observations_(project_)?time", plans["series"]), plans["series"]
     assert "ix_request_observations_request" in plans["request"]
     assert not any("Seq Scan on request_observations" in plan for plan in plans.values())
 

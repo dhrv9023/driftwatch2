@@ -17,6 +17,7 @@ def test_the_documents_agree_with_the_code() -> None:
         ("docs/phase-4/metrics.md", "At most 167 from", "At most 168 from", "says 168"),
         ("docs/phase-4/metrics.md", "`driftwatch_events_total`", "`driftwatch_x`", "driftwatch_x"),
         ("docs/phase-4/RTM.md", "`test_percentiles_come", "`test_nothing_comes", "no test is"),
+        ("docs/phase-4/RTM.md", "`test_the_trace_link`", "", "test_the_trace_link belongs to"),
         ("docs/phase-4/PLAN.md", "| `DeadLetters` |", "| `LostLetters` |", "LostLetters"),
         ("docs/phase-4/PLAN.md", "| B17 |", "| B18 |", "B1 to B17"),
         ("docs/phase-4/PLAN.md", "| 3000 | 100 to", "| 3001 | 100 to", "QUERY_TIMEOUT_MS"),
