@@ -22,17 +22,22 @@ class Counts:
 
     @property
     def balanced(self) -> bool:
-        """Every accepted entry is in the stream, stored, a duplicate, or dead-lettered."""
+        """Every accepted entry is in the stream, stored, a duplicate, or dead-lettered, and
+        every dead-lettered one is still in its stream, which nothing trims (ADR-0020 B9)."""
         settled = self.in_stream + self.persisted + self.duplicates_ignored + self.dead_lettered
-        return self.accepted == settled
+        return self.accepted == settled and self.dead_letter_stream == self.dead_lettered
 
     def as_dict(self) -> dict[str, object]:
         return asdict(self) | {"balanced": self.balanced}
 
 
 def read_counts(client: redis.Redis, keys: StreamKeys, engine: Engine | None) -> Counts:
-    stats = {k: int(v) for k, v in client.hgetall(keys.stats).items()}
-    in_stream = int(client.xlen(keys.events))
+    with client.pipeline(transaction=True) as pipe:  # One moment, also while a worker runs.
+        pipe.hgetall(keys.stats)
+        pipe.xlen(keys.events)
+        pipe.xlen(keys.dead)
+        raw, in_stream, dead = pipe.execute()
+    stats = {k: int(v) for k, v in raw.items()}
     try:
         summary = client.xpending(keys.events, GROUP)
         pending = int(summary["pending"])
@@ -48,11 +53,11 @@ def read_counts(client: redis.Redis, keys: StreamKeys, engine: Engine | None) ->
             )
     return Counts(
         accepted=stats.get("accepted", 0),
-        in_stream=in_stream,
+        in_stream=int(in_stream),
         pending=pending,
         persisted=stats.get("persisted", 0),
         duplicates_ignored=stats.get("duplicates_ignored", 0),
         dead_lettered=stats.get("dead_lettered", 0),
-        dead_letter_stream=int(client.xlen(keys.dead)),
+        dead_letter_stream=int(dead),
         rows=rows,
     )

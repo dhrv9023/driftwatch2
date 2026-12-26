@@ -64,13 +64,15 @@ jobs:
           fi
       # uv also downloads the Python version named in .python-version.
       - run: uv sync --locked --all-packages
-      # Together these four run what `poe check` runs. Separate steps show which one failed.
+      # Together these five run what `poe check` runs. Separate steps show which one failed.
       - name: Format check
         run: uv run --locked poe format-check
       - name: Lint
         run: uv run --locked poe lint
       - name: Type check
         run: uv run --locked poe types
+      - name: Documents agree with the code
+        run: uv run --locked poe check-docs
       - name: Unit and contract tests
         run: uv run --locked poe test
       - name: Build wheel

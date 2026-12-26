@@ -12,6 +12,7 @@ from driftwatch_core.errors import ErrorCode
 from driftwatch_core.log_config import asyncio_exception_handler
 from driftwatch_core.settings import Settings
 from driftwatch_ingest.metrics import ApiMetrics
+from driftwatch_ingest.queries import Reader
 from driftwatch_ingest.queue import AcceptQueue
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
@@ -20,6 +21,9 @@ from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from driftwatch_api import intake
 from driftwatch_api.auth import Authenticator, Unauthorized
 from driftwatch_api.middleware import BodyLimitMiddleware, MetricsMiddleware
+from driftwatch_api.monitor import Monitor, ReadBacklog, ReadDatabase
+from driftwatch_api.query import Queries
+from driftwatch_api.query_routes import query_router
 from driftwatch_api.readiness import PROBE_INTERVAL_S, PostgresProbe, Readiness
 from driftwatch_api.responses import request_rejection
 
@@ -32,19 +36,36 @@ def create_app(
     queue: AcceptQueue,
     postgres_probe: PostgresProbe,
     probe_interval: float = PROBE_INTERVAL_S,
+    reader: Reader | None = None,
+    monitored: tuple[ReadBacklog, ReadDatabase] | None = None,
 ) -> FastAPI:
+    """Without ``reader`` there are no query endpoints, without ``monitored`` no queue figures."""
     authenticator = Authenticator(settings)
     metrics = ApiMetrics()
     readiness = Readiness(queue, postgres_probe, metrics)
+    monitor = Monitor(metrics, *monitored) if monitored is not None else None
+    queries = None
+    if reader is not None:
+        queries = Queries(
+            reader,
+            timeout_ms=settings.query_timeout_ms,
+            database_up=lambda: readiness.postgres_up,
+        )
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         # An exception nobody awaited is logged by type and frames, never by message (D19).
         asyncio.get_running_loop().set_exception_handler(asyncio_exception_handler)
         await readiness.start(probe_interval)
+        if monitor is not None:
+            monitor.start()
         try:
             yield
         finally:
+            if queries is not None:
+                queries.close()
+            if monitor is not None:
+                await monitor.stop()
             await readiness.stop()
 
     # No interactive documentation: this is a local service and the contract is docs/CONTRACT.md.
@@ -94,6 +115,13 @@ def create_app(
     @app.post("/v1/events/batch")
     async def post_batch(request: Request) -> Response:
         return await ingest(request, batch=True)
+
+    if queries is not None:
+        app.include_router(
+            query_router(
+                settings=settings, authenticator=authenticator, queries=queries, metrics=metrics
+            )
+        )
 
     @app.get("/metrics")
     async def metrics_endpoint() -> Response:

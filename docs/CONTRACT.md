@@ -5,7 +5,7 @@ This page describes the telemetry event that DriftWatch accepts and the error co
 - [event.schema.json](../packages/core/src/driftwatch_core/contracts/events/1.0/event.schema.json): the event, as JSON Schema 2020-12. It is the source of truth.
 - [v1.json](../packages/core/src/driftwatch_core/contracts/errors/v1.json): the error codes.
 
-**Current version:** 1.0. **What exists today:** the contract and a Python validator. No server receives events yet, so the HTTP status codes below describe how the API of a later phase will answer.
+**Current version:** 1.0. **What exists today:** the contract, a Python validator, and the ingestion API that answers with the codes and statuses below ([api.md](phase-2/api.md)).
 
 The tables under "Fields" and "Error codes" are checked against the two files by `tests/contract/test_contract_docs.py`. Keep their column order.
 

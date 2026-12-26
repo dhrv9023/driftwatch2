@@ -1,0 +1,326 @@
+{
+ "evidence_kind": "stub",
+ "machine": "home",
+ "started": "2026-12-26T07:29:27+00:00",
+ "commit": "b080b3d",
+ "model": {
+  "provider": "stub",
+  "model": "stub-chat",
+  "digest": "stub-1"
+ },
+ "rounds": [
+  {
+   "request_ids": [
+    "req-2a3dabf785bb43dfa1c48eafc0a6e2d6",
+    "req-18d7a8ef1a50492cb5c1a90e5b48a55a",
+    "req-d1c2c7700a1b41b298674d159f0ac8c2",
+    "req-832346317689477b983ef46fdef80e1e",
+    "req-0ab9fb4987b44d8f84a12951dbeff35b"
+   ],
+   "grafana_requests": {
+    "before": 1,
+    "after": 6
+   },
+   "grafana_tokens": {
+    "before": 437,
+    "after": 3311
+   },
+   "postgres_tokens": 2874,
+   "answer_s": {
+    "min": 0.03,
+    "median": 0.11,
+    "max": 0.23
+   },
+   "request_seconds_from_histogram": {
+    "0.5": 0.037500000000000006,
+    "0.95": 0.20500000000000002,
+    "0.99": 0.24100000000000002
+   },
+   "local_compute_ms": 3
+  },
+  {
+   "request_ids": [
+    "req-e02cb4db8bfb453b93b7dbce5e54f684",
+    "req-4f914b8840e844ae95afa912395dd25b",
+    "req-988bc7c1b6694c6c95cd1b5d10d2de6f",
+    "req-7deb25eb0e574feb803d00234ffea035",
+    "req-954436922d314f418902bd87e008852e"
+   ],
+   "grafana_requests": {
+    "before": 6,
+    "after": 11
+   },
+   "grafana_tokens": {
+    "before": 3311,
+    "after": 6055
+   },
+   "postgres_tokens": 2744,
+   "answer_s": {
+    "min": 0.02,
+    "median": 0.05,
+    "max": 0.11
+   },
+   "request_seconds_from_histogram": {
+    "0.5": 0.039285714285714285,
+    "0.95": 0.16749999999999984,
+    "0.99": 0.23350000000000012
+   },
+   "local_compute_ms": 46
+  },
+  {
+   "request_ids": [
+    "req-6e9d08013e09464e94bb9912297d35a0",
+    "req-7a845f2cf6ae4da88a6a37dd8511e70d",
+    "req-5c8ee238a5e646f7bd18875580f9abce",
+    "req-19ac303e0dc4412f9a54154dab7b03ee",
+    "req-51e765b04be347a8a0a2751a669a3b70"
+   ],
+   "grafana_requests": {
+    "before": 11,
+    "after": 16
+   },
+   "grafana_tokens": {
+    "before": 6055,
+    "after": 9063
+   },
+   "postgres_tokens": 3008,
+   "answer_s": {
+    "min": 0.02,
+    "median": 0.08,
+    "max": 0.35
+   },
+   "request_seconds_from_histogram": {
+    "0.5": 0.04,
+    "0.95": 0.2999999999999999,
+    "0.99": 0.45999999999999996
+   },
+   "local_compute_ms": 2
+  }
+ ],
+ "detail": {
+  "request_id": "req-2a3dabf785bb43dfa1c48eafc0a6e2d6",
+  "usage": {
+   "input_tokens": {
+    "value": 597,
+    "state": "measured",
+    "known": 597,
+    "events_without_value": 0
+   },
+   "output_tokens": {
+    "value": null,
+    "state": "unknown",
+    "known": 33,
+    "events_without_value": 1
+   },
+   "total_tokens": {
+    "value": null,
+    "state": "unknown",
+    "known": 617,
+    "events_without_value": 1
+   }
+  },
+  "spans": 6
+ },
+ "scenarios": {
+  "three rounds of questions": {
+   "reconciliation": {
+    "accepted": 48,
+    "persisted": 48,
+    "dead_lettered": 0,
+    "rows": 48,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "usage that nobody reported": {
+   "usage": {
+    "input_tokens": {
+     "value": null,
+     "state": "unknown",
+     "known": null,
+     "events_without_value": 1
+    },
+    "output_tokens": {
+     "value": null,
+     "state": "unknown",
+     "known": null,
+     "events_without_value": 1
+    },
+    "total_tokens": {
+     "value": null,
+     "state": "unknown",
+     "known": null,
+     "events_without_value": 1
+    }
+   },
+   "cost": {
+    "amount": "0",
+    "currency": "USD",
+    "state": "estimated",
+    "basis": "local_no_provider_charge"
+   },
+   "reconciliation": {
+    "accepted": 49,
+    "persisted": 49,
+    "dead_lettered": 0,
+    "rows": 49,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "another project": {
+   "foreign": 404,
+   "named": 422,
+   "reconciliation": {
+    "accepted": 49,
+    "persisted": 49,
+    "dead_lettered": 0,
+    "rows": 49,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "hostile queries": {
+   "statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "reconciliation": {
+    "accepted": 49,
+    "persisted": 49,
+    "dead_lettered": 0,
+    "rows": 49,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "label explosion": {
+   "events": 2000,
+   "series_before": 314,
+   "series_after": 314,
+   "reconciliation": {
+    "accepted": 2049,
+    "persisted": 2049,
+    "dead_lettered": 0,
+    "rows": 2049,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "slow query": {
+   "seconds": 4.04,
+   "error": "query_timeout",
+   "reconciliation": {
+    "accepted": 4,
+    "persisted": 4,
+    "dead_lettered": 0,
+    "rows": 4,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "worker killed": {
+   "accepted": 500,
+   "stored": 500,
+   "reconciliation": {
+    "accepted": 504,
+    "persisted": 504,
+    "dead_lettered": 0,
+    "rows": 504,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "PostgreSQL down": {
+   "statuses": [
+    503,
+    503,
+    503
+   ],
+   "stored_afterwards": 20,
+   "reconciliation": {
+    "accepted": 524,
+    "persisted": 524,
+    "dead_lettered": 0,
+    "rows": 524,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "Redis down": {
+   "ingest": 503,
+   "query": 200,
+   "reconciliation": {
+    "accepted": 524,
+    "persisted": 524,
+    "dead_lettered": 0,
+    "rows": 524,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "poison event": {
+   "dead_letter_entries": 1,
+   "reconciliation": {
+    "accepted": 525,
+    "persisted": 524,
+    "dead_lettered": 1,
+    "rows": 524,
+    "balanced": true,
+    "in_flight": 0
+   }
+  }
+ },
+ "checks": {
+  "every question is answered": true,
+  "Grafana shows exactly the requests and tokens that PostgreSQL stored": true,
+  "the summary has the same tokens, as measured": true,
+  "local calls: provider spend 0, their time beside it, and the catalog version": true,
+  "P50, P95 and P99 have values": true,
+  "reconciled after: three rounds of questions": true,
+  "the detail equals the rows": true,
+  "usage and cost of the detail are labelled, and the known part is the stored one": true,
+  "the trace of the link exists in Jaeger": true,
+  "capture is off, so no content is shown": true,
+  "missing usage is unknown, not zero": true,
+  "reconciled after: usage that nobody reported": true,
+  "another project's token finds nothing, like for an unknown id": true,
+  "a project cannot be named, and no token opens nothing": true,
+  "the other project's summary is empty": true,
+  "reconciled after: another project": true,
+  "no refusal repeats what was sent": true,
+  "every hostile query is refused": true,
+  "the table is still there": true,
+  "reconciled after: hostile queries": true,
+  "2,000 distinct names make no new series": true,
+  "the summary stays at 100 groups and says so": true,
+  "reconciled after: label explosion": true,
+  "a slow query ends after its time-out with 503 query_timeout": true,
+  "ingestion goes on during slow queries": true,
+  "reconciled after: slow query": true,
+  "a killed worker loses and doubles nothing": true,
+  "reconciled after: worker killed": true,
+  "queries answer 503 database_unavailable with Retry-After, never empty data": true,
+  "events are still accepted": true,
+  "Grafana shows the backlog": true,
+  "all of them are stored afterwards": true,
+  "reconciled after: PostgreSQL down": true,
+  "events are refused with 503": true,
+  "queries do not need Redis": true,
+  "reconciled after: Redis down": true,
+  "Grafana shows the dead letter": true,
+  "reconciled after: poison event": true
+ },
+ "passed": true,
+ "seconds": 187
+}

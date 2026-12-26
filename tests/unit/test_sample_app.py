@@ -131,6 +131,19 @@ def test_a_wrong_trace_header_starts_a_new_trace(header: str) -> None:
     assert int(response.json()["trace_id"], 16) != 0
 
 
+def test_the_callers_tracestate_is_ignored() -> None:
+    """It is free text, and it would reach the trace store (audit F7)."""
+    rig = SampleRig()
+    header = f"00-{'a' * 32}-{'b' * 16}-01"
+    answer = rig.ask(QUESTION, {"traceparent": header, "tracestate": f"vendor={MARKER}"}).json()
+    assert answer["trace_id"] == "a" * 32
+    for span in rig.spans().values():
+        context = span.get_span_context()
+        assert context is not None
+        assert not context.trace_state
+        assert MARKER not in span.to_json()
+
+
 def test_no_passage_means_no_model_call() -> None:
     rig = SampleRig(retrieval_min_similarity_percent=100)
     body = rig.ask(QUESTION).json()
@@ -202,6 +215,49 @@ def test_capture_on_puts_redacted_text_in_the_request_event_only(
     assert secret not in json.dumps(rig.events)
 
 
+def _event_size(limit: int) -> tuple[dict[str, Any], int]:
+    rig = SampleRig(
+        StubProvider(answer='{"answer": "' + "é" * 3000 + '", "citations": []}'),
+        capture_allowlist=("sample-rag",),
+        max_event_bytes=limit,
+    )
+    assert rig.ask(QUESTION).status_code == 200
+    assert len(rig.events) == 3  # Never lost: neither this event nor the two others.
+    event = rig.event("request")
+    text = json.dumps(event, ensure_ascii=False, separators=(",", ":"))
+    return event, len(text.encode("utf-8"))
+
+
+def test_content_that_is_too_large_is_left_out_and_the_event_is_kept() -> None:
+    """At the limit, and one byte above it (register row "oversized captured content")."""
+    whole, size = _event_size(262_144)
+    assert whole["content"]["output_text"] == "é" * 3000
+    assert "content_omitted" not in whole.get("attributes", {})
+    # The duration's digits differ between runs, so the exact limit is tried on the text itself.
+    small, _ = _event_size(size - 200)
+    assert small["attributes"]["content_omitted"] is True
+    assert set(small.get("content", {})) <= {"citations"}
+    assert small["request_id"].startswith("req-")
+
+
+@pytest.mark.parametrize(("spare", "kept"), [(1, True), (0, True), (-1, False)])
+def test_the_limit_is_exact(spare: int, kept: bool, monkeypatch: pytest.MonkeyPatch) -> None:
+    rig = SampleRig(capture_allowlist=("sample-rag",))
+    limit = rig.settings.max_event_bytes
+    sizes: list[int] = []
+
+    def built(*_: object) -> str:
+        sizes.append(1)
+        return "é" * ((limit - spare) // 2) + "x" * ((limit - spare) % 2)
+
+    monkeypatch.setattr(rig.sender, "_built", built)
+    with rig.tracing.step("s") as step:
+        pass
+    names = {"event_type": "request", "operation": "o", "request_id": "r"}
+    rig.sender.event(step, **names, content={"input_text": "x"})
+    assert len(sizes) == (1 if kept else 2)
+
+
 def test_capture_for_another_project_is_not_capture_for_this_one() -> None:
     rig = SampleRig(capture_allowlist=("other-project",))
     rig.ask(f"{MARKER} {QUESTION}")
@@ -251,6 +307,9 @@ def test_a_model_failure_is_visible_in_the_answer_the_trace_and_the_events(kind:
         "[" * 5000,
         f'{{"answer": "{MARKER}", "citations": [1]}}',
         f'{{"answer": "{MARKER}',
+        f'{{"answer": "{MARKER} \\ud800", "citations": []}}',  # Half a character (audit F2).
+        f'{{"answer": "{MARKER} \\u0000", "citations": []}}',
+        f'{{"answer": "{MARKER}", "citations": ["\\udfff"]}}',
     ],
 )
 def test_a_malformed_answer_is_an_error_that_does_not_quote_it(

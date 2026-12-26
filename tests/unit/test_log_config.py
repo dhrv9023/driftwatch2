@@ -180,6 +180,7 @@ DENIED = [
     "client_secret",
     "access_token",
     "input_tokens",
+    "session_tokens",
     "X_API_KEY",
     "OpenApiKey",
     "Authorization",
@@ -774,11 +775,12 @@ FORGED = [
     {"_logger": 1},
     {"_logger": 1, "_name": "info"},
     {"_driftwatch_cleaned": True},
+    {"_record": 1},
 ]
 
 
 @pytest.mark.parametrize("log_format", ["json", "console"])
-@pytest.mark.parametrize("extra", FORGED, ids=["logger", "logger and name", "attribute"])
+@pytest.mark.parametrize("extra", FORGED, ids=["logger", "logger and name", "attribute", "record"])
 def test_a_caller_cannot_mark_a_record_as_cleaned(
     extra: dict[str, object], log_format: LogFormat, capsys: Capture
 ) -> None:
@@ -1018,3 +1020,90 @@ def test_a_str_subclass_inside_an_argument_is_written_as_its_own_characters(
     captured = capsys.readouterr()
     assert canary not in captured.out + captured.err
     assert "shown" in captured.out
+
+
+# Counts, made-up source names and nested groups (ADR-0020 B13 to B15).
+
+COUNTS = (
+    "input_tokens",
+    "output_tokens",
+    "total_tokens",
+    "completion_tokens",
+    "records_not_found",
+    "seconds_needed",
+    "threads_needed",
+)
+
+
+@pytest.mark.parametrize("key", COUNTS)
+def test_a_count_is_shown_only_as_a_whole_number(key: str, capsys: Capture) -> None:
+    configure_logging(Settings())
+    refused = [-1, True, 1.5, "7", None, [7], {"n": 7}]
+    log = structlog.get_logger("t")
+    log.info("x", data=[{key: value} for value in (0, 7, 10**12)], **{key: 5})
+    log.info("x", data=[{key: value} for value in refused])
+    logging.getLogger("library").info("%s", {key: 7})
+    shown, hidden, text = _lines(capsys)
+    assert shown[key] == 5
+    assert [item[key] for item in shown["data"]] == [0, 7, 10**12]
+    assert {item[key] for item in hidden["data"]} == {REDACTED}
+    assert "7" in text["event"]
+
+
+@pytest.mark.parametrize("key", ["Input_Tokens", "input-tokens", "inputTokens", "cached_tokens"])
+def test_only_the_exact_names_are_counts(key: str, capsys: Capture) -> None:
+    configure_logging(Settings())
+    structlog.get_logger("t").info("x", **{key: 7})
+    assert _lines(capsys)[0][key] == REDACTED
+
+
+@pytest.mark.parametrize(
+    ("name", "shown"),
+    [
+        ("<string>", "<string>"),
+        ("<stdin>", "<stdin>"),
+        ("<frozen importlib._bootstrap>", "<frozen importlib._bootstrap>"),
+        ("<frozen private_project>", "<other>"),
+        ("<frozen importlib._bootstrap> C:/private/x.py", "<other>"),
+        ("<C:/private/x.py>", "<other>"),
+        ("<", "<other>"),
+        ("<string>\n", "<other>"),
+    ],
+)
+def test_a_made_up_source_name_is_not_shown(name: str, shown: str, capsys: Capture) -> None:
+    configure_logging(Settings())
+    code = compile("raise ValueError", name, "exec")
+    try:
+        exec(code)  # noqa: S102 - the fixed line above
+    except ValueError:
+        structlog.get_logger("t").exception("failed")
+    assert _lines(capsys)[0]["exception"][0]["frames"][-1]["file"] == shown
+
+
+def _groups(levels: int) -> Exception:
+    error: Exception = KeyError("innermost")
+    for _ in range(levels):
+        error = ExceptionGroup("g", [error])
+    return error
+
+
+@pytest.mark.parametrize(("levels", "last"), [(19, "KeyError"), (20, "KeyError"), (21, None)])
+def test_nested_groups_keep_their_innermost_cause(
+    levels: int, last: str | None, capsys: Capture
+) -> None:
+    configure_logging(Settings())
+    structlog.get_logger("t").error("failed", exc_info=_groups(levels))
+    (item,) = _lines(capsys)[0]["exception"]
+    while "group" in item:
+        (item,) = item["group"]
+    assert item == {"type": last or "<nested too deeply>", "frames": []}
+
+
+def test_a_callers_deep_data_beside_an_exception_is_still_cut(capsys: Capture) -> None:
+    configure_logging(Settings())
+    deep: object = "bottom"
+    for _ in range(30):
+        deep = [deep]
+    structlog.get_logger("t").error("failed", exc_info=_groups(8), data=deep)
+    line = _lines(capsys)[0]
+    assert "bottom" not in json.dumps(line["data"])

@@ -47,6 +47,8 @@ The API refuses new events with `backpressure` 503 (retryable, `Retry-After: 1`)
 
     accepted == in_stream + persisted + duplicates_ignored + dead_lettered
 
+**Added 2026-12-26 (Phase 4, ADR-0020 B9).** "Balanced" now also requires that the dead-letter stream holds as many entries as were counted. Nothing trims that stream, so a difference means that somebody deleted entries by hand.
+
 The counters change in the same Redis transaction as the stream operation they count, so they balance at any moment, including during a PostgreSQL outage. If the AOF tail is lost, an entry and its `accepted` count are lost together, so the identity still balances. Only the client's own count shows that loss, which is why the SDK keeps counters.
 
 ## Known limits

@@ -175,3 +175,4 @@ One of 13 runs was invalid because a Windows Update worker appeared; it was repe
 - **Correction to section 12 (audit F5).** "All three events of the question are refused" is true only when the whole batch is larger than 1 MiB. When only the `request` event is larger than 256 KiB, that event alone is refused and the other two are queued.
 - **Dead-letter defect (section 8, defect 2).** Recorded as a Phase 2 defect fixed in Phase 3, not as an open S1: ADR-0018, addendum of 2026-12-26.
 - **Earlier sections** that call gates open, or the review or the audit pending, describe the state before this note.
+- **Later the same day (2026-12-26):** the owner closed P3-2 by attestation and lifted the hard rule of P3-6 with a caveat. Both are in PHASE_GATES, Phase 3 and Phase 4.

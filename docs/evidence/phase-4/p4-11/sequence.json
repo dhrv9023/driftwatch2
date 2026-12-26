@@ -1,0 +1,1429 @@
+{
+ "header": "evidence kind: fixture (A, O) and live-model (M); machine: home",
+ "versions": {
+  "docker": "29.10.2",
+  "compose": "5.8.1",
+  "ollama": "ollama version is 0.40.25",
+  "commit": "5bc12fa",
+  "python": "3.14.11"
+ },
+ "model": "qwen2.5:1.5b",
+ "order": "AAAOMAMOOMA",
+ "runs": [
+  {
+   "evidence_kind": "fixture",
+   "run": 0,
+   "condition": "A",
+   "started": "2026-12-26T13:52:15+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3481.2,
+   "batch_p95_ms": 77.9,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 10.03,
+   "models_at_end": [],
+   "chosen_model_at_end": false,
+   "gpu_share_at_end": [],
+   "container_memory_mib": {
+    "api-1": 85.4,
+    "postgres-1": 94.3,
+    "redis-1": 18.1,
+    "worker-1": 71.4
+   },
+   "vm": {
+    "samples": 83,
+    "total_mib": 3916.8,
+    "available_min_mib": 2835.8,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 3638.3,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 93.3
+  },
+  {
+   "evidence_kind": "fixture",
+   "run": 1,
+   "condition": "A",
+   "started": "2026-12-26T13:54:49+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3580.5,
+   "batch_p95_ms": 76.8,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 10.51,
+   "models_at_end": [],
+   "chosen_model_at_end": false,
+   "gpu_share_at_end": [],
+   "container_memory_mib": {
+    "api-1": 83.7,
+    "postgres-1": 62.5,
+    "redis-1": 7.0,
+    "worker-1": 70.2
+   },
+   "vm": {
+    "samples": 83,
+    "total_mib": 3916.8,
+    "available_min_mib": 2866.4,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 3824.0,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 87.7
+  },
+  {
+   "evidence_kind": "fixture",
+   "run": 2,
+   "condition": "A",
+   "started": "2026-12-26T13:57:47+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3591.9,
+   "batch_p95_ms": 79.2,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 9.25,
+   "models_at_end": [],
+   "chosen_model_at_end": false,
+   "gpu_share_at_end": [],
+   "container_memory_mib": {
+    "api-1": 83.9,
+    "postgres-1": 60.9,
+    "redis-1": 8.7,
+    "worker-1": 70.2
+   },
+   "vm": {
+    "samples": 81,
+    "total_mib": 3916.8,
+    "available_min_mib": 2844.5,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 3932.3,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": false,
+   "invalid_reasons": [
+    "keyboard or mouse input during the run"
+   ],
+   "seconds": 85.5
+  },
+  {
+   "evidence_kind": "fixture",
+   "run": 3,
+   "condition": "O",
+   "started": "2026-12-26T14:00:13+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3485.8,
+   "batch_p95_ms": 76.2,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 9.32,
+   "models_at_end": [],
+   "chosen_model_at_end": false,
+   "gpu_share_at_end": [],
+   "container_memory_mib": {
+    "api-1": 83.0,
+    "grafana-1": 144.0,
+    "jaeger-1": 15.3,
+    "otel-collector-1": 69.0,
+    "postgres-1": 61.5,
+    "prometheus-1": 32.9,
+    "redis-1": 7.3,
+    "worker-1": 69.5
+   },
+   "targets_up_at_end": [
+    "api",
+    "worker"
+   ],
+   "grafana_queries": 80,
+   "grafana_queries_failed": 0,
+   "alerts_fired": [],
+   "vm": {
+    "samples": 93,
+    "total_mib": 3916.8,
+    "available_min_mib": 2681.5,
+    "swap_used_max_mib": 113.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 3585.7,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "grafana-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "jaeger-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "otel-collector-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "prometheus-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": false,
+   "invalid_reasons": [
+    "keyboard or mouse input during the run"
+   ],
+   "seconds": 97.2
+  },
+  {
+   "evidence_kind": "live-model",
+   "run": 4,
+   "condition": "M",
+   "started": "2026-12-26T14:02:51+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3276.9,
+   "batch_p95_ms": 83.1,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 10.26,
+   "models_at_end": [
+    "qwen2.5:1.5b"
+   ],
+   "chosen_model_at_end": true,
+   "gpu_share_at_end": [
+    1.0
+   ],
+   "container_memory_mib": {
+    "api-1": 83.5,
+    "grafana-1": 125.3,
+    "jaeger-1": 14.0,
+    "otel-collector-1": 23.9,
+    "postgres-1": 60.0,
+    "prometheus-1": 30.3,
+    "redis-1": 7.0,
+    "worker-1": 69.6
+   },
+   "generations": 19,
+   "generations_failed": 0,
+   "tokens_per_s": 94.9,
+   "targets_up_at_end": [
+    "api",
+    "worker"
+   ],
+   "grafana_queries": 80,
+   "grafana_queries_failed": 0,
+   "alerts_fired": [],
+   "vm": {
+    "samples": 91,
+    "total_mib": 3916.8,
+    "available_min_mib": 2614.9,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 2758.3,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "grafana-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "jaeger-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "otel-collector-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "prometheus-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": false,
+   "invalid_reasons": [
+    "a Windows Update worker appeared"
+   ],
+   "seconds": 95.5
+  },
+  {
+   "evidence_kind": "fixture",
+   "run": 5,
+   "condition": "A",
+   "started": "2026-12-26T14:05:57+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3574.0,
+   "batch_p95_ms": 79.9,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 9.24,
+   "models_at_end": [],
+   "chosen_model_at_end": false,
+   "gpu_share_at_end": [],
+   "container_memory_mib": {
+    "api-1": 84.1,
+    "postgres-1": 58.4,
+    "redis-1": 9.3,
+    "worker-1": 70.8
+   },
+   "vm": {
+    "samples": 82,
+    "total_mib": 3916.8,
+    "available_min_mib": 2837.5,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 4253.7,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 85.3
+  },
+  {
+   "evidence_kind": "live-model",
+   "run": 6,
+   "condition": "M",
+   "started": "2026-12-26T14:08:23+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3242.2,
+   "batch_p95_ms": 85.3,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 10.1,
+   "models_at_end": [
+    "qwen2.5:1.5b"
+   ],
+   "chosen_model_at_end": true,
+   "gpu_share_at_end": [
+    1.0
+   ],
+   "container_memory_mib": {
+    "api-1": 83.4,
+    "grafana-1": 118.4,
+    "jaeger-1": 14.2,
+    "otel-collector-1": 23.9,
+    "postgres-1": 59.9,
+    "prometheus-1": 30.6,
+    "redis-1": 9.4,
+    "worker-1": 77.3
+   },
+   "generations": 19,
+   "generations_failed": 0,
+   "tokens_per_s": 94.9,
+   "targets_up_at_end": [
+    "api",
+    "worker"
+   ],
+   "grafana_queries": 80,
+   "grafana_queries_failed": 0,
+   "alerts_fired": [],
+   "vm": {
+    "samples": 91,
+    "total_mib": 3916.8,
+    "available_min_mib": 2606.8,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 3500.6,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "grafana-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "jaeger-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "otel-collector-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "prometheus-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 95.8
+  },
+  {
+   "evidence_kind": "fixture",
+   "run": 7,
+   "condition": "O",
+   "started": "2026-12-26T14:10:59+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3402.4,
+   "batch_p95_ms": 78.3,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 9.31,
+   "models_at_end": [],
+   "chosen_model_at_end": false,
+   "gpu_share_at_end": [],
+   "container_memory_mib": {
+    "api-1": 82.8,
+    "grafana-1": 119.9,
+    "jaeger-1": 13.3,
+    "otel-collector-1": 23.5,
+    "postgres-1": 59.8,
+    "prometheus-1": 31.1,
+    "redis-1": 8.7,
+    "worker-1": 70.6
+   },
+   "targets_up_at_end": [
+    "api",
+    "worker"
+   ],
+   "grafana_queries": 80,
+   "grafana_queries_failed": 0,
+   "alerts_fired": [],
+   "vm": {
+    "samples": 90,
+    "total_mib": 3916.8,
+    "available_min_mib": 2645.0,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 4354.0,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "grafana-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "jaeger-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "otel-collector-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "prometheus-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 94.7
+  },
+  {
+   "evidence_kind": "fixture",
+   "run": 8,
+   "condition": "O",
+   "started": "2026-12-26T14:13:34+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3437.1,
+   "batch_p95_ms": 81.7,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 9.29,
+   "models_at_end": [],
+   "chosen_model_at_end": false,
+   "gpu_share_at_end": [],
+   "container_memory_mib": {
+    "api-1": 91.4,
+    "grafana-1": 120.3,
+    "jaeger-1": 13.0,
+    "otel-collector-1": 23.0,
+    "postgres-1": 59.8,
+    "prometheus-1": 37.3,
+    "redis-1": 8.2,
+    "worker-1": 69.8
+   },
+   "targets_up_at_end": [
+    "api",
+    "worker"
+   ],
+   "grafana_queries": 80,
+   "grafana_queries_failed": 0,
+   "alerts_fired": [],
+   "vm": {
+    "samples": 88,
+    "total_mib": 3916.8,
+    "available_min_mib": 2596.5,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 4351.0,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "grafana-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "jaeger-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "otel-collector-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "prometheus-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 92.7
+  },
+  {
+   "evidence_kind": "live-model",
+   "run": 9,
+   "condition": "M",
+   "started": "2026-12-26T14:16:07+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 2955.9,
+   "batch_p95_ms": 92.9,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 10.17,
+   "models_at_end": [
+    "qwen2.5:1.5b"
+   ],
+   "chosen_model_at_end": true,
+   "gpu_share_at_end": [
+    1.0
+   ],
+   "container_memory_mib": {
+    "api-1": 83.6,
+    "grafana-1": 117.1,
+    "jaeger-1": 13.9,
+    "otel-collector-1": 23.9,
+    "postgres-1": 60.6,
+    "prometheus-1": 33.4,
+    "redis-1": 7.5,
+    "worker-1": 69.6
+   },
+   "generations": 19,
+   "generations_failed": 0,
+   "tokens_per_s": 94.7,
+   "targets_up_at_end": [
+    "api",
+    "worker"
+   ],
+   "grafana_queries": 80,
+   "grafana_queries_failed": 0,
+   "alerts_fired": [],
+   "vm": {
+    "samples": 91,
+    "total_mib": 3916.8,
+    "available_min_mib": 2609.6,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 3678.2,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "grafana-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "jaeger-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "otel-collector-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "prometheus-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 96.1
+  },
+  {
+   "evidence_kind": "fixture",
+   "run": 10,
+   "condition": "A",
+   "started": "2026-12-26T14:18:44+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3478.6,
+   "batch_p95_ms": 77.0,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 9.24,
+   "models_at_end": [],
+   "chosen_model_at_end": false,
+   "gpu_share_at_end": [],
+   "container_memory_mib": {
+    "api-1": 83.8,
+    "postgres-1": 64.5,
+    "redis-1": 8.4,
+    "worker-1": 70.9
+   },
+   "vm": {
+    "samples": 82,
+    "total_mib": 3916.8,
+    "available_min_mib": 2836.1,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 4250.2,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 85.7
+  },
+  {
+   "evidence_kind": "fixture",
+   "run": 11,
+   "condition": "A",
+   "started": "2026-12-26T14:21:10+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3492.4,
+   "batch_p95_ms": 76.9,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 9.26,
+   "models_at_end": [],
+   "chosen_model_at_end": false,
+   "gpu_share_at_end": [],
+   "container_memory_mib": {
+    "api-1": 83.5,
+    "postgres-1": 61.5,
+    "redis-1": 8.4,
+    "worker-1": 70.0
+   },
+   "vm": {
+    "samples": 82,
+    "total_mib": 3916.8,
+    "available_min_mib": 2831.3,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 4213.1,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 85.7
+  },
+  {
+   "evidence_kind": "fixture",
+   "run": 12,
+   "condition": "O",
+   "started": "2026-12-26T14:23:36+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3448.0,
+   "batch_p95_ms": 80.1,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 9.31,
+   "models_at_end": [],
+   "chosen_model_at_end": false,
+   "gpu_share_at_end": [],
+   "container_memory_mib": {
+    "api-1": 83.7,
+    "grafana-1": 122.1,
+    "jaeger-1": 13.1,
+    "otel-collector-1": 23.3,
+    "postgres-1": 60.8,
+    "prometheus-1": 32.9,
+    "redis-1": 12.3,
+    "worker-1": 70.1
+   },
+   "targets_up_at_end": [
+    "api",
+    "worker"
+   ],
+   "grafana_queries": 80,
+   "grafana_queries_failed": 0,
+   "alerts_fired": [],
+   "vm": {
+    "samples": 88,
+    "total_mib": 3916.8,
+    "available_min_mib": 2597.1,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 4163.0,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "grafana-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "jaeger-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "otel-collector-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "prometheus-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 92.2
+  },
+  {
+   "evidence_kind": "live-model",
+   "run": 13,
+   "condition": "M",
+   "started": "2026-12-26T14:26:08+00:00",
+   "small": false,
+   "power": {
+    "on_mains": true,
+    "plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "plan_name": "Balanced",
+    "power_mode_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+   },
+   "accepted": 10000,
+   "events_per_s": 3264.5,
+   "batch_p95_ms": 81.0,
+   "http_statuses": {
+    "202": 200
+   },
+   "drain_s": 10.62,
+   "models_at_end": [
+    "qwen2.5:1.5b"
+   ],
+   "chosen_model_at_end": true,
+   "gpu_share_at_end": [
+    1.0
+   ],
+   "container_memory_mib": {
+    "api-1": 83.7,
+    "grafana-1": 115.9,
+    "jaeger-1": 14.2,
+    "otel-collector-1": 24.1,
+    "postgres-1": 59.7,
+    "prometheus-1": 33.3,
+    "redis-1": 8.9,
+    "worker-1": 70.1
+   },
+   "generations": 19,
+   "generations_failed": 0,
+   "tokens_per_s": 94.9,
+   "targets_up_at_end": [
+    "api",
+    "worker"
+   ],
+   "grafana_queries": 80,
+   "grafana_queries_failed": 0,
+   "alerts_fired": [],
+   "vm": {
+    "samples": 89,
+    "total_mib": 3916.8,
+    "available_min_mib": 2575.6,
+    "swap_used_max_mib": 0.0,
+    "oom_kill_change": 0
+   },
+   "host_available_min_mb": 3511.8,
+   "events": 10000,
+   "load_rows": 10000,
+   "application_rows": 0,
+   "counts": {
+    "accepted": 10000,
+    "persisted": 10000
+   },
+   "balanced": true,
+   "containers": [
+    {
+     "service": "api-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "grafana-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "jaeger-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "migrate-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "otel-collector-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "postgres-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "prometheus-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "redis-1",
+     "restarts": 0,
+     "oom_killed": false
+    },
+    {
+     "service": "worker-1",
+     "restarts": 0,
+     "oom_killed": false
+    }
+   ],
+   "sampler_problems": [],
+   "aborted_low_memory": false,
+   "valid": true,
+   "invalid_reasons": [],
+   "seconds": 93.3
+  }
+ ],
+ "verdict": {
+  "overall": "PASS",
+  "items": {
+   "A": {
+    "W1 sampler": "PASS",
+    "W2 VM memory": "PASS",
+    "W3 no exhaustion": "PASS",
+    "W4 host memory": "PASS",
+    "W5 no event lost": "PASS",
+    "W6 services really used": "PASS",
+    "W7 alerts quiet": "PASS"
+   },
+   "O": {
+    "W1 sampler": "PASS",
+    "W2 VM memory": "PASS",
+    "W3 no exhaustion": "PASS",
+    "W4 host memory": "PASS",
+    "W5 no event lost": "PASS",
+    "W6 services really used": "PASS",
+    "W7 alerts quiet": "PASS",
+    "W8 throughput": "PASS",
+    "W9 batch latency": "PASS"
+   },
+   "M": {
+    "W1 sampler": "PASS",
+    "W2 VM memory": "PASS",
+    "W3 no exhaustion": "PASS",
+    "W4 host memory": "PASS",
+    "W5 no event lost": "PASS",
+    "W6 services really used": "PASS",
+    "W7 alerts quiet": "PASS",
+    "W8 throughput": "PASS",
+    "W9 batch latency": "PASS"
+   }
+  },
+  "valid_runs": {
+   "A": 4,
+   "O": 3,
+   "M": 3
+  },
+  "ratios_to_a": {
+   "O": {
+    "throughput": 0.973,
+    "latency_p95": 1.041
+   },
+   "M": {
+    "throughput": 0.918,
+    "latency_p95": 1.109
+   }
+  },
+  "noise_a": {
+   "throughput": 0.029,
+   "latency_p95": 0.04
+  }
+ }
+}

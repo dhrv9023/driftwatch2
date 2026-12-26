@@ -1,0 +1,33 @@
+# Closing audit F2: partial figures shown as totals. Evidence kind: fixture, machine: home, 2026-12-26.
+# Before = b1e4a74, after = the commit that adds this file (ADR-0020, D25).
+
+== Reproduction: the new tests against the old code
+tests/unit/test_query_api.py: 5 failed, 170 passed
+tests/integration/test_query_stack.py (real PostgreSQL), of the tests for F2: 3 failed
+  test_a_missing_duration_makes_the_local_time_unknown[one of many]
+  test_a_missing_duration_makes_the_local_time_unknown[half]
+  test_122_events_of_one_request_have_no_partial_totals
+
+== The same tests after the change
+tests/unit/test_query_api.py: 175 passed
+tests/integration/test_query_stack.py: 26 passed
+
+== Figures, old code -> new code, from the same rows (None is JSON null)
+Request detail                                                     duration_ms   local_compute_ms   total_tokens, cost
+122 events (120 calls of 10 ms, request events first and last)     5.0 -> None      990 -> None     unchanged (None, None)
+two request events, two calls                                     None -> None       30 -> 30       unchanged (14, '0')
+all values present                                                 5.0 -> 5.0        30 -> 30       unchanged (14, '0')
+one duration of three missing                                      5.0 -> 5.0        30 -> None     unchanged (21, '0')
+no duration present                                                5.0 -> 5.0      None -> None     unchanged (14, '0')
+single call                                                       None -> None       12 -> 12       unchanged (7, '0')
+ties                                                               5.0 -> 5.0        50 -> 50       unchanged (35, '0')
+exactly 100 events                                                 5.0 -> 5.0       990 -> 990      unchanged (693, '0')
+
+Summary group                                                      local_compute_ms   other figures
+all present                                                           30 -> 30         unchanged, events_without_value 0
+one of three missing                                                  30 -> None       unchanged, events_without_value 1
+none present                                                        None -> None       unchanged, events_without_value 2
+single                                                                12 -> 12         unchanged, events_without_value 0
+ties                                                                  50 -> 50         unchanged, events_without_value 0
+
+Empty window: groups [] -> []

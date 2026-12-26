@@ -1,12 +1,14 @@
 """Keys, the stream entry codec and the table definitions (ADR-0018 D8, D15)."""
 
 from datetime import UTC, datetime
+from typing import Any
 
 import pytest
 from driftwatch_core.validation import load_event_schema
 from driftwatch_ingest import store
 from driftwatch_ingest.codec import Entry, MalformedEntry, QueuedEvent, decode, encode
 from driftwatch_ingest.keys import GROUP, LOCAL_PROJECT, StreamKeys
+from driftwatch_ingest.reconcile import Counts
 
 SCHEMA = load_event_schema("1.0")
 
@@ -103,3 +105,34 @@ def test_a_ci_annotation_escapes_a_node_id() -> None:
     # The leading newline: after pytest's progress dots GitHub ignored it (run 51779021479).
     assert line == "\n::error title=tests/x.py%3A%3Atest_y[a%2Cb]::call: assert 1 == 2%0Amore\n"
     assert line.count("::") == 2
+
+
+# ----- reconciliation (ADR-0018 D16; ADR-0020 B9)
+
+
+@pytest.mark.parametrize(
+    ("changes", "balanced"),
+    [
+        ({}, True),
+        ({"dead_letter_stream": 1}, False),  # An entry was removed by hand (audit F11).
+        ({"dead_letter_stream": 3}, False),
+        ({"in_stream": 3}, False),
+        ({"rows": None}, True),
+    ],
+)
+def test_balanced_counts_the_dead_letters_that_are_there(
+    changes: dict[str, Any], balanced: bool
+) -> None:
+    counts: dict[str, Any] = {
+        "accepted": 20,
+        "in_stream": 4,
+        "pending": 1,
+        "persisted": 11,
+        "duplicates_ignored": 3,
+        "dead_lettered": 2,
+        "dead_letter_stream": 2,
+        "rows": 11,
+    }
+    found = Counts(**(counts | changes))
+    assert found.balanced is balanced
+    assert found.as_dict()["balanced"] is balanced

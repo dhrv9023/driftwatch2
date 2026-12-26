@@ -308,3 +308,19 @@ Executed on the owner's explicit instruction; nothing was committed or pushed. N
 **Why the roadmap's on-disk hash differs from section 1:** the audit recorded the file as LF on disk (CR=0). The current checkout stores it as CRLF (`w/crlf`) because of `core.autocrlf=true`. The committed content, which is what the repository records, has the section 1 hash. The file was not edited; only its line-ending form on disk differs. `claude.md` was CRLF at the audit and still is, so its on-disk hash is unchanged.
 
 `.gitattributes` and `.gitignore` contents were chosen by Claude and are minimal; they are not specified by ADR-0012 and are for the owner to review.
+
+### 8.5 Re-measurement with the observability profile, gate P4-11 (2026-12-26, machine `home`)
+
+Procedure and criterion: [OBSERVABILITY-MEASUREMENT.md](phase-4/OBSERVABILITY-MEASUREMENT.md), committed before the first run. Command: `uv run --frozen python scripts/measure_p4_11.py`. All 14 runs, three of them invalid and repeated: [results.md](evidence/phase-4/results.md); raw samples: [p4-11](evidence/phase-4/p4-11/).
+
+Real output of the script (valid judged runs; the lowest available memory of the worst run, medians for the rest):
+
+| Condition | Valid runs | VM memory | Windows memory | Events/s | Batch p95 |
+|---|---|---|---|---|---|
+| A: core profile | 4 | 2,831 MiB | 3,824 MB | 3,533 | 77.0 ms |
+| O: A plus Prometheus, Grafana, Collector, Jaeger | 3 | 2,596 MiB | 4,163 MB | 3,437 (0.973 of A) | 80.1 ms (1.041) |
+| M: O plus `qwen2.5:1.5b` generating | 3 | 2,576 MiB | 3,501 MB | 3,242 (0.918 of A) | 85.3 ms (1.109) |
+
+Noise of A: 0.029 for throughput, 0.040 for p95. No event was lost, nothing ran out of memory, no alert fired. **Verdict: PASS by a criterion set under delegation; owner review pending, gate not closed.** Note, 2026-12-26: the owner accepted the criterion and closed P4-11.
+
+This answers the open point of section 8.3 for the services that exist now: the core profile, the observability services and a 1.5B model fit together on this laptop, **with an idle desktop, no browser and a load of seconds**. The frontend and the detector runner do not exist yet.

@@ -104,7 +104,8 @@ request_observations = Table(
     Column("total_tokens", BigInteger),
     Column("attributes", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
     Column("citations", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
-    Column("content", JSONB),
+    # SQL NULL when nothing was captured, never the JSON value null (ADR-0020 B1).
+    Column("content", JSONB(none_as_null=True)),
     UniqueConstraint("event_id", name="uq_request_observations_event_id"),
     CheckConstraint(_in("event_type", EVENT_TYPES), name="event_type"),
     CheckConstraint(_in("status", STATUSES), name="status"),

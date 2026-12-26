@@ -1,0 +1,200 @@
+# Tests of the alert rules: promtool test rules prometheus-rules.test.yaml
+# Each alert is silent at the first time (the condition is new, or at its limit) and fires at the
+# second. The last tests are conditions that must not raise an alert.
+rule_files:
+  - prometheus-rules.yaml
+evaluation_interval: 10s
+tests:
+  - name: ApiDown
+    interval: 10s
+    input_series:
+      - series: "up{job=\"api\"}"
+        values: "1 0x20"
+    alert_rule_test:
+      - eval_time: 50s
+        alertname: ApiDown
+        exp_alerts: []
+      - eval_time: 1m30s
+        alertname: ApiDown
+        exp_alerts:
+          - exp_labels: {job: api, severity: critical}
+            exp_annotations: {summary: "The API does not answer. Events are not accepted, and the queue figures are missing."}
+  - name: WorkerDown
+    interval: 10s
+    input_series:
+      - series: "up{job=\"worker\"}"
+        values: "1 0x20"
+    alert_rule_test:
+      - eval_time: 50s
+        alertname: WorkerDown
+        exp_alerts: []
+      - eval_time: 1m30s
+        alertname: WorkerDown
+        exp_alerts:
+          - exp_labels: {job: worker, severity: critical}
+            exp_annotations: {summary: "The worker does not answer. Accepted events wait in the queue."}
+  - name: DependencyDown
+    interval: 10s
+    input_series:
+      - series: "driftwatch_dependency_up{dependency=\"redis\"}"
+        values: "1 0x20"
+      - series: "driftwatch_dependency_up{dependency=\"postgres\"}"
+        values: "1x21"
+    alert_rule_test:
+      - eval_time: 50s
+        alertname: DependencyDown
+        exp_alerts: []
+      - eval_time: 1m30s
+        alertname: DependencyDown
+        exp_alerts:
+          - exp_labels: {dependency: redis, severity: critical}
+            exp_annotations: {summary: "redis cannot be reached by the API."}
+  - name: QueueGrowing
+    interval: 10s
+    input_series:
+      - series: "driftwatch_stream_entries"
+        values: "10000 10001x60"
+    alert_rule_test:
+      - eval_time: 4m50s
+        alertname: QueueGrowing
+        exp_alerts: []
+      - eval_time: 5m30s
+        alertname: QueueGrowing
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "More than 10,000 entries have been waiting for 5 minutes."}
+  - name: QueueNearLimit
+    interval: 10s
+    input_series:
+      - series: "driftwatch_stream_entries"
+        values: "80000 80001x20"
+    alert_rule_test:
+      - eval_time: 50s
+        alertname: QueueNearLimit
+        exp_alerts: []
+      - eval_time: 1m30s
+        alertname: QueueNearLimit
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "The queue is above 80 % of the default limit. The API refuses events at the limit."}
+  - name: QueueStalled
+    interval: 10s
+    input_series:
+      - series: "driftwatch_stream_oldest_entry_age_seconds"
+        values: "300 301x20"
+    alert_rule_test:
+      - eval_time: 50s
+        alertname: QueueStalled
+        exp_alerts: []
+      - eval_time: 1m30s
+        alertname: QueueStalled
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "The oldest entry is older than 5 minutes. Look for an outage of PostgreSQL or the worker."}
+  - name: WorkerFailuresRepeated
+    interval: 10s
+    input_series:
+      - series: "driftwatch_worker_failures_total{class=\"transient\"}"
+        values: "0x30 4x30 9x30"
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: WorkerFailuresRepeated
+        exp_alerts: []
+      - eval_time: 12m
+        alertname: WorkerFailuresRepeated
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "The worker failed at least 5 times in 5 minutes."}
+  - name: DeadLetters
+    interval: 10s
+    input_series:
+      - series: "driftwatch_worker_dead_letter_total{reason=\"retries_exhausted\"}"
+        values: "0x60 1x30"
+    alert_rule_test:
+      - eval_time: 9m
+        alertname: DeadLetters
+        exp_alerts: []
+      - eval_time: 11m
+        alertname: DeadLetters
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "Events were moved to the dead-letter stream in the last 10 minutes."}
+  - name: ApiErrorSpike
+    interval: 10s
+    input_series:
+      - series: "driftwatch_api_requests_total{status_class=\"2xx\"}"
+        values: "0+10x120"
+      - series: "driftwatch_api_requests_total{status_class=\"5xx\"}"
+        values: "0x60 0+1x60"
+    alert_rule_test:
+      - eval_time: 9m
+        alertname: ApiErrorSpike
+        exp_alerts: []
+      - eval_time: 15m
+        alertname: ApiErrorSpike
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "More than 5 % of the API requests of the last 5 minutes failed with 5xx."}
+  - name: WorkloadErrorSpike
+    interval: 10s
+    input_series:
+      - series: "driftwatch_workload_events_total{event_type=\"request\",status=\"success\"}"
+        values: "0+1x200"
+      - series: "driftwatch_workload_events_total{event_type=\"request\",status=\"timeout\"}"
+        values: "0x90 0+1x110"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: WorkloadErrorSpike
+        exp_alerts: []
+      - eval_time: 25m
+        alertname: WorkloadErrorSpike
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "More than 20 % of the observed requests of the last 10 minutes failed."}
+  - name: Few API errors are no spike
+    interval: 10s
+    input_series:
+      - series: "driftwatch_api_requests_total{status_class=\"2xx\"}"
+        values: "0+1x60"
+      - series: "driftwatch_api_requests_total{status_class=\"5xx\"}"
+        values: "0x30 9x30"
+    alert_rule_test:
+      - eval_time: 7m
+        alertname: ApiErrorSpike
+        exp_alerts: []
+  - name: Many requests with a small share of errors are no spike
+    interval: 10s
+    input_series:
+      - series: "driftwatch_api_requests_total{status_class=\"2xx\"}"
+        values: "0+100x60"
+      - series: "driftwatch_api_requests_total{status_class=\"5xx\"}"
+        values: "0+4x60"
+    alert_rule_test:
+      - eval_time: 7m
+        alertname: ApiErrorSpike
+        exp_alerts: []
+  - name: Few failed requests are no spike
+    interval: 10s
+    input_series:
+      - series: "driftwatch_workload_events_total{event_type=\"request\",status=\"success\"}"
+        values: "0x60"
+      - series: "driftwatch_workload_events_total{event_type=\"request\",status=\"error\"}"
+        values: "0x30 9x30"
+    alert_rule_test:
+      - eval_time: 7m
+        alertname: WorkloadErrorSpike
+        exp_alerts: []
+  - name: Figures that cannot be read raise no queue alert
+    interval: 10s
+    input_series:
+      - series: "driftwatch_stream_entries"
+        values: "NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN"
+      - series: "driftwatch_stream_oldest_entry_age_seconds"
+        values: "NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN"
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: QueueGrowing
+        exp_alerts: []
+      - eval_time: 8m
+        alertname: QueueStalled
+        exp_alerts: []

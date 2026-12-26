@@ -1,0 +1,23 @@
+# Closing audit F1: the strengthened test and its kill proof. Evidence kind: fixture (PostgreSQL in containers), machine: home, 2026-12-26.
+# Test: test_a_locked_table_ends_in_a_time_out. Limit: statement timeout 3 s + 1.5 s = 4.5 s; the API's own deadline is 5 s.
+# Code: b1e4a74 with the changes of the commit that adds this file; a throwaway clone, image rebuilt each time.
+
+== 1. With the statement timeout: the whole file
+3.07s call     test_a_locked_table_ends_in_a_time_out
+26 passed in 47.75s
+
+== 2. Kill proof: only ' -c statement_timeout={settings.query_timeout_ms}' removed from queries.py
+>       assert (slowest < limit, still_running) == (True, 0), f"slowest {slowest:.2f} s of {limit} s"
+E       AssertionError: slowest 5.01 s of 4.5 s
+E       assert (False, 3) == (True, 0)
+E
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+FAILED tests/integration/test_query_stack.py::test_a_locked_table_ends_in_a_time_out
+1 failed, 25 deselected in 16.44s
+
+The answer came from the API's own deadline (5.01 s), and three statements still ran in PostgreSQL:
+both conditions fail. The old test passed with this change (closing audit).
+
+== 3. The file restored, image rebuilt
+1 passed, 25 deselected in 13.22s

@@ -116,6 +116,9 @@ def test_defaults_are_safe() -> None:
         "sample_port": 8100,
         "trace_export": "off",
         "otlp_url": "http://127.0.0.1:4318",
+        "query_rate_limit_per_second": 20,
+        "query_timeout_ms": 3000,
+        "trace_ui_url": "none",
     }
 
 
@@ -488,6 +491,8 @@ WHOLE_NUMBERS = [
     ("retrieval_top_k", 1, 20),
     ("retrieval_min_similarity_percent", 0, 100),
     ("sample_port", 1, 65535),
+    ("query_rate_limit_per_second", 1, 1000),
+    ("query_timeout_ms", 100, 30_000),
 ]
 BOUND_CASES = [
     (name, value)
@@ -766,13 +771,25 @@ def test_ollama_anywhere_else_stops_startup(url: str, monkeypatch: pytest.Monkey
     assert not url or url not in problems["DRIFTWATCH_OLLAMA_URL"]
 
 
-@pytest.mark.parametrize("field", ["sample_api_url", "otlp_url"])
+@pytest.mark.parametrize("field", ["sample_api_url", "otlp_url", "trace_ui_url"])
 @pytest.mark.parametrize("url", ["ftp://api", "http://a b", "http://api/x", "http://u:p@api", ""])
 def test_a_service_address_is_a_plain_http_origin(
     field: str, url: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _set(monkeypatch, **{field: url})
     assert list(_problems()) == [f"{ENV_PREFIX}{field}".upper()]
+
+
+@pytest.mark.parametrize("url", ["none", "http://127.0.0.1:16686", "http://jaeger"])
+def test_the_trace_viewer_is_an_origin_or_none(url: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, trace_ui_url=url)
+    assert load_settings().trace_ui_url == url
+
+
+@pytest.mark.parametrize("url", ["None", "off", "none\n", "javascript:alert(1)", "http://a/?q=b"])
+def test_any_other_trace_viewer_stops_startup(url: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, trace_ui_url=url)
+    assert list(_problems()) == ["DRIFTWATCH_TRACE_UI_URL"]
 
 
 @pytest.mark.parametrize("tag", ["granite4:3b", "library/phi4-mini", "a", "m" * 128])

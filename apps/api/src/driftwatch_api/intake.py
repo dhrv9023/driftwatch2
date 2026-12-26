@@ -5,11 +5,14 @@ queue write for the events that passed. Nothing here calls PostgreSQL (ADR-0009 
 response says "queued" only after the queue write has returned.
 """
 
+import asyncio
 import json
 from collections import Counter
+from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from datetime import datetime
-from typing import Any
+from typing import Any, Final
 
 from driftwatch_core.errors import ErrorCode
 from driftwatch_core.redaction import redact_event
@@ -21,6 +24,13 @@ from driftwatch_ingest.queue import AcceptQueue, QueueFull, QueueUnavailable
 
 from driftwatch_api import responses
 from driftwatch_api.auth import Principal
+
+# Validation and redaction of a full request take tens of milliseconds, so they do not run on the
+# event loop (ADR-0020 B8). A pool of their own: the default one is shared with the PostgreSQL
+# probe, whose threads can hang while the database does.
+_CHECKS: Final = ThreadPoolExecutor(max_workers=4, thread_name_prefix="check")
+
+_Checked = list[dict[str, Any]] | tuple[str, str]
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,8 +110,9 @@ async def accept(
     codes: Counter[ErrorCode] = Counter()
     first_rejection: ErrorCode | None = None
 
-    for index, line in enumerate(lines):
-        errors = _check_line(line, principal, settings)
+    loop = asyncio.get_running_loop()
+    checked = await loop.run_in_executor(_CHECKS, _check_lines, lines, principal, settings)
+    for index, errors in enumerate(checked):
         if isinstance(errors, list):
             results[index] = responses.rejected_event(index, errors)
             codes.update({ErrorCode(item["code"]) for item in errors})
@@ -131,9 +142,13 @@ async def accept(
     )
 
 
-def _check_line(
-    line: bytes, principal: Principal, settings: Settings
-) -> list[dict[str, Any]] | tuple[str, str]:
+def _check_lines(
+    lines: Sequence[bytes], principal: Principal, settings: Settings
+) -> list[_Checked]:
+    return [_check_line(line, principal, settings) for line in lines]
+
+
+def _check_line(line: bytes, principal: Principal, settings: Settings) -> _Checked:
     """The event's errors, or its event_id and the text to queue.
 
     The text is the accepted text. Only captured content in which a credential or an address was
@@ -147,4 +162,8 @@ def _check_line(
     event = json.loads(line)  # Safe: the text has just been validated.
     if principal.project is not None and event["project_id"] != principal.project:
         return [responses.error_item(ErrorCode.UNAUTHORIZED, "/project_id")]
-    return str(event["event_id"]), redact_event(event, line.decode("utf-8"))
+    text = redact_event(event, line.decode("utf-8"))
+    # A marker can be longer than what it replaces. The limit holds for what is queued as well.
+    if len(text.encode("utf-8")) > settings.max_event_bytes:
+        return [responses.error_item(ErrorCode.PAYLOAD_TOO_LARGE)]
+    return str(event["event_id"]), text

@@ -1,7 +1,8 @@
 """Print the reconciliation counts (ADR-0018 D16): uv run poe reconcile
 
 Reads Redis and PostgreSQL with the DRIFTWATCH_ settings; changes nothing. Exit status 0 when
-accepted == in_stream + persisted + duplicates_ignored + dead_lettered, 1 when it does not.
+accepted == in_stream + persisted + duplicates_ignored + dead_lettered and the dead-letter stream
+holds dead_lettered entries, 1 when it does not.
 """
 
 import json

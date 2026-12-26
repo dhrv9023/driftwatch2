@@ -1,0 +1,33 @@
+# Evidence kind: fixture and stub. Machine: home. UTC date 2026-12-26.
+# Runs of stage F: random order (DW_TEST_SEED) and every integration test alone.
+# Numbers are copied from pytest. Failed runs are listed as well.
+
+Run 1, seed 20261226, code of b080b3d (order of files and of the tests in them)
+  whole suite, one process             3 failed, 2504 passed    1182.83 s
+  integration only, five groups        3 failed, 90 passed      (9 + 6 + 24 of 26 + 28 + 23 of 24)
+  The two runs were on at the same time by mistake, with seven stacks at once.
+  Failures, in both:
+    test_the_queries_use_their_indexes       the test asked for one of two equally cheap indexes
+    test_captured_content_is_redacted_...    ran after the test that turns capture off
+    test_old_content_is_cleared_...          the same
+  Cause: the tests, not the product. Corrected in 1c28eb4.
+
+Run 2, seed 20261226, the two groups with failures again, corrections half done
+  test_faults, test_sample_stack, test_privacy_matrix    1 failed, 25 passed
+    test_captured_content_is_redacted_...    one question got status 503; see self-review.md
+  test_observability_stack, test_query_stack             1 failed, 23 passed
+    test_the_queries_use_their_indexes       first correction was wrong
+
+Run 3, seed 20261227, code of 1c28eb4
+  integration, five groups             93 passed                (9 + 6 + 26 + 28 + 24)
+  unit and contract                    2415 passed
+
+Every integration test alone, in a process and with a stack of its own, four at a time
+  92 of 93 passed; test_the_queries_use_their_indexes failed before its correction,
+  and passed alone after it.
+  Left behind: 0 containers, 0 volumes.
+
+CI, default order, Linux, integration job
+  b080b3d   run 51915647392   failed: test_s02_duplicate_delivery got 429. The test before it can
+                              use up the events of the same second. S02 now waits one second.
+  1c28eb4   run 51920062635   passed, all five jobs
