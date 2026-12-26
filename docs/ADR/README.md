@@ -25,6 +25,7 @@ Each ADR records: context, decision, alternatives rejected, consequences. Amendm
 | [0017](0017-phase-1-engineering-decisions.md) | Phase 1 engineering decisions | Accepted | Phase 1 planning |
 | [0018](0018-phase-2-ingestion-decisions.md) | Phase 2 ingestion decisions | Accepted (2026-12-22) | Phase 2 planning |
 | [0019](0019-phase-3-decisions.md) | Phase 3 decisions | Accepted (2026-12-26) | Phase 3 planning |
+| [0020](0020-phase-4-decisions.md) | Phase 4 decisions | Proposed (accepted under standing delegation, owner review pending) | Phase 4 planning |
 
 ## Conventions
 
