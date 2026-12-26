@@ -165,3 +165,13 @@ Run on 2026-12-25 (UTC) at `b002aa2`, unattended, no browser open. **Verdict: PA
 | Events lost, containers restarted, out-of-memory kills | 0 | 0 |
 
 One of 13 runs was invalid because a Windows Update worker appeared; it was repeated once, as the procedure says. The load lasts seconds, so this is no statement about hours of use. The owner's condition from P2-17 asked for this re-measurement; whether it is met is the owner's decision.
+
+## 14. Dated note, 2026-12-26: audit and closeout
+
+- **Audit.** An independent closing audit of `309c483` found no S1 and no S2; its verdict was READY WITH LIMITATIONS. **The audit report is not in the repository.**
+- **Owner's decisions.** Phase verdict PASS WITH LIMITATIONS. The owner closed P3-1 and P3-3 to P3-12 (P3-12 added); **P3-2 is open** until the owner's Jaeger screenshot exists. Table: docs/PHASE_GATES.md, Phase 3. D1 to D23 are accepted with conditions: [ADR-0019](../../ADR/0019-phase-3-decisions.md), addendum of 2026-12-26.
+- **Hard rule (P3-6).** Until the redaction gaps (audit F1) are fixed in Phase 4, no non-public text may be captured. The capture allowlist may contain only the public-corpus sample project.
+- **Register.** The rows of section 12 and the audit's findings are now in the TBD register (docs/PHASE_GATES.md section 6), with notes on F9 and F12.
+- **Correction to section 12 (audit F5).** "All three events of the question are refused" is true only when the whole batch is larger than 1 MiB. When only the `request` event is larger than 256 KiB, that event alone is refused and the other two are queued.
+- **Dead-letter defect (section 8, defect 2).** Recorded as a Phase 2 defect fixed in Phase 3, not as an open S1: ADR-0018, addendum of 2026-12-26.
+- **Earlier sections** that call gates open, or the review or the audit pending, describe the state before this note.

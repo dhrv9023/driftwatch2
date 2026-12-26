@@ -1,6 +1,6 @@
 # ADR-0019: Phase 3 decisions (model gateway, sample RAG application, traces)
 
-- **Status:** Accepted under standing delegation, **owner review pending** (2026-12-25). Until the owner confirms it, it does not override the roadmap or any accepted ADR.
+- **Status:** **Accepted by the owner** (2026-12-26; see the addendum of that date). Written on 2026-12-25 under standing delegation.
 - **Date:** 2026-12-25
 - **Source:** the owner's Phase 3 prompt (standing delegation); roadmap Phase 3; ADR-0009, ADR-0010, ADR-0011, ADR-0014
 - **Affected gates:** P3-1 to P3-11; proposes P3-12
@@ -59,3 +59,14 @@ Chosen by the pre-registered procedure: chat `qwen2.5:1.5b` (the only candidate 
 ## Addendum 2026-12-26: measurement block (P3-11, proposed P3-12)
 
 The chat model also passed F4 to F7, so its choice is final under the procedure. The VM-memory re-measurement passed its delegated criterion: at least 2,670 MiB of the VM and 3,004 MB of Windows memory stayed available, with the core and sample profiles and both models running. D19 (one optional profile for the Collector and the sample application) therefore stays as it is. Evidence: [results.md](../evidence/phase-3/p3-12/results.md).
+
+## Addendum 2026-12-26: accepted by the owner
+
+The owner reviewed and accepted D1 to D23 on 2026-12-26. This includes the chat model `qwen2.5:1.5b` over `qwen2.5:3b` (its licence is for research only), the beta trace exporter (D20), the shortened NOTICE of the corpus, redaction in the API (D15), and memory refusals as 503 `backpressure` (D21). Gate P3-12 (D16) is added. Conditions and limits:
+
+- **D6, D7 (corpus and source ids):** chunking is frozen before any Phase 5 label exists, because a source id contains the chunk's position.
+- **D14, D15 (capture and redaction; gate P3-6):** the closing audit found credential shapes that the patterns miss (F1). They are fixed in Phase 4. **Hard rule until the redaction gaps (audit F1) are fixed: no non-public text may be captured. The capture allowlist may contain only the public-corpus sample project (`sample-rag`).**
+- **D17 (retention):** 30 days; dead-letter entries are not covered.
+- **D19 (Compose profile):** built before the measurement that ADR-0011 asks for, and confirmed by it afterwards (note of 2026-12-26 in PHASE_GATES section 6).
+
+Statements above that the owner's review is pending describe the state before this addendum.
