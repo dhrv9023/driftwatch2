@@ -39,6 +39,8 @@ A message could break the database connection every time it is stored, and so lo
 
 Stream `driftwatch:v1:events:dead`, never trimmed. Fields: `reason_code` (a registry code), `attempts`, `failed_at`, `orig_entry_id`, `event_id`, `event` (the validated text). The move is one Redis transaction: `XADD` to the dead-letter stream, then `XACK`, `XDEL`, `HINCRBY dead_lettered` and `HDEL attempts` on the events side. Logs carry the ids and the code only, never the event.
 
+**Added 2026-12-26 (Phase 4, ADR-0020 B10).** Captured content does not stay here longer than in PostgreSQL. An entry of a project that may not capture is moved without content. After `DRIFTWATCH_CONTENT_RETENTION_DAYS`, counted from the move, the worker replaces an entry by a copy without content, in one transaction; the copy has a new entry id and the same fields. Citations stay. If the text is not a valid event even without content, the whole text is removed. The number of entries never changes.
+
 ## Known limits
 
 - A different payload sent under an `event_id` that is already stored is not detected: the first write wins (D14).

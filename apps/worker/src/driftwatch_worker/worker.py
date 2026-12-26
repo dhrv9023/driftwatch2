@@ -36,6 +36,7 @@ _CONFLICT_PAUSE_S: Final = 0.05
 # How often content past its retention is cleared, and how many rows one transaction may touch.
 RETENTION_INTERVAL_S: Final = 3600.0
 _RETENTION_BATCH: Final = 1000
+_DEAD_BATCH: Final = 50
 
 
 @dataclass(slots=True)
@@ -70,6 +71,7 @@ class Worker:
         # Counts of settled entries that Redis had no memory to add yet.
         self._owed: Counter[str] = Counter()
         self._next_retention = 0.0  # At start, then every RETENTION_INTERVAL_S.
+        self._dead_cursor = "-"  # Dead letters up to here have been looked at in this round.
         # Test seam (D14): runs between COMMIT and the acknowledgement. Empty in production.
         self._after_commit: Callable[[Sequence[Entry]], None] = lambda entries: None
 
@@ -138,10 +140,11 @@ class Worker:
     # ----- retention
 
     def apply_retention(self) -> int:
-        """Clear captured content older than the retention (ADR-0019 D17). Returns the rows changed.
+        """Clear captured content older than the retention (ADR-0019 D17), in PostgreSQL and in
+        the dead-letter stream (ADR-0020 B10). Returns the rows changed.
 
-        One bounded transaction per call, so that a large backlog never stops the ingestion loop.
-        A database failure is left for the next interval: the loop itself handles outages.
+        One bounded transaction each per call, so that a large backlog never stops the ingestion
+        loop. A failure is left for the next interval: the loop itself handles outages.
         """
         now = self._clock()
         if now < self._next_retention:
@@ -153,11 +156,49 @@ class Worker:
         except Exception as error:
             log.warning("retention_failed", error_type=type(error).__name__)
             cleared = 0
+        try:
+            more_dead = self._clear_dead_letters(days)
+        except redis.exceptions.RedisError as error:
+            log.warning("retention_failed", error_type=type(error).__name__)
+            more_dead = False
         # A full batch means that more may be waiting: continue on the next turn of the loop.
-        self._next_retention = now if cleared == _RETENTION_BATCH else now + RETENTION_INTERVAL_S
+        more = cleared == _RETENTION_BATCH or more_dead
+        self._next_retention = now if more else now + RETENTION_INTERVAL_S
         if cleared:
             log.info("content_cleared", rows=cleared, retention_days=days)
         return cleared
+
+    def _clear_dead_letters(self, days: int) -> bool:
+        """Replace old dead letters by copies without content. True if more may be waiting.
+
+        A stream entry cannot be changed, so the copy is added and the old entry deleted in one
+        transaction: the number of entries stays equal to the count. WATCH makes sure that no
+        other worker has done the same meanwhile. The time is Redis's, like that in the ids.
+        """
+        key = self.keys.dead
+        with self.redis.pipeline(transaction=True) as pipe:
+            pipe.watch(key)  # type: ignore[no-untyped-call]
+            seconds, _ = pipe.time()
+            before = f"({(int(seconds) - days * 86400) * 1000}-0"
+            entries: Any = pipe.xrange(key, self._dead_cursor, before, count=_DEAD_BATCH)
+            changed = 0
+            pipe.multi()
+            for entry_id, fields in entries:
+                kept = _without_content(fields.get("event", ""), keep_invalid=False)
+                if kept != fields.get("event", ""):
+                    pipe.xadd(key, {**fields, "event": kept})
+                    pipe.xdel(key, entry_id)
+                    changed += 1
+            try:
+                if changed:
+                    pipe.execute()
+            except redis.exceptions.WatchError:
+                return True  # Something else was written there: look again on the next turn.
+        if changed:
+            log.info("dead_letters_cleared", entries=changed, retention_days=days)
+        more = len(entries) == _DEAD_BATCH
+        self._dead_cursor = f"({entries[-1][0]}" if more else "-"
+        return more
 
     # ----- reading
 
@@ -380,14 +421,20 @@ class Worker:
     def _dead_letter(
         self, entry_id: str, fields: dict[str, str], reason: str, attempts: int
     ) -> None:
-        """Move one entry to the dead-letter stream in one transaction (D13, D16)."""
+        """Move one entry to the dead-letter stream in one transaction (D13, D16).
+
+        Content stays behind when its project may not capture now, although it could when the
+        event was accepted (ADR-0020 B10).
+        """
+        original = fields.get("event", "")
+        allowed = self.settings.capture_allowlist
         moved = {
             "reason_code": reason,
             "attempts": str(attempts),
             "failed_at": format_time(datetime.now(UTC)),
             "orig_entry_id": entry_id,
             "event_id": fields.get("event_id", ""),
-            "event": fields.get("event", ""),
+            "event": _without_content(original, allowed=allowed, keep_invalid=True),
         }
         # A Redis transaction does not roll back: with a key of another type the XADD would fail
         # alone, and the entry would be acknowledged and deleted without a copy.
@@ -447,6 +494,29 @@ class Worker:
             if first:
                 oldest = int(first[0]["time_since_delivered"]) / 1000
         self.metrics.oldest_pending_age.set(oldest)
+
+
+def _without_content(
+    event: str, *, keep_invalid: bool, allowed: frozenset[str] = frozenset()
+) -> str:
+    """The text of a dead letter without captured content; unchanged if it holds none.
+
+    Citations stay: they are identifiers. Text that is not a valid event even without content
+    could hold anything anywhere, so without ``keep_invalid`` it is removed as a whole.
+    """
+    try:
+        value = json.loads(event)
+    except ValueError, RecursionError:
+        value = None
+    if isinstance(value, dict) and isinstance(value.get("content"), dict):
+        project = value.get("project_id")
+        content = value["content"]
+        if not (isinstance(project, str) and project in allowed) and content.keys() - {"citations"}:
+            value["content"] = {k: v for k, v in content.items() if k == "citations"}
+            event = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    if keep_invalid or validate_json_text(event, capture_allowlist=frozenset()).valid:
+        return event
+    return ""
 
 
 def _parse_attempt(record: str) -> _Attempt:

@@ -408,6 +408,10 @@ def test_the_ends_of_the_calendar(ask: Ask, start: str) -> None:
 # ----- one request
 
 
+def _total(value: int | None, state: str, known: int | None, missing: int = 0) -> dict[str, Any]:
+    return {"value": value, "state": state, "known": known, "events_without_value": missing}
+
+
 def test_the_detail_shows_labels_usage_cost_and_trace(ask: Ask) -> None:
     rows = [
         detail(event_type="request", duration_ms=99.0, provider=None, model=None),
@@ -417,8 +421,8 @@ def test_the_detail_shows_labels_usage_cost_and_trace(ask: Ask) -> None:
     body = ask(FakeReader(rows), "/v1/requests/r-1").json()
     assert (body["api_version"], body["request_id"], body["duration_ms"]) == ("1", "r-1", 99.0)
     # The calls are counted, not the request event that repeats them.
-    assert body["usage"]["input_tokens"] == {"value": 13, "state": "measured"}
-    assert body["usage"]["total_tokens"] == {"value": 18, "state": "estimated"}
+    assert body["usage"]["input_tokens"] == _total(13, "measured", 13)
+    assert body["usage"]["total_tokens"] == _total(18, "estimated", 18)
     assert (body["cost"]["amount"], body["cost"]["state"]) == ("0", "estimated")
     assert body["local_compute_ms"] == 25
     assert body["traces"] == [{"trace_id": "a" * 32, "url": "unavailable"}]
@@ -439,17 +443,17 @@ def test_the_trace_link(ask: Ask) -> None:
 def test_missing_usage_stays_unknown(ask: Ask) -> None:
     rows = [detail(), detail(output_tokens=None, provider="paid")]
     body = ask(FakeReader(rows), "/v1/requests/r").json()
-    assert body["usage"]["output_tokens"] == {"value": None, "state": "unknown"}
-    assert body["usage"]["total_tokens"] == {"value": None, "state": "unknown"}
+    assert body["usage"]["output_tokens"] == _total(None, "unknown", 5, missing=1)
+    assert body["usage"]["total_tokens"] == _total(None, "unknown", 15, missing=1)
     assert body["cost"]["state"] == "unknown"
     assert body["events"][1]["usage"]["output_tokens"] == {"value": None, "state": "unknown"}
 
 
 def test_a_request_event_counts_when_there_are_no_calls(ask: Ask) -> None:
     body = ask(FakeReader([detail(event_type="request")]), "/v1/requests/r").json()
-    assert body["usage"]["input_tokens"] == {"value": 10, "state": "measured"}
+    assert body["usage"]["input_tokens"] == _total(10, "measured", 10)
     only_tool = ask(FakeReader([detail(event_type="tool_call")]), "/v1/requests/r").json()
-    assert only_tool["usage"]["input_tokens"] == {"value": None, "state": "unknown"}
+    assert only_tool["usage"]["input_tokens"] == _total(None, "unknown", None)
     assert only_tool["cost"]["basis"] == "no_usage"
     assert only_tool["duration_ms"] is None
 
@@ -461,6 +465,7 @@ def test_more_events_than_the_limit_make_totals_unknown(ask: Ask, extra: int) ->
     assert (body["truncated"], len(body["events"])) == (extra == 1, min(100, 100 + extra))
     state = "unknown" if extra == 1 else "measured"
     assert body["usage"]["input_tokens"]["state"] == state
+    assert (body["usage"]["input_tokens"]["value"] is None) is (extra == 1)
 
 
 # ----- content

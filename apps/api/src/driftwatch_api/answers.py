@@ -96,7 +96,7 @@ def request(
     }
     if truncated:  # Events are missing, so no total is known.
         cost = Cost(None, "unknown", "too_many_events")
-        usage = {name: {"value": None, "state": "unknown"} for name in usage}
+        usage = {name: part | {"value": None, "state": "unknown"} for name, part in usage.items()}
     traces = dict.fromkeys(row["trace_id"] for row in shown if row["trace_id"])
     durations = [row["duration_ms"] for row in shown if row["event_type"] == "request"]
     return {
@@ -239,10 +239,16 @@ def _request_tokens(rows: Sequence[Row], name: str) -> dict[str, Any]:
         for row in rows
     ]
     values = [part.value for part in parts if part.value is not None]
-    if not parts or len(values) < len(parts):
-        return {"value": None, "state": "unknown"}
+    complete = bool(parts) and len(values) == len(parts)
     estimated = any(part.state == "estimated" for part in parts)
-    return {"value": sum(values), "state": "estimated" if estimated else "measured"}
+    return {
+        "value": sum(values) if complete else None,
+        "state": ("estimated" if estimated else "measured") if complete else "unknown",
+        # As in the summary: what is known, also when the whole is not. An embedding, for example,
+        # reports no output tokens.
+        "known": sum(values) if values else None,
+        "events_without_value": len(parts) - len(values),
+    }
 
 
 def _local_ms(rows: Sequence[Row], catalog: Catalog) -> int | None:

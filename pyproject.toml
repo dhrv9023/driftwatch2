@@ -69,9 +69,14 @@ proof = { cmd = "pytest -m integration tests/integration/test_scenarios.py", env
 # The Phase 3 proof: a whole sample stack; writes ids and counts to the evidence folder.
 proof-rag = "python scripts/proof_rag.py"
 proof-rag-live = "python scripts/proof_rag.py --live"
+# The Phase 4 proof: every gate end to end, with outages; writes ids, counts and checks.
+proof-observability = "python scripts/proof_observability.py"
+proof-observability-live = "python scripts/proof_observability.py --live"
 new-token = "python scripts/new_token.py"
 reconcile = "python scripts/reconcile.py"
 build = "uv build --all-packages"
 # Needs a fresh build in dist/ (ADR-0017 G4).
 verify-wheel = "python scripts/verify_wheel.py"
-check = ["format-check", "lint", "types", "test"]
+# Numbers, names and links in the documents against the code.
+check-docs = "python scripts/check_docs.py"
+check = ["format-check", "lint", "types", "check-docs", "test"]

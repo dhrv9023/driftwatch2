@@ -25,3 +25,18 @@ After them the unit and contract suite passed again: 1,917 tests.
 | KD3 | The token decides the project | `query_routes.py`: the check is never true | the same | 94 failed, 60 passed |
 | KD4 | No raw path becomes a label | `metrics.py`: the path is returned | `test_metrics.py`, `test_query_api.py` | 2 failed, 167 passed |
 | KD5 | The statement itself separates projects | `queries.py`: the project condition is always true; image rebuilt | `test_query_stack.py`, 2 tests | 1 failed, 1 passed; both passed after the file and the image were restored |
+
+## Stage E, 2026-12-26 (evidence kind: fixture)
+
+| # | Rule | Change that removed it | Tests run | Result |
+|---|---|---|---|---|
+| KE1 | A dead letter that is no valid event loses its text after the retention | `worker.py`: the text is always kept | `test_retention.py` | 6 failed, 14 passed |
+| KE2 | A dead letter of a project that may not capture has no content | `worker.py`: the check is never true | the same | 2 failed, 18 passed |
+| KE3 | Retention touches only rows with content (audit F6) | `persist.py`: the condition removed | the same | 1 failed, 19 passed |
+| KE4 | The Collector removes the status text (audit F6) | `otel-collector.yaml`: the line removed | `test_genai_mapping.py` | 1 failed, 14 passed |
+| KE5 | `tracestate` is not read (audit F7) | `telemetry.py`: the name added | `test_sample_app.py` | 1 failed, 62 passed |
+| KE6 | Half a character or NUL makes an answer malformed (audit F2) | `prompt.py`: the check removed | the same | 3 failed, 60 passed |
+| KE7 | A count is shown only as a whole number | `log_config.py`: any value is accepted | `test_log_config.py` | 8 failed, 330 passed |
+| KE8 | A made-up source name is not shown | `log_config.py`: any name in brackets is shown | the same | 5 failed, 333 passed |
+| KF1 | A quote that opens the next value does not close the one before | `redaction.py`: the condition never matches | `test_redaction_shapes.py` | 9 failed, 112 passed |
+| KF2 | `;access key:` starts a new pair | `redaction.py`: names with a space not known | the same | 2 failed, 119 passed |

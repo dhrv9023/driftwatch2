@@ -83,10 +83,12 @@ Events are sent after the answer. If DriftWatch or the Collector is away, the an
 - Questions, answers and passages are stored only if `sample-rag` is in `DW_CAPTURE_ALLOWLIST`. The list is empty by default.
 - Captured text is redacted before the event is built, and again by the API before it writes to Redis. The patterns find private keys, bearer and basic credentials, `password=`-like pairs, common API-key shapes, credentials in URLs, e-mail addresses and IPv4 addresses other than loopback. **This is pattern matching: it does not find names, phone numbers or a secret of an unknown shape.**
 - Spans never carry content. The application refuses attribute names outside a fixed list, and the Collector applies the same list again.
-- The worker clears captured content after the retention time, at start and then every hour. The row, its figures and its source ids stay. **Not covered:** entries in the dead-letter stream, database backups and the PostgreSQL write-ahead log.
+- The worker clears captured content after the retention time, at start and then every hour. The row, its figures and its source ids stay. Since Phase 4, dead-letter entries lose their content after the same time as well. **Not covered:** database backups, the PostgreSQL write-ahead log and the append-only file of Redis until Redis rewrites it.
+- Content that makes the `request` event larger than `DRIFTWATCH_MAX_EVENT_BYTES` is left out. The event is sent with the attribute `content_omitted`.
+- Of the W3C trace headers only `traceparent` is read. `tracestate` is free text and is ignored.
 
 ## The document collection
 
-14 files of the Prometheus documentation, release v3.17.0, Apache-2.0, unmodified, with `LICENSE` and the part of `NOTICE` that concerns these pages (the rest lists program code of the Prometheus binary, and holds addresses of people). `corpus.json` records the source commit and a SHA-256 per file; a changed file is refused. `questions.json` has 20 questions with the documents that answer them, the facts an answer must contain and a reference answer. **The reference answers were drafted by the builder; owner review is pending** (ADR-0014).
+14 files of the Prometheus documentation, release v3.17.0, Apache-2.0, unmodified, with `LICENSE` and the part of `NOTICE` that concerns these pages (the rest lists program code of the Prometheus binary, and holds addresses of people). `corpus.json` records the source commit and a SHA-256 per file; a changed file is refused. `questions.json` has 20 questions with the documents that answer them, the facts an answer must contain and a reference answer. The reference answers were drafted by the builder; the owner reviewed them and approved them as written on 2026-12-26 (ADR-0014, gate P3-8).
 
 `retrieval_config_version` changes when the chunking, the embedding model or its digest, `top_k` or the similarity threshold changes.

@@ -14,7 +14,7 @@ gitleaks git --redact .
 gitleaks dir --redact .
 ```
 
-The parts of `uv run --locked poe check` can be run alone: `uv run --locked poe format-check`, `uv run --locked poe lint`, `uv run --locked poe types` and `uv run --locked poe test`. To format the code, run `uv run --locked ruff format .`.
+The parts of `uv run --locked poe check` can be run alone: `uv run --locked poe format-check`, `uv run --locked poe lint`, `uv run --locked poe types`, `uv run --locked poe check-docs` (numbers, names and links in the documents against the code) and `uv run --locked poe test`. To format the code, run `uv run --locked ruff format .`.
 
 gitleaks is a separate program, version 8.30.1. Download it from its [release page](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) and compare the SHA-256 with the vendor's checksum file. Always use `--redact`, so that a secret it finds is not printed.
 
@@ -41,9 +41,18 @@ uv run --locked poe proof-rag-live
 
 The second one needs Ollama with the two default models (`ollama pull qwen2.5:1.5b` and `ollama pull nomic-embed-text:v1.5`). The sample application is described in [docs/phase-3/sample-rag.md](docs/phase-3/sample-rag.md).
 
+Phase 4 has a proof of its own, with Prometheus and Grafana. It asks questions, compares Grafana, the query API and PostgreSQL, and then breaks things on purpose. It writes to `docs/evidence/phase-4/outputs/`:
+
+```text
+uv run --locked poe proof-observability
+uv run --locked poe proof-observability-live
+```
+
+To find tests that depend on their order, set the environment variable `DW_TEST_SEED` to a number: the test files, and the tests inside each file, then run in an order that this number decides.
+
 Other tasks: `uv run --locked poe new-token <project_id>` prints a project token and the hash for `DRIFTWATCH_PROJECT_TOKEN_HASHES`; `uv run --locked poe reconcile` prints the reconciliation counts of a running stack (see [docs/phase-2/durability.md](docs/phase-2/durability.md)).
 
-To run the stack yourself, set `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD` (16 characters or more each) and `DRIFTWATCH_PROJECT_TOKEN_HASHES` in your environment, never in a tracked file, then `docker compose up --wait`. The API listens on `127.0.0.1:8000`.
+To run the stack yourself, set `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD` (16 characters or more each) and `DRIFTWATCH_PROJECT_TOKEN_HASHES` in your environment, never in a tracked file, then `docker compose up --build --wait`. The API listens on `127.0.0.1:8000`. README.md, "Run it", has the commands for the whole system with dashboards.
 
 ## Branches and commits
 
@@ -94,7 +103,7 @@ Accepted text is not rewritten. Add a dated addendum, or a new ADR that supersed
 - Do not weaken an assertion to make a test pass.
 - Log identifiers and error codes, not content. Redaction recognises field names only.
 - Pass data as named fields, never inside the message text. `%`-style arguments and non-string messages are turned into text when a record is formatted, so they are cleaned first: dictionaries are redacted by key; strings, `None` and numbers (including `Decimal` and `Fraction`) keep their value; every other object appears as its type name. That includes datetime values and UUIDs: their text comes from their own code and cannot be judged by key, so for safety it is not used. Convert such a value with `str()` first if it should appear. Text that is already inside a message string is not recognised.
-- Two boundaries of the logger (TBD, Phase 2): individual strings have no length limit, and an exception raised by an unusual object of your own while it is being logged (other than a format or conversion error) is not caught.
+- Bounds of the logger (ADR-0018 D19): a string is cut after 2,048 characters, a record keeps at most 64 of its own keys, and a value whose own code fails while it is read is replaced by `[unreadable: <type>]`. Names that contain `token` and similar words are hidden; seven counts, such as `input_tokens`, are shown when they are whole numbers (ADR-0020 B13).
 
 ## Local environment
 

@@ -29,6 +29,8 @@ from driftwatch_sample_rag.store import StoreUnavailable
 
 log = structlog.get_logger("driftwatch.sample")
 SERVICE_NAME: Final = "driftwatch-sample-rag"
+# An attribute of the event: its captured content was larger than the limit of one event.
+CONTENT_OMITTED: Final = "content_omitted"
 _Value = str | int | float | bool | Sequence[str]
 
 
@@ -91,7 +93,10 @@ class Tracing:
         parent: Mapping[str, str] | None = None,
     ) -> Iterator[Step]:
         """A span that is current inside the block. A failure marks it with the error's kind."""
-        context = TraceContextTextMapPropagator().extract(parent) if parent else None
+        # Only the ids are taken from a caller. "tracestate" is free text, and it would be kept
+        # with the span and sent on (ADR-0020 B6).
+        known = {name: parent[name] for name in ("traceparent",) if parent and name in parent}
+        context = TraceContextTextMapPropagator().extract(known) if known else None
         with self._tracer.start_as_current_span(
             name, context=context, kind=kind, record_exception=False, set_status_on_exception=False
         ) as span:
@@ -146,28 +151,42 @@ class EventSender:
         citations: Sequence[str] = (),
         content: Mapping[str, Any] | None = None,
     ) -> str:
+        fields = mapping.event_fields(step.finished.attributes or {})
+        sources = [{"source_id": source_id} for source_id in citations]
+
+        def build(captured: Mapping[str, Any]) -> str:
+            body = dict(captured) | ({"citations": sources} if sources else {})
+            return self._built(step, fields | ({"content": body} if body else {}), names)
+
+        names: dict[str, Any] = {
+            "event_type": event_type,
+            "operation": operation,
+            "request_id": request_id,
+        }
+        if not (self._capture and content):
+            return build({})
+        text = build(redact_content(dict(content)))  # Redacted before the event exists (D15).
+        if len(text.encode("utf-8")) <= self._settings.max_event_bytes:
+            return text
+        # DriftWatch would refuse the event, and the observation would be lost with it. It is
+        # sent without its content, and says so. Content is never cut in half (ADR-0020 B11).
+        fields["attributes"] = {**fields.get("attributes", {}), CONTENT_OMITTED: True}
+        log.warning("content_omitted", request_id=request_id)
+        return build({})
+
+    def _built(self, step: Step, fields: dict[str, Any], names: dict[str, Any]) -> str:
         span = step.finished
         context = span.get_span_context()
         assert context is not None  # noqa: S101 - every span is recorded
-        fields = mapping.event_fields(span.attributes or {})
-        body: dict[str, Any] = {}
-        if self._capture and content:
-            body |= redact_content(dict(content))  # Before the event exists (D15).
-        if citations:
-            body["citations"] = [{"source_id": source_id} for source_id in citations]
-        if body:
-            fields["content"] = body
         return build_event(
             project_id=self._settings.sample_project_id,
-            request_id=request_id,
-            operation=operation,
-            event_type=event_type,
             environment=self._settings.environment,
             capture_allowlist=self._settings.capture_allowlist,
             trace_id=trace.format_trace_id(context.trace_id),
             span_id=trace.format_span_id(context.span_id),
             parent_span_id=trace.format_span_id(span.parent.span_id) if span.parent else None,
             duration_ms=round(((span.end_time or 0) - (span.start_time or 0)) / 1e6, 3),
+            **names,
             **fields,
         )
 

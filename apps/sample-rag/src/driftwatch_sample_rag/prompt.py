@@ -41,6 +41,15 @@ def build_prompt(question: str, passages: Sequence[Passage]) -> str:
     return "\n\n".join([*parts, f"Question: {question}"])
 
 
+def _can_be_stored(text: str) -> bool:
+    """JSON can carry half a character (a lone surrogate) or NUL. Neither can be sent as UTF-8 and
+    kept by PostgreSQL, so such an answer is malformed (ADR-0020 B3)."""
+    try:
+        return b"\0" not in text.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+
+
 def parse_answer(text: str) -> tuple[str, tuple[str, ...]]:
     """(answer, citations). Raises MalformedAnswer, without quoting the text."""
     try:
@@ -54,6 +63,7 @@ def parse_answer(text: str) -> tuple[str, tuple[str, ...]]:
             and answer.strip()
             and isinstance(citations, list)
             and all(isinstance(item, str) for item in citations)
+            and all(map(_can_be_stored, (answer, *citations)))
         ):
             return answer.strip(), tuple(dict.fromkeys(citations))
     raise MalformedAnswer

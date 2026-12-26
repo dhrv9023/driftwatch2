@@ -22,16 +22,31 @@ _LABEL: Final = (
 _NOT_A_PAIR: Final = (
     rf"(?!(?:\\?[\"'])?(?:[A-Za-z]{{1,16}}[_-]){{0,3}}{_LABEL}(?:\\?[\"'])?[ \t]{{0,4}}[:=])"
 )
+# A quote that directly follows a further name, as in password="abc password="def", opens the value
+# of that name. If it were taken as the closing quote, the second value would stay.
+_OPENS: Final = rf"[\s,;](?:\\?[\"'])?[\w.-]{{0,64}}?{_LABEL}[ \t]{{0,4}}(?::=|=>|[:=])[ \t]{{0,4}}"
+
+
+def _quoted(quote: str, plain: str) -> str:
+    """A value in quotes, or up to a further name whose value the next quote opens."""
+    opens = rf"(?={_OPENS}{quote})"
+    return rf"{quote}(?>(?:(?!{opens}){plain}){{1,4096}})(?:{quote}|{opens})"
+
+
 # A quoted value may hold spaces, line breaks and escaped quotes; inside JSON that is itself text,
 # the outer quotes are the escaped ones. An unquoted value ends at a space or a quote, and may be a
 # YAML block on the next line. It has no upper length, so that no tail of a long secret is left; it
 # stops before ",name=" so that the next pair is found as well, and goes on past a further ":" or
 # "=". The groups are atomic, so a missing closing quote cannot make the search start over.
 _VALUE: Final = (
-    r"(?:\\\"(?>(?:[^\"\\]|\\[^\"]){1,4096})\\\"|\"(?>(?:[^\"\\]|\\[\s\S]){1,4096})\""
-    r"|'(?>(?:[^'\\]|\\[\s\S]){1,4096})'"
-    r"|(?:\\?[\"']|[|>][+-]?\s{1,80})?[^\s\"',;<>]"
-    r"(?:[^\s\"',;<>]|[,;<>](?![\w.-]{0,64}[\"']?[ \t]{0,4}[:=])){3,}"
+    "(?:"
+    + _quoted(r"\\\"", r"(?:[^\"\\]|\\[^\"])")
+    + "|"
+    + _quoted('"', r"(?:[^\"\\]|\\[\s\S])")
+    + "|"
+    + _quoted("'", r"(?:[^'\\]|\\[\s\S])")
+    + r"|(?:\\?[\"']|[|>][+-]?\s{1,80})?[^\s\"',;<>]"
+    r"(?:[^\s\"',;<>]|[,;<>](?![\w.-]{0,64}(?: key)?[\"']?[ \t]{0,4}[:=])){3,}"
     rf"(?:(?:(?<=[:=])[ \t]{{1,4}}|[ \t]{{1,4}}[:=][ \t]{{0,4}}){_NOT_A_PAIR}"
     r"(?:\\?[\"'])?[^\s\"',;<>]{4,})*)"
 )

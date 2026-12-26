@@ -13,6 +13,7 @@ from stack import Stack
 pytestmark = pytest.mark.integration
 
 ROOT = Path(__file__).parents[2]
+STREAM = "driftwatch:v1:events"
 SERVICES = ("redis", "postgres", "migrate", "api", "worker", "prometheus", "grafana")
 
 
@@ -120,6 +121,30 @@ def test_a_workload_changes_the_figures(observed: Stack) -> None:
     assert answer.json()["accepted"] == 30
     _until(lambda: _value(observed, query) == before + 30, "30 more events", 45)
     assert _value(observed, "driftwatch_stream_entries") is not None
+
+
+def test_a_real_backlog_is_visible(observed: Stack) -> None:
+    """P4-6: with the worker stopped, the gauges equal what Redis itself says."""
+    observed.compose("stop", "worker")
+    try:
+        body = "\n".join(event() for _ in range(40)).encode()
+        headers = {"Authorization": f"Bearer {observed.token}"}
+        url = observed.api + "/v1/events/batch"
+        assert httpx.post(url, content=body, headers=headers, timeout=10).status_code == 202
+        poison = ("v", "1", "event_id", "x", "received_at", "2026-12-25T10:00:00Z", "event", "{}")
+        observed.redis_cli("XADD", STREAM, "*", *poison)
+        observed.redis_cli("HINCRBY", "driftwatch:v1:stats", "accepted", "1")
+        assert observed.redis_cli("XLEN", STREAM) == "41"
+        for name in ("driftwatch_stream_entries", "driftwatch_stream_undelivered_entries"):
+            _until(lambda name=name: _value(observed, name) == 41, name, 45)  # type: ignore[misc]
+        age = "driftwatch_stream_oldest_entry_age_seconds"
+        _until(lambda: (_value(observed, age) or 0) > 20, "the age grows", 60)
+    finally:
+        observed.compose("start", "worker")
+    _until(lambda: _value(observed, "driftwatch_stream_entries") == 0, "the drain", 60)
+    _until(lambda: _value(observed, "driftwatch_dead_letter_entries") == 1, "the dead letter", 45)
+    assert observed.redis_cli("XLEN", STREAM + ":dead") == "1"
+    assert _value(observed, age) == 0
 
 
 def test_every_panel_of_every_dashboard_can_be_drawn(observed: Stack) -> None:

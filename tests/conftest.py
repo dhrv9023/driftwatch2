@@ -1,6 +1,7 @@
 """Shared test set-up. Helper modules are imported by name (pytest runs in importlib mode)."""
 
 import os
+import random
 import sys
 from collections.abc import Iterator
 from pathlib import Path
@@ -20,6 +21,23 @@ def stack() -> Iterator[Stack]:
     """One Compose stack for the whole integration session."""
     with Stack() as running:
         yield running
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """DW_TEST_SEED=<n> shuffles the files, and the tests within each file (PLAN of Phase 4,
+    section 8). Files stay together, because a file's stack is started once for all its tests."""
+    seed = os.environ.get("DW_TEST_SEED")
+    if not seed:
+        return
+    order = random.Random(int(seed))  # noqa: S311 - an order of tests, not a secret
+    files: dict[Path, list[pytest.Item]] = {}
+    for item in items:
+        files.setdefault(item.path, []).append(item)
+    groups = list(files.values())
+    order.shuffle(groups)
+    for group in groups:
+        order.shuffle(group)
+    items[:] = [item for group in groups for item in group]
 
 
 def pytest_runtest_logreport(report: pytest.TestReport) -> None:

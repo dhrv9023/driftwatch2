@@ -155,7 +155,7 @@ Thresholds are the builder's judgement; no source gives a number.
 | S5 | Queries slow down ingestion | own threads, own connections | `test_query_stack` |
 | S6 | One request id reused thousands of times | at most 100 events and 1 MiB of content | `test_query_stack` |
 | S7 | Label explosion | labels only from fixed lists | `test_metrics` |
-| S8 | Content in logs, errors, metrics, traces | canaries through every channel, capture on and off | `test_phase4_privacy` |
+| S8 | Content in logs, errors, metrics, traces | canaries through every channel, capture on and off | `test_privacy_matrix` |
 | S9 | Old rows with badly redacted content | redacted again on reading | `test_query_api` |
 | S10 | Hostile trace link | the trace id is 32 hexadecimal digits by contract; the address comes from settings | `test_query_api` |
 | S11 | Using Grafana to change something or reach other hosts | anonymous viewer, no account, provisioned read-only source, loopback | `test_observability_stack` |
@@ -203,6 +203,8 @@ All 17 are assigned. "Do now" names the stage.
 
 **Behaviour of audited code that changes (AR-10):** redaction finds more; an event enlarged beyond the limit is refused; dead letters lose content after the retention period, and at once if their project may not capture; `balanced` is stricter; `tracestate` is ignored; `content` is SQL NULL; seven names are no longer hidden in logs. Limits, retries, defaults, codes and the accept path's order do not change.
 
+**Details settled while building (stage E):** dead letters keep content for the retention time counted from the move; 50 entries per turn of the worker loop; a dead letter whose text is not a valid event even without content loses the whole text after that time; `reconcile` reads its counters and both stream lengths in one transaction; exception groups are described down to 20 levels.
+
 ## 7. Measurements
 
 One: gate P4-11, [OBSERVABILITY-MEASUREMENT.md](OBSERVABILITY-MEASUREMENT.md), committed with this plan.
@@ -214,7 +216,7 @@ One: gate P4-11, [OBSERVABILITY-MEASUREMENT.md](OBSERVABILITY-MEASUREMENT.md), c
 | Unit | `tests/unit` | redaction shapes, labels and prices, parameters at limit-1, limit and limit+1, real exception classes, metric series, settings |
 | Contract | `tests/contract` | dashboards and rules use only metrics that exist; no average called a percentile; documents against code; Collector file; Compose bounds |
 | Integration (Linux CI, stub provider) | `tests/integration` | query API on real PostgreSQL, profile start, alerts, privacy matrix, outages |
-| Proof | `poe proof-observability` and `--live` | every gate end to end, counts written to the evidence folder |
+| Proof | `poe proof-observability` and `poe proof-observability-live` | every gate end to end, counts written to the evidence folder |
 
 Ids in the RTM are test function names. `scripts/check_docs.py` (`poe check-docs`, part of `poe check` and of CI) fails when the RTM names a test that does not exist, or a document gives a number that differs from the code. Random order: `DW_TEST_SEED=<n>` shuffles the tests in `tests/conftest.py`, instead of a new dependency. Isolation: every integration test once in a process of its own. Kill proofs: only for the privacy and contract rules.
 

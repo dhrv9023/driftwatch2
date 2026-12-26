@@ -67,6 +67,18 @@ def test_the_collector_passes_exactly_what_the_application_may_send() -> None:
     assert not allowed.search("exception.message")
 
 
+def test_the_collector_removes_texts_that_could_quote_content() -> None:
+    """Phase 3 audit F6: without these lines a status or exception text would reach Jaeger."""
+    text = (ROOT / "infra" / "otel-collector.yaml").read_text("utf-8")
+    lines = [line.strip() for line in text.splitlines()]
+    assert '- set(span.status.message, "")' in lines
+    assert '- keep_matching_keys(spanevent.attributes, "^exception\\\\.type$")' in lines
+    assert "error_mode: propagate" in lines  # A failing statement must not let a span pass.
+    pipeline = text[text.index("pipelines:") :]
+    assert "processors: [memory_limiter, transform, batch]" in pipeline
+    assert pipeline.count("receivers:") == 1  # No second way around the filter.
+
+
 def test_the_versions_are_locked() -> None:
     lock = tomllib.loads((ROOT / "uv.lock").read_text("utf-8"))
     versions = {p["name"]: p["version"] for p in lock["package"]}

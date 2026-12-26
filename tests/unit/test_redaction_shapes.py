@@ -123,6 +123,28 @@ def test_two_secrets_side_by_side_are_both_still_removed(first: str) -> None:
     assert compared > 200
 
 
+@pytest.mark.parametrize("between", ["\n", "\r\n", " ", ", ", ",", ";", "; ", "\t"])
+def test_every_shape_beside_every_other_is_removed(between: str) -> None:
+    """Found by the privacy matrix, when all shapes stood in one text: an open quote took the start
+    of the next pair as its end, and ";access key:" lost its first word to the value before it."""
+    left = []
+    for first in SHAPES:
+        for second in SHAPES:
+            one, two = _word(), _word()
+            text = redact_text(SHAPES[first].format(s=one) + between + SHAPES[second].format(s=two))
+            left += [(first, second) for word in (one, two) if word in text]
+    assert left == []
+
+
+def test_all_shapes_in_one_text_in_any_order() -> None:
+    source = random.Random(4)  # noqa: S311 - an order, reproducible
+    for _ in range(300):
+        names = source.sample(list(SHAPES), len(SHAPES))
+        words = {name: _word() for name in names}
+        text = redact_text("\n".join(SHAPES[name].format(s=words[name]) for name in names))
+        assert [name for name in names if words[name] in text] == []
+
+
 def test_random_texts_lose_nothing_that_the_old_patterns_removed() -> None:
     """Fragments glued at random. In a few of these texts, which mean nothing, an earlier match
     now covers the name that used to announce the word; one in two thousand is allowed."""
@@ -158,6 +180,10 @@ def test_random_texts_lose_nothing_that_the_old_patterns_removed() -> None:
         'token:\\"a',
         'password="a ',
         "password: |\n",
+        'password=" ',
+        'password=" secret',
+        "password='a " + "b" * 63 + " ",
+        ",secret=>",
         "-eyJaaaaaaaa",
         "eyJaaaaaaaa.",
         "x" * 63 + "@",

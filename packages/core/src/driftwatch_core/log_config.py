@@ -65,10 +65,25 @@ REDACTED_KEY_PARTS: Final = (
     "database_url",
 )
 
+# Exactly these names are shown although a rule above matches them, and only when the value is a
+# whole number of 0 or more: a count is no secret (ADR-0020 B13).
+_COUNT_KEYS: Final = frozenset(
+    {
+        "input_tokens",
+        "output_tokens",
+        "total_tokens",
+        "completion_tokens",
+        "records_not_found",
+        "seconds_needed",
+        "threads_needed",
+    }
+)
+
 # Bounds on one record (ADR-0017 L4).
 _MAX_DEPTH: Final = 10  # Deeper data does not belong in a log line, and could exhaust the stack.
 _MAX_ITEMS: Final = 100  # Entries kept from one container.
 _MAX_NODES: Final = 10_000  # Values visited in one record.
+_MAX_GROUPS: Final = 20  # Exception groups inside each other that are described (ADR-0020 B15).
 # ADR-0018 D19: top-level keys per record, and characters in one string of the output.
 _MAX_KEYS: Final = 64
 _MAX_STRING: Final = 2_048
@@ -236,6 +251,8 @@ class _Walk:
             return value if math.isfinite(value) else str(value)  # NaN is not valid JSON.
         if self.arguments and isinstance(value, numbers.Number):
             return value
+        if type(value) is _Described:  # Made here and already bounded by _MAX_GROUPS.
+            depth = -2 * _MAX_GROUPS
         if depth > _MAX_DEPTH:
             return "<nested too deeply>"
         as_dict = getattr(type(value), "_asdict", None)  # A named tuple has field names.
@@ -273,7 +290,8 @@ class _Walk:
         if isinstance(key, str):
             if self.arguments:
                 key = str.__str__(key)
-            cleaned[key] = REDACTED if _is_denied(key) else self.value(value, depth + 1)
+            hidden = _is_denied(key) and not _is_count(key, value)
+            cleaned[key] = REDACTED if hidden else self.value(value, depth + 1)
         elif key is None or isinstance(key, int | float):
             cleaned[str(key)] = self.value(value, depth + 1)
         else:  # A key such as b"password" cannot be judged, so neither part is shown.
@@ -325,9 +343,10 @@ def _cleaned_record(record: logging.LogRecord) -> logging.LogRecord:
     """A copy of a standard-library record whose message and arguments are safe to format."""
     walk = _Walk(arguments=True)
     record = copy.copy(record)  # The caller's record and data are not changed.
-    # ProcessorFormatter takes these two as proof of a structlog record. A caller's are dropped.
-    record.__dict__.pop("_logger", None)
-    record.__dict__.pop("_name", None)
+    # ProcessorFormatter takes the first two as proof of a structlog record, and uses the third
+    # itself. A caller's are dropped.
+    for name in ("_logger", "_name", "_record"):
+        record.__dict__.pop(name, None)
     record.msg = walk.argument(record.msg)
     args: Any = record.args
     if isinstance(args, Mapping):  # logging unwraps a single mapping argument.
@@ -401,6 +420,10 @@ def _is_denied(key: str) -> bool:
     return name in _DENIED_KEYS or any(part in name for part in _DENIED_PARTS)
 
 
+def _is_count(key: str, value: object) -> bool:
+    return key in _COUNT_KEYS and type(value) is int and value >= 0
+
+
 def _type_name(value: object) -> str:
     return f"<{type(value).__name__}>"
 
@@ -421,7 +444,9 @@ def _exception_as_data(_: WrappedLogger, __: str, event_dict: EventDict) -> Even
     return event_dict
 
 
-def _describe(trace: Trace) -> list[dict[str, Any]]:
+def _describe(trace: Trace, level: int = 0) -> list[dict[str, Any]]:
+    if level > _MAX_GROUPS:
+        return [{"type": "<nested too deeply>", "frames": []}]
     described = []
     for stack in trace.stacks:
         entry: dict[str, Any] = {
@@ -432,7 +457,9 @@ def _describe(trace: Trace) -> list[dict[str, Any]]:
             ],
         }
         if stack.exceptions:
-            entry["group"] = [item for nested in stack.exceptions for item in _describe(nested)]
+            entry["group"] = [
+                item for nested in stack.exceptions for item in _describe(nested, level + 1)
+            ]
         described.append(entry)
     return described
 
@@ -446,10 +473,18 @@ _PROJECT_ROOT: Final = _project_root()
 _STDLIB_ROOTS: Final = tuple({Path(sysconfig.get_path(n)) for n in ("stdlib", "platstdlib")})
 
 
+def _known_source(name: str) -> bool:
+    """``<string>``, ``<stdin>``, and the frozen modules of Python itself (ADR-0020 B14)."""
+    frozen = re.fullmatch(r"<frozen ([a-z_]+)(\.[a-z_]+)*>", name)
+    return name in ("<string>", "<stdin>") or (
+        frozen is not None and frozen[1] in sys.stdlib_module_names
+    )
+
+
 def _frame_path(filename: str) -> str:
     """Shorten a frame's file name so that it shows no drive and no user folder (R1)."""
-    if filename.startswith("<"):  # "<string>", "<frozen importlib._bootstrap>".
-        return filename
+    if filename.startswith("<"):  # No file. Any text can stand here, so only known forms pass.
+        return filename if _known_source(filename) else "<other>"
     path = Path(filename)
     for marker in ("site-packages", "dist-packages"):
         if marker in path.parts:

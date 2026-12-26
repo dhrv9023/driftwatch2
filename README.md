@@ -2,15 +2,15 @@
 
 DriftWatch is intended to become a local-first platform that shows how an application built on language models behaves over time: whether requests fail or slow down, whether answer quality drops, and whether a new prompt or model is safe to release.
 
-**Status: Phase 1, the foundation. There is nothing to run as a service yet.**
+**Status: Phase 4, operational observability.** Events are ingested, stored, measured and shown in dashboards. Answer quality is not judged yet.
 
 | Exists today | Does not exist yet |
 |---|---|
-| A versioned event contract and a list of error codes | A server or API |
-| A Python validator for events | A client SDK |
-| Typed settings that reject invalid configuration | A database or queue |
-| Structured logging with redaction | A dashboard |
-| A CI workflow for Linux and Windows, with a secret scan | Model calls, evaluation, detection or alerts |
+| A versioned event contract, a validator and a Python SDK | Evaluation of answer quality |
+| An ingestion API, a Redis queue, a worker and PostgreSQL | Detection of drift, and alerts about quality |
+| A sample question-answering application with traces, using a local model or a stub | Comparing prompts or models, and a release gate |
+| Metrics, alert rules, four Grafana dashboards and a read-only query API | DriftWatch's own user interface |
+| Optional capture of content, off by default, with redaction and a retention time | Sending alerts to anyone |
 
 ## Getting the code
 
@@ -40,11 +40,52 @@ uv run --locked poe verify-wheel
 | Command | What it does |
 |---|---|
 | `uv sync --locked --all-packages` | Installs the exact versions from `uv.lock` into `.venv` |
-| `uv run --locked poe check` | Checks format, lint and types, then runs the tests |
-| `uv run --locked poe build` | Builds the Python package into `dist/` |
-| `uv run --locked poe verify-wheel` | Installs the built package into a temporary environment and checks it there |
+| `uv run --locked poe check` | Checks format, lint, types and documents, then runs the tests that need no Docker |
+| `uv run --locked poe build` | Builds the Python packages into `dist/` |
+| `uv run --locked poe verify-wheel` | Installs the built packages into a temporary environment and checks them there |
 
 No paid service or API key is needed.
+
+## Run it
+
+This needs Docker with Linux containers, and about 3.8 GiB of memory for it. Everything listens on `127.0.0.1` only.
+
+1. Make a token for the project `sample-rag`. It is printed once, with its hash:
+
+   ```text
+   uv run --locked poe new-token sample-rag
+   ```
+
+2. Set four variables in your shell, never in a tracked file:
+
+   | Variable | Value |
+   |---|---|
+   | `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD` | two different random texts, 16 characters or more |
+   | `DRIFTWATCH_PROJECT_TOKEN_HASHES` | the printed entry, `{"sample-rag": "..."}` |
+   | `DRIFTWATCH_SAMPLE_API_TOKEN` | the printed token |
+
+3. Start all services, with the stub in place of a model:
+
+   ```text
+   docker compose --profile sample --profile observe up --build --wait
+   ```
+
+4. Ask the sample application something:
+
+   ```text
+   curl -s http://127.0.0.1:8100/v1/ask -H "content-type: application/json" -d "{\"question\": \"How long does Prometheus keep samples by default?\"}"
+   ```
+
+   In Windows PowerShell 5.1, write `curl.exe` and put the JSON in a file (`-d "@question.json"`), because that shell changes the quotation marks.
+
+| Address | What it shows |
+|---|---|
+| `http://127.0.0.1:3000` | Grafana dashboards, read-only, no login. New figures need about 20 s |
+| `http://127.0.0.1:9090/alerts` | Alert rules in Prometheus |
+| `http://127.0.0.1:16686` | Traces in Jaeger |
+| `http://127.0.0.1:8000/v1/summary` | [Query API](docs/phase-4/query-api.md); needs the token as `Authorization: Bearer ...` |
+
+`docker compose --profile sample --profile observe down` stops it; with `--volumes` the stored data is deleted as well. To use a real model, see [the sample application](docs/phase-3/sample-rag.md).
 
 ## Try the validator
 
@@ -66,6 +107,7 @@ Settings come from environment variables or an optional `.env` file. [.env.examp
 ## Privacy
 
 - Prompts, responses and documents are rejected unless content capture is switched on for that project. It is off by default, and an event cannot switch it on.
+- Captured text is redacted before it is queued. Redaction [finds shapes, not secrets](docs/phase-4/redaction.md). Content is deleted after 30 days.
 - Validation and configuration errors never contain the submitted value.
 - Logs replace the values of sensitive field names. This is a safety net: it cannot recognise a secret inside a message.
 - Secrets are never committed. The CI workflow scans for them.
@@ -74,9 +116,13 @@ Settings come from environment variables or an optional `.env` file. [.env.examp
 
 | Path | Contents |
 |---|---|
-| `packages/core/` | The `driftwatch-core` Python package, including the contract files |
-| `tests/` | Unit and contract tests |
-| `scripts/` | The wheel check |
+| `packages/` | Contract and settings (`core`), storage and metrics (`ingest`), model providers (`providers`), the SDK (`python-sdk`) |
+| `apps/` | The API, the worker and the sample application |
+| `infra/` | Configuration of the Collector, Prometheus and Grafana |
+| `migrations/` | The database schema |
+| `examples/` | Using the SDK |
+| `tests/` | Unit, contract and integration tests |
+| `scripts/` | Checks, proofs and measurements |
 | `.github/workflows/` | The automated checks |
 | `docs/` | Plan, decisions, contract and evidence |
 
@@ -90,11 +136,12 @@ Each development step records the real output of its checks in `docs/evidence/`.
 | `fixture` | Obtained with prepared test data, or by a static check |
 | `live-model` | Obtained with a real model |
 
-There is no `live-model` result yet. Anything that was not run is listed as NOT RUN.
+Anything that was not run is listed as NOT RUN.
 
 ## Documentation
 
 - [docs/CONTRACT.md](docs/CONTRACT.md): the event format and the error codes
+- [docs/phase-4/query-api.md](docs/phase-4/query-api.md) and [docs/phase-4/metrics.md](docs/phase-4/metrics.md): reading the figures, and what they mean
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to work on the project
 - [docs/ROADMAP.md](docs/ROADMAP.md): the plan, phase by phase
 - [docs/PHASE_GATES.md](docs/PHASE_GATES.md): what each phase must prove

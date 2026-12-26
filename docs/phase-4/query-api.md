@@ -41,7 +41,7 @@ A request of another project gives the same 404 as one that does not exist.
 
 ## One request
 
-- `usage` and `cost` add up the `model_invocation` and `retrieval` events, or the `request` events if there are none of those. Tool calls and evaluations are listed, not counted.
+- `usage` and `cost` add up the `model_invocation` and `retrieval` events, or the `request` events if there are none of those. As in the summary, a total is `unknown` when one of these events does not report the number, and `known` is the sum of the rest: an embedding reports no output tokens, so a question to the sample application has an unknown output total, and its known part is that of the chat call. Tool calls and evaluations are listed, not counted.
 - `duration_ms` is that of the `request` event, or `null` when there is none or more than one.
 - Model, prompt and retrieval versions are the labels that the events carried. They are not registry entries.
 - `traces` has a link per trace if `DRIFTWATCH_TRACE_UI_URL` is set; otherwise the link is `unavailable`. DriftWatch does not check that the trace still exists.

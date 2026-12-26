@@ -9,14 +9,17 @@ import base64
 import json
 import os
 import secrets
-import urllib.request
+import time
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
+import httpx
 import pytest
 from driftwatch_ingest.keys import StreamKeys
-from sample_client import QUESTION, SAMPLE_SERVICES, ask, http, read_logs, rows_of, trace_of
+from driftwatch_sdk import build_event
+from sample_client import QUESTION, SAMPLE_SERVICES, ask, http, read_logs, rows_of, trace_of, until
 from secret_shapes import SHAPES
 from stack import PROJECT_ID, Stack
 
@@ -24,13 +27,15 @@ pytestmark = pytest.mark.integration
 
 KEYS = StreamKeys.from_prefix("driftwatch:v1")
 MATRIX: dict[str, dict[str, dict[str, int]]] = {}
-# Where captured content may be: the row, and the stream on its way there (Redis writes it to disk).
-STORES = {"postgres_dump", "redis_disk"}
+# Where captured content may be: the row, the stream on its way there (Redis writes it to disk), a
+# dead letter, and the detail of a request, which only a token of the project can read.
+STORES = {"postgres_dump", "redis_disk", "dead_letter", "query_detail"}
+SERVICES = (*SAMPLE_SERVICES, "prometheus", "grafana")
 
 
 @pytest.fixture(scope="module")
 def stack() -> Iterator[Stack]:
-    with Stack(services=SAMPLE_SERVICES, capture=(PROJECT_ID,)) as running:
+    with Stack(services=SERVICES, capture=(PROJECT_ID,)) as running:
         yield running
     target = os.environ.get("DW_PRIVACY_OUTPUT")
     if target:
@@ -38,9 +43,64 @@ def stack() -> Iterator[Stack]:
         Path(target).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
-def _get(port: int, path: str) -> str:
-    with urllib.request.urlopen(f"http://127.0.0.1:{port}{path}", timeout=10) as response:
-        return str(response.read().decode())
+def _get(port: int, path: str, token: str = "") -> str:
+    """The body, whatever the status. "Host" and the like are no secrets; the token is not shown."""
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    answer = httpx.get(f"http://127.0.0.1:{port}{path}", headers=headers, timeout=30)
+    return f"{answer.status_code} {dict(answer.headers)} {answer.text}"
+
+
+def _prometheus(stack: Stack) -> str:
+    """Every series with its labels and value, the targets, the rules and the alerts."""
+    everything = '/api/v1/query?query={__name__=~".%2B"}'
+    paths = (everything, "/api/v1/targets", "/api/v1/rules", "/api/v1/alerts")
+    return " ".join(_get(stack.prometheus_port, path) for path in paths)
+
+
+def _grafana(stack: Stack) -> str:
+    """What an anonymous viewer gets: the list, the dashboards, and all figures."""
+    base = "/api/datasources/proxy/uid/prometheus/api/v1/query?query="
+    pages = [_get(stack.grafana_port, "/api/search")]
+    pages += [
+        _get(stack.grafana_port, f"/api/dashboards/uid/driftwatch-{name}")
+        for name in ("api", "queue", "database", "workload")
+    ]
+    return " ".join([*pages, _get(stack.grafana_port, base + '{__name__=~"driftwatch.%2B"}')])
+
+
+def _query_errors(stack: Stack, texts: list[str]) -> str:
+    """Refusals of the query API, asked with the texts themselves."""
+    found = []
+    for text in texts[:5]:
+        odd = quote(text[:900])
+        paths = (f"/v1/summary?from={odd}", f"/v1/summary?{odd}=1", f"/v1/requests/{odd}")
+        for path in (*paths, f"/v1/timeseries?event_type={odd}"):
+            found.append(_get(stack.api_port, path, stack.token))
+            assert not found[-1].startswith("200")
+            time.sleep(0.06)  # Under the limit of 20 queries a second.
+    return " ".join(found)
+
+
+def _poison(stack: Stack, texts: list[str]) -> None:
+    """Content in an event that PostgreSQL refuses, so that it ends as a dead letter."""
+    before = int(stack.redis_cli("XLEN", KEYS.dead))
+    event = build_event(
+        project_id=PROJECT_ID,
+        request_id="req-poison",
+        operation="matrix",
+        attributes={"note": "a\0b"},
+        content={"input_text": "\n".join(texts)},
+        capture_allowlist=frozenset({PROJECT_ID}),
+    )
+    headers = {"Authorization": f"Bearer {stack.token}"}
+    answer = httpx.post(
+        f"{stack.api}/v1/events", content=event.encode(), headers=headers, timeout=30
+    )
+    if PROJECT_ID not in stack.capture:
+        assert answer.status_code == 422
+        return
+    assert answer.status_code == 202
+    until(lambda: int(stack.redis_cli("XLEN", KEYS.dead)) > before or None, "the dead letter", 60)
 
 
 def _shell(stack: Stack, service: str, script: str) -> str:
@@ -81,18 +141,34 @@ def _run(stack: Stack, condition: str) -> tuple[str, dict[str, dict[str, int]]]:
         answers.append(body)
     traces = [json.dumps(trace_of(stack, body["trace_id"])) for body in answers]
     rows_of(stack, answers[-1]["request_id"])
+    details = []
+    for body in answers:
+        details.append(_get(stack.api_port, f"/v1/requests/{body['request_id']}", stack.token))
+        assert details[-1].startswith("200")
+        time.sleep(0.06)
     # Error answers: the API refuses the request, and the application an unknown field.
     refused: list[Any] = [
         http(f"http://127.0.0.1:{stack.sample_port}/v1/ask", {"question": text, "x": text})
         for text in texts[:3]
     ]
+    _poison(stack, texts)
     refused.append(http(f"{stack.api}/v1/events", {"content": {"input_text": texts[0]}}))
     assert all(status >= 400 for status, _ in refused)
     channels = sweep(stack) | {
         "http_answers": json.dumps(answers),
         "http_errors": json.dumps(refused),
         "jaeger": " ".join(traces),
+        "query_detail": " ".join(details),
+        "query_figures": " ".join(
+            _get(stack.api_port, path, stack.token) for path in ("/v1/summary", "/v1/timeseries")
+        ),
+        "query_errors": _query_errors(stack, texts),
+        "prometheus": _prometheus(stack),
+        "grafana": _grafana(stack),
+        "observe_logs": stack.compose("logs", "--no-color", "prometheus", "grafana", "jaeger"),
     }
+    assert "driftwatch_workload_events_total" in channels["prometheus"]
+    assert "driftwatch_workload_events_total" in channels["grafana"]
     assert all(channels[name] for name in ("logs", "api_metrics", "redis_disk", "postgres_dump"))
     hits = {
         channel: {

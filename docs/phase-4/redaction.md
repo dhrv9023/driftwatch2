@@ -16,7 +16,7 @@ It runs in the sample application before an event is built, in the API before th
 | `url_credentials` | `scheme://user:password@host`, `scheme://:password@host`, and a token of 16 characters or more in place of the user |
 | `email`, `ip_address` | email addresses; IPv4 addresses other than loopback and `0.0.0.0` |
 
-A value may be quoted (then it may hold spaces, line breaks and escaped quotes), unquoted, or a YAML block on the next line. The words before a name stay: `DB_PASSWORD=x...` becomes `DB_[REDACTED:credentials]`.
+A value may be quoted (then it may hold spaces, line breaks and escaped quotes), unquoted, or a YAML block on the next line. A quote that is never closed ends where the next name with a quoted value begins. The words before a name stay: `DB_PASSWORD=x...` becomes `DB_[REDACTED:credentials]`.
 
 ## What is not found
 
@@ -25,7 +25,7 @@ A value may be quoted (then it may hold spaces, line breaks and escaped quotes),
 - The part after the first space of a quoted value longer than 4,096 characters.
 - PuTTY keys and SSH2 key files, which use other frames.
 - IPv6 addresses, names, telephone numbers, postal addresses.
-- Text glued together so that one name covers another. A comparison over 40,000 random texts allows one word in 2,000 that the old patterns found and the new ones do not.
+- Text glued together so that one name covers another. Every tested shape is found directly beside every other shape, with eight separators. A comparison over 40,000 random texts allows one word in 2,000 that the old patterns found and the new ones do not.
 
 It also removes some harmless text: "basic authentication", `max_token=4096`.
 
