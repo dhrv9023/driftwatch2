@@ -95,3 +95,9 @@ D4 and D20 bound the size of what the API reads, and D20 says that the validator
 - **After:** `_too_deep` makes one pass over the text, with the same answers (exhaustive differential test over all texts of up to 8 characters from a 5-character alphabet, and 4,000 random texts, against the old expression kept in the test only). A 256 KiB hostile input takes about 0.02 s; through the live API the same body is answered in 0.03 s and `/livez` stays under 0.05 s (step-F2.md).
 - The other regular expressions on the accept and validation path were examined and none is super-linear (step-F2.md). The nesting cap, its registry code (`malformed_json`) and the public functions are unchanged; no contract file changed.
 
+## Addendum 2026-12-26: a dead-letter entry could be lost (Phase 2 defect; fixed in Phase 3)
+
+- **Defect.** If the dead-letter key in DriftWatch's private Redis held a value of another type, the worker's transaction failed to write the dead-letter copy but still acknowledged and deleted the entry, because a Redis transaction does not roll back. The Phase 3 closing audit reproduced it with the worker of `phase-2-complete`: an accepted event was deleted without a copy, while the counters still balanced.
+- **Precondition.** DriftWatch never creates such a key. It needs somebody with the Redis password to write it.
+- **Fix, in Phase 3 (`adf221f`).** The worker checks the key's type first and keeps the entry pending. The audit confirmed that the event is moved to the dead letters once the foreign key is gone. Test: `test_a_refused_dead_letter_write_stops_nothing`.
+- **Classification.** A Phase 2 defect fixed in Phase 3, not an open S1 (owner, 2026-12-26). No decision of this ADR changes. Evidence: [backlog.md](../evidence/phase-3/backlog.md), defect 2; the audit report is not in the repository.

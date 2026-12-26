@@ -172,8 +172,32 @@ Decided by the project owner on 2026-12-23, not by the builder or the auditor. P
 | P3-9 | OTel SDK/exporter and GenAI convention versions are pinned; mapping is covered by contract tests | lockfile; tests |
 | P3-10 | Compose adds the sample app, collector and trace backend; the Ollama connectivity path from containers to the host is documented and verified on a clean home-machine setup | connectivity check output |
 | P3-11 | Model(s) chosen by measurement (memory, speed, structured-output ability) and recorded | measurement log |
+| P3-12 | VM memory of the core profile, and of the core and sample profiles together, re-measured with a sampler that proves it kept sampling and with the chosen model. Criterion: [VM-REMEASUREMENT.md](phase-3/VM-REMEASUREMENT.md) section 5 | measurement record |
+
+#### Owner decisions on the Phase 3 gates
+
+Decided by the project owner on 2026-12-26, not by the builder or the auditor. Phase verdict: **PASS WITH LIMITATIONS**, with **P3-2 open**. The limitations are in section 9 and the closeout note (section 14) of the [completion report](evidence/phase-3/completion-report.md), and in section 6 of this file. The gate wording above is unchanged; P3-12 was added by the owner on this date. Evidence: an independent closing audit of `309c483` found no S1 and no S2 (its report is not in the repository). CI run 51851801195 (`309c483`) was green on both systems and the Linux integration job. The commit that carries this table is later; its hash is in the branch history.
+
+| Gate | Decision | Date | Evidence |
+|---|---|---|---|
+| **P3-1** | CLOSED | 2026-12-26 | [completion report](evidence/phase-3/completion-report.md) section 4, P3-1: [proof-live-model.json](evidence/phase-3/outputs/proof-live-model.json), 20 questions, with model and digest |
+| **P3-2** | **OPEN** | 2026-12-26 | Reason: awaiting the owner's Jaeger screenshot, which the gate asks a person to capture. The trace export exists: [trace-live-model.json](evidence/phase-3/outputs/trace-live-model.json) |
+| **P3-3** | CLOSED | 2026-12-26 | [completion report](evidence/phase-3/completion-report.md) section 4, P3-3: `test_genai_mapping.py`, `test_sample_stack.py`; [kill-proofs.md](evidence/phase-3/kill-proofs.md), K9 |
+| **P3-4** | CLOSED | 2026-12-26 | [completion report](evidence/phase-3/completion-report.md) section 4, P3-4: `test_providers.py`, `test_sample_app.py`; live cases in [proof-live-model.json](evidence/phase-3/outputs/proof-live-model.json). Backlog: audit F2 (lone surrogate) |
+| **P3-5** | CLOSED | 2026-12-26 | [completion report](evidence/phase-3/completion-report.md) section 4, P3-5: CI run 51851801195 (`309c483`); the runners have no Ollama |
+| **P3-6** | CLOSED, with a condition | 2026-12-26 | [completion report](evidence/phase-3/completion-report.md) section 4, P3-6: [kill-proofs.md](evidence/phase-3/kill-proofs.md), K1 to K7; `test_retention.py`; `test_sample_stack.py`. Retention is 30 days (ADR-0019 D17). **Condition:** the redaction pattern gaps (audit F1) are fixed in Phase 4. **Hard rule until the redaction gaps (audit F1) are fixed: no non-public text may be captured. The capture allowlist may contain only the public-corpus sample project (`sample-rag`).** |
+| **P3-7** | CLOSED | 2026-12-26 | [completion report](evidence/phase-3/completion-report.md) section 4, P3-7: `test_sample_stack.py` |
+| **P3-8** | CLOSED | 2026-12-26 | [completion report](evidence/phase-3/completion-report.md) section 4, P3-8: `corpus.json`, `questions.json`, `test_sample_corpus.py`. The owner reviewed the 20 reference answers and approved them as written (owner attestation) |
+| **P3-9** | CLOSED | 2026-12-26 | [completion report](evidence/phase-3/completion-report.md) section 4, P3-9: `uv.lock`; `test_genai_mapping.py` |
+| **P3-10** | CLOSED, with a recorded limit | 2026-12-26 | [completion report](evidence/phase-3/completion-report.md) section 4, P3-10: [proof-live-model.json](evidence/phase-3/outputs/proof-live-model.json) (HTTP 200 from inside the container). **Limit:** verified from clean containers and volumes; not tried on a freshly installed machine |
+| **P3-11** | CLOSED | 2026-12-26 | [model-selection.md](evidence/phase-3/model-selection.md); [results.md](evidence/phase-3/p3-12/results.md) (filters F4 to F7). Chat model `qwen2.5:1.5b`, embedding model `nomic-embed-text:v1.5` |
+| **P3-12** | ADDED and CLOSED | 2026-12-26 | [results.md](evidence/phase-3/p3-12/results.md), verdict PASS; criterion: [VM-REMEASUREMENT.md](phase-3/VM-REMEASUREMENT.md) section 5. Proposed by the builder (ADR-0019 D16). It answers the owner's P2-17 condition |
 
 **Do not build:** multiple cloud providers, agents, tools, complex orchestration.
+
+**Dated note, 2026-12-25 (builder; not a decision, every Phase 3 gate stays OPEN).** Evidence for P3-1 to P3-11: [completion report](evidence/phase-3/completion-report.md) section 4. Retention (P3-6) is 30 days. **Proposed gate P3-12:** VM memory of the core profile, and of the core and sample profiles together, re-measured with a sampler that proves it kept sampling and with the chosen model ([VM-REMEASUREMENT.md](phase-3/VM-REMEASUREMENT.md)). The owner decides whether the row is added.
+
+**Dated note, 2026-12-26 (builder; not a decision, every Phase 3 gate stays OPEN).** The measurement for the proposed P3-12 gave PASS against its delegated criterion, and the chat model passed its remaining filters (P3-11): [results.md](evidence/phase-3/p3-12/results.md). The owner decides whether this meets the condition attached to P2-17.
 
 ### Phase 4: Operational observability: latency, usage, cost and Grafana (v1)
 
@@ -441,6 +465,13 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 
 ## 6. TBD register (no values invented in Phase 0)
 
+**Dated note, 2026-12-25 (builder).** The outcome of every row below whose target is Phase 3 or Phase 3 planning is in section 11 of the [Phase 3 completion report](evidence/phase-3/completion-report.md); its new rows are in section 12. One row was not done: the `fsync` guarantee under WSL2, proposed for Phase 11A.
+
+**Dated note, 2026-12-26 (Phase 3 closeout).** The new rows named in section 12 of the completion report, and the findings of the Phase 3 closing audit, are now in the table below (audit F3). Two more record corrections:
+
+- **Audit F9, verified.** [MODEL-SELECTION.md](phase-3/MODEL-SELECTION.md) section 1 says "it gets no further runs if it fails" only for `qwen2.5:7b`. The script applied this to every candidate that failed filter F2, so `granite4:3b` (GPU share 0.849) and `phi4-mini` (0.635) were not asked the questions either, and the output cites "procedure section 1" for them. The choice is unaffected: section 4 requires every filter to pass.
+- **Audit F12, verified.** ADR-0011 decides the profile membership of the Collector and the sample application "with a measurement". The `sample` profile (D19) was built first (`1cca512`, `ad0cdb9`) and measured afterwards (`b002aa2`). The verdict is unaffected: condition R ran with all services of the built profile, and `docker-compose.yml` has not changed since the measurement.
+
 | Parameter | Set in |
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
@@ -468,7 +499,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 2 backlog, builder report section 11 (2026-12-23). NUL in an attribute value passes validation and PostgreSQL `jsonb` refuses it; the event is dead-lettered after five attempts and kept (S3). Refusing it at the API needs a contract change | Next contract version, Phase 11A at the latest (proposed target) |
 | Phase 2 backlog, builder report. CONTRACT.md says reserved registry codes are produced by nothing yet; the API and worker now produce them (S3; a status label, not a guarantee) | Next registry version, Phase 11A at the latest (proposed target) |
 | Phase 2 backlog, builder report. One Windows CI run of the unit tests failed once (run 51118116517) and was not reproduced; cause unknown (S4) | Phase 3: investigate if it recurs |
-| Phase 2 backlog, builder report. Whether the host honours `fsync` for `appendfsync always` under WSL2 is unverified; the AOF-tail case is a simulation, not a power-loss test (S3) | Phase 3, with the P2-17 re-measurement |
+| Phase 2 backlog, builder report. Whether the host honours `fsync` for `appendfsync always` under WSL2 is unverified; the AOF-tail case is a simulation, not a power-loss test (S3) | Phase 11A (moved 2026-12-26 from Phase 3: it needs a real power cut) |
 | Phase 2 backlog, builder report. Redis image licence (Redis 8 terms) not reviewed for this use; the image holds no Redis licence file (S3; owner decision, no legal advice here) | Owner, before any distribution (Phase 11) |
 | Phase 2 backlog, builder report. `poe verify-wheel` import-checks only the core wheel; the API, ingest, SDK and worker wheels are built but not checked (S4) | Phase 3 |
 | Phase 2 backlog, builder report. A restart scenario whose clients send during the Redis outage (scenario 4 shows the restart only through the worker's redeliveries) (S4) | Phase 3 test pass |
@@ -483,13 +514,26 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 2 closing audit F12 (S4). `/metrics` and `/readyz` are unauthenticated, the server header is sent, and each `/readyz` pings Redis | Before any non-loopback deployment (Phase 11) |
 | Phase 2 closing audit F13 (S4, accepted). A valid token for another project gets a different 401 body size (178 against 124 bytes); only a token holder can see it | Accepted, no target |
 | Phase 2 closing audit F15 (S4, accepted; ADR-0018 D16). After a crash redelivery the `persisted` counter understates rows by the redelivered count | Accepted, no target |
-| Phase 2 closing audit, not verified (S3). A dead-letter write that fails with a non-connection Redis error would crash the worker; SIGTERM during a mid-batch commit; an SQL-injection fuzz with quote characters in names; `appendfsync always` under WSL2 power loss; CI job logs are unreadable without login | Phase 3 |
+| Phase 2 closing audit, not verified (S3). A dead-letter write that fails with a non-connection Redis error would crash the worker; SIGTERM during a mid-batch commit; an SQL-injection fuzz with quote characters in names; `appendfsync always` under WSL2 power loss; CI job logs are unreadable without login | Phase 3: done, except power loss, which is Phase 11A (updated 2026-12-26) |
 | Phase 2 gate P2-17: the measurement procedure and pass criterion must be written and recorded BEFORE the run (BASELINE_REPORT section 8.3); Ollama installation (machine repair stage 5) is a prerequisite. Severity S2 for scheduling; P2-17 blocks the start of Phase 3 | Before Phase 3 planning. **Settled 2026-12-24:** procedure and criterion written and approved before the first run (docs/phase-2/P2-17-PROCEDURE.md); Ollama (0.40.25) present on the home laptop, and `qwen2.5:3b` pulled with the owner's approval on 2026-12-24. Measured 2026-12-25: INCONCLUSIVE. **Closed 2026-12-25 by owner risk acceptance (measurement verdict INCONCLUSIVE, not PASS)**; source: Phase 2 owner-decisions table above and the ADR-0011 addendum of 2026-12-25 |
-| Phase 3 plan must include a VM-memory re-measurement with a fixed sampler and the chosen model, as an explicit gate or plan item, before the Phase 3 evaluation engine is declared complete (owner condition from P2-17, 2026-12-25) | Phase 3 planning |
+| Phase 3 plan must include a VM-memory re-measurement with a fixed sampler and the chosen model, as an explicit gate or plan item, before the Phase 3 evaluation engine is declared complete (owner condition from P2-17, 2026-12-25) | Phase 3 planning. **Settled 2026-12-26** by gate P3-12 |
 | Measurement script of gate P2-17 (S3, found 2026-12-25). The WSL VM sampler of `scripts/measure_p2_17.py` (one long-running `wsl -d docker-desktop` stream reading `/proc/meminfo` and `/proc/vmstat` at 1 s) stopped after zero or one sample in 12 of the 14 runs of 2026-12-25, leaving C6 and the VM out-of-memory part of C3 UNMEASURED there. Cause unknown: the same loop run alone gave one sample per second (docs/evidence/phase-2/p2-17/results.md section 3) | Phase 3 planning |
 | Phase 2 F1 follow-up (S4, reported 2026-12-23). Redis error classes that reach the accept path unmapped and answer 500: see docs/evidence/phase-2/step-F2.md. An authentication error is answered 503 `queue_unavailable` | Owner decides; Phase 3 |
 | Model choices; chunking and top-k defaults; corpus; content retention period; redaction patterns; trace backend | Phase 3 |
 | Compose profile membership of the OTel Collector and of the sample app (ADR-0011 amendment, decided with a measurement) | Phase 3 |
+| Phase 3 closing audit F1 (S3). Redaction misses common credential shapes: `DB_PASSWORD=`, `AWS_SECRET_ACCESS_KEY=`, `client_secret=`, `redis://:password@host`, PGP key blocks, and the body of PEM keys with `Proc-Type`/`DEK-Info` lines. Cause: `\b` does not match after an underscore, and `[^-]` stops at the first hyphen. **Hard rule until the redaction gaps (audit F1) are fixed: no non-public text may be captured. The capture allowlist may contain only the public-corpus sample project (`sample-rag`).** (condition of gate P3-6) | Phase 4, before any non-public capture |
+| Phase 3 closing audit F2 (S3). A model answer with a lone surrogate gives an unhandled 500 `internal` and no event; `parse_answer` should treat it as a malformed answer | Phase 4 |
+| Phase 3 closing audit F4 (S3). The VM memory measurement saved one summary per run, not the samples, so the lowest value cannot be recomputed | Phase 4, before gate P4-11 |
+| Phase 3 closing audit F6 (S3). No unit or contract test fails when the Collector's removal of status text, or the retention filter that skips rows without content, is taken out (checked 2026-12-26; the integration suite was not run against these changes) | Phase 4 |
+| Phase 3 closing audit F7 (S4). The text of a caller's `tracestate` header reaches Jaeger | Phase 4 |
+| Phase 3 closing audit F8 (S4). A stalled sampler can be reported as `procedure failure: KeyError` instead of a sampler problem. The run is still invalid | Phase 4 |
+| Phase 3 closing audit F10 (S4). Redaction runs on the API's event loop and can make an event larger than it was when its size was checked | Phase 4 |
+| Phase 3 closing audit F11 (S4). `reconcile` decides "balanced" from the counters only, so a missing dead-letter entry is not noticed | Phase 4 |
+| Phase 3 backlog, builder report (S3). Contract 1.0 has no field for top-k, similarity scores or the embedding model; they are in `attributes` or in the model fields of the `retrieval` event | Next contract version |
+| Phase 3 backlog, builder report (S3). Retention does not cover captured content in dead-letter entries | Phase 4 |
+| Phase 3 backlog, builder report, corrected 2026-12-26 (audit F5; S3). Captured content that makes the `request` event larger than 262,144 bytes: only that event is refused (`payload_too_large`), and the `retrieval` and `model_invocation` events are queued. All three are refused only when the whole batch is larger than 1,048,576 bytes (413). Default limits | Phase 4 |
+| Phase 3 backlog, builder report (S3). The seeded questions are too easy to separate good embedding models; harder retrieval questions are needed | Phase 5, with the labels |
+| Phase 3 backlog, builder report (S4). `all-minilm:l6-v2` refuses 1,200-character passages | Phase 5, when chunking changes |
 | Histogram buckets; alert thresholds (queue, errors); pricing catalog entries; exporter list; alert delivery component | Phase 4 |
 | Whether logs show `input_tokens`, `output_tokens` and `total_tokens`: an exact-name, integer-only exemption from redaction (ADR-0017 third addendum). The closing audit also measured over-redaction of ordinary names, among them `total_tokens`, `completion_tokens`, `tokens_per_second`, `tokenizer`, `records_not_found`, `seconds_needed`, `threads_needed`, `session_identifier`, `password_policy_ok` and `cookie_policy`; the rule is unchanged until this row is decided | Phase 4 |
 | A traceback frame name that starts with `<` is logged verbatim, so a synthetic `compile()` name can carry a path (S4; closing audit M9) | Phase 4 |

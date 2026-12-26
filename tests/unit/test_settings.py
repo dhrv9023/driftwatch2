@@ -21,8 +21,12 @@ from pydantic import ValidationError
 EXAMPLE = Path(__file__).parents[2] / ".env.example"
 NAMES = [f"{ENV_PREFIX}{field}".upper() for field in Settings.model_fields]
 # A password accepts any text of 16 characters or more, so the generic invalid-value tests and the
-# example file (which holds no secret) leave these two out. Their own tests are at the end.
-SECRET_NAMES = ["DRIFTWATCH_REDIS_PASSWORD", "DRIFTWATCH_DATABASE_PASSWORD"]
+# example file (which holds no secret) leave these out. Their own tests are at the end.
+SECRET_NAMES = [
+    "DRIFTWATCH_REDIS_PASSWORD",
+    "DRIFTWATCH_DATABASE_PASSWORD",
+    "DRIFTWATCH_SAMPLE_API_TOKEN",
+]
 PLAIN_NAMES = [name for name in NAMES if name not in SECRET_NAMES]
 # A bare word is a valid value for these, so only the templates that break the pattern apply.
 WORD_NAMES = {
@@ -34,6 +38,9 @@ WORD_NAMES = {
         "database_user",
         "stream_prefix",
         "api_host",
+        "chat_model",
+        "embedding_model",
+        "sample_project_id",
     )
 }
 TEMPLATES = ["{}", '["{}!"]', '["{}', '{{"{}": 1}}']
@@ -91,6 +98,24 @@ def test_defaults_are_safe() -> None:
         "api_host": "127.0.0.1",
         "api_port": 8000,
         "worker_metrics_port": 9101,
+        "content_retention_days": 30,
+        "model_provider": "stub",
+        "ollama_url": "http://127.0.0.1:11434",
+        "chat_model": "qwen2.5:1.5b",
+        "embedding_model": "nomic-embed-text:v1.5",
+        "model_timeout_ms": 120_000,
+        "model_context_tokens": 4096,
+        "model_max_output_tokens": 512,
+        "chunk_max_chars": 1200,
+        "chunk_overlap_chars": 150,
+        "retrieval_top_k": 4,
+        "retrieval_min_similarity_percent": 0,
+        "sample_project_id": "sample-rag",
+        "sample_api_url": "http://127.0.0.1:8000",
+        "sample_api_token": None,
+        "sample_port": 8100,
+        "trace_export": "off",
+        "otlp_url": "http://127.0.0.1:4318",
     }
 
 
@@ -454,6 +479,15 @@ WHOLE_NUMBERS = [
     ("worker_batch_size", 1, 1000),
     ("api_port", 1, 65535),
     ("worker_metrics_port", 1, 65535),
+    ("content_retention_days", 1, 3650),
+    ("model_timeout_ms", 100, 600_000),
+    ("model_context_tokens", 512, 131_072),
+    ("model_max_output_tokens", 1, 8192),
+    ("chunk_max_chars", 200, 8000),
+    ("chunk_overlap_chars", 0, 2000),
+    ("retrieval_top_k", 1, 20),
+    ("retrieval_min_similarity_percent", 0, 100),
+    ("sample_port", 1, 65535),
 ]
 BOUND_CASES = [
     (name, value)
@@ -477,6 +511,11 @@ def test_a_limit_accepts_its_boundaries(
     # A larger body limit keeps max_event_bytes below it when the event limit is the one set.
     if field == "max_event_bytes":
         _set(monkeypatch, max_body_bytes=16_777_216)
+    # The overlap may be at most half a chunk; the lowest chunk size needs a smaller overlap.
+    if field == "chunk_overlap_chars":
+        _set(monkeypatch, chunk_max_chars=8000)
+    if field == "chunk_max_chars":
+        _set(monkeypatch, chunk_overlap_chars=100)
     # A rate of 1 is only valid with a batch limit of 1: a full batch must be able to pass.
     if field == "rate_limit_events_per_second":
         _set(monkeypatch, max_batch_events=1)
@@ -583,8 +622,16 @@ def test_bad_token_hashes_stop_startup_without_quoting_them(
     assert GOOD_HASH not in problems["DRIFTWATCH_PROJECT_TOKEN_HASHES"]
 
 
-@pytest.mark.parametrize("field", sorted(f.removeprefix(ENV_PREFIX).lower() for f in WORD_NAMES))
-@pytest.mark.parametrize("text", ["a b", "a/b", "a'b", 'a"b', "a;b", "a\\b", "é", "x" * 300])
+@pytest.mark.parametrize(
+    ("field", "text"),
+    [
+        (field, text)
+        for field in sorted(name.removeprefix(ENV_PREFIX).lower() for name in WORD_NAMES)
+        for text in ["a b", "a/b", "a'b", 'a"b', "a;b", "a\\b", "é", "x" * 300]
+        # A model tag may hold a slash, as in library/phi4-mini.
+        if not (text == "a/b" and field in {"chat_model", "embedding_model"})
+    ],
+)
 def test_names_and_hosts_reject_odd_characters(
     field: str, text: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -600,7 +647,7 @@ def test_a_database_name_must_start_with_a_letter(
     assert f"{ENV_PREFIX}{field}".upper() in _problems()
 
 
-@pytest.mark.parametrize("field", ["redis_password", "database_password"])
+@pytest.mark.parametrize("field", ["redis_password", "database_password", "sample_api_token"])
 def test_a_secret_is_masked_everywhere_and_too_short_ones_stop_startup(
     field: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -662,6 +709,7 @@ def test_the_example_file_never_holds_a_secret() -> None:
     for line in text.splitlines():
         if not line.startswith("#"):
             assert "PASSWORD" not in line.upper()
+            assert "API_TOKEN" not in line.upper()
     assert all(f"{name}=" not in text for name in SECRET_NAMES)
 
 
@@ -676,3 +724,71 @@ def test_an_unknown_fsync_wait_is_refused(monkeypatch: pytest.MonkeyPatch) -> No
     with pytest.raises(ConfigurationError) as raised:
         load_settings()
     assert "DRIFTWATCH_REDIS_FSYNC_WAIT" in str(raised.value)
+
+
+# Phase 3 settings (ADR-0019).
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://127.0.0.1:11434",
+        "http://localhost:11434",
+        "http://[::1]:11434",
+        "http://host.docker.internal:11434",
+    ],
+)
+def test_ollama_may_be_on_this_machine(url: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, ollama_url=url)
+    assert load_settings().ollama_url == url
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://example.com:11434",
+        "https://127.0.0.1:11434",
+        "http://127.0.0.1.example.com:11434",
+        "http://localhost.example.com",
+        "http://127.0.0.1:11434@example.com",
+        "http://user@127.0.0.1:11434",
+        "http://127.0.0.1:11434/path",
+        "http://10.0.0.5:11434",
+        "127.0.0.1:11434",
+        "",
+    ],
+)
+def test_ollama_anywhere_else_stops_startup(url: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Prompts go to this address, so it must not be able to name another machine (D4)."""
+    _set(monkeypatch, ollama_url=url)
+    problems = _problems()
+    assert list(problems) == ["DRIFTWATCH_OLLAMA_URL"]
+    assert not url or url not in problems["DRIFTWATCH_OLLAMA_URL"]
+
+
+@pytest.mark.parametrize("field", ["sample_api_url", "otlp_url"])
+@pytest.mark.parametrize("url", ["ftp://api", "http://a b", "http://api/x", "http://u:p@api", ""])
+def test_a_service_address_is_a_plain_http_origin(
+    field: str, url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _set(monkeypatch, **{field: url})
+    assert list(_problems()) == [f"{ENV_PREFIX}{field}".upper()]
+
+
+@pytest.mark.parametrize("tag", ["granite4:3b", "library/phi4-mini", "a", "m" * 128])
+def test_a_model_tag_is_accepted(tag: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, chat_model=tag)
+    assert load_settings().chat_model == tag
+
+
+@pytest.mark.parametrize("tag", ["", " a", "a b", "-a", "a\n", "m" * 129, "a;b"])
+def test_an_odd_model_tag_is_refused(tag: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, chat_model=tag)
+    assert "DRIFTWATCH_CHAT_MODEL" in _problems()
+
+
+def test_the_overlap_may_be_half_a_chunk_at_most(monkeypatch: pytest.MonkeyPatch) -> None:
+    _set(monkeypatch, chunk_max_chars=400, chunk_overlap_chars=200)
+    assert load_settings().chunk_overlap_chars == 200
+    _set(monkeypatch, chunk_overlap_chars=201)
+    assert list(_problems()) == ["DRIFTWATCH_CHUNK_OVERLAP_CHARS"]

@@ -39,6 +39,8 @@ With the earlier default `everysec`, a host crash could lose up to about one sec
 
 The API refuses new events with `backpressure` 503 (retryable, `Retry-After: 1`) when the stream holds 100,000 unacknowledged entries (`DRIFTWATCH_STREAM_MAX_ENTRIES`), and when Redis refuses a write for lack of memory. It never makes room by deleting entries. Acknowledged entries are deleted, so the stream length is the backlog.
 
+**Added 2026-12-25 (Phase 3).** While its memory is above the limit, Redis also refuses the counters. The worker then settles entries without counting and adds the counts once Redis accepts them, so the stream can always be drained. Until then, and for good if the worker is killed in between, the reconciliation below shows fewer persisted events than there are rows. Details: [Phase 3 backlog evidence](../evidence/phase-3/backlog.md).
+
 ## Reconciliation
 
 `uv run poe reconcile` prints the Redis counters, the stream and pending counts and the PostgreSQL row count, and checks:

@@ -1,4 +1,4 @@
-"""The first migration: up and down on a clean database, and the same tables as the code
+"""The migrations: up and down on a clean database, and the same tables as the code
 (ADR-0018 D15, gate P2-12)."""
 
 from collections.abc import Iterator
@@ -61,5 +61,8 @@ def test_down_then_up_on_the_database(stack: Stack) -> None:
         )
         == "0"
     )
+    # 0002: the sample schema and the extension are gone as well.
+    assert stack.psql("SELECT count(*) FROM pg_namespace WHERE nspname = 'sample_rag'") == "0"
+    assert stack.psql("SELECT count(*) FROM pg_extension WHERE extname = 'vector'") == "0"
     _alembic(stack, "upgrade", "head")
-    assert stack.psql("SELECT version_num FROM alembic_version") == "0001"
+    assert stack.psql("SELECT version_num FROM alembic_version") == "0002"

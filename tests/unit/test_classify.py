@@ -54,6 +54,27 @@ def test_the_sqlalchemy_wrapper_is_looked_through() -> None:
     assert classify(_wrapped(psycopg.OperationalError("refused"))) is Kind.OUTAGE
 
 
+class _Coded(psycopg.DatabaseError):
+    """An error known only by its SQLSTATE: its class alone would give OTHER."""
+
+
+@pytest.mark.parametrize(
+    ("state", "kind"),
+    [
+        ("57P01", Kind.OUTAGE),
+        ("57P02", Kind.OUTAGE),
+        ("57P03", Kind.OUTAGE),  # "The database system is starting up."
+        ("08006", Kind.OUTAGE),
+        ("40001", Kind.CONFLICT),
+        ("57014", Kind.OTHER),
+    ],
+)
+def test_the_sqlstate_alone_decides(state: str, kind: Kind) -> None:
+    error = _Coded()
+    error.sqlstate = state
+    assert classify(error) is kind
+
+
 def test_an_invalidated_connection_is_an_outage() -> None:
     assert classify(_wrapped(psycopg.Error("x"), invalidated=True)) is Kind.OUTAGE
 

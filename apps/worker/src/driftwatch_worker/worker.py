@@ -8,6 +8,7 @@ the commit has returned. An outage spends no attempt; only a failure of the mess
 import secrets
 import threading
 import time
+from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -22,7 +23,8 @@ from driftwatch_ingest.classify import Kind, classify
 from driftwatch_ingest.codec import Entry, MalformedEntry, decode, format_time
 from driftwatch_ingest.keys import GROUP, StreamKeys
 from driftwatch_ingest.metrics import WorkerMetrics
-from driftwatch_ingest.persist import store_event
+from driftwatch_ingest.persist import clear_expired_content, store_event
+from driftwatch_ingest.queue import refused_for_memory
 from sqlalchemy import Engine, text
 
 log = structlog.get_logger("driftwatch.worker")
@@ -30,6 +32,9 @@ log = structlog.get_logger("driftwatch.worker")
 # The same entry failing with a connection-type error while the probe succeeds (D12 safeguard).
 CONNECTION_STRIKES: Final = 3
 _CONFLICT_PAUSE_S: Final = 0.05
+# How often content past its retention is cleared, and how many rows one transaction may touch.
+RETENTION_INTERVAL_S: Final = 3600.0
+_RETENTION_BATCH: Final = 1000
 
 
 @dataclass(slots=True)
@@ -57,8 +62,13 @@ class Worker:
         self.metrics = metrics or WorkerMetrics()
         self._clock = clock
         self._sleep = sleep
+        self._stop = threading.Event()  # Replaced by run().
         self._strikes: dict[str, int] = {}
-        self._last_claim = 0.0
+        # Entries that wait although Redis could not record it: entry id to not-before, in ms.
+        self._deferred: dict[str, int] = {}
+        # Counts of settled entries that Redis had no memory to add yet.
+        self._owed: Counter[str] = Counter()
+        self._next_retention = 0.0  # At start, then every RETENTION_INTERVAL_S.
         # Test seam (D14): runs between COMMIT and the acknowledgement. Empty in production.
         self._after_commit: Callable[[Sequence[Entry]], None] = lambda entries: None
 
@@ -68,32 +78,53 @@ class Worker:
         try:
             self.redis.xgroup_create(self.keys.events, GROUP, id="0", mkstream=True)
         except redis.exceptions.ResponseError as error:
-            if "BUSYGROUP" not in str(error):
+            if "BUSYGROUP" in str(error):
+                return
+            # A full Redis refuses this command before it looks for the group. A worker that
+            # cannot start could never drain it, so ask whether the group is there.
+            if not refused_for_memory(error) or not self._group_exists():
                 raise
+
+    def _group_exists(self) -> bool:
+        try:
+            groups: Any = self.redis.xinfo_groups(self.keys.events)
+        except redis.exceptions.ResponseError:  # No such stream.
+            return False
+        return any(group["name"] == GROUP for group in groups)
 
     def run(self, stop: threading.Event) -> None:
         """Until ``stop`` is set; the batch in hand is always finished first (D14)."""
+        self._stop = stop
         self._call_redis(self.ensure_group, stop)
         log.info("worker_started", consumer=self.consumer)
         while not stop.is_set():
             self._call_redis(lambda: self.step(block_ms=1000), stop)
+            if not stop.is_set():
+                self.apply_retention()
+        if self._owed:
+            log.warning("counts_not_recorded", **self._owed)
         log.info("worker_stopped", consumer=self.consumer)
 
     def _call_redis(self, action: Callable[[], object], stop: threading.Event) -> None:
-        """Retry an action while Redis cannot be reached; entries stay in the group meanwhile."""
+        """Retry an action while Redis cannot be reached or is full; entries stay in the group."""
         delay = 1.0
         while not stop.is_set():
             try:
                 action()
                 return
-            except redis.exceptions.ConnectionError, redis.exceptions.TimeoutError:
+            except redis.exceptions.RedisError as error:
+                unreachable = redis.exceptions.ConnectionError, redis.exceptions.TimeoutError
+                if not isinstance(error, unreachable) and not refused_for_memory(error):
+                    raise
                 self.metrics.failures.labels(**{"class": "transient"}).inc()
-                log.warning("redis_unavailable", retry_in_s=delay)
+                reason = "redis_unavailable" if isinstance(error, unreachable) else "redis_full"
+                log.warning(reason, retry_in_s=delay)
                 stop.wait(delay)
                 delay = min(delay * 2, self.settings.outage_probe_interval_ms / 1000)
 
     def step(self, block_ms: int = 0) -> int:
         """One read and process cycle. Returns the number of entries settled or deferred."""
+        self._record_owed_counts()
         self._reclaim()
         due = self._due(self._read("0"))  # Own pending first (D11).
         if not due:
@@ -102,6 +133,30 @@ class Worker:
             self._process(due)
         self._update_pending_gauges()
         return len(due)
+
+    # ----- retention
+
+    def apply_retention(self) -> int:
+        """Clear captured content older than the retention (ADR-0019 D17). Returns the rows changed.
+
+        One bounded transaction per call, so that a large backlog never stops the ingestion loop.
+        A database failure is left for the next interval: the loop itself handles outages.
+        """
+        now = self._clock()
+        if now < self._next_retention:
+            return 0
+        days = self.settings.content_retention_days
+        try:
+            with self.engine.begin() as connection:
+                cleared = clear_expired_content(connection, days, _RETENTION_BATCH)
+        except Exception as error:
+            log.warning("retention_failed", error_type=type(error).__name__)
+            cleared = 0
+        # A full batch means that more may be waiting: continue on the next turn of the loop.
+        self._next_retention = now if cleared == _RETENTION_BATCH else now + RETENTION_INTERVAL_S
+        if cleared:
+            log.info("content_cleared", rows=cleared, retention_days=days)
+        return cleared
 
     # ----- reading
 
@@ -135,11 +190,13 @@ class Worker:
         if not raw:
             return []
         now_ms = int(self._clock() * 1000)
+        self._deferred = {key: until for key, until in self._deferred.items() if until > now_ms}
         records: Any = self.redis.hmget(self.keys.attempts, [entry_id for entry_id, _ in raw])
         return [
             item
             for item, record in zip(raw, records, strict=True)
-            if record is None or _parse_attempt(record).not_before_ms <= now_ms
+            if (record is None or _parse_attempt(record).not_before_ms <= now_ms)
+            and item[0] not in self._deferred
         ]
 
     # ----- processing
@@ -147,21 +204,25 @@ class Worker:
     def _process(self, raw: list[tuple[str, dict[str, str]]]) -> None:
         began = time.perf_counter()
         good: list[Entry] = []
+        bad: list[tuple[str, dict[str, str], str]] = []
         for entry_id, fields in raw:
             try:
                 entry = decode(entry_id, fields)
             except MalformedEntry:
-                self._dead_letter(entry_id, fields, ErrorCode.MALFORMED_JSON.value, 0)
+                bad.append((entry_id, fields, ErrorCode.MALFORMED_JSON.value))
                 continue
             result = validate_json_text(
                 entry.text, capture_allowlist=self.settings.capture_allowlist
             )
             if not result.valid:  # The API validates first, so this should not happen (D13).
-                self._dead_letter(entry_id, fields, result.errors[0].code.value, 0)
+                bad.append((entry_id, fields, result.errors[0].code.value))
                 continue
             good.append(entry)
         if good:
             self._store_batch(good)
+        # Last: settling the good entries frees memory, which a dead-letter write needs.
+        for entry_id, fields, reason in bad:
+            self._dead_letter(entry_id, fields, reason, 0)
         self.metrics.batch_duration.observe(time.perf_counter() - began)
 
     def _store_batch(self, entries: list[Entry]) -> None:
@@ -175,6 +236,8 @@ class Worker:
             # Isolate the failing entry (D14).
             for entry in entries:
                 self._store_one(entry)
+                if self._stop.is_set() and not self._postgres_answers():
+                    return  # Do not wait for a time-out per entry; the rest stays pending.
             return
         self._acknowledge(entries, added)
 
@@ -239,7 +302,12 @@ class Worker:
             self.settings.retry_backoff_cap_ms,
         )
         not_before = int(self._clock() * 1000) + delay_ms
-        self.redis.hset(self.keys.attempts, entry.entry_id, f"{count}|{not_before}")
+        try:
+            self.redis.hset(self.keys.attempts, entry.entry_id, f"{count}|{not_before}")
+        except redis.exceptions.ResponseError as refusal:
+            # The attempt is not counted, so it is made again: more attempts, never fewer.
+            self._defer(entry.entry_id, "attempt_not_recorded", refusal)
+            return
         self.metrics.entries.labels(result="retried").inc()
 
     # ----- settling
@@ -248,17 +316,54 @@ class Worker:
         ids = [entry.entry_id for entry in entries]
         persisted = sum(added)
         duplicates = len(added) - persisted
+        counts = self._owed + Counter(persisted=persisted, duplicates_ignored=duplicates)
+        try:
+            self._settle(ids, counts)
+            self._owed = Counter()
+        except redis.exceptions.RedisError as error:
+            if not refused_for_memory(error):
+                raise
+            # A full Redis refuses to count, and with it the whole transaction, but it lets
+            # entries go. Without this it could never be drained. The counts follow later.
+            self._settle(ids, Counter())
+            self._owed = counts
+            log.warning("counts_delayed", entries=len(ids))
+        for entry_id in ids:
+            self._deferred.pop(entry_id, None)
+        self.metrics.entries.labels(result="persisted").inc(persisted)
+        self.metrics.entries.labels(result="duplicate").inc(duplicates)
+
+    def _settle(self, ids: Sequence[str], counts: Counter[str]) -> None:
+        """Acknowledge, delete and count in one transaction."""
         with self.redis.pipeline(transaction=True) as pipe:
             pipe.xack(self.keys.events, GROUP, *ids)
             pipe.xdel(self.keys.events, *ids)
-            if persisted:
-                pipe.hincrby(self.keys.stats, "persisted", persisted)
-            if duplicates:
-                pipe.hincrby(self.keys.stats, "duplicates_ignored", duplicates)
             pipe.hdel(self.keys.attempts, *ids)
+            for name, count in counts.items():
+                if count:
+                    pipe.hincrby(self.keys.stats, name, count)
             pipe.execute()
-        self.metrics.entries.labels(result="persisted").inc(persisted)
-        self.metrics.entries.labels(result="duplicate").inc(duplicates)
+
+    def _record_owed_counts(self) -> None:
+        if not self._owed:
+            return
+        try:
+            with self.redis.pipeline(transaction=True) as pipe:
+                for name, count in self._owed.items():
+                    pipe.hincrby(self.keys.stats, name, count)
+                pipe.execute()
+        except redis.exceptions.RedisError as error:
+            if not refused_for_memory(error):
+                raise
+            return
+        self._owed = Counter()
+
+    def _defer(self, entry_id: str, event: str, error: Exception) -> None:
+        """Leave an entry pending for a while, remembered here because Redis refused a write."""
+        delay_ms = self.settings.retry_backoff_cap_ms
+        self._deferred[entry_id] = int(self._clock() * 1000) + delay_ms
+        self.metrics.failures.labels(**{"class": "transient"}).inc()
+        log.warning(event, entry_id=entry_id, error_type=type(error).__name__)
 
     def _dead_letter(
         self, entry_id: str, fields: dict[str, str], reason: str, attempts: int
@@ -272,14 +377,25 @@ class Worker:
             "event_id": fields.get("event_id", ""),
             "event": fields.get("event", ""),
         }
+        # A Redis transaction does not roll back: with a key of another type the XADD would fail
+        # alone, and the entry would be acknowledged and deleted without a copy.
+        if self.redis.type(self.keys.dead) not in ("stream", "none"):
+            self._defer(entry_id, "dead_letter_refused", TypeError())
+            return
         with self.redis.pipeline(transaction=True) as pipe:
             pipe.xadd(self.keys.dead, moved)  # type: ignore[arg-type]
             pipe.xack(self.keys.events, GROUP, entry_id)
             pipe.xdel(self.keys.events, entry_id)
             pipe.hincrby(self.keys.stats, "dead_lettered", 1)
             pipe.hdel(self.keys.attempts, entry_id)
-            pipe.execute()
+            try:
+                pipe.execute()
+            except redis.exceptions.ResponseError as error:
+                # Nothing was moved. The entry stays pending and must not stop the others.
+                self._defer(entry_id, "dead_letter_refused", error)
+                return
         self._strikes.pop(entry_id, None)
+        self._deferred.pop(entry_id, None)
         self.metrics.dead_lettered(reason)
         log.warning(
             "dead_lettered", entry_id=entry_id, event_id=moved["event_id"], reason_code=reason
@@ -296,13 +412,17 @@ class Worker:
         return True
 
     def _wait_out_outage(self, error: BaseException) -> None:
-        """Stop reading and probe until PostgreSQL answers (D12). Counters stay unchanged."""
+        """Stop reading and probe until PostgreSQL answers (D12). Counters stay unchanged.
+
+        A stop request ends the wait: the entries stay pending for the next worker.
+        """
         self.metrics.failures.labels(**{"class": "transient"}).inc()
         log.warning("postgres_unavailable", error_type=type(error).__name__)
         delay = 1.0
         cap = self.settings.outage_probe_interval_ms / 1000
         while not self._postgres_answers():
-            self._sleep(delay)
+            if self._stop.wait(delay):
+                return
             delay = min(delay * 2, cap)
         log.info("postgres_available")
 

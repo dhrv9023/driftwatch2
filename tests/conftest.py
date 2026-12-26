@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 HERE = Path(__file__).parent
-for helpers in ("unit", "integration"):
-    sys.path.insert(0, str(HERE / helpers))
+for helpers in (HERE / "unit", HERE / "integration", HERE.parent / "scripts"):
+    sys.path.insert(0, str(helpers))
 
 from ci_annotation import annotation  # noqa: E402
 from stack import Stack  # noqa: E402
@@ -34,6 +34,7 @@ def pytest_runtest_logreport(report: pytest.TestReport) -> None:
     reason = str(getattr(crash, "message", "failed"))[:400]
     stream = sys.__stdout__ or sys.stdout
     stream.write(annotation(report.nodeid, f"{report.when}: {reason}"))
+    stream.flush()
 
 
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:

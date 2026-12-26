@@ -171,3 +171,10 @@ Run 51358664745 at `23f661bd65aedd9fcbeea96409e7fd807f0105bc`: checks (linux), c
 - **Decision.** The owner closed P2-17 on 2026-12-25 **by risk acceptance**. The measurement verdict was **INCONCLUSIVE** (not PASS, not FAIL); results: [p2-17/results.md](p2-17/results.md). The decision, the owner's reasons and the evidence pointers are in the Phase 2 owner-decisions table of docs/PHASE_GATES.md; the outcome is also in the ADR-0011 addendum of 2026-12-25. The gate's "if it fails, ADR-0011 is revisited" did not trigger, because the criterion did not fail.
 - **Condition.** The Phase 3 plan must include a VM-memory re-measurement with a fixed sampler and the chosen model, as an explicit gate or plan item, before the Phase 3 evaluation engine is declared complete (TBD register row).
 - **Effect on this report.** With P2-17 closed, all 17 Phase 2 gates are closed. Note 19 ("P2-17 stays open") and section 18 ("Open items: P2-17") describe the state before this decision.
+
+## 21. Dated note, 2026-12-26: a Phase 2 defect found and fixed in Phase 3
+
+- **Defect.** If the dead-letter key in DriftWatch's private Redis held a value of another type, the worker's transaction failed to write the dead-letter copy but still acknowledged and deleted the entry, because a Redis transaction does not roll back. The Phase 3 closing audit reproduced it with the worker of `phase-2-complete`: an accepted event was deleted without a copy, while the counters still balanced.
+- **Precondition.** DriftWatch never creates such a key. It needs somebody with the Redis password to write it.
+- **Fix, in Phase 3 (`adf221f`).** The worker checks the key's type first and keeps the entry pending. The audit confirmed that the event is moved to the dead letters once the foreign key is gone. Test: `test_a_refused_dead_letter_write_stops_nothing`.
+- **Classification.** A Phase 2 defect fixed in Phase 3, not an open S1 (owner, 2026-12-26). Evidence: [backlog.md](../phase-3/backlog.md), defect 2; the audit report is not in the repository.

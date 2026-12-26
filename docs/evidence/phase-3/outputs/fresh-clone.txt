@@ -1,0 +1,24 @@
+# Machine: home. Date (UTC): 2026-12-25. Branch cloned from GitHub into an empty folder.
+# Revision: 7f4bec8657d429d1edeef99dc1949436374673ee
+# Summary of the runs: the exit code and the result line of each command. The commit that adds
+# this file changes documents only.
+
+uv sync --locked --all-packages              exit 0
+uv run --locked poe format-check             exit 0   108 files already formatted
+uv run --locked poe lint                     exit 0   All checks passed!
+uv run --locked poe types                    exit 0   no issues found in 105 source files (linux, win32)
+uv run --locked poe test                     exit 0   1806 passed, 60 deselected in 17.53s
+uv run --locked poe build                    exit 0
+uv run --locked poe verify-wheel             exit 0   all wheels passed
+
+# Integration tests (Docker), in two halves at the same time. 25 + 35 = the 60 deselected above.
+pytest -m integration <test_s*.py>           exit 0   25 passed in 292.90s
+pytest -m integration <all other files>      exit 0   35 passed in 130.06s
+
+gitleaks git .   (whole history)             exit 0   83 commits scanned, no leaks found
+gitleaks dir .   (folder with .venv)         exit 1   2 findings, both inside the installed package sqlalchemy
+                                                      (orm/unitofwork.py:247, orm/mapped_collection.py:321)
+gitleaks dir     (tracked files only)        exit 0   no leaks found
+
+git status --short                           exit 0   empty
+Containers and volumes left                  0 and 0

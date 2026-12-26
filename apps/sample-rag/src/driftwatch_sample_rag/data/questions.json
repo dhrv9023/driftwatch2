@@ -1,0 +1,312 @@
+{
+  "note": "Reference answers and labels drafted by the builder on 2026-12-25. Owner review pending (ADR-0014).",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "For how long does Prometheus keep samples if no retention flag is set?",
+      "expected_documents": [
+        "prom/storage"
+      ],
+      "reference_answer": "15 days (15d), when neither the time nor the size retention flag is set.",
+      "required_facts": [
+        [
+          "15d",
+          "15 days",
+          "fifteen days"
+        ]
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "How much disk space does Prometheus need per sample on average?",
+      "expected_documents": [
+        "prom/storage"
+      ],
+      "reference_answer": "Only 1 to 2 bytes per sample on average.",
+      "required_facts": [
+        [
+          "1-2 bytes",
+          "1 to 2 bytes",
+          "1–2 bytes",
+          "one to two bytes"
+        ]
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "How large are the write-ahead log segments, and how many of them does Prometheus keep at least?",
+      "expected_documents": [
+        "prom/storage"
+      ],
+      "reference_answer": "Segments are 128 MB, and at least three write-ahead log files are kept.",
+      "required_facts": [
+        [
+          "128MB",
+          "128 MB",
+          "128 megabyte"
+        ],
+        [
+          "three",
+          "3"
+        ]
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "Can Prometheus use an NFS file system for its local storage?",
+      "expected_documents": [
+        "prom/storage"
+      ],
+      "reference_answer": "No. File systems that do not comply with POSIX, including NFS and AWS EFS, are not supported.",
+      "required_facts": [
+        [
+          "not supported",
+          "unsupported",
+          "isn't supported",
+          "not recommended"
+        ]
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "What share of the allocated disk space should the retention size be set to at most?",
+      "expected_documents": [
+        "prom/storage"
+      ],
+      "reference_answer": "At most 80 to 85 percent; the rest is a buffer for compactions.",
+      "required_facts": [
+        [
+          "80-85%",
+          "80 to 85",
+          "80–85",
+          "85%"
+        ]
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "Which flag starts Prometheus in agent mode, and on which port is its web UI?",
+      "expected_documents": [
+        "prom/prometheus_agent"
+      ],
+      "reference_answer": "The --agent flag; the web UI is on port 9095.",
+      "required_facts": [
+        [
+          "--agent"
+        ],
+        [
+          "9095"
+        ]
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "Which features does agent mode disable?",
+      "expected_documents": [
+        "prom/prometheus_agent"
+      ],
+      "reference_answer": "Querying, alerting and local storage (the TSDB is replaced by a customised WAL), and rule evaluation.",
+      "required_facts": [
+        [
+          "querying",
+          "query"
+        ],
+        [
+          "alerting",
+          "alerts"
+        ],
+        [
+          "local storage",
+          "TSDB"
+        ]
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "Which content type must an HTTP service discovery endpoint return?",
+      "expected_documents": [
+        "prom/http_sd"
+      ],
+      "reference_answer": "application/json, UTF-8 formatted, with HTTP status 200.",
+      "required_facts": [
+        [
+          "application/json"
+        ]
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "What does Prometheus do if refreshing the target list over HTTP service discovery fails?",
+      "expected_documents": [
+        "prom/http_sd"
+      ],
+      "reference_answer": "It keeps using the current target list, and counts the failure in prometheus_sd_refresh_failures_total.",
+      "required_facts": [
+        [
+          "current target",
+          "current list",
+          "cached",
+          "existing target",
+          "last known",
+          "previous target",
+          "keeps using"
+        ]
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "Which endpoint does a Prometheus server expose for federation, and which URL parameter is required?",
+      "expected_documents": [
+        "prom/federation"
+      ],
+      "reference_answer": "The /federate endpoint, with at least one match[] parameter.",
+      "required_facts": [
+        [
+          "/federate"
+        ],
+        [
+          "match[]"
+        ]
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "Which scrape option should be enabled when federating, so that labels of the source server are not overwritten?",
+      "expected_documents": [
+        "prom/federation"
+      ],
+      "reference_answer": "honor_labels: true.",
+      "required_facts": [
+        [
+          "honor_labels"
+        ]
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "What does the for clause of an alerting rule do?",
+      "expected_documents": [
+        "prom/configuration/alerting_rules"
+      ],
+      "reference_answer": "It makes Prometheus wait for the given duration, with the alert pending, before the alert fires.",
+      "required_facts": [
+        [
+          "wait",
+          "duration",
+          "continues to be active"
+        ],
+        [
+          "firing",
+          "fire",
+          "fires"
+        ]
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "Which clause keeps an alert firing after its condition is no longer met?",
+      "expected_documents": [
+        "prom/configuration/alerting_rules"
+      ],
+      "reference_answer": "keep_firing_for.",
+      "required_facts": [
+        [
+          "keep_firing_for"
+        ]
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "Which component handles silencing, summarization and rate limiting of alert notifications?",
+      "expected_documents": [
+        "prom/configuration/alerting_rules"
+      ],
+      "reference_answer": "The Alertmanager.",
+      "required_facts": [
+        [
+          "Alertmanager",
+          "alert manager"
+        ]
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "How can I check a rule file for syntax errors without starting Prometheus?",
+      "expected_documents": [
+        "prom/configuration/recording_rules"
+      ],
+      "reference_answer": "Run promtool check rules with the path of the rule file.",
+      "required_facts": [
+        [
+          "promtool check rules"
+        ]
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "What happens if a rule group is still being evaluated when its next evaluation is due?",
+      "expected_documents": [
+        "prom/configuration/recording_rules"
+      ],
+      "reference_answer": "The next evaluation is skipped, and rule_group_iterations_missed_total is incremented.",
+      "required_facts": [
+        [
+          "skipped",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "How are passwords stored in the web configuration file for basic authentication?",
+      "expected_documents": [
+        "prom/configuration/https"
+      ],
+      "reference_answer": "As bcrypt hashes.",
+      "required_facts": [
+        [
+          "bcrypt"
+        ]
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "Which command runs unit tests for rules?",
+      "expected_documents": [
+        "prom/configuration/unit_testing_rules"
+      ],
+      "reference_answer": "promtool test rules, followed by the test files.",
+      "required_facts": [
+        [
+          "promtool test rules"
+        ]
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "Where does the Prometheus Docker image store its data inside the container?",
+      "expected_documents": [
+        "prom/installation"
+      ],
+      "reference_answer": "In the /prometheus directory; it needs a volume to survive a restart.",
+      "required_facts": [
+        [
+          "/prometheus"
+        ]
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "Which signal makes a running Prometheus reload its configuration?",
+      "expected_documents": [
+        "prom/getting_started"
+      ],
+      "reference_answer": "SIGHUP.",
+      "required_facts": [
+        [
+          "SIGHUP"
+        ]
+      ]
+    }
+  ]
+}

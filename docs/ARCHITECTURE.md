@@ -156,7 +156,7 @@ See ADR-0008 for the full table. Summary: Phase 2 starts with Redis, PostgreSQL,
 
 ## 9. Security and privacy posture
 
-- Content capture off by default; on only for the sample app (ADR-0001); redaction before persistence, logging and export; retention TBD (Phase 3).
+- Content capture off by default; on only for the sample app (ADR-0001); redaction before persistence, logging and export; retention 30 days (ADR-0019 D17).
 - Local project token, optional in development, no user management (roadmap Phase 2).
 - Transport between the SDK and the API is plain HTTP and is for local use only; no TLS is designed and the API is not to be exposed beyond the local machine. Exposed ports and CORS are reviewed in Phase 11A.
 - No secrets in the repository, logs or test output.

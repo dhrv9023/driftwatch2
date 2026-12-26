@@ -42,10 +42,18 @@ LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 LogFormat = Literal["json", "console"]
 AuthMode = Literal["token", "disabled"]
 FsyncWait = Literal["off", "local"]
+ProviderName = Literal["stub", "ollama"]
+Switch = Literal["off", "on"]
 
 _HOST: Final = StringConstraints(pattern=r"^[A-Za-z0-9._-]{1,253}$")
 _SQL_NAME: Final = StringConstraints(pattern=r"^[A-Za-z_][A-Za-z0-9_]{0,62}$")
 _PREFIX: Final = StringConstraints(pattern=r"^[a-z][a-z0-9:_-]{0,63}$")
+_HTTP_URL: Final = StringConstraints(pattern=r"^http://[A-Za-z0-9._-]{1,253}(:[0-9]{1,5})?$")
+# Prompts go to this address, so a typing error must not send them to another machine (Phase 3 D4).
+_LOCAL_URL: Final = StringConstraints(
+    pattern=r"^http://(127\.0\.0\.1|localhost|\[::1\]|host\.docker\.internal)(:[0-9]{1,5})?$"
+)
+_MODEL_TAG: Final = StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$")
 _SHA256_HEX: Final = StringConstraints(pattern=r"^[0-9a-f]{64}$")
 # A password or key is generated at run time; a short one is a mistake (ADR-0018 D21).
 _SECRET_MIN_LENGTH: Final = 16
@@ -107,7 +115,7 @@ _Secret = Annotated[SecretStr, Field(min_length=_SECRET_MIN_LENGTH)]
 
 
 class Settings(BaseModel):
-    """The complete configuration. Phase 2 added the queue, database, limits and worker names."""
+    """The complete configuration of every service (ADR-0018 D21; Phase 3: ADR-0019)."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
@@ -161,6 +169,32 @@ class Settings(BaseModel):
     api_port: _Whole = _number(1, 65535, 8000)
     worker_metrics_port: _Whole = _number(1, 65535, 9101)
 
+    # Captured content older than this is cleared by the worker (ADR-0019 D17).
+    content_retention_days: _Whole = _number(1, 3650, 30)
+
+    # Models (ADR-0010, ADR-0019 D3 to D5). The stub needs no model and is the default.
+    model_provider: ProviderName = "stub"
+    ollama_url: Annotated[str, _LOCAL_URL] = "http://127.0.0.1:11434"
+    chat_model: Annotated[str, _MODEL_TAG] = "qwen2.5:1.5b"
+    embedding_model: Annotated[str, _MODEL_TAG] = "nomic-embed-text:v1.5"
+    model_timeout_ms: _Whole = _number(100, 600_000, 120_000)
+    model_context_tokens: _Whole = _number(512, 131_072, 4096)
+    model_max_output_tokens: _Whole = _number(1, 8192, 512)
+
+    # Chunking and retrieval of the sample application (ADR-0019 D8, D9).
+    chunk_max_chars: _Whole = _number(200, 8000, 1200)
+    chunk_overlap_chars: _Whole = _number(0, 2000, 150)
+    retrieval_top_k: _Whole = _number(1, 20, 4)
+    retrieval_min_similarity_percent: _Whole = _number(0, 100, 0)
+
+    # The sample application itself: its project, and where it sends events and traces.
+    sample_project_id: Identifier = "sample-rag"
+    sample_api_url: Annotated[str, _HTTP_URL] = "http://127.0.0.1:8000"
+    sample_api_token: _Secret | None = None
+    sample_port: _Whole = _number(1, 65535, 8100)
+    trace_export: Switch = "off"
+    otlp_url: Annotated[str, _HTTP_URL] = "http://127.0.0.1:4318"
+
     @field_validator("auth_mode")
     @classmethod
     def _no_open_door_in_production(cls, value: str, info: ValidationInfo) -> str:
@@ -189,6 +223,13 @@ class Settings(BaseModel):
     def _cap_not_below_base(cls, value: int, info: ValidationInfo) -> int:
         if value < info.data.get("retry_backoff_base_ms", value):
             raise ValueError("must not be smaller than the backoff base")
+        return value
+
+    @field_validator("chunk_overlap_chars")
+    @classmethod
+    def _overlap_below_half_a_chunk(cls, value: int, info: ValidationInfo) -> int:
+        if value * 2 > info.data.get("chunk_max_chars", value * 2):
+            raise ValueError("must not be larger than half of the chunk size")
         return value
 
 

@@ -20,7 +20,7 @@ gitleaks is a separate program, version 8.30.1. Download it from its [release pa
 
 The same checks run on Linux and Windows for every push ([ci.yml](.github/workflows/ci.yml)). Hosted checks never run a real model.
 
-## Integration tests and the Phase 2 proof
+## Integration tests and the proofs
 
 These need Docker Desktop (Linux containers) running. Build the image once after a code change, then run the suite:
 
@@ -31,6 +31,15 @@ uv run --locked poe proof
 ```
 
 Each test run starts its own Compose project with a random name, free loopback ports and passwords made at run time, and removes its containers and volumes afterwards, whatever the outcome. `poe proof` runs the 11 scenarios of [docs/phase-2/PLAN.md](docs/phase-2/PLAN.md) section 8.1 and writes their counts to `docs/evidence/phase-2/outputs/scenarios.json`. CI runs the integration suite on Linux only (job `integration (linux)`): hosted Windows runners cannot run Linux containers.
+
+The suite also runs the whole `sample` profile of Phase 3 with the stub provider (`tests/integration/test_sample_stack.py`): question, answer, events, rows and trace. No model is needed. Two commands prove Phase 3 from question to stored event and trace, and write ids, counts and checks, never content, to `docs/evidence/phase-3/outputs/`:
+
+```text
+uv run --locked poe proof-rag
+uv run --locked poe proof-rag-live
+```
+
+The second one needs Ollama with the two default models (`ollama pull qwen2.5:1.5b` and `ollama pull nomic-embed-text:v1.5`). The sample application is described in [docs/phase-3/sample-rag.md](docs/phase-3/sample-rag.md).
 
 Other tasks: `uv run --locked poe new-token <project_id>` prints a project token and the hash for `DRIFTWATCH_PROJECT_TOKEN_HASHES`; `uv run --locked poe reconcile` prints the reconciliation counts of a running stack (see [docs/phase-2/durability.md](docs/phase-2/durability.md)).
 
@@ -107,6 +116,14 @@ Every service follows this convention (ADR-0017 D12); the Phase 2 API implements
 - The response body names the state and the checks that failed.
 - Liveness, whether the process itself runs, is a separate endpoint.
 
+## Container images
+
+Images are pinned by digest in `docker-compose.yml` and the `Dockerfile`, because a tag can move. A pinned image also stops receiving security fixes, so the digests are refreshed by hand (ADR-0019 D22):
+
+- once per phase, before its measurements, and at once when an advisory affects how DriftWatch uses the image;
+- one image per commit, with the old and the new digest and the reason in the commit message;
+- `poe test-integration` must pass before the next image is changed. A new major version needs a decision record.
+
 ## Database migrations
 
 From Phase 2 (ADR-0017 D9; gates P2-8 and P2-12); the migrations are in `migrations/versions/`:
@@ -115,4 +132,5 @@ From Phase 2 (ADR-0017 D9; gates P2-8 and P2-12); the migrations are in `migrati
 - Each migration can be applied and reverted on a clean database, and a test proves both.
 - A pull request that needs a schema change contains its migration.
 - Never edit a migration that has been applied; fix forward with a new migration.
+- Migration `0002` adds the `vector` extension and the schema `sample_rag`; its downgrade drops the sample application's index, which is built again on the next start.
 - The downgrade of the first migration (`0001`) drops every table and all of its data; use it on clean development databases only, never on one that holds events you need.
