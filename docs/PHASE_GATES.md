@@ -506,7 +506,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 2 backlog, builder report. `poe verify-wheel` import-checks only the core wheel; the API, ingest, SDK and worker wheels are built but not checked (S4) | Phase 3 |
 | Phase 2 backlog, builder report. A restart scenario whose clients send during the Redis outage (scenario 4 shows the restart only through the worker's redeliveries) (S4) | Phase 3 test pass |
 | Phase 2 backlog, builder report. The usage example is run against a mock transport, not against the stack (S4) | Phase 3 test pass |
-| Phase 2 closing audit F3 (S3). `content` holds JSON `null`, not SQL NULL, in rows without captured content | Phase 4 |
+| Phase 2 closing audit F3 (S3). `content` holds JSON `null`, not SQL NULL, in rows without captured content | **Done 2026-12-26, Phase 4 stage C** (ADR-0020 B1): migration 0003, and new rows store SQL NULL |
 | Phase 2 closing audit F5 (S3). Limit comparisons are untested at the boundary: single event, per line, declared body, streamed body, rate | Phase 3 test pass |
 | Phase 2 closing audit F6 (S3). Untested: the auth scheme check, the token length cap, SQLSTATE 57P03, and the dead-letter XACK (a dead-letter move that forgets XACK leaves a deleted entry in the pending list) | Phase 3 test pass |
 | Phase 2 closing audit F7 (S3). The capture allowlist cannot be set through Compose, and an API and worker allowlist mismatch dead-letters accepted content events | Phase 3 |

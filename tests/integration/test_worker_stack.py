@@ -235,7 +235,7 @@ def test_compose_starts_all_five_services_from_clean() -> None:
             ["redis", "running healthy"],
             ["worker", "running healthy"],
         ]
-        assert full.psql("SELECT version_num FROM alembic_version") == "0002"
+        assert full.psql("SELECT version_num FROM alembic_version") == "0003"
         event = _event()
         _send(full, [event])
         _until(lambda: _rows(full, _ids([event])) == 1, what="the row via the Compose worker")

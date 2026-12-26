@@ -8,11 +8,11 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | B (redaction) done, C next |
+| Stage | C (foundations) done, D next |
 | Base commit | `03efd7d` (`main`, tag `phase-3-complete`) |
 | Delegated decisions so far | D1 to D24 (PLAN section 3), B1 to B17 (PLAN section 6) |
 | Open issues | none |
-| Next action | Stage C: settings, migration 0003 with apply and revert tests, Compose profile with Prometheus and Grafana |
+| Next action | Stage D: metrics, monitor, query API, pricing, dashboards, alert rules, `metrics.md`, `query-api.md` |
 
 ## Stages
 
@@ -20,7 +20,8 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 |---|---|---|---|
 | 0 Recon | done | with stage A | with stage A |
 | A Plan | done | `8bfb07e` | 51906077923, green |
-| B Redaction (B2, B8) | done; hard rule of P3-6 lifted for code from this branch onwards (dated note in PHASE_GATES) | see the next stage's entry | see the next stage's entry |
+| B Redaction (B2, B8) | done; hard rule of P3-6 lifted for code from this branch onwards (dated note in PHASE_GATES) | `1f762e4` | 51909698462, green |
+| C Foundations: 3 settings, migration 0003 (B1), profile `observe` with Prometheus and Grafana | done; no new Python dependency, 2 new images | see the next stage's entry | see the next stage's entry |
 
 ## Changes to audited tests
 

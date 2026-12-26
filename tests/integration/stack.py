@@ -24,6 +24,7 @@ from typing import Any, Self
 
 ROOT = Path(__file__).parents[2]
 PROJECT_ID = "sample-rag"
+PROFILES = ("--profile", "sample", "--profile", "observe")
 
 
 def free_port() -> int:
@@ -50,6 +51,8 @@ class Stack:
     jaeger_port: int = field(default_factory=free_port)
     otlp_port: int = field(default_factory=free_port)
     otel_health_port: int = field(default_factory=free_port)
+    prometheus_port: int = field(default_factory=free_port)
+    grafana_port: int = field(default_factory=free_port)
     # Project ids whose content may be captured, and DW_ names for the sample application.
     capture: tuple[str, ...] = ()
     extra: dict[str, str] = field(default_factory=dict)
@@ -75,6 +78,8 @@ class Stack:
             "DW_SAMPLE_PORT": str(self.sample_port),
             "DW_JAEGER_PORT": str(self.jaeger_port),
             "DW_OTLP_PORT": str(self.otlp_port),
+            "DW_PROMETHEUS_PORT": str(self.prometheus_port),
+            "DW_GRAFANA_PORT": str(self.grafana_port),
             "DW_OTEL_HEALTH_PORT": str(self.otel_health_port),
             **self.extra,
         }
@@ -94,8 +99,8 @@ class Stack:
         docker = shutil.which("docker")
         assert docker is not None, "docker is not on PATH"
         result = subprocess.run(  # noqa: S603 - fixed program, arguments from this module
-            # The profile only makes its services known; ``up`` still names what to start.
-            [docker, "compose", "--project-name", self.name, "--profile", "sample", *args],
+            # A profile only makes its services known; ``up`` still names what to start.
+            [docker, "compose", "--project-name", self.name, *PROFILES, *args],
             cwd=ROOT,
             env=self.env,
             capture_output=True,

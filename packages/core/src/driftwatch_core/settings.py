@@ -53,6 +53,9 @@ _HTTP_URL: Final = StringConstraints(pattern=r"^http://[A-Za-z0-9._-]{1,253}(:[0
 _LOCAL_URL: Final = StringConstraints(
     pattern=r"^http://(127\.0\.0\.1|localhost|\[::1\]|host\.docker\.internal)(:[0-9]{1,5})?$"
 )
+_URL_OR_NONE: Final = StringConstraints(
+    pattern=r"^(none|http://[A-Za-z0-9._-]{1,253}(:[0-9]{1,5})?)$"
+)
 _MODEL_TAG: Final = StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$")
 _SHA256_HEX: Final = StringConstraints(pattern=r"^[0-9a-f]{64}$")
 # A password or key is generated at run time; a short one is a mistake (ADR-0018 D21).
@@ -171,6 +174,12 @@ class Settings(BaseModel):
 
     # Captured content older than this is cleared by the worker (ADR-0019 D17).
     content_retention_days: _Whole = _number(1, 3650, 30)
+
+    # The query API (ADR-0020 D17, D20): queries per second and project, the longest a statement may
+    # run, and the address of the trace viewer for links, or none.
+    query_rate_limit_per_second: _Whole = _number(1, 1000, 20)
+    query_timeout_ms: _Whole = _number(100, 30_000, 3000)
+    trace_ui_url: Annotated[str, _URL_OR_NONE] = "none"
 
     # Models (ADR-0010, ADR-0019 D3 to D5). The stub needs no model and is the default.
     model_provider: ProviderName = "stub"

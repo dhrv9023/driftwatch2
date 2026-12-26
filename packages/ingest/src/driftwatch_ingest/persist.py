@@ -67,8 +67,8 @@ def store_event(connection: Connection, text: str, received_at: datetime) -> boo
 def clear_expired_content(connection: Connection, days: int, limit: int) -> int:
     """Clear captured content received more than ``days`` days ago, at most ``limit`` rows.
 
-    The row, its figures and its citations stay (ADR-0019 D17). A row without content holds the
-    JSON value null (closing audit F3), so both forms of "nothing" are skipped.
+    The row, its figures and its citations stay (ADR-0019 D17). A row written
+    before migration 0003 can hold the JSON value null, so both forms of "nothing" are skipped.
     """
     result: Any = connection.execute(
         sql(

@@ -65,4 +65,34 @@ def test_down_then_up_on_the_database(stack: Stack) -> None:
     assert stack.psql("SELECT count(*) FROM pg_namespace WHERE nspname = 'sample_rag'") == "0"
     assert stack.psql("SELECT count(*) FROM pg_extension WHERE extname = 'vector'") == "0"
     _alembic(stack, "upgrade", "head")
-    assert stack.psql("SELECT version_num FROM alembic_version") == "0002"
+    assert stack.psql("SELECT version_num FROM alembic_version") == "0003"
+
+
+INSERT_THREE_FORMS = """
+INSERT INTO projects (project_id) VALUES ('migration-0003');
+INSERT INTO request_observations (event_id, project_id, event_type, occurred_at, received_at,
+    request_id, environment, operation, status, content)
+SELECT gen_random_uuid(), 'migration-0003', 'request', now(), now(), 'r', 'test', 'o', 'success', c
+FROM (VALUES ('null'::jsonb), (NULL), ('{"input_text": "kept"}')) AS forms (c)
+"""
+COUNT_FORMS = """
+SELECT count(*) FILTER (WHERE content IS NULL),
+       count(*) FILTER (WHERE content = 'null'::jsonb),
+       count(*) FILTER (WHERE content ->> 'input_text' = 'kept')
+FROM request_observations WHERE project_id = 'migration-0003'
+"""
+REMOVE_THEM = """
+DELETE FROM request_observations WHERE project_id = 'migration-0003';
+DELETE FROM projects WHERE project_id = 'migration-0003'
+"""
+
+
+def test_0003_leaves_one_form_of_no_content(stack: Stack) -> None:
+    """JSON null becomes SQL NULL, captured content stays, and going down changes nothing."""
+    _alembic(stack, "downgrade", "0002")
+    stack.psql(INSERT_THREE_FORMS)
+    assert stack.psql(COUNT_FORMS) == "1|1|1"
+    for direction, target in (("upgrade", "head"), ("downgrade", "0002"), ("upgrade", "head")):
+        _alembic(stack, direction, target)
+        assert stack.psql(COUNT_FORMS) == "2|0|1"
+    stack.psql(REMOVE_THEM)
