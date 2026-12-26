@@ -8,7 +8,7 @@
 
 ## 1. Verdict
 
-**Built, awaiting an independent audit and the owner's closeout.** P4-2 to P4-10 have supporting evidence, with the limits in section 10. P4-1 needs a screenshot by a person. P4-11: section 4.
+**Built, awaiting an independent audit and the owner's closeout.** P4-2 to P4-10 have supporting evidence, with the limits in section 10. P4-1 needs a screenshot by a person. P4-11 was measured: PASS by a criterion that the owner still has to review.
 
 ## 2. What was built
 
@@ -32,8 +32,8 @@ No Python dependency was added; two images were. Contract 1.0, the error registr
 | E Register rows | `b080b3d` | 51915647392 | **red**: a race in the older test S02, fixed in the next commit |
 | F Proof | `1c28eb4`, `e26c8a4` | 51920062635 | green |
 | G Self-review | `cdc0333` | 51925310503 | green |
-| H Records | this commit | see PROGRESS | |
-| I Measurement | see PROGRESS | | |
+| H Records | `5bc12fa` | 51927075365 | green |
+| I Measurement | this commit | see the owner's final report | |
 
 ## 4. Gate matrix
 
@@ -51,7 +51,7 @@ No Python dependency was added; two images were. Contract 1.0, the error registr
 | P4-8 Compose | supported | `clean-start.txt`: ten services, healthy after 16 s, loopback only | stub |
 | P4-9 request detail | supported | `test_a_project_never_sees_another`, `test_content_is_shown_only_while_the_project_may_capture`; both proofs | fixture, live-model |
 | P4-10 meanings documented | supported | metrics.md; `poe check-docs` compares it with the code | fixture |
-| P4-11 home re-measurement | **open: not measured yet** (stage I) | [criterion](../../phase-4/OBSERVABILITY-MEASUREMENT.md), committed in `8bfb07e` before any run | live-model |
+| P4-11 home re-measurement | supported: **PASS** by a delegated criterion. With all services: throughput 0.973 of the core profile, with the model 0.918; at least 2,576 MiB free in the VM and 3,501 MB in Windows. Load of seconds, idle laptop, no browser | [results.md](results.md); [criterion](../../phase-4/OBSERVABILITY-MEASUREMENT.md), committed in `8bfb07e` before any run | fixture, live-model |
 
 **P3-2 stays open:** no Jaeger screenshot by the owner is in the repository.
 
@@ -75,7 +75,7 @@ The hard rule of P3-6 is lifted by a dated note in PHASE_GATES, for code from th
 
 ## 7. Traceability
 
-**79 rows: 72 verified, 2 built, 1 planned, 4 open.** Open: P4-1 and P3-2 (screenshots), P4-11 and ADR-0011 item 5 (measurement). The other three wait for the measurement. Every row names a test or a proof, or says why it has none; every new test belongs to a row (`poe check-docs` enforces both).
+**79 rows: 77 verified, 2 open.** Open: P4-1 and P3-2 (screenshots by a person). Every row names a test or a proof, or says why it has none; every new test belongs to a row (`poe check-docs` enforces both).
 
 ## 8. DECISIONS FOR OWNER REVIEW
 
@@ -122,7 +122,7 @@ Consequences are in [PLAN.md](../../phase-4/PLAN.md) section 3.
 | B1 null content, B2 redaction, B3 half characters, B4 raw samples, B5 two untested protections, B6 `tracestate`, B7 sampler reason, B8 event loop, B9 reconcile, B10 dead letters, B11 oversized content, B14 to B16 logger | done |
 | B12 buckets, thresholds, prices, exporters, delivery | decided: no exporter, no delivery |
 | B13 counts in logs | seven whole-number names are shown; five other names stay hidden, accepted |
-| B17 criterion of P4-11 | written before any run |
+| B17 criterion of P4-11 | written before any run; measured, PASS |
 
 ### Behaviour of audited code that changed
 
@@ -154,7 +154,7 @@ Limits, retries, back-pressure, defaults and codes are unchanged. Three audited 
 | Screenshot of Grafana (P4-1) and of Jaeger (P3-2) | a person must take them |
 | A dashboard in a real browser | panels were asked through Grafana's API, not looked at |
 | Vulnerability scan of the images; refresh of the six older digests (D24) | no scanner in the plan; limit of two images |
-| Behaviour over days, several API processes | outside this phase |
+| Behaviour over days, several API processes | outside this phase; the P4-11 load lasts seconds |
 | Installation on a fresh machine | only fresh clones, containers and volumes |
 
 ## 12. New rows in the register

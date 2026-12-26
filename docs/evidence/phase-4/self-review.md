@@ -14,12 +14,12 @@
 | AR-6 fail closed | `test_a_limit_rejects_values_outside_its_range`, `test_a_malformed_redefinition_stops_startup`, `test_any_other_trace_viewer_stops_startup` | holds | none |
 | AR-7 no dead mappings | `test_without_postgres_the_answer_is_503_and_never_empty`, `test_too_many_queries_get_429`, `test_hanging_queries_leave_ingestion_alone`; all three 503 reasons were also seen on the real stack | holds | none |
 | AR-8 true records | `poe check-docs`: 11 checks | 0 mistakes | **One.** The note that lifts the rule of P3-6 still said "no secret found" without the later correction. Corrected in PHASE_GATES |
-| AR-9 measurement | criterion committed in `8bfb07e`, before any run; `test_the_published_results_follow_from_their_files` | prepared; the runs are stage I | none |
+| AR-9 measurement | criterion committed in `8bfb07e`, before any run; `test_the_published_results_follow_from_their_files` | holds: 14 runs, 3 invalid and repeated once, all listed in [results.md](results.md) | none |
 | AR-10 compatibility | the whole Phase 2 and 3 suites; the 11 scenarios and both Phase 3 proofs again ([outputs](MANIFEST.md)) | holds | none in the product; three tests changed, see below |
 | AR-11 idempotence | [test runs](outputs/test-runs.txt): random order, and every integration test alone; 0 containers and volumes left | holds after corrections | **Three tests** depended on order, statistics or the speed of the machine |
 | AR-12 no silent loss | `test_a_killed_worker_loses_nothing_and_duplicates_nothing`, `test_a_full_redis_loses_no_dead_letter`, `test_workers_at_the_same_time_never_double_an_entry`; proof scenario "worker killed": 500 accepted, 500 stored | holds | none |
 | AR-13 documents work | the fresh clone below | holds | **One.** `gitleaks dir`, as CONTRIBUTING says to run it, ended with status 1 |
-| AR-14 honest figures | figures here name load and machine | see results.md for P4-11 | none |
+| AR-14 honest figures | figures here name load and machine | holds; [results.md](results.md) says what the data does not show | none |
 
 ## (a) Hostile input
 

@@ -8,11 +8,11 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | H (records) done, I (measurement) next |
+| Stage | all stages done; the independent audit is next |
 | Base commit | `03efd7d` (`main`, tag `phase-3-complete`) |
 | Delegated decisions so far | D1 to D24 (PLAN section 3), B1 to B17 (PLAN section 6) |
 | Open issues | none |
-| Next action | Stage I: `uv run --locked python scripts/measure_p4_11.py` when nothing else uses the computer; then results.md, BASELINE_REPORT, a fresh clone of the final commit, cleanup |
+| Next action | None for the builder. The owner takes the two screenshots (P4-1, P3-2); then an independent audit in a new session. Do not start Phase 5 |
 
 ## Stages
 
@@ -26,7 +26,8 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 | E Backlog: B3 to B7, B9 to B11, B13 to B16, stale texts, `poe check-docs`, `DW_TEST_SEED`, README | done; 93 integration tests passed; kill proofs KE1 to KE8, KF1, KF2 | `b080b3d` | 51915647392: four jobs green, integration red (a race in S02, below); green with `1c28eb4` |
 | F Proof: both proofs of Phase 4 (stub, live), Phase 2 scenarios and Phase 3 proofs again, privacy matrix, random order, isolation, clean start | done; all proofs passed; [test runs](../evidence/phase-4/outputs/test-runs.txt) | `1c28eb4`, `e26c8a4` | 51920062635, green |
 | G Self-review | done: 10 mutations killed, three small gaps found and closed ([self-review](../evidence/phase-4/self-review.md)) | `cdc0333` | 51925310503, green |
-| H Records | done: [completion report](../evidence/phase-4/completion-report.md), PROJECT_STATUS, six new register rows; 2,418 unit and contract tests and 96 integration tests passed | this commit | see git |
+| H Records | done: [completion report](../evidence/phase-4/completion-report.md), PROJECT_STATUS, six new register rows; 2,418 unit and contract tests and 96 integration tests passed | `5bc12fa` | 51927075365, green |
+| I Measurement | done: 14 runs, three disturbed and repeated, verdict PASS by the delegated criterion ([results](../evidence/phase-4/results.md)) | this commit | see git |
 
 ## Changes to audited tests
 
