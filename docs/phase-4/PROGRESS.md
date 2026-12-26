@@ -8,11 +8,11 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | C (foundations) done, D next |
+| Stage | D (core deliverables) done, E next |
 | Base commit | `03efd7d` (`main`, tag `phase-3-complete`) |
 | Delegated decisions so far | D1 to D24 (PLAN section 3), B1 to B17 (PLAN section 6) |
 | Open issues | none |
-| Next action | Stage D: metrics, monitor, query API, pricing, dashboards, alert rules, `metrics.md`, `query-api.md` |
+| Next action | Stage E: B3 to B7, B9 to B11, B13 to B16 (PLAN section 6), the stale review texts, `check-docs`, test shuffling |
 
 ## Stages
 
@@ -21,7 +21,8 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 | 0 Recon | done | with stage A | with stage A |
 | A Plan | done | `8bfb07e` | 51906077923, green |
 | B Redaction (B2, B8) | done; hard rule of P3-6 lifted for code from this branch onwards (dated note in PHASE_GATES) | `1f762e4` | 51909698462, green |
-| C Foundations: 3 settings, migration 0003 (B1), profile `observe` with Prometheus and Grafana | done; no new Python dependency, 2 new images | see the next stage's entry | see the next stage's entry |
+| C Foundations: 3 settings, migration 0003 (B1), profile `observe` with Prometheus and Grafana | done; no new Python dependency, 2 new images | `f81746e` | 51910589963, green |
+| D Core: metrics, monitor, pricing, 3 query endpoints, 4 dashboards, 10 alert rules, `metrics.md`, `query-api.md` | done; 2,308 unit and contract tests and 86 integration tests passed; kill proofs KD1 to KD5 | see the next stage's entry | see the next stage's entry |
 
 ## Changes to audited tests
 

@@ -77,6 +77,14 @@ This keeps ARCHITECTURE.md: Prometheus holds operational figures, PostgreSQL hol
 
 Backlog decisions (section 6) are B1 to B17. They are part of the same review.
 
+**Details settled while building (stage D, same delegation):**
+
+- `event_type` of the time series defaults to `request`.
+- Citations count as content. String attributes are redacted on the way out.
+- When PostgreSQL does not answer at all, the answer is `database_unavailable`, not `query_timeout`: the readiness probe tells the two apart.
+- A query waits at most the statement timeout plus 2 s.
+- Cost totals are given per event type. The reasons `too_many_groups` and `too_many_events` explain a cost that is `unknown` because of a bound.
+
 ### 3.1 Metrics and the largest possible number of series
 
 Existing names, labels and buckets do not change, except that the `endpoint` label gains three fixed values. Units are in the names. Meanings: [metrics.md](metrics.md).

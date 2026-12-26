@@ -193,6 +193,8 @@ services:
     configs:
       - source: prometheus
         target: /etc/prometheus/driftwatch.yaml
+      - source: prometheus-rules
+        target: /etc/prometheus/driftwatch-rules.yaml
     mem_limit: 256m
     ports:
       - "127.0.0.1:${DW_PROMETHEUS_PORT:-9090}:9090"
@@ -244,6 +246,8 @@ configs:
     file: ./infra/otel-collector.yaml
   prometheus:
     file: ./infra/prometheus.yaml
+  prometheus-rules:
+    file: ./infra/prometheus-rules.yaml
 
 volumes:
   redis-data:

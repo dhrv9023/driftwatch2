@@ -1,0 +1,163 @@
+"""The read-only queries behind the query API (gates P4-7 and P4-9; ADR-0020 D10 to D19).
+
+Every statement is a constant and every value a bound parameter. Sums use ``numeric``, because two
+stored numbers near the limit of their column would otherwise make the whole query fail.
+"""
+
+from collections.abc import Mapping, Sequence
+from datetime import datetime, timedelta
+from typing import Any, Final
+
+from driftwatch_core.settings import Settings
+from sqlalchemy import Engine, create_engine, text
+
+from driftwatch_ingest.connections import CONNECT_TIMEOUT_S, database_url
+
+QUERY_CONNECTIONS: Final = 4
+POOL_WAIT_S: Final = 1.0
+MAX_GROUPS: Final = 100
+MAX_EVENTS: Final = 100
+MAX_CONTENT_BYTES: Final = 1_048_576
+
+Row = Mapping[str, Any]
+
+_SUMMARY: Final = text("""
+SELECT o.event_type, m.provider_name AS provider, m.model_id AS model,
+    count(*) AS events,
+    count(*) FILTER (WHERE o.status = 'success') AS success,
+    count(*) FILTER (WHERE o.status = 'error') AS error,
+    count(*) FILTER (WHERE o.status = 'timeout') AS timeout,
+    count(*) FILTER (WHERE o.status = 'cancelled') AS cancelled,
+    percentile_disc(ARRAY[0.5, 0.95, 0.99]) WITHIN GROUP (ORDER BY o.duration_ms) AS percentiles,
+    max(o.duration_ms) AS max_duration,
+    count(o.duration_ms) AS with_duration,
+    sum(o.input_tokens) AS input_tokens,
+    count(o.input_tokens) AS with_input,
+    sum(o.output_tokens) AS output_tokens,
+    count(o.output_tokens) AS with_output,
+    sum(o.duration_ms::numeric) AS total_duration,
+    sum(coalesce(o.total_tokens, o.input_tokens::numeric + o.output_tokens)) AS total_tokens,
+    count(coalesce(o.total_tokens, o.input_tokens::numeric + o.output_tokens)) AS with_total,
+    count(o.total_tokens) AS with_reported_total,
+    count(*) FILTER (WHERE o.input_tokens IS NULL OR o.output_tokens IS NULL) AS without_usage
+FROM request_observations o LEFT JOIN model_versions m ON m.id = o.model_version_id
+WHERE o.project_id = :project AND o.occurred_at >= :start AND o.occurred_at < :end
+GROUP BY o.event_type, m.provider_name, m.model_id
+ORDER BY events DESC, o.event_type, provider NULLS FIRST, model NULLS FIRST
+LIMIT :limit
+""")
+
+_SERIES: Final = text("""
+SELECT date_bin(:step, o.occurred_at, TIMESTAMPTZ '1970-01-01 00:00:00+00') AS bucket,
+    count(*) AS events,
+    count(*) FILTER (WHERE o.status = 'success') AS success,
+    count(*) FILTER (WHERE o.status = 'error') AS error,
+    count(*) FILTER (WHERE o.status = 'timeout') AS timeout,
+    count(*) FILTER (WHERE o.status = 'cancelled') AS cancelled,
+    percentile_disc(ARRAY[0.5, 0.95, 0.99]) WITHIN GROUP (ORDER BY o.duration_ms) AS percentiles,
+    max(o.duration_ms) AS max_duration,
+    count(o.duration_ms) AS with_duration,
+    sum(o.input_tokens) AS input_tokens,
+    count(o.input_tokens) AS with_input,
+    sum(o.output_tokens) AS output_tokens,
+    count(o.output_tokens) AS with_output
+FROM request_observations o
+WHERE o.project_id = :project AND o.event_type = :event_type
+    AND o.occurred_at >= :start AND o.occurred_at < :end
+GROUP BY bucket ORDER BY bucket
+""")
+
+# The size is checked in the database, so that content over the limit is never sent to the API.
+_REQUEST: Final = text("""
+WITH chosen AS (
+    SELECT * FROM request_observations
+    WHERE project_id = :project AND request_id = :request
+    ORDER BY occurred_at, id LIMIT :limit
+), measured AS (
+    SELECT id,
+        (content IS NOT NULL AND content <> 'null'::jsonb) OR citations <> '[]'::jsonb AS captured,
+        sum(coalesce(octet_length(content::text), 0) + octet_length(citations::text))
+            OVER (ORDER BY occurred_at, id) AS size_so_far
+    FROM chosen
+)
+SELECT c.event_id, c.event_type, c.occurred_at, c.received_at, c.environment, c.operation,
+    c.status, c.error_type, c.trace_id, c.span_id, c.parent_span_id, m.provider_name AS provider,
+    m.model_id AS model, m.model_version, p.prompt_id, p.prompt_version,
+    c.retrieval_config_version, c.duration_ms, c.input_tokens, c.output_tokens, c.total_tokens,
+    c.attributes, s.captured, s.size_so_far <= :max_bytes AS fits,
+    CASE WHEN :may_show AND s.size_so_far <= :max_bytes THEN c.content END AS content,
+    CASE WHEN :may_show AND s.size_so_far <= :max_bytes THEN c.citations END AS citations
+FROM chosen c JOIN measured s ON s.id = c.id
+    LEFT JOIN model_versions m ON m.id = c.model_version_id
+    LEFT JOIN prompt_versions p ON p.id = c.prompt_version_id
+ORDER BY c.occurred_at, c.id
+""")
+
+_DATABASE_FIGURES: Final = text("""
+SELECT pg_database_size(current_database()) AS size,
+    (SELECT count(*) FROM pg_stat_activity WHERE datname = current_database()) AS connections
+""")
+
+
+def make_query_engine(settings: Settings) -> Engine:
+    """Connections for queries only: read-only, few, and with a limit on every wait."""
+    options = (
+        "-c timezone=UTC -c default_transaction_read_only=on"
+        f" -c statement_timeout={settings.query_timeout_ms}"
+    )
+    return create_engine(
+        database_url(settings),
+        pool_size=QUERY_CONNECTIONS,
+        max_overflow=0,
+        pool_timeout=POOL_WAIT_S,
+        pool_pre_ping=True,
+        connect_args={
+            "connect_timeout": int(CONNECT_TIMEOUT_S),
+            "options": options,
+            # A server that vanished is noticed after about ten seconds, not after hours.
+            "keepalives_idle": 5,
+            "keepalives_interval": 2,
+            "keepalives_count": 3,
+        },
+    )
+
+
+class Reader:
+    """Runs one statement per call, so every answer is one consistent state."""
+
+    def __init__(self, engine: Engine) -> None:
+        self._engine = engine
+
+    def summary(self, project: str, start: datetime, end: datetime) -> Sequence[Row]:
+        """At most MAX_GROUPS + 1 rows; the extra one says that there are more."""
+        values = {"project": project, "start": start, "end": end, "limit": MAX_GROUPS + 1}
+        return self._rows(_SUMMARY, values)
+
+    def series(
+        self, project: str, event_type: str, start: datetime, end: datetime, step: timedelta
+    ) -> Sequence[Row]:
+        """One row per bucket that holds events."""
+        values = {"project": project, "event_type": event_type}
+        return self._rows(_SERIES, {**values, "start": start, "end": end, "step": step})
+
+    def request(self, project: str, request: str, *, may_show_content: bool) -> Sequence[Row]:
+        """At most MAX_EVENTS + 1 events, oldest first."""
+        return self._rows(
+            _REQUEST,
+            {
+                "project": project,
+                "request": request,
+                "may_show": may_show_content,
+                "limit": MAX_EVENTS + 1,
+                "max_bytes": MAX_CONTENT_BYTES,
+            },
+        )
+
+    def database_figures(self) -> tuple[int, int]:
+        """The size of the database in bytes, and the connections to it."""
+        row = self._rows(_DATABASE_FIGURES, {})[0]
+        return int(row["size"]), int(row["connections"])
+
+    def _rows(self, statement: Any, values: dict[str, Any]) -> Sequence[Row]:
+        with self._engine.connect() as connection:
+            return [dict(row) for row in connection.execute(statement, values).mappings()]

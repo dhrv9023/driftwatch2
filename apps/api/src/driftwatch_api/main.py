@@ -3,8 +3,10 @@
 import uvicorn
 from driftwatch_core.log_config import configure_logging, install_exception_hooks
 from driftwatch_core.settings import load_settings, require_secrets
+from driftwatch_ingest.backlog import read_backlog
 from driftwatch_ingest.connections import make_async_redis, make_engine
 from driftwatch_ingest.keys import StreamKeys
+from driftwatch_ingest.queries import Reader, make_query_engine
 from driftwatch_ingest.queue import RedisAcceptQueue
 from fastapi import FastAPI
 
@@ -17,13 +19,20 @@ def create() -> FastAPI:
     require_secrets(settings, "redis_password", "database_password")
     configure_logging(settings)
     install_exception_hooks()
+    client = make_async_redis(settings)
+    keys = StreamKeys.from_prefix(settings.stream_prefix)
+    engine = make_engine(settings)
     queue = RedisAcceptQueue(
-        make_async_redis(settings),
-        StreamKeys.from_prefix(settings.stream_prefix),
+        client,
+        keys,
         wait_for_fsync=settings.redis_fsync_wait == "local",
     )
     return create_app(
-        settings=settings, queue=queue, postgres_probe=engine_probe(make_engine(settings))
+        settings=settings,
+        queue=queue,
+        postgres_probe=engine_probe(engine),
+        reader=Reader(make_query_engine(settings)),
+        monitored=(lambda: read_backlog(client, keys), Reader(engine).database_figures),
     )
 
 

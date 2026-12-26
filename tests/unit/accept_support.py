@@ -80,13 +80,26 @@ def line(**changes: Any) -> bytes:
 class Client:
     """Calls the ASGI app in process, with its start-up and shut-down."""
 
-    def __init__(self, settings: Settings, queue: FakeQueue, *, postgres_up: bool = True) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        queue: FakeQueue,
+        *,
+        postgres_up: bool = True,
+        reader: Any = None,
+        monitored: Any = None,
+    ) -> None:
         async def probe() -> bool:
             return self.postgres_up
 
         self.postgres_up = postgres_up
         self.app = create_app(
-            settings=settings, queue=queue, postgres_probe=probe, probe_interval=0.05
+            settings=settings,
+            queue=queue,
+            postgres_probe=probe,
+            probe_interval=0.05,
+            reader=reader,
+            monitored=monitored,
         )
 
     async def __aenter__(self) -> Self:
@@ -113,8 +126,12 @@ class Client:
             sent["Authorization"] = f"Bearer {token}"
         return await self._http.post(path, content=body, headers=sent)
 
-    async def get(self, path: str) -> httpx.Response:
-        return await self._http.get(path)
+    async def get(self, path: str, *, token: str | None = None) -> httpx.Response:
+        return await self.send("GET", path, token=token)
+
+    async def send(self, method: str, path: str, *, token: str | None) -> httpx.Response:
+        headers = {} if token is None else {"Authorization": f"Bearer {token}"}
+        return await self._http.request(method, path, headers=headers)
 
 
 def run[T](test: Callable[[], Coroutine[Any, Any, T]]) -> T:

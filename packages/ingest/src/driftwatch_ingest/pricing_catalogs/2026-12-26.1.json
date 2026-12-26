@@ -1,0 +1,8 @@
+{
+  "catalog_version": "2026-12-26.1",
+  "currency": "USD",
+  "entries": [
+    {"provider": "ollama", "model": "*", "kind": "local"},
+    {"provider": "stub", "model": "*", "kind": "local"}
+  ]
+}

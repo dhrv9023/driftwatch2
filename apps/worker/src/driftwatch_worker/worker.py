@@ -5,6 +5,7 @@ that acknowledges, deletes, counts and clears the attempt record. Nothing is ack
 the commit has returned. An outage spends no attempt; only a failure of the message itself does.
 """
 
+import json
 import secrets
 import threading
 import time
@@ -229,7 +230,7 @@ class Worker:
         try:
             added = self._commit(entries)
         except Exception as error:
-            kind = classify(error)
+            kind = self._classified(error)
             if kind is Kind.OUTAGE:
                 self._wait_out_outage(error)
                 return  # The entries stay pending and are read again; no attempt is spent.
@@ -240,6 +241,11 @@ class Worker:
                     return  # Do not wait for a time-out per entry; the rest stays pending.
             return
         self._acknowledge(entries, added)
+
+    def _classified(self, error: Exception) -> Kind:
+        kind = classify(error)
+        self.metrics.database_failures.labels(kind=kind.value).inc()
+        return kind
 
     def _commit(self, entries: Sequence[Entry]) -> list[bool]:
         with self.engine.begin() as connection:  # COMMIT when the block ends without error.
@@ -257,7 +263,7 @@ class Worker:
         self._acknowledge([entry], added)
 
     def _handle_failure(self, entry: Entry, error: Exception) -> None:
-        kind = classify(error)
+        kind = self._classified(error)
         if kind is Kind.DUPLICATE:
             self._acknowledge([entry], [False])
             return
@@ -313,6 +319,12 @@ class Worker:
     # ----- settling
 
     def _acknowledge(self, entries: Sequence[Entry], added: Sequence[bool]) -> None:
+        # Counted before Redis is told: if that fails, the entries come back as duplicates, and
+        # duplicates are not counted.
+        now = self._clock()
+        for entry, is_new in zip(entries, added, strict=True):
+            if is_new:
+                self.metrics.stored(json.loads(entry.text), now - entry.received_at.timestamp())
         ids = [entry.entry_id for entry in entries]
         persisted = sum(added)
         duplicates = len(added) - persisted

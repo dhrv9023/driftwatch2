@@ -1,0 +1,67 @@
+# Operational alerts (gate P4-6; ADR-0020 D22). They are shown by Prometheus and sent nowhere.
+# The thresholds are the builder's judgement: docs/phase-4/PLAN.md, section 3.3.
+groups:
+  - name: driftwatch
+    rules:
+      - alert: ApiDown
+        expr: up{job="api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: The API does not answer. Events are not accepted, and the queue figures are missing.
+      - alert: WorkerDown
+        expr: up{job="worker"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: The worker does not answer. Accepted events wait in the queue.
+      - alert: DependencyDown
+        expr: driftwatch_dependency_up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.dependency }} cannot be reached by the API."
+      - alert: QueueGrowing
+        expr: driftwatch_stream_entries > 10000
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: More than 10,000 entries have been waiting for 5 minutes.
+      - alert: QueueNearLimit
+        expr: driftwatch_stream_entries > 80000
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: The queue is above 80 % of the default limit. The API refuses events at the limit.
+      - alert: QueueStalled
+        expr: driftwatch_stream_oldest_entry_age_seconds > 300
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: The oldest entry is older than 5 minutes. Look for an outage of PostgreSQL or the worker.
+      - alert: WorkerFailuresRepeated
+        expr: sum(increase(driftwatch_worker_failures_total[5m])) >= 5
+        labels: {severity: warning}
+        annotations:
+          summary: The worker failed at least 5 times in 5 minutes.
+      - alert: DeadLetters
+        expr: sum(increase(driftwatch_worker_dead_letter_total[10m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: Events were moved to the dead-letter stream in the last 10 minutes.
+      - alert: ApiErrorSpike
+        expr: >-
+          sum(increase(driftwatch_api_requests_total{status_class="5xx"}[5m]))
+          / sum(increase(driftwatch_api_requests_total[5m])) > 0.05
+          and sum(increase(driftwatch_api_requests_total{status_class="5xx"}[5m])) >= 10
+        labels: {severity: warning}
+        annotations:
+          summary: More than 5 % of the API requests of the last 5 minutes failed with 5xx.
+      - alert: WorkloadErrorSpike
+        expr: >-
+          sum(increase(driftwatch_workload_events_total{event_type="request",status=~"error|timeout"}[10m]))
+          / sum(increase(driftwatch_workload_events_total{event_type="request"}[10m])) > 0.2
+          and sum(increase(driftwatch_workload_events_total{event_type="request",status=~"error|timeout"}[10m])) >= 10
+        labels: {severity: warning}
+        annotations:
+          summary: More than 20 % of the observed requests of the last 10 minutes failed.

@@ -15,3 +15,13 @@ For each rule: the protection was removed from the source, the named tests were 
 | KB7 | The event limit holds after redaction | `intake.py`: the check is never true | `test_api_accept.py` | 1 failed, 44 passed |
 
 After them the unit and contract suite passed again: 1,917 tests.
+
+## Stage D, 2026-12-26 (evidence kind: fixture; KD5: PostgreSQL in containers)
+
+| # | Rule | Change that removed it | Tests run | Result |
+|---|---|---|---|---|
+| KD1 | Content is shown only for an allowed project | `answers.py`: the check is never true | `test_query_api.py` | 1 failed, 153 passed |
+| KD2 | Stored content is redacted again on reading | `answers.py`: the stored text is returned | the same | 1 failed, 153 passed |
+| KD3 | The token decides the project | `query_routes.py`: the check is never true | the same | 94 failed, 60 passed |
+| KD4 | No raw path becomes a label | `metrics.py`: the path is returned | `test_metrics.py`, `test_query_api.py` | 2 failed, 167 passed |
+| KD5 | The statement itself separates projects | `queries.py`: the project condition is always true; image rebuilt | `test_query_stack.py`, 2 tests | 1 failed, 1 passed; both passed after the file and the image were restored |
