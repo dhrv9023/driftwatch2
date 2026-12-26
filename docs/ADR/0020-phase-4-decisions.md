@@ -31,3 +31,14 @@ The decisions D1 to D24, each with the rejected alternative, the reason, the con
 - With the API down, the queue gauges are missing; the alert for the API itself covers that case.
 - Contract 1.0 cannot say that a producer estimated a token count, nor carry a cost billed by a provider. Both are recorded as gaps for the next contract version.
 - Reversal: every decision is cheap to reverse except the response format of the query API once the UI of Phase 10A reads it.
+
+## Addendum, 2026-12-26: D25, no partial figure is shown as a total (closing audit F2)
+
+Decided by the builder under delegation, in the closeout that the owner ordered.
+
+- **What was wrong.** The documents promise that a figure with a missing part is unknown, never a part shown as the whole. Three figures broke this. `local_compute_ms` of the summary and of the time series, and `local_compute_ms` of the request detail, added up the durations that existed. With more than 100 events of one request, `local_compute_ms` covered only the events shown, and `duration_ms` could come from one of several `request` events.
+- **Decision.** Such a figure is `null` when a contributing event has no value or is not shown. Token totals and costs already worked this way. The summary's existing `duration_ms.events_without_value` says how many are missing. No field, unit, path, limit, default or error changes, and a figure whose parts all exist stays the same.
+- **This changes what an existing endpoint answers:** a client can now get `null` where it got a number that was too small.
+- **Rejected alternative:** changing the document to describe partial sums. The documented guarantee is the one that later phases rely on, and a sum that is too small looks like a fast system.
+- **Reversal:** cheap before Phase 10A, costly afterwards, because the UI will read these fields.
+- **Evidence:** [figures before and after](../evidence/phase-4/outputs/closeout-f2-figures.txt).

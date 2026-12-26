@@ -45,3 +45,5 @@ Every output file of this phase, with its kind, its SHA-256 (of the file with LF
 | [p4-11/run-13-M-host.csv](p4-11/run-13-M-host.csv) | live-model | `542c386054076b5bdbd9c5f697459eb88394fdeef21c5ffa2fb71cc17b351b8f` | the same | `5bc12fa` |
 | [p4-11/run-13-M-vm.csv](p4-11/run-13-M-vm.csv) | live-model | `39c25d7b6c5caeb51d2806ac26d9bc08929c1b2a7dc191e782d553ae475ac281` | the same | `5bc12fa` |
 | [p4-11/sequence.json](p4-11/sequence.json) | fixture, live-model | `de84f7993b342008acd3a92d6bdb3f9213cc843ef86aab4d6db4e4ac66760509` | `uv run --frozen python scripts/measure_p4_11.py` | `5bc12fa` |
+| [outputs/closeout-f1-kill-proof.txt](outputs/closeout-f1-kill-proof.txt) | fixture | `90bc3d44fbede1b12ee9b2bdf977196e2b5a413846a5c63b73a166fb588a6894` | `uv run pytest -m integration tests/integration/test_query_stack.py`, with and without the statement timeout | the commit after `b1e4a74` |
+| [outputs/closeout-f2-figures.txt](outputs/closeout-f2-figures.txt) | fixture | `0fa8b4ad69fb2e0ce699f46e8d3ba5fb4a8248ae293e00e8070f97583b07089c` | the new tests on the old and the new `answers.py`; both versions called with the same rows | the commit after `b1e4a74` |

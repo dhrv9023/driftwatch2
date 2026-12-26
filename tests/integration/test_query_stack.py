@@ -17,6 +17,7 @@ from typing import Any
 import httpx
 import pytest
 import sqlalchemy.exc
+from driftwatch_api.query import _MARGIN_S
 from driftwatch_core.settings import Settings, load_settings
 from driftwatch_ingest import queries
 from driftwatch_ingest.connections import make_engine
@@ -155,6 +156,92 @@ def test_a_project_never_sees_another(api: Api) -> None:
     absent = api.get(f"/v1/requests/r-{secrets.token_hex(6)}")
     assert (hidden.status_code, hidden.content) == (absent.status_code, absent.content)
     assert hidden.status_code == 404
+
+
+def _call(at: datetime, duration: float | None, **changes: Any) -> dict[str, Any]:
+    made = _made(
+        at,
+        event_type="model_invocation",
+        provider_name="ollama",
+        model_id="m",
+        input_tokens=3,
+        output_tokens=4,
+        **changes,
+    )
+    return made if duration is None else made | {"duration_ms": duration}
+
+
+def _total(values: list[float | None]) -> int | None:
+    """The documented rule, written again: a sum is known only if every event has the number."""
+    known = [value for value in values if value is not None]
+    return round(sum(known)) if known and len(known) == len(values) else None
+
+
+@pytest.mark.parametrize(
+    ("day", "durations"),
+    [
+        (20, []),
+        (21, [12.5]),
+        (22, [None]),
+        (23, [10.0] * 20 + [20.0]),
+        (24, [float(n) for n in range(1, 41)]),
+        (25, [float(n) for n in range(1, 41)] + [None]),
+        (26, [None] * 5),
+        (27, [100.0, None]),
+    ],
+    ids=["empty", "single", "single missing", "ties", "all", "one of many", "none", "half"],
+)
+def test_a_missing_duration_makes_the_local_time_unknown(
+    api: Api, day: int, durations: list[float | None]
+) -> None:
+    """D25: in the summary and in the detail, null and never a part shown as the whole."""
+    at, request = T0 + timedelta(days=day), f"r-{secrets.token_hex(6)}"
+    made = [
+        _call(at + timedelta(seconds=n), value, request_id=request)
+        for n, value in enumerate(durations)
+    ]
+    api.store(*made)
+    groups = api.get("/v1/summary", **_window(at, at + timedelta(hours=1))).json()["groups"]
+    detail = api.get(f"/v1/requests/{request}")
+    if not durations:
+        assert (groups, detail.status_code) == ([], 404)
+        return
+    known = [value for value in durations if value is not None]
+    (group,) = groups
+    assert group["events"] == len(durations)
+    assert group["local_compute_ms"] == _total(durations)
+    assert group["duration_ms"] == {
+        "p50": _disc(known, 0.5) if known else None,
+        "p95": _disc(known, 0.95) if known else None,
+        "p99": _disc(known, 0.99) if known else None,
+        "max": max(known, default=None),
+        "events_without_value": len(durations) - len(known),
+    }
+    assert group["input_tokens"]["value"] == 3 * len(durations)
+    body = detail.json()
+    assert body["local_compute_ms"] == _total(durations)
+    assert [item["duration_ms"] for item in body["events"]] == durations
+    assert '"local_compute_ms":null' in detail.text or None not in durations
+
+
+def test_122_events_of_one_request_have_no_partial_totals(api: Api) -> None:
+    """The case of the closing audit (F2): 120 calls of 10 ms, and a request event at each end."""
+    at, request = T0 + timedelta(days=30), f"r-{secrets.token_hex(6)}"
+    ends = [
+        _made(at + timedelta(seconds=n), request_id=request, event_type="request", duration_ms=5)
+        for n in (0, 200)
+    ]
+    calls = [_call(at + timedelta(seconds=n), 10, request_id=request) for n in range(1, 121)]
+    api.store(*ends, *calls)
+    body = api.get(f"/v1/requests/{request}").json()
+    assert (body["truncated"], len(body["events"])) == (True, 100)
+    assert (body["local_compute_ms"], body["duration_ms"]) == (None, None)
+    assert body["cost"]["amount"] is None
+    assert [part["value"] for part in body["usage"].values()] == [None] * 3
+    # The summary reads every event, so its sum is complete.
+    groups = api.get("/v1/summary", **_window(at, at + timedelta(hours=1))).json()["groups"]
+    times = {group["event_type"]: group["local_compute_ms"] for group in groups}
+    assert times == {"model_invocation": 1200, "request": None}
 
 
 def test_hostile_names_and_the_largest_numbers(api: Api) -> None:
@@ -323,23 +410,52 @@ def _failure(answer: httpx.Response) -> tuple[int, str, str | None]:
 PATHS = ("/v1/summary", "/v1/timeseries", "/v1/requests/any")
 
 
+def _running_queries(api: Api) -> int:
+    """Statements of the query API that PostgreSQL works on now. The worker writes, so a statement
+    that reads the table is not the worker's. PostgreSQL shows only the first 1,024 characters,
+    which do not reach the table name of the long statements."""
+    statement = """
+        SELECT count(*) FROM pg_stat_activity
+        WHERE datname = current_database() AND pid <> pg_backend_pid() AND state = 'active'
+            AND query ~ '^\\s*(SELECT|WITH)'
+            AND (query LIKE '%request_observations%' OR query LIKE '%percentile_disc%')
+    """
+    with api.engine.connect() as connection:
+        return int(connection.scalar(text(statement)) or 0)
+
+
+def _wait_for_queries(api: Api, expected: int, seconds: float) -> int:
+    deadline = time.monotonic() + seconds
+    while (found := _running_queries(api)) != expected and time.monotonic() < deadline:
+        time.sleep(0.05)
+    return found
+
+
 def test_a_locked_table_ends_in_a_time_out(api: Api) -> None:
-    """The statement timeout ends the query; ingestion does not notice (S4, S5)."""
+    """The statement timeout ends the query; ingestion does not notice (S4, S5).
+
+    The API gives up by itself ``_MARGIN_S`` (2 s) after the statement timeout, with the same
+    answer. So the answer must come before that: three quarters of the margin are left for a slow
+    machine, and 0.5 s separate the limit from the API's own deadline. PostgreSQL must also have
+    ended the statements, while the table is still locked.
+    """
+    limit = api.settings.query_timeout_ms / 1000 + 0.75 * _MARGIN_S
     with api.engine.connect() as connection, connection.begin():
         connection.execute(text("LOCK TABLE request_observations IN ACCESS EXCLUSIVE MODE"))
         found: list[httpx.Response] = []
         askers = [
             threading.Thread(target=lambda path=path: found.append(api.get(path))) for path in PATHS
         ]
-        began = time.monotonic()
         for asker in askers:
             asker.start()
-        time.sleep(0.5)
+        assert _wait_for_queries(api, len(PATHS), 2) == len(PATHS)  # The probe does see them.
         assert _accepts_events(api)
         for asker in askers:
             asker.join()
-        assert time.monotonic() - began < 6
+        still_running = _wait_for_queries(api, 0, 1)
+    slowest = max(answer.elapsed.total_seconds() for answer in found)
     assert {_failure(answer) for answer in found} == {(503, "query_timeout", "1")}
+    assert (slowest < limit, still_running) == (True, 0), f"slowest {slowest:.2f} s of {limit} s"
     assert api.get("/v1/summary").status_code == 200
 
 

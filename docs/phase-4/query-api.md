@@ -35,17 +35,17 @@ A request of another project gives the same 404 as one that does not exist.
 - **Percentiles** are exact and come from the stored durations. The dashboards show estimates from histogram buckets, so the two can differ.
 - **`cost.amount`** is text, so that no digit is lost. `basis` says why it has this value: `local_no_provider_charge`, `catalog_price`, or why it is unknown: `no_provider`, `no_price_entry`, `tokens_unknown`, `no_usage`, `too_many_groups`, `too_many_events`.
 - **Cost is calculated on reading** with the catalog that `pricing.catalog_version` names. A released catalog file is never changed, so the same version gives the same cost.
-- **Local models:** the provider charges nothing, so the amount is `0`. That is not the cost of the call: `local_compute_ms` is the time that local calls took. No price is put on it.
+- **Local models:** the provider charges nothing, so the amount is `0`. That is not the cost of the call: `local_compute_ms` is the time that local calls took. No price is put on it. It is `null` as soon as one of these calls has no duration (D25). In the summary, `duration_ms.events_without_value` says how many have none; in the request detail, each event shows its own `duration_ms`.
 - The catalog has no paid provider yet, so every provider except `ollama` and `stub` has an unknown cost.
 - The summary has at most 100 groups. With more, `truncated` is true and the costs by event type are unknown.
 
 ## One request
 
 - `usage` and `cost` add up the `model_invocation` and `retrieval` events, or the `request` events if there are none of those. As in the summary, a total is `unknown` when one of these events does not report the number, and `known` is the sum of the rest: an embedding reports no output tokens, so a question to the sample application has an unknown output total, and its known part is that of the chat call. Tool calls and evaluations are listed, not counted.
-- `duration_ms` is that of the `request` event, or `null` when there is none or more than one.
+- `duration_ms` is that of the `request` event, or `null` when there is none or more than one, or when `truncated` is true: an event that is not shown could be a second one.
 - Model, prompt and retrieval versions are the labels that the events carried. They are not registry entries.
 - `traces` has a link per trace if `DRIFTWATCH_TRACE_UI_URL` is set; otherwise the link is `unavailable`. DriftWatch does not check that the trace still exists.
-- At most 100 events, oldest first. With more, `truncated` is true and the totals are unknown.
+- At most 100 events, oldest first. With more, `truncated` is true and the totals are unknown: usage, cost, `local_compute_ms` and `duration_ms`.
 - `content_state` of each event:
 
 | State | Meaning |

@@ -40,3 +40,9 @@ After them the unit and contract suite passed again: 1,917 tests.
 | KE8 | A made-up source name is not shown | `log_config.py`: any name in brackets is shown | the same | 5 failed, 333 passed |
 | KF1 | A quote that opens the next value does not close the one before | `redaction.py`: the condition never matches | `test_redaction_shapes.py` | 9 failed, 112 passed |
 | KF2 | `;access key:` starts a new pair | `redaction.py`: names with a space not known | the same | 2 failed, 119 passed |
+
+## Closeout, 2026-12-26 (evidence kind: fixture)
+
+| # | Rule | Change that removed it | Tests run | Result |
+|---|---|---|---|---|
+| KH1 | A query is stopped in PostgreSQL, not only given up by the API (closing audit F1) | `queries.py`: only the statement timeout removed, image rebuilt | `test_a_locked_table_ends_in_a_time_out` | 1 failed: 5.01 s of 4.5 s allowed, three statements still running. Restored: 1 passed ([output](outputs/closeout-f1-kill-proof.txt)) |

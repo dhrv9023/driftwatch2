@@ -43,8 +43,10 @@ def summary(project: str, window: Window, rows: Sequence[Row], catalog: Catalog)
                 **_figures(row),
                 "total_tokens": _sum(row, "total_tokens", "with_total", derived=not reported_all),
                 "cost": _cost(cost, catalog),
+                # Null when an event has no duration: a part is not shown as the whole (D25).
                 "local_compute_ms": _whole(row["total_duration"])
                 if catalog.is_local(row["provider"], row["model"])
+                and row["with_duration"] == row["events"]
                 else None,
             }
         )
@@ -103,11 +105,12 @@ def request(
         "api_version": API_VERSION,
         "project_id": project,
         "request_id": request_id,
-        # Only one request event says how long the request took; several mean a reused id.
-        "duration_ms": durations[0] if len(durations) == 1 else None,
+        # Only one request event says how long the request took; several mean a reused id, and
+        # with events left out there may be several (D25).
+        "duration_ms": durations[0] if len(durations) == 1 and not truncated else None,
         "usage": usage,
         "cost": _cost(cost, catalog),
-        "local_compute_ms": _local_ms(counted, catalog),
+        "local_compute_ms": None if truncated else _local_ms(counted, catalog),
         "pricing": _pricing(catalog),
         "traces": [{"trace_id": trace, "url": _trace_url(trace, trace_ui_url)} for trace in traces]
         or NO_TRACE,
@@ -252,12 +255,11 @@ def _request_tokens(rows: Sequence[Row], name: str) -> dict[str, Any]:
 
 
 def _local_ms(rows: Sequence[Row], catalog: Catalog) -> int | None:
-    times = [
-        Decimal(row["duration_ms"])
-        for row in rows
-        if catalog.is_local(row["provider"], row["model"]) and row["duration_ms"] is not None
-    ]
-    return round(sum(times, Decimal(0))) if times else None
+    """The time of the local calls; null when there is none or when one has no duration (D25)."""
+    times = [row["duration_ms"] for row in rows if catalog.is_local(row["provider"], row["model"])]
+    if not times or None in times:
+        return None
+    return round(sum(map(Decimal, times), Decimal(0)))
 
 
 def _cost(cost: Cost, catalog: Catalog) -> dict[str, Any]:

@@ -479,6 +479,71 @@ def test_more_events_than_the_limit_make_totals_unknown(ask: Ask, extra: int) ->
     assert (body["usage"]["input_tokens"]["value"] is None) is (extra == 1)
 
 
+@pytest.mark.parametrize(("with_duration", "expected"), [(4, 70), (3, None), (1, None), (0, None)])
+def test_a_partial_local_time_is_not_shown_as_the_whole(
+    ask: Ask, with_duration: int, expected: int | None
+) -> None:
+    """D25, summary: four events, of which some have no duration."""
+    total = Decimal("70.4") if with_duration else None
+    row = group(with_duration=with_duration, total_duration=total)
+    answer = ask(FakeReader([row]), f"/v1/summary?{WINDOW}")
+    found = answer.json()["groups"][0]
+    assert found["local_compute_ms"] == expected
+    assert found["duration_ms"]["events_without_value"] == 4 - with_duration
+    assert ('"local_compute_ms":null' in answer.text) is (expected is None)
+
+
+def _local_time(durations: list[float | None], limit: int = MAX_EVENTS) -> int | None:
+    """The documented rule, written again without the code of the API."""
+    if not durations or None in durations or len(durations) > limit:
+        return None
+    return round(sum(value for value in durations if value is not None))
+
+
+@pytest.mark.parametrize(
+    "durations",
+    [
+        [12.5],
+        [None],
+        [10.0, 10.0, 10.0],
+        [None, None],
+        [10.0] * 99 + [None],
+        [10.0] * 100,
+        [10.0] * 101,
+    ],
+    ids=["one", "one missing", "ties", "none", "one of many", "at the limit", "over the limit"],
+)
+def test_the_local_time_of_a_request_is_whole_or_unknown(
+    ask: Ask, durations: list[float | None]
+) -> None:
+    """D25, detail."""
+    rows = [detail(duration_ms=value) for value in durations]
+    body = ask(FakeReader(rows), "/v1/requests/r").json()
+    assert body["local_compute_ms"] == _local_time(durations)
+
+
+@pytest.mark.parametrize(
+    ("requests", "others", "expected"),
+    [(0, 1, None), (1, 0, 99.0), (1, 99, 99.0), (1, 100, None), (2, 0, None), (2, 1, None)],
+)
+def test_the_duration_needs_exactly_one_request_event(
+    ask: Ask, requests: int, others: int, expected: float | None
+) -> None:
+    """With more events than are read, a second request event may be among the rest (D25)."""
+    rows = [detail(event_type="request", duration_ms=99.0) for _ in range(requests)]
+    rows += [detail() for _ in range(others)]
+    assert ask(FakeReader(rows), "/v1/requests/r").json()["duration_ms"] == expected
+    missing = [detail(event_type="request", duration_ms=None)]
+    assert ask(FakeReader(missing), "/v1/requests/r").json()["duration_ms"] is None
+
+
+def test_a_paid_call_neither_adds_to_the_local_time_nor_hides_it(ask: Ask) -> None:
+    rows = [detail(), detail(provider="paid", duration_ms=1000.0)]
+    assert ask(FakeReader(rows), "/v1/requests/r").json()["local_compute_ms"] == 12
+    rows[1]["duration_ms"] = None  # Its time is no part of the sum, so the sum is still whole.
+    assert ask(FakeReader(rows), "/v1/requests/r").json()["local_compute_ms"] == 12
+
+
 # ----- content
 
 ALLOWED = {"capture_allowlist": json.dumps([PROJECT])}

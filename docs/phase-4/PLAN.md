@@ -75,6 +75,8 @@ This keeps ARCHITECTURE.md: Prometheus holds operational figures, PostgreSQL hol
 | **D23** Prometheus storage | 7 days or 512 MB, scrape every 10 s, no admin API, 256 MB memory limit; Grafana 256 MB | Default 15 days, no limits | Older figures come from PostgreSQL | cheap | G8 |
 | **D24** image digests (ADR-0019 D22) | The policy says to refresh once per phase. **Not done here**: every refresh pulls another image, and this phase may add two | Refreshing all six | Reported to the owner | cheap | T0 |
 
+**Added 2026-12-26 after the closing audit: D25**, no partial figure is shown as a total. It is in [ADR-0020](../ADR/0020-phase-4-decisions.md), addendum of that date.
+
 Backlog decisions (section 6) are B1 to B17. They are part of the same review.
 
 **Details settled while building (stage D, same delegation):**
@@ -161,6 +163,8 @@ Thresholds are the builder's judgement; no source gives a number.
 | S11 | Using Grafana to change something or reach other hosts | anonymous viewer, no account, provisioned read-only source, loopback | `test_observability_stack` |
 | S12 | Slow or huge text in redaction | linear patterns, a time-bounded test, off the event loop | `test_redaction` |
 | S13 | Timing differences reveal another project's ids | accepted: a request id is random and only a token holder can ask | none |
+
+**Note of 2026-12-26 on S4 (closing audit F1).** The statement timeout was in place, but no test failed without it. `test_a_locked_table_ends_in_a_time_out` now needs an answer within 4.5 s, before the API's own deadline of 5 s, and no statement of the query role left running in PostgreSQL. [Kill proof](../evidence/phase-4/outputs/closeout-f1-kill-proof.txt).
 
 There is no file or URL input, so path traversal and SSRF do not apply.
 
