@@ -8,11 +8,11 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | F (integration proof) done, G next |
+| Stage | H (records) done, I (measurement) next |
 | Base commit | `03efd7d` (`main`, tag `phase-3-complete`) |
 | Delegated decisions so far | D1 to D24 (PLAN section 3), B1 to B17 (PLAN section 6) |
 | Open issues | none |
-| Next action | Stage G: write docs/evidence/phase-4/self-review.md (AR by AR), 10 mutations, fresh-clone run of README and CONTRIBUTING; then H and I |
+| Next action | Stage I: `uv run --locked python scripts/measure_p4_11.py` when nothing else uses the computer; then results.md, BASELINE_REPORT, a fresh clone of the final commit, cleanup |
 
 ## Stages
 
@@ -24,7 +24,9 @@ Work only on branch `phase-4/implementation`. Read this file, [PLAN.md](PLAN.md)
 | C Foundations: 3 settings, migration 0003 (B1), profile `observe` with Prometheus and Grafana | done; no new Python dependency, 2 new images | `f81746e` | 51910589963, green |
 | D Core: metrics, monitor, pricing, 3 query endpoints, 4 dashboards, 10 alert rules, `metrics.md`, `query-api.md` | done; 2,308 unit and contract tests and 86 integration tests passed; kill proofs KD1 to KD5 | `52878bf` | 51913172520, green |
 | E Backlog: B3 to B7, B9 to B11, B13 to B16, stale texts, `poe check-docs`, `DW_TEST_SEED`, README | done; 93 integration tests passed; kill proofs KE1 to KE8, KF1, KF2 | `b080b3d` | 51915647392: four jobs green, integration red (a race in S02, below); green with `1c28eb4` |
-| F Proof: both proofs of Phase 4 (stub, live), Phase 2 scenarios and Phase 3 proofs again, privacy matrix, random order, isolation, clean start | done; all proofs passed; [test runs](../evidence/phase-4/outputs/test-runs.txt) | `1c28eb4` and the next | 51920062635, green |
+| F Proof: both proofs of Phase 4 (stub, live), Phase 2 scenarios and Phase 3 proofs again, privacy matrix, random order, isolation, clean start | done; all proofs passed; [test runs](../evidence/phase-4/outputs/test-runs.txt) | `1c28eb4`, `e26c8a4` | 51920062635, green |
+| G Self-review | done: 10 mutations killed, three small gaps found and closed ([self-review](../evidence/phase-4/self-review.md)) | `cdc0333` | 51925310503, green |
+| H Records | done: [completion report](../evidence/phase-4/completion-report.md), PROJECT_STATUS, six new register rows; 2,418 unit and contract tests and 96 integration tests passed | this commit | see git |
 
 ## Changes to audited tests
 

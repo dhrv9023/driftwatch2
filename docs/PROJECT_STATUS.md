@@ -2,13 +2,13 @@
 
 - **Last updated:** 2026-12-26
 - **Privacy scrub (2026-12-19):** personal and workplace identifiers (user name in paths and host name, laptop makes and models, cloud-storage name and workplace wording, another project's name suffix) were removed from the current files. Git history was **not** rewritten: earlier commits still contain them, and commit metadata still carries author details.
-- **Current phase:** Phase 2 is merged into `main` (`7c03b3a`) and tagged `phase-2-complete`; all 17 Phase 2 gates are closed, P2-17 **by owner risk acceptance with the measurement verdict INCONCLUSIVE** (below). **Phase 3 is complete on branch `phase-3/implementation`, pending the owner's merge and tag** ([completion report](evidence/phase-3/completion-report.md)). An independent audit found no S1 and no S2 (its report is not in the repository). On 2026-12-26 the owner closed gates P3-1 and P3-3 to P3-12 with the verdict **PASS WITH LIMITATIONS**; **P3-2 is open**, awaiting the owner's Jaeger screenshot. Phase 1 (foundation and contracts) is complete: merged into `main` (`e0217c5`) and tagged `phase-1-complete` (contract 1.0 released). The owner closed gates P1-1 to P1-12 on 2026-12-21 with the verdict **PASS WITH LIMITATIONS** (PHASE_GATES.md, Phase 1). Phase 0 was approved as baseline v1.0 on 2026-12-18.
+- **Current phase:** **Phase 4 is built on branch `phase-4/implementation`, awaiting an independent audit and the owner's closeout** ([completion report](evidence/phase-4/completion-report.md)). **No Phase 4 gate is closed.** Its decisions (ADR-0020) were taken under standing delegation and are Proposed. Phase 3 is merged into `main` (`03efd7d`) and tagged `phase-3-complete`: an independent audit found no S1 and no S2, and the owner closed P3-1 and P3-3 to P3-12 on 2026-12-26 with the verdict **PASS WITH LIMITATIONS**; **P3-2 is open**, awaiting the owner's Jaeger screenshot. Phase 2 is merged (`7c03b3a`) and tagged `phase-2-complete`; all 17 gates are closed, P2-17 **by owner risk acceptance with the measurement verdict INCONCLUSIVE** (below). Phase 1 is merged (`e0217c5`) and tagged `phase-1-complete` (contract 1.0 released); the owner closed its gates on 2026-12-21 with the verdict **PASS WITH LIMITATIONS** (PHASE_GATES.md, Phase 1). Phase 0 was approved as baseline v1.0 on 2026-12-18.
 - **Audit and fixes:** an independent closing audit of `6ae3b87` was run and reported to the owner; its report is not in the repository. Its S2 findings (M1, M2) and three S3 findings (M4, M5, M7) were fixed or corrected ([step-F.md](evidence/phase-1/step-F.md)). The fixes were checked by their own kill proofs and by CI, **not by a second independent audit**; they were made in the session that ran the closing audit.
 - **Limitations:** section 9 of the [completion report](evidence/phase-1/completion-report.md) with its dated corrections, and the TBD register (PHASE_GATES.md section 6). Audit finding F11 is closed by owner attestation, not fixed (ADR-0017, seventh addendum).
 - **Phase 2:** merged into `main` by the owner (`7c03b3a`, "Merge Phase 2 ingestion") and tagged `phase-2-complete`. The owner closed gates P2-1 to P2-16 on 2026-12-23 with the verdict **PASS WITH LIMITATIONS** (PHASE_GATES.md, Phase 2). An independent audit found no S1 and two S2 defects (Redis out-of-memory answered as 500; a quadratic regex in the nesting scan). Both are fixed and checked by kill proofs, a live measurement and CI ([step-F2.md](evidence/phase-2/step-F2.md)), but the fixes were **not re-audited independently**. **Phase 2 is fully closed: all 17 gates.** P2-17 was closed on 2026-12-25 **by owner risk acceptance; its measurement verdict was INCONCLUSIVE** (not PASS, not FAIL): no item failed, B throughput was inconclusive because of the no-model runs' noise, and C6 and the VM out-of-memory part of C3 were unmeasured in most runs because the measurement script's VM sampler failed. The owner accepted that residual risk on the measured items, with a condition for Phase 3 (below). Evidence: [results.md](evidence/phase-2/p2-17/results.md); decision: PHASE_GATES.md, Phase 2 owner decisions; ADR-0011 addendum of 2026-12-25. The limitations are in the [completion report](evidence/phase-2/completion-report.md) and the TBD register (PHASE_GATES.md section 6).
-- **Hard rule until the redaction gaps (audit F1) are fixed: no non-public text may be captured. The capture allowlist may contain only the public-corpus sample project (`sample-rag`).** This is the condition of gate P3-6; the fix is due in Phase 4 (TBD register).
-- **CI on `main` is red** (run 51778237690) until this branch is merged, because the branch contains the fix. Cause: a test helper misread Redis' unordered settings when the last value was empty; reproduced, and fixed in `6356dfb`. That this was the cause of that very run is likely, not verified: its log needs a login ([PROGRESS.md](phase-3/PROGRESS.md)).
-- **Next steps, in order:** (1) the owner merges the branch into `main`; (2) the owner tags `phase-3-complete`; (3) the owner closes P3-2 with the screenshot; (4) Phase 4 planning. Phase 4 is not started and not authorised.
+- **Capture of non-public text (condition of gate P3-6).** The rule "no non-public text may be captured" is lifted for code from branch `phase-4/implementation` onwards, because the redaction gaps of audit F1 are fixed there; this was decided under delegation, owner review pending (dated note in PHASE_GATES.md). **On `main` the rule stays in force until that branch is merged:** the allowlist may hold only the public-corpus sample project (`sample-rag`). Redaction finds shapes, not secrets ([redaction.md](phase-4/redaction.md)).
+- **CI:** `main` is green at `03efd7d` (run 51902559101, five jobs). The earlier red run on `main` (51778237690) was fixed by the Phase 3 merge.
+- **Next steps, in order:** (1) the owner takes two screenshots, Grafana for P4-1 and Jaeger for P3-2; (2) an independent audit of Phase 4; (3) the owner reviews the delegated decisions and decides the gates; (4) the owner merges and tags. Phase 5 is not started and not authorised.
 - **Conditions from P2-17.** The owner's conditions for the Phase 3 plan were (1) a VM-memory re-measurement with a fixed sampler and the chosen model, as an explicit gate or plan item, before the Phase 3 evaluation engine is declared complete (owner condition from P2-17), and (2) the model choice P3-11, informed by the informational `qwen2.5:7b` observation (about three times worse throughput and latency, model split between GPU and CPU). Both have been carried out: the re-measurement passed its delegated criterion ([results.md](evidence/phase-3/p3-12/results.md)) and the chat model is `qwen2.5:1.5b`. The owner accepted both on 2026-12-26 (gates P3-12 and P3-11).
 
 ## 1. Where the project really is
@@ -28,8 +28,8 @@
 | 0 Audit and architecture freeze | v1 | Documents complete; P0-8: **approved by the owner as baseline v1.0 on 2026-12-18** |
 | 1 Foundation and contracts | v1 | Complete, gates closed 2026-12-21 (PASS WITH LIMITATIONS); merged and tagged `phase-1-complete` |
 | 2 Database, ingestion, Compose base | v1 | **Closed, all 17 gates**; merged (`7c03b3a`) and tagged `phase-2-complete`. P2-1 to P2-16 closed 2026-12-23 (PASS WITH LIMITATIONS); **P2-17 closed 2026-12-25 by owner risk acceptance, measurement verdict INCONCLUSIVE** |
-| 3 Model gateway, sample RAG, OTel | v1 | Complete on `phase-3/implementation`, pending merge and tag. P3-1 and P3-3 to P3-12 closed 2026-12-26 (PASS WITH LIMITATIONS); **P3-2 open** |
-| 4 Operational observability | v1 | Not started |
+| 3 Model gateway, sample RAG, OTel | v1 | Merged (`03efd7d`) and tagged `phase-3-complete`. P3-1 and P3-3 to P3-12 closed 2026-12-26 (PASS WITH LIMITATIONS); **P3-2 open** |
+| 4 Operational observability | v1 | **Built on `phase-4/implementation`, awaiting an independent audit and the owner's closeout. No gate closed** |
 | 5 Evaluation and judge validation | v1 | Not started |
 | 6 Versioning and release gate | v1 | Not started |
 | 6A Live detectors and basic alert model | v1 | Not started (new, ADR-0001/0002) |
@@ -41,7 +41,7 @@
 
 ## 3. Decisions recorded
 
-Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to ADR-0016 (approved by the owner in conversation, 2026-12-18; ADR-0011 amended the same day; ADR-0015: a PostgreSQL outage must not consume the retry budget; ADR-0016: scope decisions from the remediation). ADR-0017 (Phase 1 engineering decisions) was approved on 2026-12-20. ADR-0018 (Phase 2 ingestion decisions) was approved on 2026-12-22, with dated addenda of 2026-12-22 (fsync measurement) and 2026-12-23 (Redis client retries; the memory-cap path, finding F1; validator CPU, finding F2). ADR-0019 (Phase 3 decisions) was written under standing delegation on 2026-12-25 and accepted by the owner on 2026-12-26, with conditions in its addendum. Index: docs/ADR/README.md.
+Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to ADR-0016 (approved by the owner in conversation, 2026-12-18; ADR-0011 amended the same day; ADR-0015: a PostgreSQL outage must not consume the retry budget; ADR-0016: scope decisions from the remediation). ADR-0017 (Phase 1 engineering decisions) was approved on 2026-12-20. ADR-0018 (Phase 2 ingestion decisions) was approved on 2026-12-22, with dated addenda of 2026-12-22 (fsync measurement) and 2026-12-23 (Redis client retries; the memory-cap path, finding F1; validator CPU, finding F2). ADR-0019 (Phase 3 decisions) was written under standing delegation on 2026-12-25 and accepted by the owner on 2026-12-26, with conditions in its addendum. **Proposed:** ADR-0020 (Phase 4 decisions), written under standing delegation on 2026-12-26, owner review pending. Index: docs/ADR/README.md.
 
 ## 4. Actions
 
@@ -65,8 +65,10 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 | Phase 3: review the delegated decisions and the 20 reference answers | Done 2026-12-26: accepted | Owner |
 | Phase 3: take the Jaeger screenshot and close P3-2 | Open | Owner |
 | Phase 3: independent audit and gate decisions | Done 2026-12-26; P3-2 open | Owner |
-| Phase 3: merge into `main`, tag `phase-3-complete`, clean up | Pending | Owner |
-| Phase 4: fix the redaction gaps (audit F1) before any non-public capture | Open; hard rule above | Claude, in an approved step |
+| Phase 3: merge into `main`, tag `phase-3-complete`, clean up | Merged (`03efd7d`) and tagged; branch cleanup not verified | Owner |
+| Phase 4: fix the redaction gaps (audit F1) before any non-public capture | Done on `phase-4/implementation` (`1f762e4`, `b080b3d`); not on `main` before the merge | Claude |
+| Phase 4: take the Grafana screenshot with its query (P4-1) | Open | Owner |
+| Phase 4: independent audit; review of the decisions D1 to D24 and B1 to B17; gate decisions; merge and tag | Open | Owner |
 | Docker licence applicability (plan is `personal`) | Open | Owner |
 | Confirm policy on installing software on the office laptop | Open (UNVERIFIED) | Owner |
 
@@ -75,7 +77,7 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 1. ADR-0002: boundary of the "basic alert model".
 2. ADR-0003: which Phase 7 scenarios count as the "classical ML" set (assumed 7, 8, 10).
 3. Phase 7: add an LLM-side benign-change control or accept the gap (RISK_REGISTER R-12).
-4. Closed 2026-12-18: ADR-0009 to ADR-0016 are Accepted; no ADR is Proposed.
+4. ADR-0020 (Phase 4) is Proposed and needs the owner's review. (ADR-0009 to ADR-0016 were accepted on 2026-12-18.)
 5. Repository visibility: decided 2026-12-20, **public** for now (replaces the earlier decision of the same day for private). Every push has been public from the first; earlier commits still hold author email addresses and the strings removed by the privacy scrub. History clean-up is deferred by owner decision. Default branch: `main`, decided. Accepted deviations: docs/CONTRACT.md instead of `contracts/README.md`; two ruff rules off for `scripts/`.
 6. Who will label the judge validation set; whether a second annotator exists.
 
@@ -95,7 +97,8 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 | Date / note | 2026-12-18; the approval was given by the owner in conversation, not in a separate signed record. Phase 1 is not authorised. Baseline v1.0 means: the state of these documents when the owner commits them; later changes are new versions |
 | Phase 1 gates P1-1 to P1-12 | **Closed by the owner on 2026-12-21**, verdict PASS WITH LIMITATIONS (PHASE_GATES.md, Phase 1). The owner confirmed P1-11 and P1-12 explicitly and added the rule that applied migrations are never edited (ADR-0017, eleventh addendum). Phase 2 was not authorised at that date |
 | Phase 2 gates P2-1 to P2-17 | **P2-1 to P2-16 closed by the owner on 2026-12-23**, verdict PASS WITH LIMITATIONS; **P2-17 closed by the owner on 2026-12-25 by risk acceptance, measurement verdict INCONCLUSIVE** (PHASE_GATES.md, Phase 2). Phase 3 was authorised afterwards by the owner's Phase 3 prompt (2026-12-25) |
-| Phase 3 gates P3-1 to P3-12 | **P3-1 and P3-3 to P3-12 closed by the owner on 2026-12-26**, verdict PASS WITH LIMITATIONS; **P3-2 open** (PHASE_GATES.md, Phase 3). Phase 4 is not authorised |
+| Phase 3 gates P3-1 to P3-12 | **P3-1 and P3-3 to P3-12 closed by the owner on 2026-12-26**, verdict PASS WITH LIMITATIONS; **P3-2 open** (PHASE_GATES.md, Phase 3). Phase 4 was authorised afterwards by the owner's Phase 4 prompt (2026-12-26) |
+| Phase 4 gates P4-1 to P4-11 | **None closed.** Awaiting the audit and the owner |
 
 ## Phase 0 snapshot (historical, as written on 2026-12-18; not current)
 

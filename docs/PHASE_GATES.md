@@ -542,6 +542,12 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Exception groups nested six deep lose the innermost cause in JSON output (S4; closing audit M11) | **Done 2026-12-26, Phase 4 stage E** (ADR-0020 B15): 20 levels |
 | `extra={"_record": x}` gives `log_record_failed`; nothing leaks (S4; closing audit M12) | **Done 2026-12-26, Phase 4 stage E** (ADR-0020 B16): the name is dropped |
 | Pass criterion of the observability-profile re-measurement (P4-11, ADR-0011) | **Decided 2026-12-26, before any run** (ADR-0020 B17): [OBSERVABILITY-MEASUREMENT.md](phase-4/OBSERVABILITY-MEASUREMENT.md) |
+| Phase 4 backlog, builder report (S4). The six older image digests were not refreshed, although ADR-0019 D22 asks for it once per phase: Phase 4 could add only two images (ADR-0020 D24) | Phase 5 planning |
+| Phase 4 backlog, builder report (S4). The error registry has no names for the failures of the query API: `not_found`, `database_unavailable`, `query_timeout`, `query_busy`. They are in a separate `error` field (ADR-0020 D18) | Next registry version, before Phase 10A reads the API; owner decides |
+| Phase 4 backlog, builder report (S4). Contract 1.0 cannot say that a producer estimated a token count, nor carry a cost that the provider billed (ADR-0020 D6) | Next contract version; owner decides |
+| Phase 4 backlog, builder report (S4). The sample application answered one question with status 503 in a test run with several stacks at once; the reason was not recorded, and six further runs did not repeat it. The test now shows the answer | Phase 5: investigate if it recurs |
+| Phase 4 backlog, builder report (S4). Operational alerts are shown in Prometheus and Grafana and sent to nobody; no source names a receiver (ADR-0020 D22) | Phase 6A, with the alert model; owner decides |
+| Phase 4 backlog, builder report (S4). The limit of 20 queries per second is kept per API process, so several processes multiply it (ADR-0020 D17) | Phase 11A |
 | Judge accuracy metric(s), minimum values, minimum held-out size, interval rule; annotation guide; actual labelled counts | Phase 5 |
 | Accuracy metric and bar for each deterministic evaluator (P5-3); CLI framework and CLI exit-code values (P5-12) | Phase 5 |
 | Benchmark CLI exit-code values (P7-12) | Phase 7 |
