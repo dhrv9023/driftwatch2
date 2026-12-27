@@ -2,43 +2,50 @@
 
 ## How to resume
 
-Work only on branch `phase-5/implementation`. Never push `main`, tag, merge, open a pull request or close a gate.
+Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md), [RTM.md](RTM.md), [JUDGE-VALIDATION.md](JUDGE-VALIDATION.md) and [ADR-0021](../ADR/0021-phase-5-decisions.md). Check that the last pushed commit has green CI (five jobs), then continue with "Next action". Never push `main`, tag, merge, open a pull request or close a gate.
 
-The run stopped at the first check of Stage 0, before any Phase 5 work. To resume:
-
-1. Run `git ls-remote origin "refs/tags/phase-4*"`. It must list `phase-4-complete`, and the commit it points to must be in `origin/main`. If it does not, stop again.
-2. Confirm that the latest CI run on `main` is green.
-3. Check free memory, free disk, mains power, Docker and Ollama, then do Stage 0 from its start. Nothing in it can be skipped: the reading list and the Phase 2 to 4 suites have not been done.
+- **After an interruption:** `git status` first. Remove only containers and volumes whose names begin with `dwtest`; they belong to an interrupted test run. Repeat the step in "Next action".
+- **After the owner stop (end of stage F):** continue only if the owner says that the labels are ready. First check that the labelled file exists, passes the validation command and has not changed since the owner's message. If it is missing or invalid, stop again and report.
 
 ## State
 
 | Item | Value |
 |---|---|
-| Stage | 0 Recon, **stopped at the first check** on 2026-12-27 |
-| Base commit | `8f6a9e5` (`main`, "Merge Phase 4 observability and query side") |
-| Delegated decisions so far | none |
-| Open issues | the tag `phase-4-complete` is not on origin and not in the local clone; the Docker engine was not running |
-| Next action | Owner: create and push the tag, start Docker Desktop. Then resume as above |
+| Stage | A done, B next |
+| Base commit | `8f6a9e5` (`main`, tag `phase-4-complete`) |
+| Delegated decisions so far | D1 to D23 (PLAN section 3), assignments E1 to E24 (PLAN section 6) |
+| Open issues | free memory with Docker running is 2 to 4 GB, so integration tests run one file at a time |
+| Next action | Stage B: registry v2 and contract 1.1 |
 
-## First check, 2026-12-27
+## Stages
 
-| Check | Result |
+| Stage | Status | Commit | CI run |
+|---|---|---|---|
+| 0 Recon | done | with stage A | with stage A |
+| A Plan | done | this commit | pending |
+
+## First check (2026-12-27)
+
+It failed at first: the tag `phase-4-complete` did not exist, and the run stopped (`c9501fb`). The owner pushed the tag the same day. Second check passed: the tag on origin points at `8f6a9e5`, which is `origin/main` and holds the merge of `phase-4/implementation`; CI run 51980645313 on `main` is green, all five jobs.
+
+## Recon (2026-12-27, machine `home`)
+
+| Item | Found |
 |---|---|
-| `origin/main` contains the merge of `phase-4/implementation` | yes, `8f6a9e5` |
-| Tag `phase-4-complete` exists on origin | **no**; only the tags of Phases 0 to 3 exist |
-| CI on `main` is green | yes, run 51980645313, five jobs |
+| System | Windows 11 Home, about 15 GB RAM, 4 GB GPU; on mains power |
+| Free | 3.9 GB RAM before and after Docker settled, 2.2 GB just after its start; 41 GB of disk on the working drive |
+| Tools | Git 2.56.1, uv 0.13.17, Python 3.14.11, Docker 29.10.2, Compose 5.8.1; Ollama 0.40.25, updated to 0.40.26 on the machine during recon (not by this run) |
+| Docker | started for this work; VM of about 3.8 GiB; no container or volume before |
+| Models installed | `qwen2.5:1.5b`, `qwen2.5:3b`, `qwen2.5:7b`, `phi4-mini`, `granite4:3b`, `nomic-embed-text:v1.5`, `all-minilm:l6-v2`. None loaded, none added |
 
-## Environment, 2026-12-27 (coarse)
+Suites at `8f6a9e5` before any change: **1,880 unit and 556 contract tests passed, none skipped**; 105 integration tests collected, result below.
 
-| Item | Value |
-|---|---|
-| Git, uv, Python | 2.56.1, 0.13.17, 3.14.11 |
-| Docker Compose, Docker engine | 5.8.1, engine did not respond |
-| Ollama | 0.40.25, responds |
-| Free memory | 3.9 GB of 15.2 GB, with Docker stopped; under the 4 GB limit for starting a stage |
-| Free disk on the working drive | 41 GB |
-| Power | mains |
+## Files read (at `8f6a9e5`)
 
-## Not done
+In full: CLAUDE.md; CONTRIBUTING.md; CONTRACT.md; ADR-0005, 0006, 0010, 0014, 0019, 0020; docs/phase-4: PLAN, query-api, redaction; docs/phase-3/sample-rag; the CI workflow, Compose file and Dockerfile; the code of validation, errors, events, redaction, settings, queries, pricing, storage, the query routes and answers, the providers, and the sample application's chunking, corpus, prompt, configuration, store and pipeline; `check_docs.py`, `select_model.py`; the contract tests.
 
-The documents of the reading list were not read in full, and no test suite was run.
+In part: ROADMAP (sections 2.2, 2.3, 3, Phases 5 and 6, quality rules, protocol; the other phases by search); PHASE_GATES (section 1, Phases 4 to 6A, the whole register); ARCHITECTURE (sections 2 to 7); ADR-0016; ADR README; PROJECT_STATUS; the Phase 4 completion report (sections 10 to 13), RTM and manifest.
+
+By search for Phase 5, evaluation, judge and label only: PRODUCT_REQUIREMENTS, RISK_REGISTER, DEVELOPMENT_ENVIRONMENT, BASELINE_REPORT, ADR-0001, 0007, 0009, 0011, 0012, 0017, 0018.
+
+**Not opened:** the plans and evidence of Phases 2 and 3 except the parts named above; ADR-0002 to 0004, 0008, 0013, 0015. They are read when a stage touches their subject.

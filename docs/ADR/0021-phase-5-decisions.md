@@ -1,0 +1,40 @@
+# ADR-0021: Phase 5 decisions (evaluation engine, judge validation, contract 1.1, registry v2)
+
+- **Status:** **Proposed.** Accepted under standing delegation, owner review pending. Only the owner can accept it.
+- **Date:** 2026-12-27
+- **Deciders:** the builder, under the owner's delegation for Phase 5
+- **Affected gates:** P5-1 to P5-13
+
+## Context
+
+Phase 5 evaluates answers offline and checks a local judge against labels that a person gave. The owner approved registry v2 and contract 1.1 as its first task (ADR-0020, addendum) and requires that chunking is frozen before a label exists (ADR-0019, addendum). ADR-0006 fixes the rule for the judge and leaves its metrics, values, sample size and interval to this phase.
+
+## Decision
+
+The decisions D1 to D23, each with the rejected alternative, the reason, the consequence and the cost of reversal, are in [docs/phase-5/PLAN.md](../phase-5/PLAN.md) section 3. The ones that later phases build on:
+
+1. **Contract 1.1 adds five optional fields and nothing else** (D3, D4). A producer's estimate has fields of its own, so a measured count keeps its meaning. A billed cost is decimal text with a currency.
+2. **Registry v2 keeps all 17 codes of v1 and adds four** (D1). Released files are never edited; their hashes are pinned in tests (D6).
+3. **Chunking is frozen** under a versioned id that every item, label file and run record carries (D7).
+4. **A result always shows numerator, denominator, state and the `advisory` flag** (D13). Failures stay in the denominator. There is no combined score.
+5. **The judge is optional and advisory until it passes** the minimum in [JUDGE-VALIDATION.md](../phase-5/JUDGE-VALIDATION.md), which was committed before any item, label or run existed.
+6. **The held-out set is evaluated once,** by a command that writes to a ledger before its first call (D19).
+7. **Attributes are redacted on intake** (D21).
+
+## Alternatives rejected
+
+- A flag instead of separate fields for estimated counts: a reader that ignores the flag takes an estimate for a measurement.
+- Accuracy as the only binding metric: a judge that always says `supported` could pass on an unbalanced set.
+- Letting a model split answers into claims: a second source of errors that no label covers.
+- A web page for labelling: no source asks for one.
+
+## Consequences
+
+- About four hours of labelling by the owner.
+- A weak judge is a possible and accepted outcome. Phases 6 and 6A then use deterministic metrics.
+- Contract 1.1 and registry v2 stay unreleased, and can still change, until the owner tags the phase.
+- A change of the corpus, the chunking or the category definitions makes the labels void.
+
+## Migration path
+
+Migrations 0004 (columns for contract 1.1) and 0005 (evaluation tables) add; they change no existing column. Reversal costs are in the plan.
