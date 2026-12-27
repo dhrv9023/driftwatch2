@@ -90,7 +90,7 @@ For each of the 40 questions the real retrieval gives four passages. Four claims
 | 3 | a sentence of the same model's answer **without** passages |
 | 4 | in turn: a sentence of slot 1 or 2 with one mechanical change (number, name or negation), or a sentence of another question's answer |
 
-If an answer has too few sentences, a sentence of a retrieved passage and an altered one fill the slots in turn. **Corrected in stage F, before any label or judge run:** the first version filled with unaltered sentences only, which would have left few claims that are not supported; it also offered fragments and the same claim in several sets. Now no claim occurs twice, and a claim from another question comes from the same split. The source of a claim is not a label: a sentence from a real answer can be wrong, and an altered one can still be right. Only the owner decides.
+If an answer has too few sentences, a sentence of a retrieved passage and an altered one fill the slots in turn. **Corrected in stage F, before any label or judge run:** the first version filled with unaltered sentences only, which would have left few claims that are not supported; it also offered fragments and the same claim in several sets. Now no claim occurs twice, and a claim from another question comes from the same split. **Disclosed:** the builder read some claims, held-out ones among them, while checking their form. No label was written or suggested, and the judge prompts must not be changed because of what was read there. The source of a claim is not a label: a sentence from a real answer can be wrong, and an altered one can still be right. Only the owner decides.
 
 ### 3.3 Bounds (AR-4)
 
