@@ -1,6 +1,8 @@
 # How to label the claims
 
-You decide, for 160 short claims, whether the passages shown with them say the same. Your labels are the yardstick for the automatic judge: nobody else's opinion goes into them, and no program writes one.
+You decide, for 160 short claims, whether the passages shown with them say the same. Your labels are the yardstick for the automatic judge: nobody else's opinion goes into them. `labels.csv` is yours alone: no program writes into it, and it is still empty.
+
+**Do not open `labels-ai.csv` before you have finished.** An AI wrote the 160 labels in that file on 2026-12-27, at the owner's instruction, and the judge was measured against them. If you see them, your labels are no longer your own opinion. The same holds for the folder `do-not-open-before-finishing` and for the reports about the judge, because they quote labels of single claims. (Added on 2026-12-27, after the AI's labels. The labels and rules below are unchanged.)
 
 - **Time:** about 1.5 minutes for each claim, about **4 hours** in total. That is an estimate, nobody has measured it.
 - **Sessions:** four sessions of about an hour fit well, one for each items file. You can stop after any set.
@@ -85,7 +87,7 @@ You may write a reason into the column `note` (at most 500 characters). It is op
 
 ## Please do not
 
-- **Do not open the folder `do-not-open-before-finishing`.** It says where each claim comes from, and that would influence you.
+- **Do not open `labels-ai.csv` or the folder `do-not-open-before-finishing`.** The file holds an AI's labels for the same claims, the folder says where each claim comes from. Both would influence you.
 - Do not ask a language model or another person for labels. The result would then no longer be the opinion of one person, which is what the report says.
 - Do not change the items files. The check would refuse them.
 

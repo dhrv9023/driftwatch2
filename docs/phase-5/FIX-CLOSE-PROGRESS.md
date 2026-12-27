@@ -7,8 +7,8 @@ Start, checked on 2026-12-27: head `40df43c`, clean tree, CI run 52125619682 gre
 | Item | Status | Commit | CI run |
 |---|---|---|---|
 | 1 F1, held-out records | done | `2fba44c` | 52137667983 |
-| 2 F2, document check | done | the commit of this line | pending |
-| 3 Record corrections | next | | |
-| 4 Register | open | | |
+| 2 F2, document check | done | `a915b7b` | 52139748364 |
+| 3 Record corrections | done | the commit of this line | pending |
+| 4 Register | next | | |
 | 5 Status and completion report | open | | |
 | 6 Final verification in a fresh clone | open | | |

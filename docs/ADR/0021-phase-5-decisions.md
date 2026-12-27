@@ -1,6 +1,6 @@
 # ADR-0021: Phase 5 decisions (evaluation engine, judge validation, contract 1.1, registry v2)
 
-- **Status:** **Proposed.** Accepted under standing delegation, owner review pending. Only the owner can accept it.
+- **Status:** **Accepted by the owner** (2026-12-27; see the addendum of that date). Written the same day under standing delegation.
 - **Date:** 2026-12-27
 - **Deciders:** the builder, under the owner's delegation for Phase 5
 - **Affected gates:** P5-1 to P5-13
@@ -40,3 +40,13 @@ The decisions D1 to D24, each with the rejected alternative, the reason, the con
 ## Migration path
 
 Migrations 0004 (columns for contract 1.1) and 0005 (evaluation tables) add; they change no existing column. Reversal costs are in the plan.
+
+## Addendum, 2026-12-27: accepted by the owner
+
+The status changes from Proposed to Accepted: **accepted by the owner** on 2026-12-27, with all delegated decisions D1 to D24, the labels made by an AI (D24) among them. The text above is otherwise unchanged. Named in particular:
+
+- **Minimums of the judge and pass marks of the evaluators:** accepted as set.
+- **D11:** the 20 questions q21 to q40 stay AI-drafted drafts.
+- **D21:** the redaction of text attributes before storage is accepted. The gap that the audit found (F7: names such as `authorization` or `cookie`) is registered for Phase 6.
+- **D24, the owner's own words,** 2026-12-27, 20:48 IST (UTC+05:30): "i will label anything later , currently everything has to be ai made i will make chages once the whoe project is made". Until a person has labelled the claims, the judge stays ADVISORY, and the gates P5-7 and P5-10 and the requirements RD4, RD5, RG2 and G7 stay open.
+- **Not included:** P5-D25 (guard of the held-out records), decided after the independent audit. Its review is pending.

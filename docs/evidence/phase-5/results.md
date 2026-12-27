@@ -77,5 +77,7 @@ Not planned before the run, only to understand the result: the scored question b
 
 - **One annotator, and that one is an AI** that also built the kit and this code. Its blinding was weaker than planned (addendum 1 of the procedure). No agreement between annotators can be reported, and none is claimed.
 - **The task is easier than real use.** 27 of 98 claims are copied sentences, and 24 have one mechanical change. On claims that a model wrote in answer to the question, 38 of 39 are right.
+- **Development and held-out items share passages** (disclosed 2026-12-27, audit F4). The split is by question, and no question and no claim is on both sides. But 25 passages are, and 72 of 100 held-out items show at least one of them. The model was chosen on the development items, so the held-out set is not independent of them in its texts.
+- **In 96 of 96 mechanically made items the label follows from how the claim was made** (disclosed 2026-12-27, audit F21): in the scored question, a copied sentence is always `supported`, and a claim with a changed name, number or negation or an answer to another question never is. For these items the figures show whether the judge recognises the construction, and the annotator had little to decide.
 - 98 items of 25 questions on one documentation corpus, in English. Four items in `unsupported` are too few for a figure of that category.
 - Every figure holds for this model digest, prompt, evaluator version and set of parameters only. Anything else is ADVISORY without a new validation.

@@ -13,9 +13,9 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 |---|---|
 | Stage | A to K done |
 | Base commit | `8f6a9e5` (`main`, tag `phase-4-complete`) |
-| Delegated decisions so far | D1 to D24 (PLAN section 3), assignments E1 to E24 (PLAN section 6) |
-| Open issues | The labels are made by an AI, so the human-labelled requirement stays open. Integration tests run one file at a time |
-| Next action | None for the builder. The owner: audit, labels by a person, gates. The held-out set is used up: never run it or tune again |
+| Delegated decisions so far | D1 to D24 (PLAN section 3), owner-reviewed 2026-12-27; P5-D25, owner review pending; assignments E1 to E24 (PLAN section 6) |
+| Open issues | The labels are made by an AI, so the human-labelled requirement stays open. The integration tests depend on their order (audit F11) |
+| Next action | See [FIX-CLOSE-PROGRESS.md](FIX-CLOSE-PROGRESS.md) for the work after the audit. The owner: merge, tag, and labels by a person later. The held-out set is used up: never run it or tune again |
 
 ## Stages
 
@@ -32,7 +32,7 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 | H Proof | done: `proof-evaluation` with the stub (14 scenarios, also in CI) and with the real models; the proofs of Phases 3 and 4 again, stub and live. The first attempts of the script failed through mistakes of the script itself, not of the product | `f7ece86`, `0fbe7c0` | 52114925832 and 52117127739, green (5 jobs) |
 | I Self-review | done: two S2 defects found and fixed, 10 of 10 faults caught, 127 integration tests alone, README and CONTRIBUTING in a fresh clone ([self-review](../evidence/phase-5/self-review.md)) | `c5da097` | 52119694411, green (5 jobs) |
 | J Records | done: [completion report](../evidence/phase-5/completion-report.md), register, project status | `c5da097` | 52119694411, green (5 jobs) |
-| K Final check | done: checks, builds and the README in a fresh clone; the integration suite in other orders found three tests that depended on the order (SR-8), fixed; 127 passed in two random orders and with each file reversed | `64bfc92`, `d4ed74f` and the commit of this line | 52121854558 and 52123779992, green (5 jobs) |
+| K Final check | done: checks, builds and the README in a fresh clone; the integration suite in other orders found three tests that depended on the order (SR-8), fixed; 127 passed in two random orders and with each file reversed. Corrected 2026-12-27: one more dependence on order remains (audit F11) | `64bfc92`, `d4ed74f` and the commit of this line | 52121854558 and 52123779992, green (5 jobs) |
 
 **Found in stage B:** two integration tests named the newest migration as `0003`; corrected to `0004`. The boundary fixture used `1.1` as its example of an unknown version; it is `1.2` now. The counter `driftwatch_events_rejected_total` keeps its label values: the four query codes cannot refuse an event.
 

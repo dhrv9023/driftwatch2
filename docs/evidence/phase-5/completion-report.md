@@ -140,3 +140,13 @@ A deleted or altered ledger or raw output, a freeze outside the ledger and an ed
 `poe check-docs` now compares the documents with one source, [facts.json](facts.json). Its first part is computed from the raw output, the labels and the origins of the claims, and computed again in every check; its second part holds observed test counts, CI runs and the owner's gate decisions, each with its source. RTM row AR-8 now says what is covered and what is not. All 25 altered statements of the mutation test are noticed, the ten of the audit among them ([kill proofs](outputs/kill-document-check-f2.txt)).
 
 **The first run over all documents found no wrong judge figure, test count or CI run id.** It found, and this commit corrects: the four requirements RD4, RD5, RG2 and G7 stood as `built` in the RTM although their labels are open; PROJECT_STATUS described every gate as undecided, which the owner's decisions made out of date; PHASE_GATES had no table of those decisions; and the red run 51778237690 in PROJECT_STATUS stood beside the commit of another run.
+
+### 14.3 Corrections of the records
+
+- **Shared passages (F4), a limit that section 10 does not name.** No question and no claim is in both the development and the held-out set, but 25 passages are, and 72 of 100 held-out items show at least one of them.
+- **Mechanical items (F21), another one.** In 96 of 96 mechanically made items the label (`supported` or not) follows from how the claim was made. For these the figures show whether the judge recognises the construction.
+- **Order of the integration tests (F11), correction to section 6.** The tests do not pass in every order. At `40df43c` the audit saw 127 passed in default order; 126 passed and 1 failed with seed 101, because one test depends on what ran before it (no event was lost); 127 passed with seeds 102 and 103. It is not fixed, and it is in the register.
+- **RTM (F8, F16).** Rows G10 and RL6 say that the annotator is an AI. Six rows said `built` although nothing was built: T3 and T12 are accepted, T7 is watched, T16 and T17 are deferred to Phase 11A, T18 to Phase 10A. AR-11 is open. T14 cites the README run of the auditor.
+- **Labelling guide (F3).** It says who wrote `labels-ai.csv` and tells a person not to open it. No label, item or id changed.
+- **PROJECT_STATUS (F9, F17):** attributes are redacted before they are stored, with the gap of F7; the state of Phase 5 has a date.
+- **The owner's words about the labels (F18),** 2026-12-27, 20:48 IST (UTC+05:30): "i will label anything later , currently everything has to be ai made i will make chages once the whoe project is made".

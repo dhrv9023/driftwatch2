@@ -25,7 +25,8 @@ PHASE4: Final = ROOT / "docs" / "phase-4"
 PHASE5: Final = ROOT / "docs" / "phase-5"
 # Each matrix, with the least number of rows that a correct reading finds.
 MATRICES: Final = {"docs/phase-4/RTM.md": 60, "docs/phase-5/RTM.md": 116}
-STATUSES: Final = frozenset({"planned", "built", "verified", "open"})
+STATUSES: Final = frozenset({"planned", "built", "verified", "open", "accepted", "watched"})
+DEFERRED: Final = re.compile(r"deferred: Phase \d+[AB]?")  # A deferred row names its target.
 # The rows of the register that each plan assigns: the letter of their ids and their number.
 REGISTERS: Final = {"docs/phase-4/PLAN.md": ("B", 17), "docs/phase-5/PLAN.md": ("E", 24)}
 NEW_TEST_FILES: Final = (  # the test files that Phases 4 and 5 added
@@ -102,7 +103,7 @@ def _matrix(path: str, least: int, tests: set[str]) -> Iterator[str]:
         for name in re.findall(r"`(test_\w+)`", row[5]):
             if name not in tests and not planned:
                 yield f"RTM {row[0]}: no test is called {name}"
-        if row[8] not in STATUSES:
+        if row[8] not in STATUSES and not DEFERRED.fullmatch(row[8]):
             yield f"RTM {row[0]}: unknown status {row[8]!r}"
         if row[8] == "verified" and "`test_" not in row[5] and not row[5].startswith("none: "):
             yield f"RTM {row[0]}: verified, but no test and no reason for that"

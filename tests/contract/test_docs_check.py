@@ -56,3 +56,15 @@ def test_a_broken_link_and_an_unknown_task_are_noticed(
     found = check_docs.mistakes()
     assert "page.md: broken link gone.md" in found
     assert "page.md: there is no task no-such-task" in found
+
+
+@pytest.mark.parametrize("status", ["deferred", "deferred: later", "deferred: Phase", "done"])
+def test_a_row_that_was_not_built_says_what_it_is(
+    monkeypatch: pytest.MonkeyPatch, status: str
+) -> None:
+    text = check_docs._read("docs/phase-5/RTM.md")
+    assert not [found for found in check_docs.matrix() if "unknown status" in found]
+    changed = text.replace("| deferred: Phase 10A |", f"| {status} |")
+    assert changed != text
+    monkeypatch.setattr(check_docs, "_read", lambda path: changed if "phase-5" in path else "")
+    assert f"RTM T18: unknown status {status!r}" in list(check_docs.matrix())
