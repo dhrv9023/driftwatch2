@@ -20,7 +20,7 @@ from driftwatch_ingest.reconcile import Counts, read_counts
 from driftwatch_sdk import Client, build_event
 from stack import PROJECT_ID, ROOT, Stack, WorkerProcess
 
-pytestmark = pytest.mark.integration
+pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("empty_queue")]
 
 EVENTS = "driftwatch:v1:events"
 # Small numbers so that a test can outlast the whole retry budget: 0.1 + 0.2 + 0.4 + 0.8 s.

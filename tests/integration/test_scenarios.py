@@ -32,7 +32,7 @@ from proof import (
 )
 from stack import Stack, WorkerProcess
 
-pytestmark = pytest.mark.integration
+pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("empty_queue")]
 
 FAST = {
     "retry_backoff_base_ms": "100",

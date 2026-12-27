@@ -3,6 +3,7 @@
 import os
 import random
 import sys
+import time
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -13,7 +14,7 @@ for helpers in (HERE / "unit", HERE / "integration", HERE.parent / "scripts"):
     sys.path.insert(0, str(helpers))
 
 from ci_annotation import annotation  # noqa: E402
-from stack import Stack  # noqa: E402
+from stack import Stack, WorkerProcess  # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -21,6 +22,24 @@ def stack() -> Iterator[Stack]:
     """One Compose stack for the whole integration session."""
     with Stack() as running:
         yield running
+
+
+@pytest.fixture
+def empty_queue(stack: Stack) -> None:
+    """Tests that count events start with an empty queue, whatever ran before them (P5-F11)."""
+    if int(stack.redis_cli("XLEN", "driftwatch:v1:events")) == 0:
+        return
+    worker = WorkerProcess(
+        stack, retry_backoff_base_ms="100", pending_idle_ms="1000", outage_probe_interval_ms="500"
+    )
+    try:
+        for _ in range(240):
+            if int(stack.redis_cli("XLEN", "driftwatch:v1:events")) == 0:
+                return
+            time.sleep(0.25)
+        raise TimeoutError("the entries of an earlier test were not drained")
+    finally:
+        worker.kill()
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:

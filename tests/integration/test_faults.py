@@ -23,7 +23,7 @@ from driftwatch_ingest.queue import RedisAcceptQueue
 from proof import Senders, Stores, batches_of, event, ids, settings_for, until
 from stack import PROJECT_ID, ROOT, Stack, WorkerProcess
 
-pytestmark = pytest.mark.integration
+pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("empty_queue")]
 
 FAST = {
     "retry_backoff_base_ms": "100",
