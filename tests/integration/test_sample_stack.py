@@ -267,3 +267,22 @@ def test_no_unfinished_or_dead_entries_are_left(sample: Stack) -> None:
     keys = StreamKeys.from_prefix("driftwatch:v1")
     assert until(lambda: sample.redis_cli("XLEN", keys.events) == "0" or None, "an empty stream")
     assert sample.redis_cli("XLEN", keys.dead) == "0"
+
+
+def test_content_over_the_event_limit_is_left_out_and_the_event_is_stored(sample: Stack) -> None:
+    """ADR-0020 B11 in running containers: the observation is kept, none of its text is."""
+    sample.extra["DW_MAX_EVENT_BYTES"] = "2048"
+    try:
+        sample.up("api", "worker", "sample-app")
+        word = "tapir-3391"
+        status, body = ask(sample, f"{word} {QUESTION}")
+        assert status == 200, body
+        row = rows_of(sample, body["request_id"])["request"]
+        assert row["content"] is None
+        assert row["attributes"]["content_omitted"] is True
+        assert row["citations"]
+        assert "content_omitted" in read_logs(sample)
+        assert word not in json.dumps(row) + read_logs(sample)
+    finally:
+        del sample.extra["DW_MAX_EVENT_BYTES"]
+        sample.up("api", "worker", "sample-app")

@@ -117,6 +117,8 @@ This is a ceiling. It bounds what identifiers can carry and does not eliminate i
 
 These are hard ceilings. A server may apply lower limits.
 
+Attributes are not content: they are accepted for every project. The API replaces known shapes of credentials and addresses in their string values before it stores them ([redaction.md](phase-4/redaction.md)), so a value can come back changed. That is a second line; the rule is to send none.
+
 ### Content capture
 
 Prompts, responses, passages and documents are rejected by default. They are accepted only when the event's `project_id` is in the server's capture allowlist, which is empty by default. Nothing in an event can change the allowlist.

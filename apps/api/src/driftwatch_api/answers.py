@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any, Final
 
-from driftwatch_core.redaction import redact_content, redact_text
+from driftwatch_core.redaction import redact_attributes, redact_content
 from driftwatch_ingest.pricing import (
     Catalog,
     Cost,
@@ -150,10 +150,8 @@ def _event(row: Row, catalog: Catalog, *, may_show_content: bool) -> dict[str, A
             for name in ("input_tokens", "output_tokens", "total_tokens")
         },
         "cost": _cost(_event_cost(row, catalog)),
-        "attributes": {
-            name: redact_text(value) if isinstance(value, str) else value
-            for name, value in row["attributes"].items()
-        },
+        # Again, because rows from before Phase 5 hold attributes as they were sent.
+        "attributes": redact_attributes(row["attributes"]),
         "content_state": state,
         "content": content,
     }

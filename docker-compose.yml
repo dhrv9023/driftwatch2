@@ -26,6 +26,8 @@ x-app: &app
     # One variable for every service, so that they cannot disagree (ADR-0019 D14). Off by default.
     DRIFTWATCH_CAPTURE_ALLOWLIST: ${DW_CAPTURE_ALLOWLIST:-[]}
     DRIFTWATCH_CONTENT_RETENTION_DAYS: ${DW_CONTENT_RETENTION_DAYS:-30}
+    # The API refuses a larger event; the sample application then leaves its content out.
+    DRIFTWATCH_MAX_EVENT_BYTES: ${DW_MAX_EVENT_BYTES:-262144}
 
 services:
   redis:
@@ -178,6 +180,8 @@ services:
     profiles: [sample]
     restart: unless-stopped
     mem_limit: 256m
+    # The image declares /tmp as a volume. Without this, `down` would leave an unnamed one.
+    tmpfs: [/tmp]
     ports:
       - "127.0.0.1:${DW_JAEGER_PORT:-16686}:16686"
 

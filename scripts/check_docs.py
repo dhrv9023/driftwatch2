@@ -7,6 +7,7 @@ exit status 0 only if there is none. It reads files and code, and needs no servi
 
 import json
 import re
+import statistics
 import sys
 import tomllib
 from collections.abc import Callable, Iterable, Iterator
@@ -33,6 +34,7 @@ NEW_TEST_FILES: Final = (  # the test files that Phases 4 and 5 added
     "integration/test_observability_stack.py",
     "integration/test_privacy_matrix.py",
     "integration/test_query_stack.py",
+    "unit/test_measurement_samples.py",
     "unit/test_monitor.py",
     "unit/test_observability_files.py",
     "unit/test_p4_11_verdict.py",
@@ -100,7 +102,9 @@ def tests_have_rows() -> Iterator[str]:
 def register() -> Iterator[str]:
     """All rows of the register for a phase are assigned in its plan."""
     for path, (letter, count) in REGISTERS.items():
-        ids = [row[0] for row in _rows(_read(path)) if re.fullmatch(rf"{letter}\d+", row[0])]
+        text = _read(path)
+        section = re.split(r"\n##+ ", text[text.index("\n## 6. ") + 1 :])[0]
+        ids = [row[0] for row in _rows(section) if re.fullmatch(rf"{letter}\d+", row[0])]
         if ids != [f"{letter}{n}" for n in range(1, count + 1)]:
             yield f"{path}: section 6 does not list {letter}1 to {letter}{count} once each"
 
@@ -109,6 +113,8 @@ def figures() -> Iterator[str]:
     """Numbers in sentences. Each pattern must be found, and its number must be the code's."""
     settings = Settings()
     api = "docs/phase-4/query-api.md"
+    told, readme = "docs/phase-4/metrics.md", "README.md"
+    prometheus, compose = "infra/prometheus.yaml", "docker-compose.yml"
     expected: list[tuple[str, str, object]] = [
         (api, r"longest window is (\d+) days", parameters.MAX_WINDOW.days),
         (api, r"at most (\d+) points", parameters.MAX_POINTS),
@@ -120,6 +126,26 @@ def figures() -> Iterator[str]:
         ("docs/phase-4/metrics.md", r"At most (\d+) from the API", _series(metrics.ApiMetrics)),
         ("docs/phase-4/metrics.md", r"and (\d+) from the worker", _series(metrics.WorkerMetrics)),
         ("docs/phase-3/sample-rag.md", r"`(\d+)` \| Captured", settings.content_retention_days),
+        (told, r"which it does every (\d+) s", _found(r"scrape_interval: (\d+)s", prometheus)),
+        (told, r"(\d+) s for requests and batches", int(metrics.DURATION_BUCKETS[-1])),
+        (told, r"(\d+) s for the workload", int(metrics.WORKLOAD_BUCKETS[-1])),
+        (told, r"(\d+) s for the delay", int(metrics.DELAY_BUCKETS[-1])),
+        (told, r"Prometheus keeps (\d+) days", _found(r"retention.time=(\d+)d", compose)),
+        (told, r"days or (\d+) MB", _found(r"retention.size=(\d+)MB", compose)),
+        (told, r"default limit of ([\d,]+) entries", settings.stream_max_entries),
+        (told, r"Paths become one of (\d+) names", len(metrics.ENDPOINTS)),
+        (readme, r"stored content after (\d+) days", settings.content_retention_days),
+        (readme, r"uv \*\*0\.13\.(\d+)\*\*", _found(r'"==0\.13\.(\d+)"', "pyproject.toml")),
+        *(
+            (readme, rf"127\.0\.0\.1:({port})\b", _found(rf"{name}_PORT:-(\d+)", compose))
+            for name, port in (
+                ("GRAFANA", r"3\d{3}"),
+                ("PROMETHEUS", r"9\d{3}"),
+                ("JAEGER", r"1\d{4}"),
+                ("API", r"80\d\d"),
+                ("SAMPLE", r"81\d\d"),
+            )
+        ),
     ]
     for path, pattern, value in expected:
         match = re.search(pattern, _read(path))
@@ -129,6 +155,12 @@ def figures() -> Iterator[str]:
             yield f"{path}: says {match[1]}, the code says {value}"
     if queries.MAX_CONTENT_BYTES != 1024 * 1024 or "over 1 MiB" not in _read(api):
         yield f"{api}: the content limit is not 1 MiB in both places"
+
+
+def _found(pattern: str, path: str) -> int:
+    """A number that a configuration file states."""
+    match = re.search(pattern, _read(path))
+    return -1 if match is None else int(match[1])
 
 
 def _registry(kind: Callable[[], object]) -> CollectorRegistry:
@@ -255,7 +287,74 @@ def stale_reviews() -> Iterator[str]:
         yield "sample-rag.md still calls the review pending"
 
 
+def _alert_numbers(rule: str) -> set[float]:
+    """The numbers of one rule as the plan writes them: percent, minutes, entries."""
+    found = {float(n) for n in re.findall(r"(?:\[|for: )(\d+)m", rule)}
+    for text in re.findall(r"[<>]=? ([\d.]+)", rule):
+        number = float(text)
+        if "age_seconds" in rule:
+            number /= 60
+        found.add(round(number * 100, 6) if 0 < number < 1 else number)
+    return found - {0.0}
+
+
+def alert_thresholds() -> Iterator[str]:
+    """The numbers in the plan's table of alerts are those of the rules."""
+    text = _read("infra/prometheus-rules.yaml")
+    rules = {part.split("\n", 1)[0]: part for part in text.split("- alert: ")[1:]}
+    plan = _read("docs/phase-4/PLAN.md")
+    for row in _rows(plan[plan.index("### 3.3") : plan.index("### 3.4")]):
+        for name in re.findall(r"`(\w+)`", row[0]):
+            told = {float(n.replace(",", "")) for n in re.findall(r"\b(\d[\d,]*)\b", row[1])}
+            if name in rules and told != _alert_numbers(rules[name].split("labels:")[0]):
+                yield f"PLAN 3.3: {name} has other numbers than the rule"
+
+
+def measured() -> Iterator[str]:
+    """The tables of the P4-11 results and of the baseline report, from the record of the runs."""
+    record = json.loads(_read("docs/evidence/phase-4/p4-11/sequence.json"))
+    text = _read("docs/evidence/phase-4/results.md")
+    rows = {row[0]: row for row in _rows(text) if row[0].isdigit() and len(row) == 9}
+    if len(rows) != len(record["runs"]):
+        yield "results.md: the table does not have one row for each run"
+    for run in record["runs"]:
+        row = rows.get(str(run["run"]))
+        numbers = (
+            f"{run['vm']['available_min_mib']:,.0f}",
+            f"{run['host_available_min_mb']:,.0f}",
+            f"{run['events_per_s']:,.0f}",
+            f"{run['batch_p95_ms']:.1f}",
+            f"{run['drain_s']:.1f}",
+        )
+        if row is not None and tuple(row[4:]) != numbers:
+            yield f"results.md: run {run['run']} says {row[4:]}, the record {list(numbers)}"
+    ratios = record["verdict"]["ratios_to_a"]
+    baseline = _read("docs/BASELINE_REPORT.md")
+    baseline = baseline[baseline.index("### 8.5") :]
+    for row in _rows(baseline):
+        runs = [r for r in record["runs"][1:] if r["valid"] and r["condition"] == row[0][:1]]
+        if len(row) != 6 or not runs:
+            continue
+        name = row[0][:1]
+        rate = f"{statistics.median(r['events_per_s'] for r in runs):,.0f}"
+        slow = f"{statistics.median(r['batch_p95_ms'] for r in runs):.1f} ms"
+        if name in ratios:
+            rate += f" ({ratios[name]['throughput']:.3f} of A)"
+            slow += f" ({ratios[name]['latency_p95']:.3f})"
+        numbers = (
+            str(len(runs)),
+            f"{min(r['vm']['available_min_mib'] for r in runs):,.0f} MiB",
+            f"{min(r['host_available_min_mb'] for r in runs):,.0f} MB",
+            rate,
+            slow,
+        )
+        if tuple(row[1:]) != numbers:
+            yield f"BASELINE_REPORT 8.5: {name} says {row[1:]}, the record {list(numbers)}"
+
+
 CHECKS: Final = (
+    alert_thresholds,
+    measured,
     matrix,
     tests_have_rows,
     register,

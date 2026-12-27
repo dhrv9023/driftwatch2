@@ -7,7 +7,13 @@ import time
 from typing import Any
 
 import pytest
-from driftwatch_core.redaction import redact_content, redact_event, redact_text
+from driftwatch_core.redaction import (
+    redact_attributes,
+    redact_content,
+    redact_event,
+    redact_text,
+)
+from secret_shapes import SHAPES
 
 
 def _word(length: int = 24) -> str:
@@ -122,3 +128,44 @@ def test_hostile_text_takes_linear_time(unit: str) -> None:
     began = time.perf_counter()
     redact_text(text)
     assert time.perf_counter() - began < 3.0  # Room for a slow CI runner.
+
+
+# ----- attributes (Phase 4 closing audit F3, ADR-0021 D21)
+
+
+@pytest.mark.parametrize("name", SHAPES)
+def test_an_attribute_loses_every_known_shape(name: str) -> None:
+    word = _word(16)
+    value = SHAPES[name].format(s=word)[:256]
+    event = {"attributes": {"note": value, "count": 3, "flag": True}}
+    clean = json.loads(redact_event(event, json.dumps(event)))["attributes"]
+    assert word not in clean["note"]
+    assert (clean["count"], clean["flag"]) == (3, True)
+    assert redact_attributes(clean) == clean
+
+
+@pytest.mark.parametrize("name", ["db_password", "token", "api_key", "client.secret", "auth_key"])
+def test_the_name_of_an_attribute_announces_its_value(name: str) -> None:
+    assert redact_attributes({name: "short"}) == {name: "[REDACTED:credentials]"}
+    assert redact_attributes({name: 12}) == {name: 12}  # A count of tokens, for example.
+
+
+@pytest.mark.parametrize("name", ["tokenizer", "password_policy", "keyboard", "index_version"])
+def test_other_names_do_not(name: str) -> None:
+    assert redact_attributes({name: "short"}) == {name: "short"}
+
+
+@pytest.mark.parametrize("length", [255, 256])
+def test_a_redacted_attribute_stays_within_the_contract(length: int) -> None:
+    """A marker is longer than a short address, so the value could pass the limit of 256."""
+    value = ("a@b.co " * 40)[:length]
+    clean = redact_attributes({"note": value})["note"]
+    assert clean == "[REDACTED]"
+    fits = redact_attributes({"note": "a@b.co " + "x" * 200})["note"]
+    assert fits.startswith("[REDACTED:email] x")
+
+
+def test_an_attribute_without_a_finding_keeps_the_exact_text_of_the_event() -> None:
+    event = {"attributes": {"note": "Gr\u00fc\u00dfe", "n": 1.50}, "content": None}
+    text = json.dumps(event, indent=2)
+    assert redact_event(event, text) == text

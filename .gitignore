@@ -34,6 +34,9 @@ node_modules/
 appendonlydir/
 pgdata/
 
+# The example of the README, saved in the repository folder
+/try_it.py
+
 # Editor and OS
 .idea/
 .DS_Store

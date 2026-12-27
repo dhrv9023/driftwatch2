@@ -578,3 +578,23 @@ def test_the_billed_cost_in_summary_and_detail(api: Api) -> None:
         summary, detail = cost(number, *amounts)
         assert summary == detail
         assert (summary["amount"], summary["state"], summary["basis"]) == (amount, state, basis)
+
+
+def test_a_new_row_without_content_holds_sql_null(api: Api) -> None:
+    """Not the JSON value null (Phase 4 closing audit F6; ADR-0020 B1)."""
+    ids = []
+    forms: list[dict[str, Any]] = [{}, {"content": {}}, {"content": {"input_text": None}}]
+    for content in forms:
+        made = _made(T0 + timedelta(days=70), **content)
+        api.store(made)
+        ids.append(made["event_id"])
+    names = ",".join(f"'{name}'" for name in ids)
+    where = f"FROM request_observations WHERE event_id IN ({names})"
+    assert api.stack.psql(f"SELECT count(*) {where} AND content IS NULL") == "3"
+    kept = _made(T0 + timedelta(days=70), content={"input_text": ""})
+    api.store(kept)
+    found = api.stack.psql(
+        "SELECT content::text FROM request_observations"  # noqa: S608 - an id made here
+        f" WHERE event_id = '{kept['event_id']}'"
+    )
+    assert json.loads(found) == {"input_text": ""}

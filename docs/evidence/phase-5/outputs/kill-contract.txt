@@ -12,4 +12,4 @@ KILLED | schema 1.1: an estimate beside a measured count passes | FAILED tests/c
 KILLED | SDK: writes 1.1 for every event | FAILED tests/unit/test_sdk.py::test_build_event_fills_the_contract_fields
 KILLED | query API: an estimate is called measured | FAILED tests/unit/test_pricing.py::test_a_measured_count_wins_over_an_estimate
 KILLED | query API: currencies are added | FAILED tests/unit/test_pricing.py::test_adding_billed_and_calculated_costs
-after restoring every file: 875 passed in 7.11s
+after restoring every file: 885 passed in 6.83s

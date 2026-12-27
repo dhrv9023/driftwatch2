@@ -1,6 +1,7 @@
 """Prometheus and Grafana as Compose starts them (gates P4-1, P4-6, P4-8; ADR-0020 D21 to D23)."""
 
 import json
+import re
 import time
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -188,3 +189,17 @@ def test_real_alerts_fire_and_clear(observed: Stack) -> None:
         observed.compose("start", "postgres")
         observed.compose("start", "worker")
     _until(lambda: not firing() & expected, "both alerts clear", 90)
+
+
+def test_no_service_leaves_an_unnamed_volume() -> None:
+    """A volume that an image declares and Compose does not name outlives ``down`` (audit F11)."""
+    with Stack(services=(*SERVICES, "otel-collector", "jaeger")) as stack:
+        lines = stack.compose("ps", "--all", "--no-trunc", "--format", "json").splitlines()
+        mounts = {item["Service"]: item["Mounts"].split(",") for item in map(json.loads, lines)}
+    assert {"jaeger", "postgres", "prometheus"} <= mounts.keys()
+    unnamed = {
+        service
+        for service, names in mounts.items()
+        if any(re.fullmatch(r"[0-9a-f]{64}", name) for name in names)
+    }
+    assert unnamed == set()

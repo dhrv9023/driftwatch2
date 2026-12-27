@@ -5,4 +5,6 @@ Every output file of this phase, with its kind, its SHA-256 (of the file with LF
 | File | Kind | SHA-256 | Command | Commit |
 |---|---|---|---|---|
 | [outputs/released-files.txt](outputs/released-files.txt) | fixture | `c9e45b7c2fa60292d9326ef7fe0e400057a52dae4981721b22be74ac42ca9997` | `git show phase-4-complete:<file>` and the working tree, `sha256sum` | stage B commit |
-| [outputs/kill-contract.txt](outputs/kill-contract.txt) | fixture (kill proof) | `6c7818533a85bacd9a05f8a6a5c20746b1590f49d621c6fe527b43da0e0e2673` | one change at a time, then `pytest -x` on the named tests; the files are restored byte for byte | stage B commit |
+| [outputs/kill-contract.txt](outputs/kill-contract.txt) | fixture (kill proof) | `90932d39e1765f7c1b3b7cd66f9efc2e9e8a3035053ff4cf39628127c93bc017` | one change at a time, then `pytest -x` on the named tests, without bytecode files; the files are restored byte for byte; repeated in stage C with the same result | stage C commit |
+| [outputs/kill-privacy-c.txt](outputs/kill-privacy-c.txt) | fixture (kill proof) | `732f6d43d0ae4d7cadf84dc2c91aa758e5862e8f0b71da20601a4d5eab3a6f6c` | one change at a time, then `pytest -x` on the named tests, without bytecode files; the files are restored byte for byte | stage C commit |
+| [outputs/kill-stack-c.txt](outputs/kill-stack-c.txt) | fixture (kill proof) | `2bf7381492a9324dc2ddc1a51e067897747c5f26702f0ed17ac46f21f3775278` | one change at a time, the image rebuilt for KD5, then `pytest -m integration` on the named tests | stage C commit |

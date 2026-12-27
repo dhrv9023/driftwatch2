@@ -1,0 +1,12 @@
+kind: kill proof (fixture) | stage C | each line: one change of the code, the first test that failed
+KILLED | attributes are queued as they were sent (F3) | FAILED tests/unit/test_redaction.py::test_an_attribute_loses_every_known_shape[db-password]
+KILLED | the name of an attribute is ignored | FAILED tests/unit/test_redaction.py::test_the_name_of_an_attribute_announces_its_value[db_password]
+KILLED | a value over 256 characters is kept | FAILED tests/unit/test_redaction.py::test_a_redacted_attribute_stays_within_the_contract[255]
+KILLED | Cookie headers are not looked for (F5) | FAILED tests/unit/test_redaction_shapes.py::test_the_shape_is_removed_alone_and_inside_a_text[cookie]
+KILLED | Authorization with other schemes is not looked for (F5) | FAILED tests/unit/test_redaction_shapes.py::test_the_shape_is_removed_alone_and_inside_a_text[authorization-token]
+KILLED | GitLab tokens are not looked for (F5) | FAILED tests/unit/test_redaction_shapes.py::test_the_shape_is_removed_alone_and_inside_a_text[gitlab]
+KILLED | MASTER_KEY is not a name (F5) | FAILED tests/unit/test_redaction_shapes.py::test_the_shape_is_removed_alone_and_inside_a_text[master-key]
+KILLED | the full-width signs are not signs (F5) | FAILED tests/unit/test_redaction_shapes.py::test_the_shape_is_removed_alone_and_inside_a_text[full-width-equals]
+KILLED | query API: stored attributes are shown as they are | FAILED tests/unit/test_query_api.py::test_stored_text_is_redacted_again
+KILLED | query API: the detail counts a paid call as local time (F7) | FAILED tests/unit/test_query_api.py::test_a_paid_call_neither_adds_to_the_local_time_nor_hides_it
+after restoring every file: 470 passed in 11.64s

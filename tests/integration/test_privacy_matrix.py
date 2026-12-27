@@ -103,6 +103,31 @@ def _poison(stack: Stack, texts: list[str]) -> None:
     until(lambda: int(stack.redis_cli("XLEN", KEYS.dead)) > before or None, "the dead letter", 60)
 
 
+def _attributes(stack: Stack, texts: list[str]) -> None:
+    """Every text as an attribute, which is accepted with and without content capture (F3)."""
+    before = int(stack.psql("SELECT count(*) FROM request_observations"))
+    events = [
+        build_event(
+            project_id=PROJECT_ID,
+            request_id="req-attributes",
+            operation="matrix",
+            attributes={"note": text},
+        )
+        for text in texts
+    ]
+    headers = {"Authorization": f"Bearer {stack.token}", "Content-Type": "application/x-ndjson"}
+    for start in range(0, len(events), 50):
+        answer = httpx.post(
+            f"{stack.api}/v1/events/batch",
+            content="\n".join(events[start : start + 50]).encode(),
+            headers=headers,
+            timeout=30,
+        )
+        assert answer.json()["rejected"] == 0
+    count = "SELECT count(*) FROM request_observations"
+    until(lambda: int(stack.psql(count)) >= before + len(events) or None, "the attributes")
+
+
 def _shell(stack: Stack, service: str, script: str) -> str:
     """The output of a command in a container; as base64, because it may be binary."""
     encoded = stack.compose("exec", "-T", service, "sh", "-c", f"{script} | base64 -w0")
@@ -134,6 +159,10 @@ def _questions(marker: str) -> tuple[list[str], list[str]]:
 def _run(stack: Stack, condition: str) -> tuple[str, dict[str, dict[str, int]]]:
     marker = "marker" + secrets.token_hex(6)
     texts, words = _questions(marker)
+    # The same shapes with secrets of their own, without the marker: attributes are always stored.
+    notes = {name: "Z" + secrets.token_hex(8) for name in SHAPES}
+    _attributes(stack, [shape.format(s=notes[name]) for name, shape in SHAPES.items()])
+    words += notes.values()
     answers = []
     for text in texts:
         status, body = ask(stack, text)
