@@ -16,6 +16,7 @@ from driftwatch_evaluations.evaluators import (
     Passage,
     ReferenceCorrectness,
     RetrievalRelevance,
+    answers_question,
     deterministic,
     lexical_verdict,
 )
@@ -230,3 +231,62 @@ def test_the_documented_figures_are_the_ones_of_the_fixture() -> None:
         right, total = _score(name)
         line = f"| `{name}` | {right} of {total} | {right / total:.3f} | {BARS[name][0]:.2f} |"
         assert line in text, name
+
+
+# ----- the thresholds, on both sides (audit P5-F10, AR-17)
+
+_WORDS = [f"q{letter}k" for letter in "abcdefghijklmnopqrstuvwxyz"]
+
+
+def _text(count: int) -> str:
+    return " ".join(_WORDS[:count])
+
+
+@pytest.mark.parametrize(
+    ("shared", "verdict"),
+    [
+        (8, "supported"),
+        (7, "supported"),
+        (6, "unsupported"),
+        (3, "unsupported"),
+        (2, "insufficient_context"),
+    ],
+)
+def test_the_share_of_words_that_supports_a_claim(shared: int, verdict: str) -> None:
+    """Ten words: 0.7 of them support, 0.3 are about the subject."""
+    passage = Passage("d#1", "d", _text(shared))
+    assert lexical_verdict(_text(10), [passage])[0] == verdict
+
+
+@pytest.mark.parametrize(("shared", "relevant"), [(4, False), (5, True), (6, True)])
+def test_the_share_of_a_question_that_an_answer_needs(shared: int, relevant: bool) -> None:
+    """A quarter of twenty words."""
+    assert answers_question(_text(20), _text(shared), ()) is relevant
+
+
+@pytest.mark.parametrize(("shared", "relevant"), [(4, False), (5, True), (6, True)])
+def test_the_share_of_a_question_that_the_passages_around_need(shared: int, relevant: bool) -> None:
+    """Half of ten words, with a sentence that holds the whole answer."""
+    passage = Passage("d#1", "d", f"kangaroo {_text(shared)}")
+    assert answers_question(_text(10), "kangaroo", [passage]) is relevant
+
+
+@pytest.mark.parametrize(("held", "relevant"), [(4, False), (5, True), (6, True)])
+def test_the_share_of_an_answer_that_a_sentence_around_needs(held: int, relevant: bool) -> None:
+    """A sentence counts from half of the ten words of the answer on."""
+    answer = " ".join(f"x{word}" for word in _WORDS[:10])
+    part = " ".join(answer.split()[:held])
+    passage = Passage("d#1", "d", f"{part} {_text(10)}")
+    assert answers_question(_text(10), answer, [passage]) is relevant
+
+
+@pytest.mark.parametrize("answer", ["Kangaroos live in Australia.", "Yes."])
+def test_a_question_of_stop_words_does_not_apply(answer: str) -> None:
+    """P5-F13: any answer was relevant to it."""
+    case = Case(case_id="c", question="What is it, and why?", status="reviewed", provenance="test")
+    result = AnswerRelevance().evaluate(case, Observation(answer))
+    assert (result.state, result.reason, result.value) == (
+        "not_applicable",
+        "question_without_terms",
+        None,
+    )

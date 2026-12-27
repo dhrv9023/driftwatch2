@@ -123,7 +123,7 @@ def answers_question(question: str, answer: str, passages: Sequence[Passage]) ->
     if claim_text.abstains(answer):
         return False
     wanted, said = terms(question), terms(answer)
-    if not wanted or share(wanted, said) >= RELEVANT_SHARE:
+    if share(wanted, said) >= RELEVANT_SHARE:
         return True
     around = set(said)
     for passage in passages:
@@ -197,10 +197,15 @@ class LexicalGroundedness:
 
 
 class AnswerRelevance:
+    """Version 2: a question without a single word that carries meaning cannot be compared with an
+    answer. It does not apply; version 1 took every answer for relevant (P5-F13)."""
+
     name = "answer_relevance"
-    version = "1"
+    version = "2"
 
     def evaluate(self, case: Case, seen: Observation) -> Result:
+        if not terms(case.question):
+            return _without(self, "not_applicable", "question_without_terms")
         if seen.error is not None or seen.answer is None:
             return _without(self, "incomplete", seen.error or "no_answer")
         about = answers_question(case.question, seen.answer, seen.passages)
