@@ -154,3 +154,68 @@ A deleted or altered ledger or raw output, a freeze outside the ledger and an ed
 ### 14.4 New rows in the register
 
 [PHASE_GATES](../../PHASE_GATES.md) section 6 has eleven more rows. For Phase 6: F5, F6, F7, F10, F11, F13, F14. For Phase 7: F12, F15. For Phase 11A: F19. The row `P5-HL` is the labelling by the owner. F20 keeps its two earlier rows, and the five rows of section 13 are unchanged.
+
+### 14.5 Result of the audit
+
+An independent session audited a fresh clone of `40df43c`, read-only, with the verdict **READY WITH LIMITATIONS**: S1 0, S2 2, S3 9, S4 10. It computed the judge figures again (95 of 98, lower bound 0.914) and found no privacy leak, no cross-project read, no lost event and no contract break. The two S2 findings are fixed (14.1, 14.2), the others corrected in the records (14.3), registered (14.4) or disclosed. Every finding, and what the audit could not verify: [audit-triage.md](audit-triage.md). **The fixes were not audited again.**
+
+### 14.6 Decisions of the owner, 2026-12-27
+
+| Id | Decision |
+|---|---|
+| O1 | The minimums of the judge and the pass marks of the evaluators are accepted as set |
+| O2 | Redaction of text attributes before storage (D21) is accepted. The gap F7 is registered for Phase 6 and not fixed now |
+| O3 | The 20 harder questions q21 to q40 stay AI-drafted drafts |
+| O4 | ADR-0021 and D1 to D24 are accepted, the labels made by an AI among them |
+| O5 | P5-1, P5-3 to P5-6, P5-8, P5-9 and P5-11 to P5-13 are closed. P5-2 is closed as limited: it holds for the simulated model; with real models 2 of 15 cases varied in three evaluators. P5-7 and P5-10 stay open because the annotator is an AI. RD4, RD5, RG2 and G7 stay open until a person has labelled |
+| O6 | The owner labels the 160 claims later. Verbatim, 2026-12-27, 20:48 IST (UTC+05:30): "i will label anything later , currently everything has to be ai made i will make chages once the whoe project is made". Register row `P5-HL` |
+| O7 | The commits `c9501fb` and `c0a0c66` stay as they are; no history is rewritten. Registered for Phase 11A |
+
+**The judge stays ADVISORY.** The statements of sections 1, 4 and 8 that no gate is decided and that ADR-0021 waits for the owner describe the state before these decisions.
+
+| Decision | Review |
+|---|---|
+| D1 registry v2 | owner-reviewed 2026-12-27 |
+| D2 answers of the query API | owner-reviewed 2026-12-27 |
+| D3 contract 1.1, token counts | owner-reviewed 2026-12-27 |
+| D4 contract 1.1, billed cost | owner-reviewed 2026-12-27 |
+| D5 accepted versions | owner-reviewed 2026-12-27 |
+| D6 proof that released files are unchanged | owner-reviewed 2026-12-27 |
+| D7 chunking | owner-reviewed 2026-12-27 |
+| D8 dataset format | owner-reviewed 2026-12-27 |
+| D9 categories | owner-reviewed 2026-12-27 |
+| D10 size and split | owner-reviewed 2026-12-27 |
+| D11 harder questions | owner-reviewed 2026-12-27 |
+| D12 groundedness | owner-reviewed 2026-12-27 |
+| D13 result contract | owner-reviewed 2026-12-27 |
+| D14 text in results | owner-reviewed 2026-12-27 |
+| D15 where results go | owner-reviewed 2026-12-27 |
+| D16 read API | owner-reviewed 2026-12-27 |
+| D17 CLI | owner-reviewed 2026-12-27 |
+| D18 judge | owner-reviewed 2026-12-27 |
+| D19 held-out guard | owner-reviewed 2026-12-27 |
+| D20 label storage | owner-reviewed 2026-12-27 |
+| D21 attributes (F3) | owner-reviewed 2026-12-27 |
+| D22 claims in Git | owner-reviewed 2026-12-27 |
+| D23 intervals | owner-reviewed 2026-12-27 |
+| D24 labels by an AI | owner-reviewed 2026-12-27 |
+| P5-D25 guard of the held-out records after the audit | **pending owner review** |
+
+### 14.7 Behaviour that the fixes changed
+
+- `driftwatch eval run` stops with exit code 4 if the validation record of the judge does not agree with the raw output, also when no judge is used. With the committed files nothing changes. This touches the closed gates P5-8, P5-9 and P5-12 only when a record was altered.
+- The commands that freeze, tune or measure the judge refuse to start if the held-out records differ from their Git history, and a freeze after the held-out run needs a reason. This makes P5-6 stricter.
+- `poe check` has one more step, `check-held-out`. It needs the whole Git history.
+- `poe check-docs` compares more. No service, API, database or contract changed.
+
+### 14.8 Commits and CI runs after the audit
+
+| Item | Commit | CI run | Result |
+|---|---|---|---|
+| F1 | `2fba44c` | 52137667983 | green |
+| F2 | `a915b7b` | 52139748364 | green |
+| Record corrections | `0ef2445` | 52141816902 | green |
+| Register | `cb58177` | 52143940725 | green |
+| Status and this report | the commit of this line, the head of the branch | in the final report to the owner | |
+
+After these commits the whole state is checked once more in a fresh clone; the result is in the final report to the owner.

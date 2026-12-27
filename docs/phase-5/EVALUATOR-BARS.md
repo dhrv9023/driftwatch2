@@ -1,6 +1,6 @@
 # Accuracy bars of the deterministic evaluators, pre-registered
 
-- **Written:** 2026-12-27, before any evaluator or fixture exists. **DELEGATED criterion, owner review pending.** Gate P5-3.
+- **Written:** 2026-12-27, before any evaluator or fixture exists. **DELEGATED criterion, owner review pending.** Gate P5-3. Accepted as set by the owner on 2026-12-27.
 - **Metric:** accuracy, the share of fixture cases in which the evaluator gives the expected verdict.
 - **Fixture:** `tests/unit/fixtures/evaluator_cases.json`. Its expected verdicts hold **by construction** (a sentence copied from a passage is in that passage; an altered number is not) or come from the reference answers that the owner approved on 2026-12-26. They are not human judgements and are never used to validate the judge.
 
