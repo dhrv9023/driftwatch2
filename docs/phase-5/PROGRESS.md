@@ -11,11 +11,11 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | A to J done; K: final check in a fresh clone |
+| Stage | A to K done |
 | Base commit | `8f6a9e5` (`main`, tag `phase-4-complete`) |
 | Delegated decisions so far | D1 to D24 (PLAN section 3), assignments E1 to E24 (PLAN section 6) |
 | Open issues | The labels are made by an AI, so the human-labelled requirement stays open. Integration tests run one file at a time |
-| Next action | Final check of the pushed commit in a fresh clone, green CI, then stop. The owner: audit, labels by a person, gates. The held-out set is used up: never run it or tune again |
+| Next action | None for the builder. The owner: audit, labels by a person, gates. The held-out set is used up: never run it or tune again |
 
 ## Stages
 
@@ -29,9 +29,10 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 | E Core build | done: `packages/evaluations`, `apps/cli`, migration 0005, two read-only endpoints, `datasets/rag`, the labelling kit's tools, judge selection, freeze and held-out run; 12 kill proofs; all 9 wheels verified; 3,277 unit and contract tests passed and one skipped (it needs the kit of stage F); 127 integration tests passed, two of them after an update for the new tables | `63be7fc`, `6566ee5` | 52073911825 failed: one integration test. It trusted a readiness answer from before the database restart; the test waits for the container's health check now. 52075563856, green (5 jobs) |
 | F Labelling kit | done: 160 claims with their passages, the guide, the label file and its check. The model answers were made once; the choice of claims was corrected twice before any label existed (PLAN 3.2) | `d4acaf3` | 52078188034, green (5 jobs) |
 | G Judge | done: rule for AI labels, 160 labels, dataset version 2; four candidates measured, `qwen2.5:7b` frozen without tuning; the one held-out run: 95 of 98, status ADVISORY because the labels are AI-made; three disagreements read ([results](../evidence/phase-5/results.md)) | `6f676b7`, `1f3c417`, `69c23c8`, `6e33e4e` and the commit of this line | 52084494069 and 52111404531, green (5 jobs) |
-| H Proof | done: `proof-evaluation` with the stub (14 scenarios, also in CI) and with the real models; the proofs of Phases 3 and 4 again, stub and live. The first attempts of the script failed through mistakes of the script itself, not of the product | `f7ece86`, `0fbe7c0` | 52114925832, green (5 jobs) |
-| I Self-review | done: two S2 defects found and fixed, 10 of 10 faults caught, 127 integration tests alone, README and CONTRIBUTING in a fresh clone ([self-review](../evidence/phase-5/self-review.md)) | the commit of this line | see the final report |
-| J Records | done: [completion report](../evidence/phase-5/completion-report.md), register, project status | the commit of this line | see the final report |
+| H Proof | done: `proof-evaluation` with the stub (14 scenarios, also in CI) and with the real models; the proofs of Phases 3 and 4 again, stub and live. The first attempts of the script failed through mistakes of the script itself, not of the product | `f7ece86`, `0fbe7c0` | 52114925832 and 52117127739, green (5 jobs) |
+| I Self-review | done: two S2 defects found and fixed, 10 of 10 faults caught, 127 integration tests alone, README and CONTRIBUTING in a fresh clone ([self-review](../evidence/phase-5/self-review.md)) | `c5da097` | 52119694411, green (5 jobs) |
+| J Records | done: [completion report](../evidence/phase-5/completion-report.md), register, project status | `c5da097` | 52119694411, green (5 jobs) |
+| K Final check | done: checks, builds and the README in a fresh clone; the integration suite in other orders found three tests that depended on the order (SR-8), fixed; 127 passed in two random orders and with each file reversed | `64bfc92`, `d4ed74f` and the commit of this line | 52121854558 and 52123779992, green (5 jobs) |
 
 **Found in stage B:** two integration tests named the newest migration as `0003`; corrected to `0004`. The boundary fixture used `1.1` as its example of an unknown version; it is `1.2` now. The counter `driftwatch_events_rejected_total` keeps its label values: the four query codes cannot refuse an event.
 

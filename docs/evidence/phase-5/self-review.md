@@ -13,6 +13,7 @@
 | SR-5 | S4 | A judge output that names `verdict` twice is read with the last one | **Not fixed.** The model is bound to a schema that does not allow it, and none of the 540 recorded outputs has it. A change would need a new evaluator version and with it a new validation. Register row |
 | SR-6 | S4 | With a time limit of 2 s or less, an Ollama that is not running is reported as `timeout` instead of `unavailable` on Windows | **Not fixed:** the default is 120 s; the call is counted as failed in both cases. Register row |
 | SR-7 | S3 | The frozen judge accepted 2 of 15 claims with an added negation, and calls half of the contradictions `unsupported` | **Known limit** of the measured judge ([results.md](results.md) section 3). Register row |
+| SR-8 | S3 | Three integration tests, one of them from Phase 2, passed only when certain other tests had not run before them: they shared a project, queued events or the capture setting. Found with random orders. A fault of the tests, not of the product; no text leaked | Fixed in `64bfc92` and `d4ed74f`: each test sets its own condition. The orders that failed pass now ([outputs/integration-orders.txt](outputs/integration-orders.txt)) |
 
 ## 2. Probes
 
@@ -38,7 +39,7 @@
 | AR-1 to AR-7, AR-9, AR-12 | the tests of their rows in the [RTM](../../phase-5/RTM.md) |
 | AR-8 numbers and stale words | `poe check-docs`; the figures of results.md are computed again by a test; a search for stale words |
 | AR-10 regressions | the whole earlier suite; the proofs of Phases 3 and 4, stub and live, passed again |
-| AR-11 order and leftovers | 3,298 unit and contract tests in three random orders; every integration test in a process of its own ([outputs/integration-alone.txt](outputs/integration-alone.txt)); no container or volume left |
+| AR-11 order and leftovers | 3,298 unit and contract tests in three random orders; every integration test in a process of its own ([outputs/integration-alone.txt](outputs/integration-alone.txt)); the whole integration suite in two random orders and with each file reversed, after SR-8 was fixed; no container or volume left |
 | AR-13 documents | the commands of README and CONTRIBUTING, literally, in a fresh clone, with the whole stack, a question, both APIs and the dashboards; not the integration suite and the proofs, which ran in the working copy. It found SR-2 to SR-4 |
 | AR-14 claims | results.md names load, computer, noise and what the figures cannot say |
 

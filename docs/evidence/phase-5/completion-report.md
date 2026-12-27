@@ -32,8 +32,9 @@ No Python dependency, image or model was added. Two images have a newer digest (
 | E Core | `63be7fc`, `6566ee5` | 52073911825, then 52075563856 | **red**: an integration test trusted a stale readiness answer; then green |
 | F Labelling kit | `d4acaf3`, `b5b4921` | 52078188034, 52079683567 | green |
 | G Labels, judge | `6f676b7`, `1f3c417`, `69c23c8`, `6e33e4e`, `1bba7a5` | 52084494069, 52111404531 | green |
-| H Proof | `f7ece86`, `0fbe7c0` | 52114925832 (`f7ece86`) | green |
-| I, J Self-review, records | this commit | see the owner's final report | |
+| H Proof | `f7ece86`, `0fbe7c0` | 52114925832, 52117127739 | green |
+| I, J Self-review, records | `c5da097` | 52119694411 | green |
+| K Final check | `64bfc92`, `d4ed74f`, and the commit of this line | 52121854558, 52123779992; the last one is in the owner's final report | green |
 
 ## 4. Gate matrix
 
@@ -68,6 +69,7 @@ No Python dependency, image or model was added. Two images have a newer digest (
 | `poe check`: format, lint, types for two systems, 13 document checks, unit and contract tests | 3,304 passed, 0 failed, 0 skipped | fixture |
 | The same tests in three random orders (at `f7ece86`) | 3,298 passed each time | fixture |
 | 127 integration tests, each alone in its own process | 127 passed, 0 failed, 0 skipped (at `0fbe7c0`) | stub |
+| The 127 together in other orders | at first **2 failed** (seed 7, `c5da097`) and **1 failed** (seed 8, `64bfc92`), through the tests themselves (self-review SR-8). After the fixes 127 passed: seed 7 at `64bfc92`, seed 8 and each file reversed at `d4ed74f` | stub |
 | `poe proof-evaluation` (`f7ece86`) | 14 scenarios, all checks passed, 75 s | stub |
 | `poe proof-evaluation-live` (`f7ece86`) | passed, 448 s | live-model |
 | Proofs of Phases 3 and 4 again | passed, stub and live | stub, live-model |

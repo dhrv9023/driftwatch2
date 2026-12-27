@@ -1,0 +1,12 @@
+kind: stub | home | the whole integration suite (127 tests) in one process, in other orders than the file order
+random orders: DW_TEST_SEED=<n> shuffles the files and the tests in each file
+reversed: files in the usual order, the tests in each file reversed
+
+code c5da097, seed 7:   2 failed, 125 passed in 796.23s
+  FAILED tests/integration/test_scenarios.py::test_s03_worker_killed[kill-after-commit]
+  FAILED tests/integration/test_evaluation_store.py::test_another_project_sees_nothing
+code 64bfc92, seed 7:   127 passed in 810.38s
+code 64bfc92, seed 8:   1 failed, 126 passed
+  FAILED the test with capture on in tests/integration/test_privacy_matrix.py
+code d4ed74f, seed 8:   127 passed in 803.28s
+code d4ed74f, reversed: 127 passed in 804.61s
