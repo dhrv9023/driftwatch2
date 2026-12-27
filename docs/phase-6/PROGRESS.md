@@ -12,7 +12,7 @@ Work only on branch `phase-6/implementation`. Read this file, [PLAN.md](PLAN.md)
 |---|---|
 | Base commit | `e73291e` (end of `phase-5/implementation`) |
 | Delegated decisions so far | P6-D1 to P6-D25 (PLAN section 3), owner review pending |
-| Next action | Stage B |
+| Next action | Paused for disk space, see below. Then: finish stage B (whole integration suite in three random orders), then stage C |
 
 **The first check of the prompt was not met, and the owner changed it.** Phase 5 was not merged and not tagged when this phase began. The owner's words, 2026-12-27: "we will merge phase 5 and tag it in moerning , u can sart with phase 6 as soon as the phase 5 session is compelted". So this branch starts from the last commit of Phase 5 and not from `main`, and contract 1.1 and registry v2 are compared with that commit as long as the tag does not exist. The owner also asked to continue at stop conditions by the builder's own decision; each such case is recorded here.
 
@@ -21,7 +21,8 @@ Work only on branch `phase-6/implementation`. Read this file, [PLAN.md](PLAN.md)
 | Stage | Result | Commit | CI |
 |---|---|---|---|
 | 0 Recon | done, see below | with stage A | with stage A |
-| A Plan and pre-registration | done | the commit of this line and the one after it | pending |
+| A Plan and pre-registration | done | `4e00a36` | run 52148518984 was cancelled by the next push; its content is covered by the run of stage B |
+| B Register fixes | fixes done, integration proof open | `0932f5c` | run 52149304993, in progress when this was written |
 
 ## Stage 0
 
@@ -29,3 +30,9 @@ Work only on branch `phase-6/implementation`. Read this file, [PLAN.md](PLAN.md)
 - **Resources at the start:** 5.1 GB of memory and 19 GB on the working drive free, mains power, no container running. The owner's game download was running.
 - **Suites at `e73291e`:** 3,364 unit and contract tests passed; the integration suite is in the next entry.
 - **Read:** CLAUDE.md, ROADMAP (Phases 6, 7), PHASE_GATES (protocol, Phase 6, register), ADR-0005, 0006, 0016, 0021, the Phase 5 plan, results, audit triage, evaluation.md and facts source, PRODUCT_REQUIREMENTS and RISK_REGISTER rows for this phase, at `e73291e`. Not read in full again: the plans of Phases 2 to 4 and ADR-0001 to 0004, 0007 to 0015, 0017 to 0020; looked up where needed.
+
+## Pause for disk space, 2026-12-27 23:40
+
+Free space on the working drive fell from 19 GB to 8.9 GB, below the limit of 10 GB at which the prompt says to stop. The cause is the owner's game download, which was still writing; Docker keeps its data on another drive and this repository takes 0.17 GB. The owner allowed closing the game launcher only from about 00:35, so it was left running. No new Docker, Ollama or test stage starts until at least 10 GB are free. The integration run that had already begun was left to finish.
+
+Not committed: the first modules of the release package (`packages/evaluations/src/driftwatch_evaluations/release/`), written but neither checked nor tested.
