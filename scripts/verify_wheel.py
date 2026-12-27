@@ -126,11 +126,14 @@ def _check_contract_files() -> None:
 
 
 def _check_sample_data() -> None:
+    from driftwatch_sample_rag.chunkset import frozen_chunks, recorded, text_hash
     from driftwatch_sample_rag.corpus import load_documents, load_questions
 
     documents, questions = load_documents(), load_questions()  # Checks every checksum.
     if not files(SAMPLE).joinpath("data/corpus/LICENSE").is_file():
         sys.exit("the licence of the documents is missing from the wheel")
+    if {c.source_id: text_hash(c.text) for c in frozen_chunks()} != recorded()["chunks"]:
+        sys.exit("the chunks of the wheel are not the frozen ones")
     print(f"sample data: {len(documents)} documents, {len(questions)} questions")
 
 

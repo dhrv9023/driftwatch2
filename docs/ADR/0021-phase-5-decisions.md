@@ -15,7 +15,7 @@ The decisions D1 to D23, each with the rejected alternative, the reason, the con
 
 1. **Contract 1.1 adds five optional fields and nothing else** (D3, D4). A producer's estimate has fields of its own, so a measured count keeps its meaning. A billed cost is decimal text with a currency.
 2. **Registry v2 keeps all 17 codes of v1 and adds four** (D1). Released files are never edited; their hashes are pinned in tests (D6).
-3. **Chunking is frozen** under a versioned id that every item, label file and run record carries (D7).
+3. **Chunking is frozen** under a versioned id that every item, label file and run record carries (D7): `ck1-502a9c2e3d73a75c`, algorithm 1, at most 1,200 characters, 150 characters of overlap, 137 chunks. The SHA-256 of every chunk is committed, and a test fails if a text, an id or a setting changes. Frozen on 2026-12-27, before any item or label existed.
 4. **A result always shows numerator, denominator, state and the `advisory` flag** (D13). Failures stay in the denominator. There is no combined score.
 5. **The judge is optional and advisory until it passes** the minimum in [JUDGE-VALIDATION.md](../phase-5/JUDGE-VALIDATION.md), which was committed before any item, label or run existed.
 6. **The held-out set is evaluated once,** by a command that writes to a ledger before its first call (D19).

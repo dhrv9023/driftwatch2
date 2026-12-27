@@ -28,6 +28,7 @@ STATUSES: Final = frozenset({"planned", "built", "verified", "open"})
 # The rows of the register that each plan assigns: the letter of their ids and their number.
 REGISTERS: Final = {"docs/phase-4/PLAN.md": ("B", 17), "docs/phase-5/PLAN.md": ("E", 24)}
 NEW_TEST_FILES: Final = (  # the test files that Phases 4 and 5 added
+    "contract/test_chunking_freeze.py",
     "contract/test_contract_1_1.py",
     "contract/test_docs_check.py",
     "integration/test_dead_letter_retention.py",
