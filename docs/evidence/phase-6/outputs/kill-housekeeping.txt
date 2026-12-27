@@ -1,0 +1,17 @@
+evidence kind: fixture (kill proof). One change at a time in a throwaway copy of the tree, then pytest -x on the named tests.
+
+KB1 | F5: pooled claims only of judged cases again | caught | tests/unit/test_runner.py::test_the_pooled_figures_hold_the_claims_of_a_failed_case
+KB2 | F6: any existing file may be replaced | caught | tests/unit/test_cli.py::test_a_file_that_is_not_a_run_is_never_replaced[notes]
+KB3 | F6: evidence may be replaced | caught | tests/unit/test_cli.py::test_evidence_is_never_replaced_not_even_a_run
+KB4 | F6: the dataset folder is open | caught | tests/unit/test_cli.py::test_the_output_never_goes_into_the_dataset_folder[new.json]
+KB5 | F7: the old names only | caught | tests/unit/test_redaction.py::test_a_name_whose_value_has_no_shape_is_enough[bearer]
+KB6 | F10: lexical threshold 0.6 | caught | tests/unit/test_evaluators.py::test_the_share_of_words_that_supports_a_claim[6-unsupported]
+KB7 | F10: >= becomes > | caught | tests/unit/test_evaluators.py::test_the_share_of_words_that_supports_a_claim[7-supported]
+KB8 | relevance threshold 0.20 | caught | tests/unit/test_evaluators.py::test_the_share_of_a_question_that_an_answer_needs[4-False]
+KB9 | around threshold 0.4 | caught | tests/unit/test_evaluators.py::test_the_documented_figures_are_the_ones_of_the_fixture
+KB10 | subject threshold 0.2 | caught | tests/unit/test_evaluators.py::test_the_share_of_words_that_supports_a_claim[2-insufficient_context]
+KB11 | F13: a question of stop words applies again | caught | tests/unit/test_evaluators.py::test_a_question_of_stop_words_does_not_apply[Kangaroos
+KB12 | F14: other httpx errors escape | caught | tests/unit/test_providers.py::test_every_request_error_of_httpx_has_a_kind[DecodingError-other]
+KB13 | F14: InvalidURL escapes | caught | tests/unit/test_providers.py::test_an_address_that_is_no_url_has_a_kind
+
+13 of 13 caught

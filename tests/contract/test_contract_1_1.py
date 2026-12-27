@@ -41,6 +41,16 @@ RELEASED = {
         "f65822faf2dbb4abb9adf7c9895dcdf057701ca35851090c7e9b06c1bef5727a"
     ),
     "errors/v1.json": "43a4bb7fe4afe46ddf076c1ca669cc709dea1eb848e6e811d689996ceefe5d9a",
+    "events/1.1/event.schema.json": (
+        "d4f2b85e59e647fd77a0b040ef1fc66e2ced687c65fe39bb1c7d66d18667456d"
+    ),
+    "errors/v2.json": "18461c8b2ce9f656f46db643ba8b1d04cd989282375507ca6e3f6580743beaf8",
+}
+TAGS = {  # The tag that released a file. Until it exists, the pinned hash decides.
+    "events/1.0/event.schema.json": "phase-4-complete",
+    "errors/v1.json": "phase-4-complete",
+    "events/1.1/event.schema.json": "phase-5-complete",
+    "errors/v2.json": "phase-5-complete",
 }
 
 
@@ -93,7 +103,7 @@ def test_the_released_files_are_those_of_the_tag() -> None:
     """Skipped nowhere: without the tag, as in a shallow clone, the pinned hashes above decide."""
     root = Path(__file__).parents[2]
     for name, digest in RELEASED.items():
-        path = f"phase-4-complete:packages/core/src/driftwatch_core/contracts/{name}"
+        path = f"{TAGS[name]}:packages/core/src/driftwatch_core/contracts/{name}"
         shown = subprocess.run(  # noqa: S603
             ["git", "show", path],  # noqa: S607
             cwd=root,

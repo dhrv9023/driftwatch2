@@ -70,24 +70,24 @@ One row for each requirement. Status: `planned`, `built` (test or proof exists a
 
 | Id | Source | Verbatim text | Type | Design element | Test ids | Proof or measurement | Evidence kind | Status | Owner action |
 |---|---|---|---|---|---|---|---|---|---|
-| H1 | PHASE_GATES, section 6 | A/A tolerance and repeats; N repeats; uncertainty method and level; minimum sample; policy thresholds; exit codes | register | PREREGISTRATION | planned: stage A | planned | fixture | planned | none |
+| H1 | PHASE_GATES, section 6 | A/A tolerance and repeats; N repeats; uncertainty method and level; minimum sample; policy thresholds; exit codes | register | PREREGISTRATION | none: values, fixed in PREREGISTRATION before the code | commit order | fixture | built | review the values |
 | H2 | PHASE_GATES, section 6 | The labels of the judge validation are made by an AI; until a person labels, the judge is ADVISORY | register | D23: the gate does not rely on it | none: a person has to label | none | fixture | open | label the claims |
 | H3 | PHASE_GATES, section 6 | The judge accepted 2 of 15 held-out claims with an added negation; a better prompt or model needs new labelled held-out claims | register | accepted: no judge is used in this phase | none: accepted, see PLAN 6 | none | fixture | accepted | review |
-| H4 | PHASE_GATES, section 6 | P5-F5. Pooled figures leave out the claims of a failed case | register | PLAN 6 | planned: stage B | planned | fixture | planned | none |
-| H5 | PHASE_GATES, section 6 | P5-F6. `eval run --output` overwrites any existing file outside the dataset folder | register | D24 | planned: stage B | planned | fixture | planned | none |
-| H6 | PHASE_GATES, section 6 | P5-F7. Attributes named `authorization`, `cookie`, `secret_id`, `passwords`, `bearer` or `credit_card` are stored as sent | register | PLAN 6 | planned: stage B | planned | fixture | planned | none |
-| H7 | PHASE_GATES, section 6 | P5-F10. The threshold of lexical similarity can change from 0.7 to 0.6 without a failing test | register | PLAN 6 | planned: stage B | planned | fixture | planned | none |
-| H8 | PHASE_GATES, section 6 | P5-F11. The integration suite depends on test order | register | PLAN 6 | planned: stage B | planned | fixture | planned | none |
-| H9 | PHASE_GATES, section 6 | P5-F13. A question of stop words only gets answer relevance 1 for any answer | register | PLAN 6 | planned: stage B | planned | fixture | planned | none |
-| H10 | PHASE_GATES, section 6 | P5-F14. Some httpx errors are neither mapped nor listed | register | PLAN 6 | planned: stage B | planned | fixture | planned | none |
+| H4 | PHASE_GATES, section 6 | P5-F5. Pooled figures leave out the claims of a failed case | register | PLAN 6 | `test_the_pooled_figures_hold_the_claims_of_a_failed_case`, `test_the_api_gives_the_same_figures_as_the_record` | outputs/kill-housekeeping.txt | fixture, stub | built | none |
+| H5 | PHASE_GATES, section 6 | P5-F6. `eval run --output` overwrites any existing file outside the dataset folder | register | D24 | `test_a_file_that_is_not_a_run_is_never_replaced`, `test_evidence_is_never_replaced_not_even_a_run`, `test_an_earlier_run_is_replaced`, `test_the_output_never_goes_into_the_dataset_folder` | outputs/kill-housekeeping.txt | fixture | built | none |
+| H6 | PHASE_GATES, section 6 | P5-F7. Attributes named `authorization`, `cookie`, `secret_id`, `passwords`, `bearer` or `credit_card` are stored as sent | register | PLAN 6 | `test_a_name_whose_value_has_no_shape_is_enough`, `test_a_name_that_only_looks_like_one_keeps_its_value` | outputs/kill-housekeeping.txt | fixture | built | none |
+| H7 | PHASE_GATES, section 6 | P5-F10. The threshold of lexical similarity can change from 0.7 to 0.6 without a failing test | register | PLAN 6 | `test_the_share_of_words_that_supports_a_claim`, `test_the_share_of_a_question_that_an_answer_needs`, `test_the_share_of_a_question_that_the_passages_around_need`, `test_the_share_of_an_answer_that_a_sentence_around_needs` | outputs/kill-housekeeping.txt | fixture | built | none |
+| H8 | PHASE_GATES, section 6 | P5-F11. The integration suite depends on test order | register | PLAN 6 | `test_s03_worker_killed`, `test_s05_redis_unavailable` | the suite in random orders | stub | built | none |
+| H9 | PHASE_GATES, section 6 | P5-F13. A question of stop words only gets answer relevance 1 for any answer | register | PLAN 6 | `test_a_question_of_stop_words_does_not_apply` | outputs/kill-housekeeping.txt | fixture | built | none |
+| H10 | PHASE_GATES, section 6 | P5-F14. Some httpx errors are neither mapped nor listed | register | PLAN 6 | `test_every_request_error_of_httpx_has_a_kind`, `test_an_address_that_is_no_url_has_a_kind`, `test_no_class_of_httpx_errors_is_forgotten` | outputs/kill-housekeeping.txt | fixture | built | none |
 
 ## Owner conditions
 
 | Id | Source | Verbatim text | Type | Design element | Test ids | Proof or measurement | Evidence kind | Status | Owner action |
 |---|---|---|---|---|---|---|---|---|---|
 | C1 | owner's prompt for Phase 6, 1.5 | The judge is advisory. Judge metrics are gated only with a passing record, labelled by a person, for the judge in use; read at every decision. | condition | D23 | planned: stage D | planned | fixture | planned | none |
-| C2 | owner's prompt for Phase 6, 1.5 | Contract 1.0 and registry v1 are as at phase-4-complete; contract 1.1 and registry v2 as at the end of Phase 5. No change of the event contract. | condition | D25 | planned: stage B | planned | fixture | planned | none |
-| C3 | owner's prompt for Phase 6, 1.5 | Every register row for Phase 6 is assigned. | condition | PLAN 6 | planned: stage A | planned | fixture | planned | none |
+| C2 | owner's prompt for Phase 6, 1.5 | Contract 1.0 and registry v1 are as at phase-4-complete; contract 1.1 and registry v2 as at the end of Phase 5. No change of the event contract. | condition | D25 | `test_released_files_are_unchanged`, `test_the_released_files_are_those_of_the_tag` | hashes of e73291e for contract 1.1 and registry v2; the tag did not exist yet | fixture | built | tag phase-5-complete |
+| C3 | owner's prompt for Phase 6, 1.5 | Every register row for Phase 6 is assigned. | condition | PLAN 6 | `test_the_documents_agree_with_the_code` | PLAN 6 | fixture | built | none |
 | C4 | owner's prompt for Phase 6, 1.5 | No regression of Phases 2 to 5. | condition | tests; proofs | planned: stage F | planned | fixture | planned | none |
 | C5 | owner's prompt for Phase 6, 1.5 | Results that use q21 to q40 say so. Claim labels and the held-out judge set are never used to tune a policy. | condition | D9; PREREGISTRATION 3 | planned: stage I | planned | fixture | planned | none |
 | C6 | owner's prompt for Phase 6, 1.5 | The lessons of the audits, AR-1 to AR-20, are binding. | condition | rows below | planned: stage G | planned | fixture | planned | none |
