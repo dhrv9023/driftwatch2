@@ -254,3 +254,55 @@ def test_the_stub_is_the_default_and_ollama_an_explicit_choice() -> None:
     assert isinstance(live, OllamaProvider)
     assert (live.name, live.chat_model) == ("ollama", "phi4-mini")
     live.close()
+
+
+@pytest.mark.parametrize(
+    ("error", "kind"),
+    [
+        (httpx.DecodingError, "other"),
+        (httpx.TooManyRedirects, "other"),
+        (httpx.UnsupportedProtocol, "unavailable"),
+        (httpx.ProxyError, "unavailable"),
+        (httpx.WriteError, "unavailable"),
+        (httpx.PoolTimeout, "timeout"),
+    ],
+)
+def test_every_request_error_of_httpx_has_a_kind(
+    error: type[httpx.RequestError], kind: str
+) -> None:
+    """P5-F14."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise error("secret detail", request=request)
+
+    found = _chat_error(handler)
+    assert found.kind == kind
+    assert "secret detail" not in str(found)
+    assert found.__cause__ is None and found.__context__ is None
+
+
+def test_an_address_that_is_no_url_has_a_kind() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.InvalidURL("secret detail")
+
+    assert _chat_error(handler).kind == "invalid_request"
+
+
+def test_no_class_of_httpx_errors_is_forgotten() -> None:
+    """All errors of a request are HTTPError. The rest is listed here with its reason."""
+    raised = {
+        name
+        for name in httpx.__all__
+        if isinstance(found := getattr(httpx, name), type)
+        and issubclass(found, Exception)
+        and not issubclass(found, httpx.HTTPError)
+    }
+    assert raised == {
+        "InvalidURL",  # Mapped on its own.
+        "CookieConflict",  # Only when a caller reads a cookie by name.
+        "StreamError",  # Only when a caller streams a body; the provider never does.
+        "StreamConsumed",
+        "StreamClosed",
+        "ResponseNotRead",
+        "RequestNotRead",
+    }

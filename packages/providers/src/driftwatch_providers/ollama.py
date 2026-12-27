@@ -129,10 +129,15 @@ class OllamaProvider:
         response: httpx.Response | None = None
         try:
             response = self._http.request(method, path, json=body)
+        # The order matters: the first two are kinds of the last (P5-F14).
         except httpx.TimeoutException:
             failure = ProviderError("timeout", model, "no answer within the time limit")
         except httpx.TransportError:
             failure = ProviderError("unavailable", model, "Ollama cannot be reached")
+        except httpx.InvalidURL:
+            failure = ProviderError("invalid_request", model, "the address of Ollama is not a URL")
+        except httpx.HTTPError:  # DecodingError and TooManyRedirects: an answer, but not one.
+            failure = ProviderError("other", model, "the reply cannot be read")
         if response is None:
             assert failure is not None  # noqa: S101 - one of the two is always set
             raise failure
