@@ -1,0 +1,192 @@
+{
+ "evidence_kind": "live-model",
+ "machine": "home",
+ "started": "2026-12-27T13:36:11+00:00",
+ "commit": "f7ece86",
+ "model": {
+  "provider": "ollama",
+  "model": "qwen2.5:1.5b",
+  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+ },
+ "gpu_share": {
+  "qwen2.5:1.5b": 1.0,
+  "nomic-embed-text:v1.5": 1.0
+ },
+ "rounds": [
+  {
+   "request_ids": [
+    "req-701cab4d2a504f09b1db78e264bafb6c",
+    "req-1a21acd5c7d74df49f2e141feb7da482",
+    "req-05278e7960354d54affef31362b89d49",
+    "req-b1c6757bdb4e4c73a70cd6dd1644c10b",
+    "req-9cb92994507a4aeebc549f7ec521a836"
+   ],
+   "grafana_requests": {
+    "before": 1,
+    "after": 6
+   },
+   "grafana_tokens": {
+    "before": 1122,
+    "after": 5832
+   },
+   "postgres_tokens": 4710,
+   "answer_s": {
+    "min": 0.52,
+    "median": 0.67,
+    "max": 0.94
+   },
+   "request_seconds_from_histogram": {
+    "0.5": 0.75,
+    "0.95": 4.25,
+    "0.99": 4.85
+   },
+   "local_compute_ms": 3390
+  },
+  {
+   "request_ids": [
+    "req-fa9cb54777af4775b386e501f2fa37ab",
+    "req-8efed6413f574c939c5293709f29db91",
+    "req-4ecb06bcf44645c8bfa47be9f90ff1ad",
+    "req-c742ec2612854cf69dcc9d2d17fea25f",
+    "req-7ed5c05307ed40c082861274a748afef"
+   ],
+   "grafana_requests": {
+    "before": 6,
+    "after": 11
+   },
+   "grafana_tokens": {
+    "before": 5832,
+    "after": 9747
+   },
+   "postgres_tokens": 3915,
+   "answer_s": {
+    "min": 0.58,
+    "median": 0.87,
+    "max": 1.16
+   },
+   "request_seconds_from_histogram": {
+    "0.5": 0.78125,
+    "0.95": 3.625,
+    "0.99": 4.725
+   },
+   "local_compute_ms": 3991
+  },
+  {
+   "request_ids": [
+    "req-5064db27476d42178a0f821d18372468",
+    "req-5ec9868771dc4c9e9c345ac23a9b3011",
+    "req-7db79ef947dc4788b193f2c0812f44de",
+    "req-c2653372bb5448b28ca7667a3d914afe",
+    "req-209e33e8b16449e7848ba146736a5a29"
+   ],
+   "grafana_requests": {
+    "before": 11,
+    "after": 16
+   },
+   "grafana_tokens": {
+    "before": 9747,
+    "after": 14284
+   },
+   "postgres_tokens": 4537,
+   "answer_s": {
+    "min": 0.63,
+    "median": 0.9,
+    "max": 0.92
+   },
+   "request_seconds_from_histogram": {
+    "0.5": 0.7692307692307692,
+    "0.95": 2.999999999999996,
+    "0.99": 4.6000000000000005
+   },
+   "local_compute_ms": 3916
+  }
+ ],
+ "detail": {
+  "request_id": "req-701cab4d2a504f09b1db78e264bafb6c",
+  "usage": {
+   "input_tokens": {
+    "value": 1133,
+    "state": "measured",
+    "known": 1133,
+    "events_without_value": 0
+   },
+   "output_tokens": {
+    "value": null,
+    "state": "unknown",
+    "known": 22,
+    "events_without_value": 1
+   },
+   "total_tokens": {
+    "value": null,
+    "state": "unknown",
+    "known": 1133,
+    "events_without_value": 1
+   }
+  },
+  "spans": 6
+ },
+ "scenarios": {
+  "three rounds of questions": {
+   "reconciliation": {
+    "accepted": 48,
+    "persisted": 48,
+    "dead_lettered": 0,
+    "rows": 48,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "usage that nobody reported": {
+   "usage": {
+    "input_tokens": {
+     "value": null,
+     "state": "unknown",
+     "known": null,
+     "events_without_value": 1
+    },
+    "output_tokens": {
+     "value": null,
+     "state": "unknown",
+     "known": null,
+     "events_without_value": 1
+    },
+    "total_tokens": {
+     "value": null,
+     "state": "unknown",
+     "known": null,
+     "events_without_value": 1
+    }
+   },
+   "cost": {
+    "amount": "0",
+    "currency": "USD",
+    "state": "estimated",
+    "basis": "local_no_provider_charge"
+   },
+   "reconciliation": {
+    "accepted": 49,
+    "persisted": 49,
+    "dead_lettered": 0,
+    "rows": 49,
+    "balanced": true,
+    "in_flight": 0
+   }
+  }
+ },
+ "checks": {
+  "every question is answered": true,
+  "Grafana shows exactly the requests and tokens that PostgreSQL stored": true,
+  "the summary has the same tokens, as measured": true,
+  "local calls: provider spend 0, their time beside it, and the catalog version": true,
+  "P50, P95 and P99 have values": true,
+  "reconciled after: three rounds of questions": true,
+  "the detail equals the rows": true,
+  "usage and cost of the detail are labelled, and the known part is the stored one": true,
+  "the trace of the link exists in Jaeger": true,
+  "capture is off, so no content is shown": true,
+  "missing usage is unknown, not zero": true,
+  "reconciled after: usage that nobody reported": true
+ },
+ "passed": true,
+ "seconds": 62
+}

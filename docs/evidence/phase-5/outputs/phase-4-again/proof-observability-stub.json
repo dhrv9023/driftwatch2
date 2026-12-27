@@ -1,8 +1,8 @@
 {
  "evidence_kind": "stub",
  "machine": "home",
- "started": "2026-12-27T06:23:12+00:00",
- "commit": "c0a0c66+changes",
+ "started": "2026-12-27T13:32:35+00:00",
+ "commit": "f7ece86",
  "model": {
   "provider": "stub",
   "model": "stub-chat",
@@ -11,11 +11,11 @@
  "rounds": [
   {
    "request_ids": [
-    "req-9843863f79cb4be1bd2bd3d8b8a8d246",
-    "req-b8abeb5b8e12458e942d179d0dce96ec",
-    "req-aa70e454cd874504893a3fd68fa1b631",
-    "req-196541fc2ff34a179deb016213e01d1d",
-    "req-800a3f9aac89461ebcfcb45ea62fbfdc"
+    "req-f8500784fc5541deab4a5384756cb724",
+    "req-4cd53b0bcd85411a8f75c64c303fde9b",
+    "req-2e7f14805bb64f5ea804a2d2a1ed0fe9",
+    "req-46483da0e24b4e4da161a9a72b329fe3",
+    "req-b0bef7dfce0b4bdba3868ffcd5b561be"
    ],
    "grafana_requests": {
     "before": 1,
@@ -33,18 +33,18 @@
    },
    "request_seconds_from_histogram": {
     "0.5": 0.025,
-    "0.95": 0.047499999999999994,
-    "0.99": 0.04950000000000001
+    "0.95": 0.04750000000000001,
+    "0.99": 0.0495
    },
    "local_compute_ms": 1
   },
   {
    "request_ids": [
-    "req-55d6b70759954960b4f2236119a59e72",
-    "req-d1c5a56c28914f20a5f7f73665ffdd1a",
-    "req-4ff686eeaa384a3fb5048a5fd2391ad8",
-    "req-67885ea92ba04bf4ba2fd8b0f2eafed7",
-    "req-8d121de163ed49e39e3b173799762bce"
+    "req-bfb224e3580c46738d8ab1172fe37662",
+    "req-e7281dec1f344bcaa9f48a3cf3a8b154",
+    "req-004cfdbc73324d479f8be0b3e57d9078",
+    "req-f9266ba8c19b455caeab5a6bbd3750a8",
+    "req-1bfaedbbae2f445a81d02a60b17ab581"
    ],
    "grafana_requests": {
     "before": 6,
@@ -62,18 +62,18 @@
    },
    "request_seconds_from_histogram": {
     "0.5": 0.025,
-    "0.95": 0.0475,
-    "0.99": 0.0495
+    "0.95": 0.047499999999999994,
+    "0.99": 0.04950000000000001
    },
    "local_compute_ms": 1
   },
   {
    "request_ids": [
-    "req-c5c0ca75bb4c41949d4e8075411cc273",
-    "req-6fcf772f18c14901ba1f4eb0a72b2fa8",
-    "req-adb7c5de198e4aa2b26482c732ae7569",
-    "req-d7c6fd627ca642c9af79ab8fe37672a9",
-    "req-20a0efa94c554a17aa463b695379dc39"
+    "req-7d61c40000014c0caccf6d4310b162b1",
+    "req-f6e376b3aa154b28961e82c43f1972e1",
+    "req-aa0079732cec4e2798403f38ce449224",
+    "req-ea04059c25d84447b2cd60428a72d250",
+    "req-51fad9eb53ab42b69bcb06fd86d37877"
    ],
    "grafana_requests": {
     "before": 11,
@@ -86,7 +86,7 @@
    "postgres_tokens": 3008,
    "answer_s": {
     "min": 0.01,
-    "median": 0.02,
+    "median": 0.01,
     "max": 0.03
    },
    "request_seconds_from_histogram": {
@@ -98,7 +98,7 @@
   }
  ],
  "detail": {
-  "request_id": "req-9843863f79cb4be1bd2bd3d8b8a8d246",
+  "request_id": "req-f8500784fc5541deab4a5384756cb724",
   "usage": {
    "input_tokens": {
     "value": 597,
@@ -218,7 +218,7 @@
    }
   },
   "slow query": {
-   "seconds": 3.03,
+   "seconds": 3.05,
    "error": "query_timeout",
    "reconciliation": {
     "accepted": 4,
@@ -322,5 +322,5 @@
   "reconciled after: poison event": true
  },
  "passed": true,
- "seconds": 90
+ "seconds": 106
 }

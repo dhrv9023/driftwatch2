@@ -1,0 +1,431 @@
+{
+ "evidence_kind": "stub",
+ "machine": "home",
+ "started": "2026-12-27T13:22:25+00:00",
+ "commit": "f7ece86",
+ "scenarios": {
+  "the same configuration twice": {
+   "run_ids": [
+    "7ed3fb3a-ab95-4dab-aa12-0490ae6bb100",
+    "d2a7e57a-890c-4359-9314-8d6703d97bc6"
+   ],
+   "kind": "stub",
+   "dataset": {
+    "id": "prometheus-rag",
+    "version": "2",
+    "sha256": "685f7bdf2d6e549da17c9a4fb573f8ad023c633169fc78c55cee106131964874",
+    "chunking_id": "ck1-502a9c2e3d73a75c",
+    "split": "development",
+    "file_sha256": "285936d2226a0bbe287270fee8f0b07a0c00a21b6958d2d4fdbf739c90a27cbd",
+    "cases": 15
+   },
+   "target": {
+    "application": "sample-rag",
+    "provider": "stub",
+    "model": "stub-chat",
+    "digest": "stub-1",
+    "prompt_id": "sample-rag-answer",
+    "prompt_version": "1",
+    "prompt_sha256": "0d29a07ff9335cce66e1400c17008e53ea70a9b11ad5b95de3f18f8bc37b74f1",
+    "retrieval_config_version": "rc1-be8f58d69991d848",
+    "embedding_model": "stub-embedding",
+    "embedding_digest": "stub-1",
+    "top_k": 4,
+    "parameters": {
+     "temperature": 0,
+     "seed": 42,
+     "context_tokens": 4096,
+     "max_output_tokens": 512
+    },
+    "determinism": "Temperature 0 and a fixed seed. Ollama does not guarantee identical output on a GPU."
+   },
+   "judge": {
+    "state": "on",
+    "provider": "stub",
+    "model": "stub-chat",
+    "prompt_id": "groundedness-judge",
+    "prompt_version": "1",
+    "binding": {
+     "model": "stub-chat",
+     "digest": "stub-1",
+     "prompt_sha256": "1a2b17bc13e3b54484bbfac8b88c5d1f25f80a94d19fe3070a288b667a60a7be",
+     "evaluator_version": "1",
+     "parameters": {
+      "temperature": 0,
+      "seed": 42,
+      "context_tokens": 8192,
+      "max_output_tokens": 256
+     }
+    },
+    "status": "ADVISORY"
+   },
+   "repeats": 3,
+   "configuration_sha256": "2055fdee955d4c68844e834c6fcdb8fb425fe004efedca90b195cac6916d9f03",
+   "results_sha256": "57031677e4c90a5f3b78706f35b552d4d85d8b75b02b158b2bb8a4ec283bca06",
+   "expected_results": 270,
+   "summary": [
+    {
+     "name": "retrieval_relevance",
+     "version": "1",
+     "advisory": false,
+     "expected": 45,
+     "missing": 0,
+     "applicable": 45,
+     "ok": 45,
+     "incomplete": 0,
+     "extraction_failed": 0,
+     "not_applicable": 0,
+     "numerator": 84,
+     "denominator": 180,
+     "score": 0.466667,
+     "score_of_complete": 0.466667
+    },
+    {
+     "name": "citation_support",
+     "version": "1",
+     "advisory": false,
+     "expected": 45,
+     "missing": 0,
+     "applicable": 45,
+     "ok": 45,
+     "incomplete": 0,
+     "extraction_failed": 0,
+     "not_applicable": 0,
+     "numerator": 75,
+     "denominator": 78,
+     "score": 0.933333,
+     "score_of_complete": 0.933333
+    },
+    {
+     "name": "groundedness_lexical",
+     "version": "1",
+     "advisory": false,
+     "expected": 45,
+     "missing": 0,
+     "applicable": 45,
+     "ok": 45,
+     "incomplete": 0,
+     "extraction_failed": 0,
+     "not_applicable": 0,
+     "numerator": 75,
+     "denominator": 78,
+     "score": 0.933333,
+     "score_of_complete": 0.933333
+    },
+    {
+     "name": "answer_relevance",
+     "version": "1",
+     "advisory": false,
+     "expected": 45,
+     "missing": 0,
+     "applicable": 45,
+     "ok": 45,
+     "incomplete": 0,
+     "extraction_failed": 0,
+     "not_applicable": 0,
+     "numerator": 30,
+     "denominator": 45,
+     "score": 0.666667,
+     "score_of_complete": 0.666667
+    },
+    {
+     "name": "reference_correctness",
+     "version": "1",
+     "advisory": false,
+     "expected": 45,
+     "missing": 0,
+     "applicable": 45,
+     "ok": 45,
+     "incomplete": 0,
+     "extraction_failed": 0,
+     "not_applicable": 0,
+     "numerator": 0,
+     "denominator": 57,
+     "score": 0.0,
+     "score_of_complete": 0.0
+    },
+    {
+     "name": "groundedness_judge",
+     "version": "1",
+     "advisory": true,
+     "expected": 45,
+     "missing": 0,
+     "applicable": 45,
+     "ok": 45,
+     "incomplete": 0,
+     "extraction_failed": 0,
+     "not_applicable": 0,
+     "numerator": 51,
+     "denominator": 78,
+     "score": 0.55,
+     "score_of_complete": 0.55
+    }
+   ],
+   "judge_failures": {},
+   "seconds": 6.5,
+   "reconciliation": {
+    "accepted": 0,
+    "persisted": 0,
+    "dead_lettered": 0,
+    "rows": 0,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "judge on, off and missing": {
+   "exit_codes": {
+    "off": 0,
+    "missing": 5
+   },
+   "seconds": 8.8,
+   "reconciliation": {
+    "accepted": 0,
+    "persisted": 0,
+    "dead_lettered": 0,
+    "rows": 0,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "broken judge outputs": {
+   "failures": {
+    "timeout": 1,
+    "malformed": 11,
+    "other": 1,
+    "internal": 1,
+    "unavailable": 1
+   },
+   "injected": 15,
+   "seconds": 10.1,
+   "reconciliation": {
+    "accepted": 0,
+    "persisted": 0,
+    "dead_lettered": 0,
+    "rows": 0,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "the model server goes away": {
+   "incomplete": {
+    "server stopped": 60,
+    "evicted": 11
+   },
+   "judge_calls_after_eviction": 3,
+   "seconds": 26.7,
+   "reconciliation": {
+    "accepted": 0,
+    "persisted": 0,
+    "dead_lettered": 0,
+    "rows": 0,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "another project": {
+   "foreign": 404,
+   "seconds": 0.1,
+   "reconciliation": {
+    "accepted": 0,
+    "persisted": 0,
+    "dead_lettered": 0,
+    "rows": 0,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "refusals of the command": {
+   "exit_codes": {
+    "changed dataset": 4,
+    "unknown split": 2,
+    "too many repeats": 2,
+    "invalid project": 4
+   },
+   "seconds": 1.4,
+   "reconciliation": {
+    "accepted": 0,
+    "persisted": 0,
+    "dead_lettered": 0,
+    "rows": 0,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "the held-out guard": {
+   "held_out_items": 100,
+   "ledger_lines": 1,
+   "seconds": 0.1,
+   "reconciliation": {
+    "accepted": 0,
+    "persisted": 0,
+    "dead_lettered": 0,
+    "rows": 0,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "no text is stored": {
+   "texts_searched": 166,
+   "seconds": 0.5,
+   "reconciliation": {
+    "accepted": 0,
+    "persisted": 0,
+    "dead_lettered": 0,
+    "rows": 0,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "both contract versions during a run": {
+   "states": {
+    "queued": 450
+   },
+   "stored": 400,
+   "by_version": {
+    "1.0": "200",
+    "1.1": "200"
+   },
+   "seconds": 24.7,
+   "reconciliation": {
+    "accepted": 453,
+    "persisted": 402,
+    "dead_lettered": 1,
+    "rows": 402,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "a run is killed": {
+   "results_kept": 35,
+   "seconds": 2.6,
+   "reconciliation": {
+    "accepted": 453,
+    "persisted": 402,
+    "dead_lettered": 1,
+    "rows": 402,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "restarts during a judge batch": {
+   "exit_code": 0,
+   "results": 90,
+   "seconds": 9.4,
+   "reconciliation": {
+    "accepted": 453,
+    "persisted": 402,
+    "dead_lettered": 1,
+    "rows": 402,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "PostgreSQL stops during a judge batch": {
+   "exit_code": 3,
+   "results_kept": 35,
+   "seconds": 7.8,
+   "reconciliation": {
+    "accepted": 453,
+    "persisted": 402,
+    "dead_lettered": 1,
+    "rows": 402,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "error codes of registry v2": {
+   "statuses": {
+    "unauthorized": 401,
+    "not_found": 404,
+    "unknown_field": 422,
+    "invalid_value": 422,
+    "query_timeout": 503,
+    "database_unavailable": 503,
+    "queue_unavailable": 503
+   },
+   "seconds": 17.1,
+   "reconciliation": {
+    "accepted": 453,
+    "persisted": 402,
+    "dead_lettered": 1,
+    "rows": 402,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "no text is stored after the outages": {
+   "texts_searched": 166,
+   "seconds": 0.5,
+   "reconciliation": {
+    "accepted": 453,
+    "persisted": 402,
+    "dead_lettered": 1,
+    "rows": 402,
+    "balanced": true,
+    "in_flight": 0
+   }
+  }
+ },
+ "checks": {
+  "a complete run ends with exit code 0": true,
+  "two runs have the same configuration_sha256": true,
+  "two runs have the same results_sha256": true,
+  "every repeat is recorded": true,
+  "the API gives the same figures and results as the record": true,
+  "the advisory flag is in every judge result, the summary and the output": true,
+  "reconciled after: the same configuration twice": true,
+  "the deterministic results are the same with the judge on, off or missing": true,
+  "a missing judge is named and counted, and costs only its own figure": true,
+  "reconciled after: judge on, off and missing": true,
+  "every broken judge output is counted with its reason, and none is repeated": true,
+  "the judge's failures change no other result": true,
+  "the run is complete all the same": true,
+  "reconciled after: broken judge outputs": true,
+  "a model that goes away leaves a complete record with counted failures": true,
+  "such a run ends with exit code 5": true,
+  "after three failed calls in a row the judge is not asked again": true,
+  "reconciled after: the model server goes away": true,
+  "another project's run is not found, exactly like one that does not exist": true,
+  "another project's list is empty": true,
+  "reconciled after: another project": true,
+  "a refused run has the documented exit code": true,
+  "reconciled after: refusals of the command": true,
+  "the held-out guard refuses: without a freeze": true,
+  "the held-out guard refuses: held-out items in tuning": true,
+  "the held-out guard refuses: another judge": true,
+  "the held-out guard refuses: a second use": true,
+  "the held-out guard refuses: tuning afterwards": true,
+  "the held-out guard refuses: a changed label": true,
+  "reconciled after: the held-out guard": true,
+  "no text of the dataset or the corpus in: database": true,
+  "no text of the dataset or the corpus in: records": true,
+  "no text of the dataset or the corpus in: logs": true,
+  "no text of the dataset or the corpus in: log of the command": true,
+  "reconciled after: no text is stored": true,
+  "the traffic was sent without an error": true,
+  "both versions of one batch are stored once each, although the worker was killed": true,
+  "the poison event is dead-lettered and not lost": true,
+  "an evaluation run and event traffic do not disturb each other": true,
+  "measured and estimated counts keep their label": true,
+  "reconciled after: both contract versions during a run": true,
+  "the run reached its judge batch": true,
+  "an interrupted run stays visible as running, with its results and what is missing": true,
+  "reconciled after: a run is killed": true,
+  "a restart of Redis and PostgreSQL between two writes costs no result": true,
+  "reconciled after: restarts during a judge batch": true,
+  "a stopped database ends the run with exit code 3": true,
+  "reconciled after: PostgreSQL stops during a judge batch": true,
+  "registry v2 code through the API: unauthorized": true,
+  "no refusal repeats what was sent": true,
+  "registry v2 code through the API: not_found": true,
+  "registry v2 code through the API: unknown_field": true,
+  "registry v2 code through the API: invalid_value": true,
+  "registry v2 code through the API: query_timeout": true,
+  "registry v2 code through the API: database_unavailable": true,
+  "registry v2 code through the API: queue_unavailable": true,
+  "reconciled after: error codes of registry v2": true,
+  "reconciled after: no text is stored after the outages": true
+ },
+ "passed": true,
+ "seconds": 75
+}

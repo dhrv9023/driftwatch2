@@ -3,6 +3,7 @@
 import json
 import logging
 import secrets
+import shutil
 import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -214,6 +215,17 @@ def test_what_is_refused_is_refused_before_the_work(
     said = capsys.readouterr()
     assert said.out == ""
     assert "refused: " in said.err.splitlines()[-1]
+
+
+@pytest.mark.parametrize("name", ["dataset.json", "judge-freeze.json", "new.json", "x/../a.json"])
+def test_the_output_never_goes_into_the_dataset_folder(name: str) -> None:
+    """It would replace a file of the dataset, or the record of a frozen judge."""
+    shutil.copytree(DATASET, "own")
+    before = {path.name: path.read_bytes() for path in Path("own").iterdir()}
+    for output in (f"own/{name}", str(Path("own", name).absolute())):
+        code = main.main(["eval", "run", "--dataset", "own", "--output", output])
+        assert code == Exit.REFUSED
+    assert {path.name: path.read_bytes() for path in Path("own").iterdir()} == before
 
 
 def test_a_missing_service_is_not_ready(monkeypatch: pytest.MonkeyPatch) -> None:

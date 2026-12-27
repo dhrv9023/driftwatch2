@@ -62,7 +62,7 @@ A result that was never written, because the run was killed, counts as **0** as 
 ## A run
 
 - Before the first question everything that can be refused is refused: dataset, settings, output file.
-- The record is one JSON file. It names the dataset hash, model and digest, prompt and its hash, retrieval configuration, seed, sampling parameters, and name and version of every evaluator.
+- The record is one JSON file. It is never written into the dataset folder, where it could replace a dataset file or the record of the frozen judge. It names the dataset hash, model and digest, prompt and its hash, retrieval configuration, seed, sampling parameters, and name and version of every evaluator.
 - `configuration_sha256` covers all of that; `results_sha256` covers every verdict and count. Two stub runs of one configuration have the same two hashes. **With Ollama the second can differ:** temperature is 0 and the seed is fixed, but identical output on a GPU is not guaranteed. `--repeats` (1 to 20) shows how much it varies.
 - `--store` also writes the run to PostgreSQL, each result as soon as it exists. A killed run stays visible as `running`.
 - **No text is stored**, neither in the file nor in the database, also not for a project on the capture allowlist: results hold ids, counts, verdicts and the SHA-256 of each claim. A hash can be guessed by someone who already has a candidate text.

@@ -1,14 +1,14 @@
 {
  "evidence_kind": "stub",
- "started": "2026-12-27T06:22:15+00:00",
- "commit": "c0a0c66+changes",
+ "started": "2026-12-27T13:31:36+00:00",
+ "commit": "f7ece86",
  "models_resident_before": {},
  "questions": [
   {
    "question_id": "q01",
    "status": 200,
-   "request_id": "req-5238a8b545764a529f9b5a563fc8480c",
-   "trace_id": "7e72e49deb6b6b12909230895856e607",
+   "request_id": "req-90e5e003439b45ceb37c30973df8e5e3",
+   "trace_id": "6ef0bd1854c3db540db7acb18d7868f1",
    "error": null,
    "retrieved": [
     "prom/configuration/promtool#1",
@@ -25,16 +25,16 @@
     "total": 617
    },
    "duration_ms": {
-    "request": 3.963,
-    "retrieval": 3.247,
-    "model_invocation": 0.241
+    "request": 5.793,
+    "retrieval": 4.982,
+    "model_invocation": 0.299
    }
   },
   {
    "question_id": "q02",
    "status": 200,
-   "request_id": "req-aea8db9e35f2407b9e1513a857007a94",
-   "trace_id": "bd19b1f4d55a343ac4f14b0b86627988",
+   "request_id": "req-de0e641c1d4741598924b18a4b0c9d46",
+   "trace_id": "6fb94b45249e831df3d8e53c5d9fbdb4",
    "error": null,
    "retrieved": [
     "prom/storage#9",
@@ -51,16 +51,16 @@
     "total": 519
    },
    "duration_ms": {
-    "request": 2.712,
-    "retrieval": 2.126,
-    "model_invocation": 0.18
+    "request": 3.077,
+    "retrieval": 2.336,
+    "model_invocation": 0.26
    }
   },
   {
    "question_id": "q03",
    "status": 200,
-   "request_id": "req-d02ddab3073246c1992d6534a11ba30e",
-   "trace_id": "7a03207ea65bc58ad94258ee1ca3f029",
+   "request_id": "req-6af143085b074ed1a18d9d1cdd7c1f71",
+   "trace_id": "6325b5ef46f01e9f6b132dbf7d2cf0fd",
    "error": null,
    "retrieved": [
     "prom/installation#1",
@@ -77,16 +77,16 @@
     "total": 677
    },
    "duration_ms": {
-    "request": 3.133,
-    "retrieval": 2.224,
-    "model_invocation": 0.192
+    "request": 3.468,
+    "retrieval": 2.855,
+    "model_invocation": 0.226
    }
   },
   {
    "question_id": "q04",
    "status": 200,
-   "request_id": "req-f08be6e9a8a64394b7b7652d5036b792",
-   "trace_id": "91940205ff2d6d21c55cd24005c13973",
+   "request_id": "req-3af1125a451941a8a72c494d763e3b1c",
+   "trace_id": "18acbd2198f20f1311a67993fe6f1ba4",
    "error": null,
    "retrieved": [
     "prom/storage#2",
@@ -103,16 +103,16 @@
     "total": 324
    },
    "duration_ms": {
-    "request": 2.693,
-    "retrieval": 2.176,
-    "model_invocation": 0.118
+    "request": 2.733,
+    "retrieval": 2.191,
+    "model_invocation": 0.121
    }
   },
   {
    "question_id": "q05",
    "status": 200,
-   "request_id": "req-978446adf94e4031832d8def3e82a874",
-   "trace_id": "17d03061ae245a47440827dca2cd33f7",
+   "request_id": "req-1bcfe244e17c48bbb41d08cda649abaa",
+   "trace_id": "fe0cb48e90066976333eead922be91d1",
    "error": null,
    "retrieved": [
     "prom/storage#12",
@@ -129,16 +129,16 @@
     "total": 737
    },
    "duration_ms": {
-    "request": 2.661,
-    "retrieval": 2.052,
-    "model_invocation": 0.226
+    "request": 2.918,
+    "retrieval": 2.183,
+    "model_invocation": 0.251
    }
   },
   {
    "question_id": "q06",
    "status": 200,
-   "request_id": "req-df24131a8b1d422e81152eec055ddfc0",
-   "trace_id": "bb6fc6663ec461c707627c84f5084b54",
+   "request_id": "req-ae88a066b14749bfb9cfa18fb9cbdc21",
+   "trace_id": "b8a5b69805cd058a03c387f4847baf1a",
    "error": null,
    "retrieved": [
     "prom/prometheus_agent#6",
@@ -155,16 +155,16 @@
     "total": 544
    },
    "duration_ms": {
-    "request": 2.727,
-    "retrieval": 2.03,
-    "model_invocation": 0.244
+    "request": 2.52,
+    "retrieval": 2.043,
+    "model_invocation": 0.155
    }
   },
   {
    "question_id": "q07",
    "status": 200,
-   "request_id": "req-66d719cbf3bb4b2c931bd49b19312e5c",
-   "trace_id": "39a30a161736ae43d14b7ad5e9f6200b",
+   "request_id": "req-4dd47ddf6eab45b5aada28b2bca79a1b",
+   "trace_id": "fe7ff925d9f560b3726c9a5fa822e755",
    "error": null,
    "retrieved": [
     "prom/prometheus_agent#6",
@@ -181,16 +181,16 @@
     "total": 631
    },
    "duration_ms": {
-    "request": 2.803,
-    "retrieval": 2.192,
-    "model_invocation": 0.185
+    "request": 2.507,
+    "retrieval": 2.008,
+    "model_invocation": 0.166
    }
   },
   {
    "question_id": "q08",
    "status": 200,
-   "request_id": "req-355f2d9b4a304d62b75ec7ace6c9c433",
-   "trace_id": "9e1868a4f7150d79b6eac213d17612d5",
+   "request_id": "req-a191e06b3f85436fb4370c27b4d8a4a3",
+   "trace_id": "0cfee3315a0c7461b510e0ad48925d1a",
    "error": null,
    "retrieved": [
     "prom/http_sd#1",
@@ -207,16 +207,16 @@
     "total": 383
    },
    "duration_ms": {
-    "request": 2.382,
-    "retrieval": 1.903,
-    "model_invocation": 0.124
+    "request": 2.716,
+    "retrieval": 2.227,
+    "model_invocation": 0.123
    }
   },
   {
    "question_id": "q09",
    "status": 200,
-   "request_id": "req-76435ffa0b26474baeff6b652880ea68",
-   "trace_id": "3dd3a1131f4268366a65eddceec058f9",
+   "request_id": "req-2e7056169ce945c3817a8c798d4375b6",
+   "trace_id": "db96025eb899896d21b4ffa2bab89c49",
    "error": null,
    "retrieved": [
     "prom/http_sd#1",
@@ -233,16 +233,16 @@
     "total": 524
    },
    "duration_ms": {
-    "request": 3.174,
-    "retrieval": 2.484,
-    "model_invocation": 0.196
+    "request": 3.63,
+    "retrieval": 2.905,
+    "model_invocation": 0.185
    }
   },
   {
    "question_id": "q10",
    "status": 200,
-   "request_id": "req-e8d45cf03be740cc8ea76c404860be0b",
-   "trace_id": "fd15c04ef0aaf3cee1e03e249591426b",
+   "request_id": "req-7e0d70d854114731ac237d9abbf61fdc",
+   "trace_id": "827a8e911706017f81bc599c72cdf7c2",
    "error": null,
    "retrieved": [
     "prom/federation#3",
@@ -259,16 +259,16 @@
     "total": 662
    },
    "duration_ms": {
-    "request": 2.649,
-    "retrieval": 2.102,
-    "model_invocation": 0.188
+    "request": 3.507,
+    "retrieval": 2.823,
+    "model_invocation": 0.301
    }
   },
   {
    "question_id": "q11",
    "status": 200,
-   "request_id": "req-ae8fefae8f344affbb0845df0645a5f4",
-   "trace_id": "b943e6af56de6e1f35a256e361a3743b",
+   "request_id": "req-3c99afc41d9c44c39158a842241dfcaa",
+   "trace_id": "c4fbac8d8212ccb91d076306df3a2202",
    "error": null,
    "retrieved": [
     "prom/http_sd#4",
@@ -285,16 +285,16 @@
     "total": 848
    },
    "duration_ms": {
-    "request": 2.566,
-    "retrieval": 1.912,
-    "model_invocation": 0.283
+    "request": 3.11,
+    "retrieval": 2.309,
+    "model_invocation": 0.314
    }
   },
   {
    "question_id": "q12",
    "status": 200,
-   "request_id": "req-b307f1b2d43940a0b48f77d3d887d818",
-   "trace_id": "1fdc2945dadcda69b0141d538e4de8be",
+   "request_id": "req-21b36d25668b45a49d05e3e4de0e4195",
+   "trace_id": "a724e0b00df8b790b15a977a38e6faf3",
    "error": null,
    "retrieved": [
     "prom/configuration/recording_rules#8",
@@ -311,16 +311,16 @@
     "total": 602
    },
    "duration_ms": {
-    "request": 2.638,
-    "retrieval": 1.958,
-    "model_invocation": 0.199
+    "request": 2.693,
+    "retrieval": 2.16,
+    "model_invocation": 0.157
    }
   },
   {
    "question_id": "q13",
    "status": 200,
-   "request_id": "req-c0624bad60624dd1b17dffb353725693",
-   "trace_id": "2c75d8eae044e6134e5ccca036d7c4e5",
+   "request_id": "req-8d5c83c903384853b02f34b12f5c5522",
+   "trace_id": "d9f846b33379a15ce98dc64e21668ec3",
    "error": null,
    "retrieved": [
     "prom/configuration/alerting_rules#7",
@@ -337,16 +337,16 @@
     "total": 718
    },
    "duration_ms": {
-    "request": 2.711,
-    "retrieval": 1.97,
-    "model_invocation": 0.257
+    "request": 2.543,
+    "retrieval": 1.956,
+    "model_invocation": 0.219
    }
   },
   {
    "question_id": "q14",
    "status": 200,
-   "request_id": "req-f0299f5818cd484bbdb44a2e2a423fd7",
-   "trace_id": "a30c0dc85175d82f82c7ffdd841b889b",
+   "request_id": "req-3fab544d57f4400a85c799b17f87f66a",
+   "trace_id": "4b7163acc46908978d0deb50a1357c73",
    "error": null,
    "retrieved": [
     "prom/configuration/alerting_rules#8",
@@ -363,16 +363,16 @@
     "total": 441
    },
    "duration_ms": {
-    "request": 3.136,
-    "retrieval": 2.515,
-    "model_invocation": 0.157
+    "request": 2.365,
+    "retrieval": 1.909,
+    "model_invocation": 0.131
    }
   },
   {
    "question_id": "q15",
    "status": 200,
-   "request_id": "req-3d7023d19ac645ef91bd2205bcba14b9",
-   "trace_id": "d3c57481c1ce9d43bf784be6148fa934",
+   "request_id": "req-f0526b9bfd6746849be59799344ba118",
+   "trace_id": "ea407f9459cf238d7d82bf7e7abc88f1",
    "error": null,
    "retrieved": [
     "prom/configuration/recording_rules#2",
@@ -389,16 +389,16 @@
     "total": 399
    },
    "duration_ms": {
-    "request": 2.967,
-    "retrieval": 2.355,
-    "model_invocation": 0.167
+    "request": 3.611,
+    "retrieval": 2.988,
+    "model_invocation": 0.187
    }
   },
   {
    "question_id": "q16",
    "status": 200,
-   "request_id": "req-54f5e77b3f8e4d51a6ff4b0a0c83f160",
-   "trace_id": "c5a4e607f5ed566a54e0422cfc413727",
+   "request_id": "req-b46d9179ac2246b594f32fba1bf40462",
+   "trace_id": "0d913ec3e61f7397e6a84f8b63ce29ca",
    "error": null,
    "retrieved": [
     "prom/configuration/recording_rules#10",
@@ -415,16 +415,16 @@
     "total": 653
    },
    "duration_ms": {
-    "request": 2.929,
-    "retrieval": 2.279,
-    "model_invocation": 0.197
+    "request": 2.856,
+    "retrieval": 2.228,
+    "model_invocation": 0.241
    }
   },
   {
    "question_id": "q17",
    "status": 200,
-   "request_id": "req-66b148dd1f5847b884e0bf841ade2d26",
-   "trace_id": "aa5efd6e57ee94d986bae7b326c5cb7f",
+   "request_id": "req-9745de636f614d41a0443999c74c0bcb",
+   "trace_id": "d4291fcb4b05ad7be54bf1b515a204f1",
    "error": null,
    "retrieved": [
     "prom/configuration/promtool#5",
@@ -441,16 +441,16 @@
     "total": 796
    },
    "duration_ms": {
-    "request": 3.312,
-    "retrieval": 2.572,
-    "model_invocation": 0.264
+    "request": 3.636,
+    "retrieval": 2.904,
+    "model_invocation": 0.334
    }
   },
   {
    "question_id": "q18",
    "status": 200,
-   "request_id": "req-0d1b7f7169724a0b9ffd1b2e03a46389",
-   "trace_id": "e868406be6c59a66dec407cc74f60c8f",
+   "request_id": "req-52a9617d40df4264964f0b36eba47b81",
+   "trace_id": "26b577716bfd06d4ac04ff920af8169f",
    "error": null,
    "retrieved": [
     "prom/configuration/unit_testing_rules#15",
@@ -467,16 +467,16 @@
     "total": 514
    },
    "duration_ms": {
-    "request": 4.001,
-    "retrieval": 3.234,
-    "model_invocation": 0.18
+    "request": 3.664,
+    "retrieval": 3.0,
+    "model_invocation": 0.214
    }
   },
   {
    "question_id": "q19",
    "status": 200,
-   "request_id": "req-4ac35181853a4950a9eff81b76fba757",
-   "trace_id": "7f2a5bceb59e5f64e7a31f39ed6622e1",
+   "request_id": "req-834bc755e75c40d4b271b4b002390f79",
+   "trace_id": "ae1f5b029f9282addcbfb05550656d5b",
    "error": null,
    "retrieved": [
     "prom/configuration/template_examples#1",
@@ -493,16 +493,16 @@
     "total": 613
    },
    "duration_ms": {
-    "request": 2.952,
-    "retrieval": 2.124,
-    "model_invocation": 0.269
+    "request": 3.465,
+    "retrieval": 2.723,
+    "model_invocation": 0.21
    }
   },
   {
    "question_id": "q20",
    "status": 200,
-   "request_id": "req-e08a07d1d8ea4bcaa96c6d099963e863",
-   "trace_id": "2d9ac59110dc89d16e825b6799f1cad9",
+   "request_id": "req-55d793ef9c2e4f20bb3d27eae6a18c84",
+   "trace_id": "c9677afa1752a26658a84fca3647cf26",
    "error": null,
    "retrieved": [
     "prom/getting_started#4",
@@ -519,9 +519,9 @@
     "total": 390
    },
    "duration_ms": {
-    "request": 2.741,
-    "retrieval": 2.048,
-    "model_invocation": 0.214
+    "request": 2.896,
+    "retrieval": 2.209,
+    "model_invocation": 0.187
    }
   }
  ],
@@ -536,8 +536,8 @@
    "case": "Ollama is not running",
    "status": 503,
    "error": "model_unavailable",
-   "request_id": "req-368b7ea4d0474c75a94c50fd25900287",
-   "trace_id": "94042ad3bed03de9100bd31d2d5f2df5",
+   "request_id": "req-693cf0da18f546928df91c3bbe72ec0f",
+   "trace_id": "a26c3246abcb3fabdb091d8c67e86753",
    "event_status": "error",
    "event_error_type": "unavailable"
   }
