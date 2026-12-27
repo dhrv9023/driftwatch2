@@ -1,0 +1,487 @@
+{
+ "derived": {
+  "judge": {
+   "status": "ADVISORY",
+   "rule_outcome": "TRUSTED",
+   "labelled_by": "ai",
+   "claims": 98,
+   "unsure": 2,
+   "calls": 300,
+   "failed_calls": 0,
+   "metrics": {
+    "accuracy": {
+     "hits": 95,
+     "total": 98,
+     "value": 0.969388,
+     "lower": 0.91383,
+     "upper": 1.0
+    },
+    "specificity": {
+     "hits": 47,
+     "total": 49,
+     "value": 0.959184,
+     "lower": 0.86287,
+     "upper": 1.0
+    },
+    "recall": {
+     "hits": 48,
+     "total": 49,
+     "value": 0.979592,
+     "lower": 0.893065,
+     "upper": 1.0
+    }
+   },
+   "four_categories": {
+    "hits": 73,
+    "total": 98,
+    "value": 0.744898,
+    "wilson": [
+     0.650495,
+     0.820825
+    ]
+   },
+   "confusion_matrix": {
+    "supported": [
+     48,
+     0,
+     1,
+     0
+    ],
+    "contradicted": [
+     2,
+     15,
+     18,
+     1
+    ],
+    "unsupported": [
+     0,
+     1,
+     3,
+     0
+    ],
+    "insufficient_context": [
+     0,
+     0,
+     2,
+     7
+    ]
+   },
+   "per_category": {
+    "supported": {
+     "true_positive": 48,
+     "said": 50,
+     "labelled": 49,
+     "precision": 0.96,
+     "recall": 0.979592,
+     "f1": 0.969697,
+     "specificity": 0.959184
+    },
+    "contradicted": {
+     "true_positive": 15,
+     "said": 16,
+     "labelled": 36,
+     "precision": 0.9375,
+     "recall": 0.416667,
+     "f1": 0.576923,
+     "specificity": 0.983871
+    },
+    "unsupported": {
+     "true_positive": 3,
+     "said": 24,
+     "labelled": 4,
+     "precision": 0.125,
+     "recall": 0.75,
+     "f1": 0.214286,
+     "specificity": 0.776596
+    },
+    "insufficient_context": {
+     "true_positive": 7,
+     "said": 8,
+     "labelled": 9,
+     "precision": 0.875,
+     "recall": 0.777778,
+     "f1": 0.823529,
+     "specificity": 0.988764
+    }
+   },
+   "by_origin": {
+    "sentence copied from a passage": [
+     27,
+     27
+    ],
+    "changed negation": [
+     13,
+     15
+    ],
+    "answer of a model that saw the passages": [
+     16,
+     17
+    ],
+    "answer to another question": [
+     8,
+     8
+    ],
+    "answer of a model without the passages": [
+     22,
+     22
+    ],
+    "changed name or number": [
+     9,
+     9
+    ]
+   }
+  },
+  "development": {
+   "dev-granite4-3b-p1.jsonl": [
+    "granite4:3b",
+    0.802585,
+    0.766667,
+    0.648649,
+    0.956522,
+    0.666667,
+    0,
+    1.381,
+    1305.6
+   ],
+   "dev-phi4-mini-p1.jsonl": [
+    "phi4-mini",
+    0.8349,
+    0.816667,
+    0.756757,
+    0.913043,
+    0.566667,
+    0,
+    1.8,
+    1975.3
+   ],
+   "dev-qwen2-5-1-5b-p1.jsonl": [
+    "qwen2.5:1.5b",
+    0.559342,
+    0.466667,
+    0.162162,
+    0.956522,
+    0.4,
+    0,
+    0.53,
+    2069.8
+   ],
+   "dev-qwen2-5-7b-p1.jsonl": [
+    "qwen2.5:7b",
+    0.93772,
+    0.933333,
+    0.918919,
+    0.956522,
+    0.816667,
+    0,
+    4.436,
+    1919.6
+   ]
+  },
+  "minimums": [
+   [
+    "accuracy",
+    0.8,
+    0.7
+   ],
+   [
+    "specificity",
+    0.8,
+    0.65
+   ],
+   [
+    "recall",
+    0.7,
+    null
+   ]
+  ],
+  "dataset": {
+   "development_cases": 15,
+   "held_out_cases": 25,
+   "development_items": 60,
+   "held_out_items": 100,
+   "shared_questions": 0,
+   "shared_claims": 0,
+   "shared_passages": 25,
+   "held_out_items_with_a_development_passage": 72,
+   "mechanical_items": 96,
+   "mechanical_items_whose_label_follows_from_the_origin": 96
+  }
+ },
+ "recorded": {
+  "about": "Recorded by hand, each with its source. The derived part is written by scripts/phase5_facts.py --write.",
+  "tests": [
+   {
+    "what": "unit and contract tests at 40df43c, also in three random orders",
+    "source": "completion report section 6; repeated by the independent audit",
+    "counts": {
+     "passed": 3304,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   {
+    "what": "unit and contract tests at f7ece86, three random orders",
+    "source": "completion report section 6",
+    "counts": {
+     "passed": 3298
+    }
+   },
+   {
+    "what": "127 integration tests, default order",
+    "source": "completion report section 6; repeated by the independent audit",
+    "counts": {
+     "passed": 127,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   {
+    "what": "integration tests, seed 7 at c5da097",
+    "source": "outputs/integration-orders.txt",
+    "counts": {
+     "passed": 125,
+     "failed": 2
+    }
+   },
+   {
+    "what": "integration tests, seed 8 at 64bfc92, and seed 101 at 40df43c by the independent audit",
+    "source": "outputs/integration-orders.txt; audit finding F11",
+    "counts": {
+     "passed": 126,
+     "failed": 1
+    }
+   },
+   {
+    "what": "stages of the phase",
+    "source": "docs/phase-5/PROGRESS.md",
+    "counts": {
+     "contract": 2717,
+     "integration": 115
+    }
+   },
+   {
+    "what": "stages of the phase",
+    "source": "docs/phase-5/PROGRESS.md",
+    "counts": {
+     "contract": 2862,
+     "integration": 118
+    }
+   },
+   {
+    "what": "stages of the phase",
+    "source": "docs/phase-5/PROGRESS.md",
+    "counts": {
+     "passed": 3277,
+     "skipped": 1
+    }
+   },
+   {
+    "what": "before the phase, at 8f6a9e5",
+    "source": "docs/phase-5/PROGRESS.md",
+    "counts": {
+     "unit": 1880,
+     "contract": 556,
+     "integration": 105
+    }
+   }
+  ],
+  "counts": {
+   "labels": 160
+  },
+  "pairs": [
+   "20 of 20",
+   "40 of 40",
+   "44 of 44",
+   "64 of 64",
+   "35 of 40",
+   "2 of 15",
+   "38 of 39",
+   "27 of 98",
+   "10 of 10",
+   "24 of 24",
+   "28 of 28",
+   "5 of 8",
+   "33 of 36",
+   "2 of 10"
+  ],
+  "pairs_source": "First five: fixture of EVALUATOR-BARS, checked by test_the_documented_figures_are_the_ones_of_the_fixture. 2 of 15: cases that differ between live repeats (outputs/proof-evaluation-live-model.json), and negations that the judge missed. 38 of 39 and 27 of 98: sums of the table by origin in results.md. 10 of 10: outputs/kill-self-review.txt. 24 of 24: self-review section 2. 28 of 28 and 5 of 8: quoted from the register, audits of Phase 4. 33 of 36 and 2 of 10: mutations of the independent audit.",
+  "decimals": [
+   "0.875"
+  ],
+  "decimals_source": "35 of 40, answer_relevance on the fixture.",
+  "ci_runs": {
+   "50634698000": {
+    "commit": "60ac600",
+    "result": "failure"
+   },
+   "50634698309": {
+    "commit": "1329bf9",
+    "result": "failure"
+   },
+   "50836070156": {
+    "commit": "083f904",
+    "result": "success"
+   },
+   "51118116517": {
+    "commit": "30326de",
+    "result": "failure"
+   },
+   "51379619367": {
+    "commit": "e737c4f",
+    "result": "success"
+   },
+   "51776050968": {
+    "commit": "bdfb6b1",
+    "result": "failure"
+   },
+   "51778237690": {
+    "commit": "54c7cdf",
+    "result": "failure"
+   },
+   "51851801195": {
+    "commit": "309c483",
+    "result": "success"
+   },
+   "51975125687": {
+    "commit": "d4516fe",
+    "result": "success"
+   },
+   "51980645313": {
+    "commit": "8f6a9e5",
+    "result": "success"
+   },
+   "52061121523": {
+    "commit": "29ca025",
+    "result": "success"
+   },
+   "52063938027": {
+    "commit": "dfe1b53",
+    "result": "success"
+   },
+   "52068710109": {
+    "commit": "df5a0cf",
+    "result": "success"
+   },
+   "52070342128": {
+    "commit": "e7183db",
+    "result": "success"
+   },
+   "52073911825": {
+    "commit": "63be7fc",
+    "result": "failure"
+   },
+   "52075563856": {
+    "commit": "6566ee5",
+    "result": "success"
+   },
+   "52078188034": {
+    "commit": "d4acaf3",
+    "result": "success"
+   },
+   "52079683567": {
+    "commit": "b5b4921",
+    "result": "success"
+   },
+   "52084494069": {
+    "commit": "69c23c8",
+    "result": "success"
+   },
+   "52111404531": {
+    "commit": "6e33e4e",
+    "result": "success"
+   },
+   "52114925832": {
+    "commit": "f7ece86",
+    "result": "success"
+   },
+   "52117127739": {
+    "commit": "0fbe7c0",
+    "result": "success"
+   },
+   "52119694411": {
+    "commit": "c5da097",
+    "result": "success"
+   },
+   "52121854558": {
+    "commit": "64bfc92",
+    "result": "success"
+   },
+   "52123779992": {
+    "commit": "d4ed74f",
+    "result": "success"
+   },
+   "52125619682": {
+    "commit": "40df43c",
+    "result": "success"
+   },
+   "52137667983": {
+    "commit": "2fba44c",
+    "result": "success"
+   }
+  },
+  "gates": {
+   "P5-1": "closed",
+   "P5-2": "closed as limited",
+   "P5-3": "closed",
+   "P5-4": "closed",
+   "P5-5": "closed",
+   "P5-6": "closed",
+   "P5-7": "open",
+   "P5-8": "closed",
+   "P5-9": "closed",
+   "P5-10": "open",
+   "P5-11": "closed",
+   "P5-12": "closed",
+   "P5-13": "closed"
+  },
+  "gates_source": "The owner's decision of 2026-12-27 (O5).",
+  "open_requirements": [
+   "RD4",
+   "RD5",
+   "RG2",
+   "G7"
+  ],
+  "more_documents": [
+   "docs/evidence/phase-5/audit-triage.md"
+  ],
+  "quotations": {
+   "docs/evidence/phase-5/audit-triage.md": [
+    "\"97 of 98\"",
+    "\"3,404 passed\"",
+    "\"negation 15 of 15\""
+   ]
+  },
+  "allowed_mentions": {
+   "docs/ADR/0021-phase-5-decisions.md": [
+    "The judge can therefore not be TRUSTED: ADR-0006 asks for human labels, and that stays open.",
+    "A person still has to label, about four hours, before any judge can be TRUSTED."
+   ],
+   "docs/phase-5/PLAN.md": [
+    "# Phase 5 plan: evaluation engine and human-validated groundedness",
+    "`labelled_by` stands in the dataset and the record, and the judge can never be TRUSTED on them"
+   ],
+   "docs/phase-5/evaluation.md": [
+    "Only a validation record for exactly the same model digest, prompt, evaluator version, parameters and held-out labels removes it, and only with the status TRUSTED.",
+    "labels that are not human can never give TRUSTED.",
+    "Where the record claims TRUSTED, the verdicts in the raw output are scored again.",
+    "but the labels were made by an AI and not by a person, so the rule does not allow TRUSTED."
+   ],
+   "docs/evidence/phase-5/completion-report.md": [
+    "\"human-validated groundedness\" has not been reached.",
+    "Labels by an AI; the judge can never be TRUSTED on them"
+   ],
+   "docs/evidence/phase-5/results.md": [
+    "The figures reach every minimum, so with human labels the rule would give TRUSTED (`rule_outcome`). The labels are not human"
+   ],
+   "docs/PHASE_GATES.md": [
+    "### Phase 5: Evaluation engine and human-validated groundedness (v1)"
+   ],
+   "docs/evidence/phase-5/audit-triage.md": [
+    "Editing `judge-validation.json` to \"TRUSTED\" and \"human\" makes the engine report TRUSTED although `dataset.json` says \"ai\".",
+    "\"the local judge is TRUSTED\" in PROJECT_STATUS"
+   ]
+  },
+  "allowed_mentions_about": "The only sentences in which the two words may stand. Each one denies the status, explains the rule, or is the name of the phase in the roadmap.",
+  "quotations_about": "Wrong figures that a document quotes as examples; they are not compared."
+ }
+}

@@ -1,0 +1,36 @@
+kind: fixture | parts of the document check of F2 taken out one by one; the file is restored after each
+
+CAUGHT  KG1 figures anywhere (n of m, decimals, test counts, named metrics, who labelled)
+        8 failed, 20 passed in 3.23s
+        failed: test_an_altered_statement_is_noticed[docs/PROJECT_STATUS.md-95 of 98 held-out-97 of 98 held-out]
+        failed: test_an_altered_statement_is_noticed[docs/evidence/phase-5/completion-report.md-3,304 passed-3,404 passed]
+        failed: test_an_altered_statement_is_noticed[docs/evidence/phase-5/completion-report.md-accuracy 95 of 98 (0.969-accur
+CAUGHT  KG2 CI run ids
+        2 failed, 26 passed in 3.65s
+        failed: test_an_altered_statement_is_noticed[docs/evidence/phase-5/completion-report.md-52114925832, 52117127739-52114
+        failed: test_an_altered_statement_is_noticed[docs/evidence/phase-5/completion-report.md-| 52119694411 |-| 52121854558 
+CAUGHT  KG3 status of the judge
+        3 failed, 25 passed in 3.68s
+        failed: test_an_altered_statement_is_noticed[docs/PROJECT_STATUS.md-the local judge is ADVISORY-the local judge is TRU
+        failed: test_an_altered_statement_is_noticed[README.md-so its verdicts are advisory-so its verdicts are human-validate
+        failed: test_an_altered_statement_is_noticed[docs/phase-5/evaluation.md-so the rule does not allow TRUSTED-and the rul
+CAUGHT  KG4 gate states in sentences
+        2 failed, 26 passed in 3.58s
+        failed: test_an_altered_statement_is_noticed[docs/PROJECT_STATUS.md-P5-7 and P5-10 are open-P5-7 and P5-10 are closed]
+        failed: test_an_altered_statement_is_noticed[docs/PROJECT_STATUS.md-P5-2 is closed as limited-P5-2 is closed]
+CAUGHT  KG5 table of the gate decisions
+        2 failed, 26 passed in 3.84s
+        failed: test_an_altered_statement_is_noticed[docs/PHASE_GATES.md-| **P5-7** | OPEN |-| **P5-7** | CLOSED |]
+        failed: test_an_altered_statement_is_noticed[docs/PHASE_GATES.md-| **P5-2** | CLOSED AS LIMITED |-| **P5-2** | CLOSED 
+CAUGHT  KG6 open requirements
+        1 failed, 27 passed in 4.00s
+        failed: test_an_altered_statement_is_noticed[docs/phase-5/RTM.md-| open | **open: the held-out labels-| built | **open
+CAUGHT  KG7 tables of the judge report
+        2 failed, 26 passed in 3.89s
+        failed: test_an_altered_statement_is_noticed[docs/evidence/phase-5/results.md-| contradicted (36) | 2 | 15 |-| contrad
+        failed: test_an_altered_statement_is_noticed[docs/evidence/phase-5/results.md-1,305.6-1,503.6]
+CAUGHT  KG8 the whole comparison is not part of check-docs
+        1 failed, 27 passed in 4.14s
+        failed: test_the_comparison_is_part_of_the_document_check
+
+with every part in place: 25 of 25 altered statements noticed; 28 passed in 3.87s

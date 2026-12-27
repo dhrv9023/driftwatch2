@@ -14,6 +14,7 @@ from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 from typing import Final
 
+import phase5_facts
 from driftwatch_api import parameters
 from driftwatch_core.settings import Settings
 from driftwatch_ingest import metrics, pricing, queries
@@ -23,7 +24,7 @@ ROOT: Final = Path(__file__).resolve().parents[1]
 PHASE4: Final = ROOT / "docs" / "phase-4"
 PHASE5: Final = ROOT / "docs" / "phase-5"
 # Each matrix, with the least number of rows that a correct reading finds.
-MATRICES: Final = {"docs/phase-4/RTM.md": 60, "docs/phase-5/RTM.md": 114}
+MATRICES: Final = {"docs/phase-4/RTM.md": 60, "docs/phase-5/RTM.md": 116}
 STATUSES: Final = frozenset({"planned", "built", "verified", "open"})
 # The rows of the register that each plan assigns: the letter of their ids and their number.
 REGISTERS: Final = {"docs/phase-4/PLAN.md": ("B", 17), "docs/phase-5/PLAN.md": ("E", 24)}
@@ -31,6 +32,7 @@ NEW_TEST_FILES: Final = (  # the test files that Phases 4 and 5 added
     "contract/test_chunking_freeze.py",
     "contract/test_contract_1_1.py",
     "contract/test_docs_check.py",
+    "contract/test_phase5_facts.py",
     "integration/test_dead_letter_retention.py",
     "integration/test_evaluation_store.py",
     "integration/test_observability_stack.py",
@@ -369,7 +371,13 @@ def measured() -> Iterator[str]:
             yield f"BASELINE_REPORT 8.5: {name} says {row[1:]}, the record {list(numbers)}"
 
 
+def facts() -> Iterator[str]:
+    """The figures, gates, CI runs and status of Phase 5 in every document (audit F2)."""
+    yield from phase5_facts.mistakes(_read)
+
+
 CHECKS: Final = (
+    facts,
     alert_thresholds,
     measured,
     matrix,

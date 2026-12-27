@@ -134,3 +134,9 @@ Sections 1 to 13 describe the state before the audit. Where this addendum differ
 ### 14.1 Fix of F1: the records of the held-out set
 
 A deleted or altered ledger or raw output, a freeze outside the ledger and an edited validation record are now detected by `poe check-held-out`, in CI and by the commands themselves (P5-D25). The committed ledger and the result of the one held-out run are unchanged, and the new check passes on them. Nothing was run on the held-out set for this. Each protection was taken out once, and a test failed each time ([kill proofs](outputs/kill-held-out-f1.txt)). **It detects, it does not prevent:** a rewritten Git history, a run on a copy outside the repository and a direct call of the judge are not seen.
+
+### 14.2 Fix of F2: the check of the documents
+
+`poe check-docs` now compares the documents with one source, [facts.json](facts.json). Its first part is computed from the raw output, the labels and the origins of the claims, and computed again in every check; its second part holds observed test counts, CI runs and the owner's gate decisions, each with its source. RTM row AR-8 now says what is covered and what is not. All 25 altered statements of the mutation test are noticed, the ten of the audit among them ([kill proofs](outputs/kill-document-check-f2.txt)).
+
+**The first run over all documents found no wrong judge figure, test count or CI run id.** It found, and this commit corrects: the four requirements RD4, RD5, RG2 and G7 stood as `built` in the RTM although their labels are open; PROJECT_STATUS described every gate as undecided, which the owner's decisions made out of date; PHASE_GATES had no table of those decisions; and the red run 51778237690 in PROJECT_STATUS stood beside the commit of another run.

@@ -258,6 +258,26 @@ Decided by the project owner on 2026-12-26, not by the builder or the auditor. P
 | P5-12 | **CLI foundation (F-47):** a `driftwatch` command with `health` (API and dependency readiness) and `eval run` (runs a dataset through the runner); stable exit codes (values TBD, Phase 5) | CLI tests |
 | P5-13 | The annotation guide is written and committed before labelling starts | guide file, commit order |
 
+#### Owner decisions on the Phase 5 gates
+
+Decided by the project owner on 2026-12-27, not by the builder or the auditor. An independent audit of `40df43c` gave the verdict READY WITH LIMITATIONS: no S1, two S2 ([triage](evidence/phase-5/audit-triage.md)). The gate wording above is unchanged. The closures apply to the code after the fixes of F1 and F2. The requirements RD4, RD5, RG2 and G7 of the [RTM](phase-5/RTM.md) stay open until a person has labelled the claims.
+
+| Gate | Decision | Date | Evidence or reason |
+|---|---|---|---|
+| **P5-1** | CLOSED | 2026-12-27 | `test_one_changed_character_is_refused`, `test_a_split_reads_its_own_file_only` |
+| **P5-2** | CLOSED AS LIMITED | 2026-12-27 | It holds for the simulated model; with real models 2 of 15 cases varied in three evaluators. `test_two_runs_of_one_configuration_agree`; [live proof](evidence/phase-5/outputs/proof-evaluation-live-model.json) |
+| **P5-3** | CLOSED | 2026-12-27 | `test_each_evaluator_meets_its_pre_registered_bar`; the pass marks are accepted as set ([bars](phase-5/EVALUATOR-BARS.md)) |
+| **P5-4** | CLOSED | 2026-12-27 | `test_a_claim_keeps_its_evidence_and_not_its_text`, `test_a_failed_extraction_is_a_state_of_its_own` |
+| **P5-5** | CLOSED | 2026-12-27 | `test_repeats_are_recorded_one_by_one`, `test_the_number_of_repeats_is_bounded` |
+| **P5-6** | CLOSED | 2026-12-27 | Criterion `29ca025`, labels `1f3c417`, freeze `6e33e4e`, result `1bba7a5`; the minimums are accepted as set ([procedure](phase-5/JUDGE-VALIDATION.md)) |
+| **P5-7** | OPEN | 2026-12-27 | The annotator is an AI. The [report](evidence/phase-5/results.md) exists; labels by a person do not |
+| **P5-8** | CLOSED | 2026-12-27 | `test_the_advisory_flag_is_in_every_judge_result_and_in_the_summary` |
+| **P5-9** | CLOSED | 2026-12-27 | `test_without_its_model_the_judge_costs_only_its_own_figure` |
+| **P5-10** | OPEN | 2026-12-27 | The annotator is an AI. The limitation is stated in the [report](evidence/phase-5/results.md), section 4 |
+| **P5-11** | CLOSED | 2026-12-27 | `test_every_provider_failure_is_a_result`; 15 injected failures in the stub proof |
+| **P5-12** | CLOSED | 2026-12-27 | `test_the_codes_are_fixed`, `test_health_follows_the_readiness_of_the_api` |
+| **P5-13** | CLOSED | 2026-12-27 | Guide `d4acaf3`, labels `1f3c417` |
+
 **Do not build:** release blocking, benchmark leaderboard, live detectors.
 
 ### Phase 6: Prompt/model versioning, comparisons and CI release gate (v1)
