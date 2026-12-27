@@ -9,6 +9,7 @@ import labelling_kit
 import pytest
 from driftwatch_evaluations.dataset import CATEGORIES, load
 from driftwatch_evaluations.files import Refused, parse_json, read_text
+from driftwatch_evaluations.words import normal
 from driftwatch_sample_rag.chunkset import CHUNKING_ID
 from kit_support import make_kit, synthetic_labels
 
@@ -61,14 +62,12 @@ def test_every_item_stands_in_the_pages_with_its_passages(tmp_path: Path) -> Non
     assert len(re.findall(r"^## Set \d+$", pages, re.MULTILINE)) == 40
 
 
-def test_the_claims_of_one_question_differ_and_some_are_changed(tmp_path: Path) -> None:
+def test_no_claim_occurs_twice_and_some_are_changed(tmp_path: Path) -> None:
     _, kit, hidden = make_kit(tmp_path)
-    items = labelling_kit.items_of(kit)
-    for place in range(0, 160, 4):
-        assert len({item["claim"] for item in items[place : place + 4]}) == 4
+    assert len({item["claim"] for item in labelling_kit.items_of(kit)}) == 160
     origins = [parse_json(x, "o") for x in read_text(hidden / "origin.jsonl").splitlines()]
     kinds = {o["origin"].split("_")[0] for o in origins}
-    assert kinds == {"answer", "altered"}
+    assert {"answer", "altered"} <= kinds <= {"answer", "altered", "sentence"}
 
 
 @pytest.mark.parametrize(
@@ -83,6 +82,23 @@ def test_the_claims_of_one_question_differ_and_some_are_changed(tmp_path: Path) 
 )
 def test_a_claim_is_changed_in_one_place(claim: str, expected: tuple[str, str] | None) -> None:
     assert labelling_kit.altered(claim, ["`--c.d`"]) == expected
+
+
+@pytest.mark.parametrize(
+    ("answer", "kept"),
+    [
+        ("The server reads the file.", True),
+        ("`up` is one for a target.", True),
+        ("in Prometheus itself, always.", False),
+        ("honor_labels: true and more of it", False),
+        ("It reads the file at once.", False),
+        ("See the [guide](https://example.org) for the rest.", False),
+        ("[ port: <number> | default = 1 ] is optional.", False),
+        ("Two words only.", False),
+    ],
+)
+def test_only_a_sentence_that_stands_alone_is_offered(answer: str, kept: bool) -> None:
+    assert labelling_kit.usable(answer) == ([answer] if kept else [])
 
 
 def test_a_changed_kit_is_refused(tmp_path: Path) -> None:
@@ -126,11 +142,39 @@ def test_the_labels_are_compiled_as_they_are_and_only_when_complete(tmp_path: Pa
 # ----- the committed kit
 
 
-@pytest.mark.skipif(not (labelling_kit.KIT / "kit.json").exists(), reason="made in stage F")
 def test_the_committed_kit_is_the_one_the_builder_makes(tmp_path: Path) -> None:
     labelling_kit.build(labelling_kit.HIDDEN / "answers.json", tmp_path, tmp_path / "hidden")
     for path in tmp_path.glob("*"):
         if path.is_file() and path.name != "labels.csv":
             assert read_text(path) == read_text(labelling_kit.KIT / path.name), path.name
+
+
+def _definitions(text: str) -> dict[str, str]:
+    rows = re.findall(r"^\| `(\w+)` \| (The passages [^|]+) \|$", text, re.MULTILINE)
+    return dict(rows)
+
+
+def test_the_guide_defines_the_categories_as_they_were_registered() -> None:
     guide = read_text(labelling_kit.KIT / "INSTRUCTIONS.md")
-    assert set(CATEGORIES) <= set(re.findall(r"`(\w+)`", guide))
+    registered = read_text(labelling_kit.ROOT / "docs" / "phase-5" / "JUDGE-VALIDATION.md")
+    assert _definitions(guide) == _definitions(registered)
+    assert tuple(_definitions(guide)) == CATEGORIES
+    assert set(re.findall(r"\| `(\w+)` \| [a-z]", guide)) == set(CATEGORIES)  # One example each.
+
+
+def test_no_example_of_the_guide_is_an_item() -> None:
+    guide = normal(read_text(labelling_kit.KIT / "INSTRUCTIONS.md"))
+    for item in labelling_kit.items_of(labelling_kit.KIT):
+        assert normal(item["claim"]) not in guide
+        assert not {"prom/federation#3", "prom/storage#24"} & set(item["sources"])
+
+
+def test_the_two_sides_of_the_split_share_no_claim() -> None:
+    items = labelling_kit.items_of(labelling_kit.KIT)
+    development = labelling_kit.split()
+    sides = [
+        {normal(i["claim"]) for i in items if (i["question_id"] in development) is side}
+        for side in (True, False)
+    ]
+    assert (len(sides[0]), len(sides[1])) == (60, 100)
+    assert not sides[0] & sides[1]

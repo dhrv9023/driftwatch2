@@ -11,11 +11,11 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | E done, F next |
+| Stage | F done; **waiting for the owner's labels** |
 | Base commit | `8f6a9e5` (`main`, tag `phase-4-complete`) |
 | Delegated decisions so far | D1 to D23 (PLAN section 3), assignments E1 to E24 (PLAN section 6) |
 | Open issues | free memory with Docker running is 2 to 4 GB, so integration tests run one file at a time |
-| Next action | Stage F: `poe labels-generate` once (Ollama, about 80 calls), `poe labels-build`, `docs/phase-5/labelling/INSTRUCTIONS.md`, a proof of the check command on a SYNTHETIC file, then the owner stop |
+| Next action | **Owner:** label the claims as [labelling/INSTRUCTIONS.md](labelling/INSTRUCTIONS.md) says. **Then stage G:** `poe labels-check`; compare the kit's hashes; commit `labels.csv` unedited with its SHA-256; `poe dataset-build --labels docs/phase-5/labelling/labels.csv`; write the hash of the held-out file into JUDGE-VALIDATION.md as a dated addendum; commit; only then `judge_validation.py tune` for the four candidates, `freeze`, commit, `held-out` once |
 
 ## Stages
 
@@ -26,7 +26,8 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 | B Contract | done: registry v2, contract 1.1, migration 0004, query figures and errors, SDK, documents; 13 kill proofs; the wheels verified; 2,717 unit and contract tests and 115 integration tests passed | `dfe1b53` | 52063938027, green (5 jobs) |
 | C Housekeeping | done: redaction and attributes, saved samples, document check, register rows, digests of redis and python; 10 kill proofs and 2 on containers, KD5 included; 2,862 unit and contract tests; 118 integration tests on each new image; the proofs of Phases 3 and 4 pass again (stub) | `2e2f2c3`, `c0a0c66`, `7b87019`, `df5a0cf` | 52068710109, green (5 jobs) |
 | D Chunking freeze | done: `ck1-502a9c2e3d73a75c`, 137 chunks, five changes of the code found by the tests | `e7183db` | 52070342128, green (5 jobs) |
-| E Core build | done: `packages/evaluations`, `apps/cli`, migration 0005, two read-only endpoints, `datasets/rag`, the labelling kit's tools, judge selection, freeze and held-out run; 12 kill proofs; all 9 wheels verified; 3,277 unit and contract tests passed and one skipped (it needs the kit of stage F); 127 integration tests passed, two of them after an update for the new tables | `63be7fc`, then the fix | 52073911825 failed: one integration test. It trusted a readiness answer from before the database restart; the test waits for the container's health check now. The fix: pending |
+| E Core build | done: `packages/evaluations`, `apps/cli`, migration 0005, two read-only endpoints, `datasets/rag`, the labelling kit's tools, judge selection, freeze and held-out run; 12 kill proofs; all 9 wheels verified; 3,277 unit and contract tests passed and one skipped (it needs the kit of stage F); 127 integration tests passed, two of them after an update for the new tables | `63be7fc`, `6566ee5` | 52073911825 failed: one integration test. It trusted a readiness answer from before the database restart; the test waits for the container's health check now. 52075563856, green (5 jobs) |
+| F Labelling kit | done: 160 claims with their passages, the guide, the label file and its check. The model answers were made once; the choice of claims was corrected twice before any label existed (PLAN 3.2) | this commit | pending |
 
 **Found in stage B:** two integration tests named the newest migration as `0003`; corrected to `0004`. The boundary fixture used `1.1` as its example of an unknown version; it is `1.2` now. The counter `driftwatch_events_rejected_total` keeps its label values: the four query codes cannot refuse an event.
 

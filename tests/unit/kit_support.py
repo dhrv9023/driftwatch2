@@ -22,9 +22,11 @@ def make_kit(folder: Path) -> tuple[Path, Path, Path]:
                 "question_id": question_id,
                 "sources": sources[place * 3 : place * 3 + 4],
                 "with_passages": f"The value for {question_id} is {place + 10} minutes. "
-                f"The server of {question_id} is restarted by hand. It is so.",
+                f"The server of {question_id} is restarted by hand. It is so. "
+                f"The file of {question_id} is read once. The port of {question_id} is open.",
                 "error": None,
-                "without_passages": f"By default {question_id} keeps {place + 50} blocks on disk.",
+                "without_passages": f"By default {question_id} keeps {place + 50} blocks on disk. "
+                f"The limit of {question_id} can be set by a flag.",
             }
         )
     generated, kit, hidden = folder / "answers.json", folder / "kit", folder / "hidden"

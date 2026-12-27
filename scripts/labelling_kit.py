@@ -39,6 +39,13 @@ CLAIMS_EACH: Final = 4
 SETS_EACH_FILE: Final = 10
 MAX_CLAIM: Final = 400
 
+# A whole sentence that stands alone: no fragment, no line of YAML, no link, and no pronoun that
+# points at a sentence that is not there. At least four words.
+_SENTENCE: Final = re.compile(
+    r"(?!(?:This|These|That|Those|It|Its|They|Such|However|Also|Then|For example|In this)\b)"
+    r"[A-Z0-9`\"'](?!.*(?:\]\(|https?:|[|]))(?:\S+\s+){3,}\S*[.!][\"')\]]*"
+)
+
 CLOSED_BOOK: Final = (
     "Answer the question about Prometheus from your own knowledge in two or three full sentences. "
     "Name exact flags, values and defaults."
@@ -127,7 +134,11 @@ def usable(answer: str | None) -> list[str]:
     if not answer or claims.abstains(answer):
         return []
     found = claims.extract(answer, 100).claims
-    return [c for c in found if 15 <= len(c) <= MAX_CLAIM and redact_text(c) == c]
+    return [
+        c
+        for c in found
+        if 15 <= len(c) <= MAX_CLAIM and _SENTENCE.fullmatch(c) and redact_text(c) == c
+    ]
 
 
 def altered(claim: str, others: Sequence[str]) -> tuple[str, str] | None:
@@ -157,49 +168,76 @@ def choose(record: dict[str, Any]) -> list[dict[str, Any]]:
         raise Refused("the saved answers do not belong to these questions")
     order = sorted(asked)
     draw.shuffle(order)
-    chosen = []
-    for place, question_id in enumerate(order):
-        answer = answers[question_id]
-        own = usable(answer["with_passages"])
-        slots: list[tuple[str, str]] = []
+    development = split()
+    used: set[str] = set()  # No claim occurs in two items.
+    slots: dict[str, list[tuple[str, str]]] = {question_id: [] for question_id in order}
 
-        def add(claim: str, origin: str, slots: list[tuple[str, str]] = slots) -> bool:
-            if normal(claim) in {normal(c) for c, _ in slots}:
-                return False
-            slots.append((claim, origin))
-            return True
+    def add(question_id: str, candidates: Sequence[str], origin: str, most: int = 1) -> None:
+        mixed = draw.sample(list(candidates), len(candidates))
+        for claim in mixed:
+            if most and len(slots[question_id]) < CLAIMS_EACH and normal(claim) not in used:
+                used.add(normal(claim))
+                slots[question_id].append((claim, origin))
+                most -= 1
 
-        for claim in draw.sample(own, min(2, len(own))):
-            add(claim, "answer_with_passages")
-        alone = usable(answer["without_passages"])
-        draw.shuffle(alone)
-        any(add(claim, "answer_without_passages") for claim in alone)
-        passages = [texts[source] for source in answer["sources"]]
+    own = {q: usable(answers[q]["with_passages"]) for q in order}
+    for question_id in order:
+        add(question_id, own[question_id], "answer_with_passages", 2)
+        add(
+            question_id, usable(answers[question_id]["without_passages"]), "answer_without_passages"
+        )
+    spare = {
+        q: [c for source in answers[q]["sources"] for c in usable(_prose(texts[source]))]
+        for q in order
+    }
+
+    def foreign(question_id: str) -> list[str]:
+        """Only from the same split, so that no text is on both sides."""
+        same = [q for q in order if q != question_id]
+        same = [q for q in same if (q in development) == (question_id in development)]
+        kinds = ("with_passages", "without_passages")
+        return [c for q in same for kind in kinds for c in usable(answers[q][kind])]
+
+    def change(question_id: str, bases: Sequence[str]) -> None:
+        """One altered sentence. Its original is then in no item, so the two never meet."""
+        passages = [texts[source] for source in answers[question_id]["sources"]]
         names = re.findall(r"`[^`\s]+`", "\n".join(passages))
-        draw.shuffle(names)
-        change = altered(own[0], names) if own else None
-        if place % 2 == 0 and change is not None:
-            add(change[0], f"altered_{change[1]}")
+        for base in draw.sample(list(bases), len(bases)):
+            draw.shuffle(names)
+            made = altered(base, names)
+            if made is None or normal(base) in used or normal(made[0]) in used:
+                continue
+            used.add(normal(base))
+            add(question_id, [made[0]], f"altered_{made[1]}")
+            return
+
+    # The question with the least material chooses first.
+    for question_id in sorted(order, key=lambda q: (len(spare[q]), q)):
+        if order.index(question_id) % 2 == 0:
+            change(question_id, own[question_id] or spare[question_id])
         else:
-            other = answers[order[(place + 7) % len(order)]]
-            foreign = usable(other["with_passages"])
-            draw.shuffle(foreign)
-            any(add(claim, "answer_to_another_question") for claim in foreign)
-        spare = [c for text in passages for c in usable(_prose(text))]
-        draw.shuffle(spare)
-        for claim in spare:
-            if len(slots) >= CLAIMS_EACH:
+            add(question_id, foreign(question_id), "answer_to_another_question")
+        # The rest: in turn a sentence of a passage and an altered one, for the balance.
+        while len(slots[question_id]) < CLAIMS_EACH:
+            before = len(slots[question_id])
+            add(question_id, spare[question_id], "sentence_of_a_passage")
+            if len(slots[question_id]) < CLAIMS_EACH:
+                change(question_id, spare[question_id])
+            if len(slots[question_id]) == before:
+                add(question_id, foreign(question_id), "answer_to_another_question")
+            if len(slots[question_id]) == before:
                 break
-            add(claim, "sentence_of_a_passage")
-        if len(slots) != CLAIMS_EACH:
-            raise Refused(f"{question_id}: only {len(slots)} claims")
-        draw.shuffle(slots)
+    chosen = []
+    for question_id in order:
+        if len(slots[question_id]) != CLAIMS_EACH:
+            raise Refused(f"{question_id}: only {len(slots[question_id])} claims")
+        draw.shuffle(slots[question_id])
         chosen.append(
             {
                 "question_id": question_id,
                 "question": asked[question_id],
-                "sources": answer["sources"],
-                "claims": [{"claim": claim, "origin": origin} for claim, origin in slots],
+                "sources": answers[question_id]["sources"],
+                "claims": [{"claim": c, "origin": origin} for c, origin in slots[question_id]],
             }
         )
     return chosen
@@ -262,7 +300,7 @@ def build(generated: Path, kit: Path, hidden: Path) -> dict[str, Any]:
             "",
             "Read [INSTRUCTIONS.md](INSTRUCTIONS.md) first. Write the labels into "
             "[labels.csv](labels.csv), not into this file. The claims come from a language model, "
-            "from the documents, or were changed on purpose; many are wrong.",
+            "from the documents, or were changed by a program.",
             "",
         ]
         name = f"items-{page}.md"
