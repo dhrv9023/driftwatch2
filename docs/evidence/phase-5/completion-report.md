@@ -150,3 +150,7 @@ A deleted or altered ledger or raw output, a freeze outside the ledger and an ed
 - **Labelling guide (F3).** It says who wrote `labels-ai.csv` and tells a person not to open it. No label, item or id changed.
 - **PROJECT_STATUS (F9, F17):** attributes are redacted before they are stored, with the gap of F7; the state of Phase 5 has a date.
 - **The owner's words about the labels (F18),** 2026-12-27, 20:48 IST (UTC+05:30): "i will label anything later , currently everything has to be ai made i will make chages once the whoe project is made".
+
+### 14.4 New rows in the register
+
+[PHASE_GATES](../../PHASE_GATES.md) section 6 has eleven more rows. For Phase 6: F5, F6, F7, F10, F11, F13, F14. For Phase 7: F12, F15. For Phase 11A: F19. The row `P5-HL` is the labelling by the owner. F20 keeps its two earlier rows, and the five rows of section 13 are unchanged.
