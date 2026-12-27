@@ -6,6 +6,7 @@ from pathlib import Path
 
 import judge_validation as jv
 import labelling_kit
+from build_dataset import FOLDER
 from driftwatch_api import parameters
 from driftwatch_cli.main import Exit
 from driftwatch_core.settings import Settings
@@ -109,7 +110,7 @@ def test_the_judge_report_has_the_figures_of_the_raw_output() -> None:
     """The figures are computed again from the verdicts and the labels, not copied."""
     evidence = Path(jv.EVIDENCE)
     text = (evidence.parent / "results.md").read_text(encoding="utf-8")
-    items = jv.dataset_in(jv.FOLDER).judge_items("held_out")
+    items = jv.dataset_in(FOLDER).judge_items("held_out")
     lines = (evidence / "held-out-1.jsonl").read_text(encoding="utf-8").splitlines()
     rows = [json.loads(line) for line in lines]
     found = jv.summary(items, rows[1:-1])
@@ -140,7 +141,7 @@ def test_the_judge_report_has_the_figures_of_the_raw_output() -> None:
 
 
 def test_the_judge_is_reported_as_advisory_with_the_reason() -> None:
-    record = json.loads((jv.FOLDER / "judge-validation.json").read_text(encoding="utf-8"))
+    record = json.loads((FOLDER / "judge-validation.json").read_text(encoding="utf-8"))
     assert (record["status"], record["labelled_by"]) == ("ADVISORY", "ai")
     text = (Path(jv.EVIDENCE).parent / "results.md").read_text(encoding="utf-8")
     assert "**Status: ADVISORY.**" in text

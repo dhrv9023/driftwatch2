@@ -103,6 +103,9 @@ jobs:
         run: docker build --tag driftwatch-app:local .
       - name: Integration tests
         run: uv run --locked poe test-integration
+      # Phase 5 end to end with the stub and a stand-in for Ollama; no model runs here.
+      - name: Evaluation proof
+        run: uv run --locked poe proof-evaluation
 
   secret-scan:
     name: secret-scan (${{ matrix.name }})
