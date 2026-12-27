@@ -15,7 +15,8 @@ from driftwatch_sample_rag.corpus import load_documents, load_questions
 
 
 def test_the_committed_files_are_the_ones_the_builder_makes(tmp_path: Path) -> None:
-    build_dataset.build(tmp_path)
+    label_file = labelling_kit.KIT / "labels-ai.csv"
+    build_dataset.build(tmp_path, label_file, labelled_by="ai")
     for path in tmp_path.iterdir():
         assert read_text(path) == read_text(build_dataset.FOLDER / path.name), path.name
 
@@ -52,3 +53,15 @@ def test_the_drafts_are_new_questions_that_the_corpus_can_answer() -> None:
         source = " ".join(texts[name] for name in q["expected_documents"])
         for number in re.findall(r"\d+", normal(q["reference_answer"])):
             assert number in source, (q["id"], number)
+
+
+def test_the_labels_are_marked_as_made_by_an_ai() -> None:
+    dataset = load(build_dataset.FOLDER, chunking_id=CHUNKING_ID)
+    assert dataset.manifest.labelled_by == "ai"
+    registered = read_text(labelling_kit.ROOT / "docs" / "phase-5" / "JUDGE-VALIDATION.md")
+    for split in ("development", "held_out"):
+        assert dataset.file("judge_items", split).sha256 in registered
+    # The file for a person stays empty (ADR-0021 D24).
+    rows = read_text(labelling_kit.KIT / "labels.csv").splitlines()[1:]
+    assert len(rows) == 160
+    assert all(row.endswith(",,") for row in rows)

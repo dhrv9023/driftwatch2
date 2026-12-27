@@ -91,3 +91,14 @@ Written before any label and any judge run existed. Sections 1 to 7 are unchange
 - **What the figures mean:** agreement of a small model with a larger model, not with people. Both may share the same mistakes.
 - **Weaker blinding:** the labeller also built the kit, knows the rules by which claims were chosen and changed, and had read some claims while checking their form. The origin file is not opened while labelling. Each label is decided by reading the claim and its passages, by the guide; no judge candidate and no script decides one.
 - **Later:** a person can fill `labels.csv`. The recorded verdicts of the frozen judge can then be compared with those labels without a new run, provided that the judge was not tuned again and that the person has not seen the AI labels.
+
+## Addendum 2, 2026-12-27: the label files (ADR-0006 item 2)
+
+Written after the labels were committed (`1f3c417`) and before any judge run.
+
+| File | Items | SHA-256 |
+|---|---|---|
+| `datasets/rag/judge-items-held-out.jsonl` | 100: 49 supported, 36 contradicted, 9 insufficient_context, 4 unsupported, 2 unsure | `91526e0ed66ae110227324d8c261733ec6ae50d85b8f00b6b9ba6ef7b7ee659e` |
+| `datasets/rag/judge-items-development.jsonl` | 60: 23 supported, 19 contradicted, 10 unsupported, 8 insufficient_context | `3ab0a285343f1fac82855b5491a24b0a2cbc44d8d79cfcf31ea1ff36e3b73eae` |
+
+The held-out set has 98 labelled items, 49 in each class, so the size rules of section 5 are met.
