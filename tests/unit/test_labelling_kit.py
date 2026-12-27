@@ -1,6 +1,7 @@
 """The labelling kit (gates P5-6 and P5-13; C6). Answers and labels here are SYNTHETIC."""
 
 import csv
+import json
 import re
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from driftwatch_evaluations.dataset import CATEGORIES, load
 from driftwatch_evaluations.files import Refused, parse_json, read_text
 from driftwatch_evaluations.words import normal
 from driftwatch_sample_rag.chunkset import CHUNKING_ID
-from kit_support import make_kit, synthetic_labels
+from kit_support import labelled_dataset, make_kit, synthetic_labels
 
 
 def test_the_kit_has_the_planned_size_and_is_the_same_every_time(tmp_path: Path) -> None:
@@ -101,6 +102,18 @@ def test_only_a_sentence_that_stands_alone_is_offered(answer: str, kept: bool) -
     assert labelling_kit.usable(answer) == ([answer] if kept else [])
 
 
+def test_who_labelled_must_be_said(tmp_path: Path) -> None:
+    folder = labelled_dataset(tmp_path)
+    path = folder / "dataset.json"
+    manifest = json.loads(read_text(path))
+    assert manifest.pop("labelled_by") == "human"
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(Refused, match="the whole"):
+        load(folder, chunking_id=manifest["chunking_id"])
+    with pytest.raises(Refused, match="needed together"):
+        build_dataset.build(tmp_path / "x", tmp_path / "labels.csv", tmp_path / "kit")
+
+
 def test_a_changed_kit_is_refused(tmp_path: Path) -> None:
     _, kit, _ = make_kit(tmp_path)
     page = kit / "items-1.md"
@@ -125,9 +138,9 @@ def test_the_check_command_reports_and_changes_nothing(
 def test_the_labels_are_compiled_as_they_are_and_only_when_complete(tmp_path: Path) -> None:
     _, kit, _ = make_kit(tmp_path)
     with pytest.raises(Refused):
-        build_dataset.build(tmp_path / "early", kit / "labels.csv", kit)
+        build_dataset.build(tmp_path / "early", kit / "labels.csv", kit, "human")
     done = synthetic_labels(kit, tmp_path / "done.csv")
-    build_dataset.build(tmp_path / "dataset", done, kit)
+    build_dataset.build(tmp_path / "dataset", done, kit, "human")
     dataset = load(tmp_path / "dataset", chunking_id=CHUNKING_ID)
     development, held_out = dataset.judge_items("development"), dataset.judge_items("held_out")
     assert (len(development), len(held_out)) == (60, 100)

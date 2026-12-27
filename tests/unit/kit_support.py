@@ -47,9 +47,9 @@ def synthetic_labels(kit: Path, target: Path) -> Path:
     return target
 
 
-def labelled_dataset(folder: Path) -> Path:
+def labelled_dataset(folder: Path, labelled_by: str = "human") -> Path:
     """A dataset with SYNTHETIC judge items in both splits."""
     _, kit, _ = make_kit(folder)
     made = folder / "dataset"
-    build_dataset.build(made, synthetic_labels(kit, folder / "labels.csv"), kit)
+    build_dataset.build(made, synthetic_labels(kit, folder / "labels.csv"), kit, labelled_by)
     return made

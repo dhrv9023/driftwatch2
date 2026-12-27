@@ -86,9 +86,19 @@ def test_a_damaged_ledger_or_freeze_stops_the_run(frozen: Path) -> None:
 def test_the_status_needs_the_same_judge_and_the_same_labels(tmp_path: Path) -> None:
     assert heldout.judge_status(tmp_path, BINDING, "3" * 64) == "ADVISORY"
     record = {"binding": BINDING.as_dict(), "status": "TRUSTED", "held_out_sha256": "3" * 64}
+    record["labelled_by"] = "human"
     write_text(tmp_path / heldout.VALIDATION, json.dumps(record))
     assert heldout.judge_status(tmp_path, BINDING, "3" * 64) == "TRUSTED"
     assert heldout.judge_status(tmp_path, BINDING, "4" * 64) == "ADVISORY"  # Labels edited later.
     assert heldout.judge_status(tmp_path, BINDING, None) == "ADVISORY"
     other = replace(BINDING, evaluator_version="2")
     assert heldout.judge_status(tmp_path, other, "3" * 64) == "ADVISORY"
+
+
+@pytest.mark.parametrize("labelled_by", ["ai", None, "Human", 1])
+def test_labels_that_are_not_human_never_make_a_judge_trusted(
+    tmp_path: Path, labelled_by: object
+) -> None:
+    record = {"binding": BINDING.as_dict(), "status": "TRUSTED", "held_out_sha256": "3" * 64}
+    write_text(tmp_path / heldout.VALIDATION, json.dumps(record | {"labelled_by": labelled_by}))
+    assert heldout.judge_status(tmp_path, BINDING, "3" * 64) == "ADVISORY"

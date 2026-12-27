@@ -298,9 +298,15 @@ def held_out(
     header = _header(run_id, "held-out", "held_out", fixed.binding, prompt, provider)
     with _lines(output, header) as sink:
         found = summary(items, calls(provider, prompt, items, PASSES, sink))
+        found["rule_outcome"] = found["status"]
+        found["labelled_by"] = dataset.manifest.labelled_by
+        if found["status"] == "TRUSTED" and found["labelled_by"] != "human":
+            found["status"] = "ADVISORY"  # Addendum of 2026-12-27 to the pre-registration.
         sink({"summary": found})
     record = {
         "status": found["status"],
+        "rule_outcome": found["rule_outcome"],
+        "labelled_by": found["labelled_by"],
         "binding": fixed.binding.as_dict(),
         "held_out_sha256": fixed.held_out_sha256,
         "dataset_sha256": dataset.sha256,

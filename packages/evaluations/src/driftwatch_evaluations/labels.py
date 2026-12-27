@@ -1,4 +1,4 @@
-"""The owner's label file: checked line by line, never changed (gate P5-6, ADR-0021 D20).
+"""A label file: checked line by line, never changed (gate P5-6, ADR-0021 D20).
 
 Nothing here writes or suggests a label. ``check`` lists every problem at once, so that the file
 can be corrected in one go; ``read`` gives the labels only when there is no problem at all.

@@ -11,7 +11,7 @@ Phase 5 evaluates answers offline and checks a local judge against labels that a
 
 ## Decision
 
-The decisions D1 to D23, each with the rejected alternative, the reason, the consequence and the cost of reversal, are in [docs/phase-5/PLAN.md](../phase-5/PLAN.md) section 3. The ones that later phases build on:
+The decisions D1 to D24, each with the rejected alternative, the reason, the consequence and the cost of reversal, are in [docs/phase-5/PLAN.md](../phase-5/PLAN.md) section 3. The ones that later phases build on:
 
 1. **Contract 1.1 adds five optional fields and nothing else** (D3, D4). A producer's estimate has fields of its own, so a measured count keeps its meaning. A billed cost is decimal text with a currency.
 2. **Registry v2 keeps all 17 codes of v1 and adds four** (D1). Released files are never edited; their hashes are pinned in tests (D6).
@@ -20,6 +20,8 @@ The decisions D1 to D23, each with the rejected alternative, the reason, the con
 5. **The judge is optional and advisory until it passes** the minimum in [JUDGE-VALIDATION.md](../phase-5/JUDGE-VALIDATION.md), which was committed before any item, label or run existed.
 6. **The held-out set is evaluated once,** by a command that writes to a ledger before its first call (D19).
 7. **Attributes are redacted on intake** (D21).
+
+8. **The labels are made by an AI, at the owner's request** (D24, 2026-12-27, before any label existed). The judge can therefore not be TRUSTED: ADR-0006 asks for human labels, and that stays open.
 
 ## Alternatives rejected
 
@@ -30,7 +32,7 @@ The decisions D1 to D23, each with the rejected alternative, the reason, the con
 
 ## Consequences
 
-- About four hours of labelling by the owner.
+- A person still has to label, about four hours, before any judge can be TRUSTED.
 - A weak judge is a possible and accepted outcome. Phases 6 and 6A then use deterministic metrics.
 - Contract 1.1 and registry v2 stay unreleased, and can still change, until the owner tags the phase.
 - A change of the corpus, the chunking or the category definitions makes the labels void.

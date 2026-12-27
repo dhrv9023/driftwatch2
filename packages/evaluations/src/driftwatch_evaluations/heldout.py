@@ -86,7 +86,11 @@ def judge_status(folder: Path, bound: Binding, held_out_sha256: str | None) -> S
     record = parse_json(read_text(path), VALIDATION)
     if not isinstance(record, dict) or record.get("held_out_sha256") != held_out_sha256:
         return "ADVISORY"
-    return status_of(bound, record)
+    status = status_of(bound, record)
+    # ADR-0006 asks for human labels. Anything else, also a missing entry, is not enough.
+    if status == "TRUSTED" and record.get("labelled_by") != "human":
+        return "ADVISORY"
+    return status
 
 
 def _needed(reason: str | None) -> str:

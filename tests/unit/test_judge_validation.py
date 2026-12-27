@@ -126,6 +126,22 @@ def test_a_passing_run_makes_exactly_this_judge_trusted(folder: Path, tmp_path: 
     assert not (tmp_path / "again.jsonl").exists()
 
 
+def test_a_passing_run_on_ai_labels_stays_advisory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    folder = labelled_dataset(tmp_path, "ai")
+    copy = tmp_path / "JUDGE-VALIDATION.md"
+    held = jv.dataset_in(folder).file("judge_items", "held_out").sha256
+    copy.write_text(held, encoding="utf-8")
+    monkeypatch.setattr(jv, "PRE_REGISTRATION", copy)
+    provider = Judge([say("supported"), say("unsupported")])
+    jv.freeze(folder, provider, PROMPT, CONTEXT)
+    found = _run(folder, provider, tmp_path / "held.jsonl")
+    assert (found["status"], found["rule_outcome"]) == ("ADVISORY", "TRUSTED")
+    record = json.loads(read_text(folder / heldout.VALIDATION))
+    assert (record["status"], record["labelled_by"]) == ("ADVISORY", "ai")
+
+
 def test_a_judge_that_always_agrees_stays_advisory(folder: Path, tmp_path: Path) -> None:
     provider = Judge([say("supported")])
     jv.freeze(folder, provider, PROMPT, CONTEXT)

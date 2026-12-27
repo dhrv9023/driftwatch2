@@ -5,17 +5,17 @@
 Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md), [RTM.md](RTM.md), [JUDGE-VALIDATION.md](JUDGE-VALIDATION.md) and [ADR-0021](../ADR/0021-phase-5-decisions.md). Check that the last pushed commit has green CI (five jobs), then continue with "Next action". Never push `main`, tag, merge, open a pull request or close a gate.
 
 - **After an interruption:** `git status` first. Remove only containers and volumes whose names begin with `dwtest`; they belong to an interrupted test run. Repeat the step in "Next action".
-- **After the owner stop (end of stage F):** continue only if the owner says that the labels are ready. First check that the labelled file exists, passes the validation command and has not changed since the owner's message. If it is missing or invalid, stop again and report.
+- **Labels:** made by the builder at the owner's request (D24). `labelling/labels.csv` stays empty for a person; never fill it.
 
 ## State
 
 | Item | Value |
 |---|---|
-| Stage | F done; **waiting for the owner's labels** |
+| Stage | F done; G started: the owner handed the labelling to the builder on 2026-12-27 (D24) |
 | Base commit | `8f6a9e5` (`main`, tag `phase-4-complete`) |
-| Delegated decisions so far | D1 to D23 (PLAN section 3), assignments E1 to E24 (PLAN section 6) |
+| Delegated decisions so far | D1 to D24 (PLAN section 3), assignments E1 to E24 (PLAN section 6) |
 | Open issues | free memory with Docker running is 2 to 4 GB, so integration tests run one file at a time |
-| Next action | **Owner:** label the claims as [labelling/INSTRUCTIONS.md](labelling/INSTRUCTIONS.md) says. **Then stage G:** `poe labels-check`; compare the kit's hashes; commit `labels.csv` unedited with its SHA-256; `poe dataset-build --labels docs/phase-5/labelling/labels.csv`; write the hash of the held-out file into JUDGE-VALIDATION.md as a dated addendum; commit; only then `judge_validation.py tune` for the four candidates, `freeze`, commit, `held-out` once |
+| Next action | Label every item into `labelling/labels-ai.csv` without opening `do-not-open-before-finishing/`; `poe labels-check --labels` on it; commit; `poe dataset-build --labels docs/phase-5/labelling/labels-ai.csv --labelled-by ai`; record the hash of the held-out file in JUDGE-VALIDATION.md; commit; only then `judge_validation.py tune` for the four candidates, `freeze`, commit, `held-out` once |
 
 ## Stages
 

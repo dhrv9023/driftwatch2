@@ -81,3 +81,13 @@ INCONCLUSIVE has the same effect as ADVISORY: the `advisory` flag is set and the
 ## 7. What this cannot show
 
 One annotator, so nothing about agreement between people. One domain, the Prometheus documentation. Claims written mostly by one small model or by a mechanical change. Results hold for one model digest, one prompt and one evaluator version (ADR-0006 item 3).
+
+## Addendum 1, 2026-12-27: the labels are made by an AI
+
+Written before any label and any judge run existed. Sections 1 to 7 are unchanged; where they say that the owner or a person labels, this addendum applies instead.
+
+- **Change:** the owner handed the labelling to the builder, the AI model Claude Opus 5.6. No person has labelled or checked an item. The labels are in `labelling/labels-ai.csv`; the empty `labelling/labels.csv` stays for a person.
+- **Consequence:** ADR-0006 and the roadmap ask for *human-labelled* items. **The status can therefore be ADVISORY or INCONCLUSIVE, never TRUSTED**, whatever the figures are. The outcome that the rule of section 5 would give is recorded beside it as `rule_outcome`. The dataset names who labelled (`labelled_by`), and the code refuses TRUSTED for anything but `human`.
+- **What the figures mean:** agreement of a small model with a larger model, not with people. Both may share the same mistakes.
+- **Weaker blinding:** the labeller also built the kit, knows the rules by which claims were chosen and changed, and had read some claims while checking their form. The origin file is not opened while labelling. Each label is decided by reading the claim and its passages, by the guide; no judge candidate and no script decides one.
+- **Later:** a person can fill `labels.csv`. The recorded verdicts of the frozen judge can then be compared with those labels without a new run, provided that the judge was not tuned again and that the person has not seen the AI labels.

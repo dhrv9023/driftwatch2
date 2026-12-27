@@ -47,14 +47,17 @@ def _dataset(folder: Path, parts: dict[str, tuple[str, str, str]], **changes: An
         entries.append(
             {"name": name, "kind": kind, "split": split, "count": count, "sha256": text_hash(text)}
         )
-    manifest = {
+    manifest: dict[str, Any] = {
         "format": "driftwatch-dataset/1",
         "dataset_id": "test",
         "version": "1",
         "chunking_id": CHUNKING,
         "provenance": {"source": "made for this test"},
         "files": entries,
-    } | changes
+    }
+    if any(entry["kind"] == "judge_items" for entry in entries):
+        manifest["labelled_by"] = "human"
+    manifest |= changes
     write_text(folder / "dataset.json", json.dumps(manifest))
     return folder
 

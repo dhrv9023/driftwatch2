@@ -1,11 +1,11 @@
 """Makes ``datasets/rag`` from the approved questions and the drafts (gate P5-1, ADR-0021 D8, D11).
 
     uv run poe dataset-build                                      the questions
-    uv run poe dataset-build --labels <the owner's finished file>   and the labelled claims
+    uv run poe dataset-build --labels <file> --labelled-by human   and the labelled claims
 
 The same input gives the same bytes; a test compares them with the committed files. A held-out
 question that the owner has not reviewed carries no expectation, so nothing unreviewed can count.
-Labels are copied from the owner's file as they are; an incomplete file is refused.
+Labels are copied as they are; an incomplete file is refused. ``--labelled-by`` is never guessed.
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ def cases() -> dict[str, list[dict[str, Any]]]:
 
 
 def judge_items(label_file: Path, kit: Path) -> dict[str, list[dict[str, Any]]]:
-    """The claims of the kit with the owner's labels, by the split of their question."""
+    """The claims of the kit with their labels, by the split of their question."""
     development = labelling_kit.split()
     items = {item["item_id"]: item for item in labelling_kit.items_of(kit)}
     found: dict[str, list[dict[str, Any]]] = {"development": [], "held_out": []}
@@ -72,8 +72,15 @@ def judge_items(label_file: Path, kit: Path) -> dict[str, list[dict[str, Any]]]:
     return found
 
 
-def build(folder: Path, label_file: Path | None = None, kit: Path = labelling_kit.KIT) -> None:
+def build(
+    folder: Path,
+    label_file: Path | None = None,
+    kit: Path = labelling_kit.KIT,
+    labelled_by: str | None = None,
+) -> None:
     """Version 1 holds the questions, version 2 also the labelled claims."""
+    if (label_file is None) != (labelled_by is None):
+        raise Refused("--labels and --labelled-by are needed together")
     parts = [("cases", split, items) for split, items in cases().items()]
     if label_file is not None:
         parts += [("judge_items", s, items) for s, items in judge_items(label_file, kit).items()]
@@ -91,7 +98,7 @@ def build(folder: Path, label_file: Path | None = None, kit: Path = labelling_ki
                 "sha256": text_hash(text),
             }
         )
-    manifest = {
+    manifest: dict[str, Any] = {
         "format": FORMAT,
         "dataset_id": "prometheus-rag",
         "version": "1" if label_file is None else "2",
@@ -104,6 +111,8 @@ def build(folder: Path, label_file: Path | None = None, kit: Path = labelling_ki
         },
         "files": files,
     }
+    if labelled_by is not None:
+        manifest["labelled_by"] = labelled_by
     write_text(folder / "dataset.json", json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
 
 
@@ -111,8 +120,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.formatter_class = argparse.RawDescriptionHelpFormatter
     parser.add_argument("--labels", type=Path, default=None)
+    parser.add_argument("--labelled-by", choices=("human", "ai"), default=None)
+    given = parser.parse_args()
     try:
-        build(FOLDER, parser.parse_args().labels)
+        build(FOLDER, given.labels, labelled_by=given.labelled_by)
     except Refused as error:
         print(f"refused: {error}")
         return 1

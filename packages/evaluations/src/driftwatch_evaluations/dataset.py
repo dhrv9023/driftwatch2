@@ -56,6 +56,8 @@ class Manifest(_Model):
     chunking_id: Id
     provenance: dict[Id, Text]
     files: Annotated[list[DataFile], Field(min_length=1, max_length=20)]
+    # Who decided the labels. Labels of a program never make a judge TRUSTED (ADR-0021 D24).
+    labelled_by: Literal["human", "ai"] | None = None
 
     @model_validator(mode="after")
     def _one_file_for_each_purpose(self) -> Self:
@@ -63,6 +65,8 @@ class Manifest(_Model):
         names = [file.name for file in self.files]
         if len(set(purposes)) != len(purposes) or len(set(names)) != len(names):
             raise ValueError("a file or a kind and split is listed twice")
+        if any(file.kind == "judge_items" for file in self.files) != (self.labelled_by is not None):
+            raise ValueError("labelled_by is needed with judge items, and only with them")
         return self
 
 
@@ -86,7 +90,7 @@ class Case(_Model):
 
 
 class JudgeItem(_Model):
-    """One labelled claim. The label is the owner's; no program may write one."""
+    """One labelled claim. ``labelled_by`` of the manifest says who decided it."""
 
     item_id: Id
     question_id: Id
