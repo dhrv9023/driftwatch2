@@ -11,11 +11,11 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | C in progress |
+| Stage | C done, D next |
 | Base commit | `8f6a9e5` (`main`, tag `phase-4-complete`) |
 | Delegated decisions so far | D1 to D23 (PLAN section 3), assignments E1 to E24 (PLAN section 6) |
 | Open issues | free memory with Docker running is 2 to 4 GB, so integration tests run one file at a time |
-| Next action | Stage C: image digests of redis and python (one per commit, all integration tests after each), Grafana short links (E9), the earlier proofs again |
+| Next action | Stage D: `chunkset.py`, the committed chunk list, `test_chunking_freeze` |
 
 ## Stages
 
@@ -24,9 +24,11 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 | 0 Recon | done | with stage A | with stage A |
 | A Plan | done | `29ca025` | 52061121523, green (5 jobs) |
 | B Contract | done: registry v2, contract 1.1, migration 0004, query figures and errors, SDK, documents; 13 kill proofs; the wheels verified; 2,717 unit and contract tests and 115 integration tests passed | `dfe1b53` | 52063938027, green (5 jobs) |
-| C Housekeeping | in progress: redaction, attributes, saved samples, document check and register rows are built, with kill proofs; still to do: image digests, short links, the earlier proofs again | several | pending |
+| C Housekeeping | done: redaction and attributes, saved samples, document check, register rows, digests of redis and python; 10 kill proofs and 2 on containers, KD5 included; 2,862 unit and contract tests; 118 integration tests on each new image; the proofs of Phases 3 and 4 pass again (stub) | `2e2f2c3`, `c0a0c66` and two more | pending |
 
 **Found in stage B:** two integration tests named the newest migration as `0003`; corrected to `0004`. The boundary fixture used `1.1` as its example of an unknown version; it is `1.2` now. The counter `driftwatch_events_rejected_total` keeps its label values: the four query codes cannot refuse an event.
+
+**Correction (stage C):** the message of commit `c0a0c66` gives a wrong old digest of `redis:8.12.2`: only its first eight characters are right, the rest was written without looking it up. The real old digest is `sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a`; the new one in the message and the file are right. The commit is not rewritten, because rewriting history is not delegated.
 
 ## First check (2026-12-27)
 

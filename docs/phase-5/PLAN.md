@@ -133,12 +133,12 @@ If an answer has too few sentences, a sentence of a retrieved passage fills the 
 | E1 | Names of the query errors | **Do now (B):** D1, D2 |
 | E2 | Contract gaps: estimated counts, billed cost | **Do now (B):** D3 to D5 |
 | E3 | CONTRACT.md calls produced codes reserved (target: next registry version) | **Do now (B):** D1 |
-| E4 | Six older image digests | **Do now (C)** |
+| E4 | Six older image digests | **Do now (C):** compared with the registry on 2026-12-27. Two tags had moved, redis and python; both are refreshed. pgvector, the OpenTelemetry Collector, Jaeger and uv still have the digest in use. pgvector 1.0.0 exists; a new major version needs a decision record, so it is a new register row and not part of this |
 | E5 | F3, secrets in attributes | **Do now (C):** D21 |
 | E6 | F5, redaction misses | **Do now (C)** |
 | E7 | F6, test for SQL NULL in new rows | **Do now (C)** |
 | E8 | F7, local-only filter | **Do now (C):** confirm the test with a mutation, then close |
-| E9 | F8, Grafana short links | **Do now (C):** try to switch them off; otherwise accept with the reason |
+| E9 | F8, Grafana short links | **Accept (tried in C):** Grafana has no switch for them. `GF_SHORT_LINKS_EXPIRE_TIME=0` was tried: a link that nobody opened still worked after 21.5 minutes, as without the setting, so it was not added. A link holds a path inside Grafana and no data, the port is loopback only, and the links go with the container |
 | E10 | F9, wording of the Phase 4 plan | **Do now (C):** dated note |
 | E11 | F11, `try_it.py` and the left-over volume | **Do now (C)** |
 | E12 | F13, document check | **Do now (C)** |
