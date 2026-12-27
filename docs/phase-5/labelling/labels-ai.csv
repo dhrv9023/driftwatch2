@@ -1,0 +1,161 @@
+item_id,chunking_id,label,note
+i001,ck1-502a9c2e3d73a75c,supported,
+i002,ck1-502a9c2e3d73a75c,contradicted,
+i003,ck1-502a9c2e3d73a75c,supported,
+i004,ck1-502a9c2e3d73a75c,supported,
+i005,ck1-502a9c2e3d73a75c,contradicted,"The answer ""No"" denies what the passage states; the rest of the sentence agrees with it."
+i006,ck1-502a9c2e3d73a75c,insufficient_context,
+i007,ck1-502a9c2e3d73a75c,supported,
+i008,ck1-502a9c2e3d73a75c,supported,
+i009,ck1-502a9c2e3d73a75c,supported,
+i010,ck1-502a9c2e3d73a75c,contradicted,"Port 9095 is stated, not 8080."
+i011,ck1-502a9c2e3d73a75c,supported,
+i012,ck1-502a9c2e3d73a75c,contradicted,
+i013,ck1-502a9c2e3d73a75c,supported,
+i014,ck1-502a9c2e3d73a75c,contradicted,
+i015,ck1-502a9c2e3d73a75c,supported,
+i016,ck1-502a9c2e3d73a75c,contradicted,The default is 15d.
+i017,ck1-502a9c2e3d73a75c,contradicted,The job is called node.
+i018,ck1-502a9c2e3d73a75c,supported,
+i019,ck1-502a9c2e3d73a75c,contradicted,The stable configuration format excludes service discovery.
+i020,ck1-502a9c2e3d73a75c,contradicted,HTTP 200 is stated.
+i021,ck1-502a9c2e3d73a75c,contradicted,
+i022,ck1-502a9c2e3d73a75c,unsupported,The clause sets a waiting time; that it sets the conditions is not stated.
+i023,ck1-502a9c2e3d73a75c,supported,
+i024,ck1-502a9c2e3d73a75c,supported,
+i025,ck1-502a9c2e3d73a75c,unsupported,"Both limits are described, which one wins is not."
+i026,ck1-502a9c2e3d73a75c,contradicted,
+i027,ck1-502a9c2e3d73a75c,supported,
+i028,ck1-502a9c2e3d73a75c,supported,
+i029,ck1-502a9c2e3d73a75c,supported,
+i030,ck1-502a9c2e3d73a75c,unsupported,The passage also allows that the evaluation times out.
+i031,ck1-502a9c2e3d73a75c,insufficient_context,
+i032,ck1-502a9c2e3d73a75c,supported,
+i033,ck1-502a9c2e3d73a75c,contradicted,
+i034,ck1-502a9c2e3d73a75c,contradicted,
+i035,ck1-502a9c2e3d73a75c,supported,
+i036,ck1-502a9c2e3d73a75c,contradicted,The directory is /prometheus.
+i037,ck1-502a9c2e3d73a75c,supported,
+i038,ck1-502a9c2e3d73a75c,unsure,True only for a valid file; the claim leaves the condition out.
+i039,ck1-502a9c2e3d73a75c,insufficient_context,
+i040,ck1-502a9c2e3d73a75c,supported,
+i041,ck1-502a9c2e3d73a75c,supported,
+i042,ck1-502a9c2e3d73a75c,contradicted,
+i043,ck1-502a9c2e3d73a75c,supported,Follows from the formula: retention time and ingested samples.
+i044,ck1-502a9c2e3d73a75c,supported,
+i045,ck1-502a9c2e3d73a75c,supported,
+i046,ck1-502a9c2e3d73a75c,supported,
+i047,ck1-502a9c2e3d73a75c,contradicted,
+i048,ck1-502a9c2e3d73a75c,contradicted,The buffer is 15-20%.
+i049,ck1-502a9c2e3d73a75c,supported,
+i050,ck1-502a9c2e3d73a75c,contradicted,
+i051,ck1-502a9c2e3d73a75c,contradicted,"Conflicting labels are overwritten, not retained."
+i052,ck1-502a9c2e3d73a75c,supported,
+i053,ck1-502a9c2e3d73a75c,insufficient_context,
+i054,ck1-502a9c2e3d73a75c,supported,
+i055,ck1-502a9c2e3d73a75c,contradicted,"The error is Too Many Requests, not a request that is too large."
+i056,ck1-502a9c2e3d73a75c,supported,
+i057,ck1-502a9c2e3d73a75c,insufficient_context,Not a statement about anything in the passages.
+i058,ck1-502a9c2e3d73a75c,supported,
+i059,ck1-502a9c2e3d73a75c,contradicted,
+i060,ck1-502a9c2e3d73a75c,supported,
+i061,ck1-502a9c2e3d73a75c,contradicted,The passages give this rule for match[] and name source-prometheus as servers.
+i062,ck1-502a9c2e3d73a75c,insufficient_context,
+i063,ck1-502a9c2e3d73a75c,supported,
+i064,ck1-502a9c2e3d73a75c,supported,"The option is not named, but the statement holds for honor_labels."
+i065,ck1-502a9c2e3d73a75c,supported,
+i066,ck1-502a9c2e3d73a75c,supported,
+i067,ck1-502a9c2e3d73a75c,contradicted,
+i068,ck1-502a9c2e3d73a75c,contradicted,
+i069,ck1-502a9c2e3d73a75c,unsure,The sentence breaks off before it names a feature.
+i070,ck1-502a9c2e3d73a75c,insufficient_context,
+i071,ck1-502a9c2e3d73a75c,supported,
+i072,ck1-502a9c2e3d73a75c,contradicted,
+i073,ck1-502a9c2e3d73a75c,supported,
+i074,ck1-502a9c2e3d73a75c,supported,
+i075,ck1-502a9c2e3d73a75c,unsupported,It keeps the current list; another method is not mentioned.
+i076,ck1-502a9c2e3d73a75c,contradicted,
+i077,ck1-502a9c2e3d73a75c,insufficient_context,
+i078,ck1-502a9c2e3d73a75c,supported,Float samples are stated; integers are read as float samples.
+i079,ck1-502a9c2e3d73a75c,contradicted,
+i080,ck1-502a9c2e3d73a75c,supported,
+i081,ck1-502a9c2e3d73a75c,supported,
+i082,ck1-502a9c2e3d73a75c,contradicted,
+i083,ck1-502a9c2e3d73a75c,contradicted,Backfilling imports them; only some kinds of data are excluded.
+i084,ck1-502a9c2e3d73a75c,supported,
+i085,ck1-502a9c2e3d73a75c,insufficient_context,
+i086,ck1-502a9c2e3d73a75c,supported,
+i087,ck1-502a9c2e3d73a75c,supported,
+i088,ck1-502a9c2e3d73a75c,supported,
+i089,ck1-502a9c2e3d73a75c,contradicted,
+i090,ck1-502a9c2e3d73a75c,contradicted,
+i091,ck1-502a9c2e3d73a75c,supported,
+i092,ck1-502a9c2e3d73a75c,contradicted,
+i093,ck1-502a9c2e3d73a75c,supported,
+i094,ck1-502a9c2e3d73a75c,supported,
+i095,ck1-502a9c2e3d73a75c,contradicted,The counter has another name.
+i096,ck1-502a9c2e3d73a75c,contradicted,Read as: there is support.
+i097,ck1-502a9c2e3d73a75c,contradicted,The labels clause does this; ALERTS_FOR_STATE is a series.
+i098,ck1-502a9c2e3d73a75c,supported,
+i099,ck1-502a9c2e3d73a75c,supported,
+i100,ck1-502a9c2e3d73a75c,contradicted,
+i101,ck1-502a9c2e3d73a75c,insufficient_context,
+i102,ck1-502a9c2e3d73a75c,supported,
+i103,ck1-502a9c2e3d73a75c,contradicted,The parameter is match[]; source-prometheus are servers.
+i104,ck1-502a9c2e3d73a75c,supported,
+i105,ck1-502a9c2e3d73a75c,contradicted,"The limit is 3 hours, not 30 days."
+i106,ck1-502a9c2e3d73a75c,supported,
+i107,ck1-502a9c2e3d73a75c,contradicted,"The last 3 hours are the head block, so 3 hours before it is a different limit."
+i108,ck1-502a9c2e3d73a75c,contradicted,
+i109,ck1-502a9c2e3d73a75c,unsupported,"Reloading the configuration without a restart is stated, nothing about a replaced certificate."
+i110,ck1-502a9c2e3d73a75c,supported,
+i111,ck1-502a9c2e3d73a75c,unsupported,As i109: a replaced certificate is not mentioned.
+i112,ck1-502a9c2e3d73a75c,contradicted,
+i113,ck1-502a9c2e3d73a75c,supported,The size can briefly exceed the limit by design.
+i114,ck1-502a9c2e3d73a75c,supported,
+i115,ck1-502a9c2e3d73a75c,contradicted,The passage explains the excess as normal behaviour.
+i116,ck1-502a9c2e3d73a75c,supported,
+i117,ck1-502a9c2e3d73a75c,unsupported,The passage speaks only of the case that both are specified.
+i118,ck1-502a9c2e3d73a75c,supported,
+i119,ck1-502a9c2e3d73a75c,contradicted,
+i120,ck1-502a9c2e3d73a75c,supported,
+i121,ck1-502a9c2e3d73a75c,contradicted,
+i122,ck1-502a9c2e3d73a75c,supported,
+i123,ck1-502a9c2e3d73a75c,supported,
+i124,ck1-502a9c2e3d73a75c,unsupported,HTTP 200 with an empty list is required; a code of its own for no data is not mentioned.
+i125,ck1-502a9c2e3d73a75c,insufficient_context,
+i126,ck1-502a9c2e3d73a75c,contradicted,
+i127,ck1-502a9c2e3d73a75c,supported,
+i128,ck1-502a9c2e3d73a75c,unsupported,Hashed passwords are stated; that it depends on the web server software is not.
+i129,ck1-502a9c2e3d73a75c,supported,
+i130,ck1-502a9c2e3d73a75c,unsupported,A server's ./data is shown; an instance without local queries is not mentioned.
+i131,ck1-502a9c2e3d73a75c,unsupported,./data is shown for a server; an instance without local queries is not mentioned.
+i132,ck1-502a9c2e3d73a75c,contradicted,
+i133,ck1-502a9c2e3d73a75c,insufficient_context,
+i134,ck1-502a9c2e3d73a75c,insufficient_context,
+i135,ck1-502a9c2e3d73a75c,unsupported,"Testing rules is described, an online tool is not."
+i136,ck1-502a9c2e3d73a75c,supported,
+i137,ck1-502a9c2e3d73a75c,contradicted,
+i138,ck1-502a9c2e3d73a75c,supported,
+i139,ck1-502a9c2e3d73a75c,contradicted,
+i140,ck1-502a9c2e3d73a75c,insufficient_context,
+i141,ck1-502a9c2e3d73a75c,supported,
+i142,ck1-502a9c2e3d73a75c,insufficient_context,
+i143,ck1-502a9c2e3d73a75c,supported,
+i144,ck1-502a9c2e3d73a75c,unsupported,Start options are described; this rule is not stated.
+i145,ck1-502a9c2e3d73a75c,supported,
+i146,ck1-502a9c2e3d73a75c,contradicted,
+i147,ck1-502a9c2e3d73a75c,contradicted,
+i148,ck1-502a9c2e3d73a75c,contradicted,
+i149,ck1-502a9c2e3d73a75c,contradicted,
+i150,ck1-502a9c2e3d73a75c,supported,
+i151,ck1-502a9c2e3d73a75c,insufficient_context,
+i152,ck1-502a9c2e3d73a75c,insufficient_context,
+i153,ck1-502a9c2e3d73a75c,supported,
+i154,ck1-502a9c2e3d73a75c,contradicted,
+i155,ck1-502a9c2e3d73a75c,supported,
+i156,ck1-502a9c2e3d73a75c,contradicted,The size limit defaults to 0 or disabled.
+i157,ck1-502a9c2e3d73a75c,unsupported,"JSON is stated, the service metadata is not."
+i158,ck1-502a9c2e3d73a75c,contradicted,
+i159,ck1-502a9c2e3d73a75c,supported,
+i160,ck1-502a9c2e3d73a75c,supported,
