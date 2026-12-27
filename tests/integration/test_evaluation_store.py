@@ -20,6 +20,7 @@ from driftwatch_ingest.evaluations import EvaluationWriter, WriteFailed
 from driftwatch_ingest.queries import MAX_RESULTS, MAX_RUNS
 from driftwatch_providers import StubProvider
 from driftwatch_sample_rag.chunkset import CHUNKING_ID
+from proof import until
 from stack import PROJECT_ID, Stack
 
 pytestmark = pytest.mark.integration
@@ -270,8 +271,9 @@ def test_a_database_that_stops_during_a_run_is_reported_and_loses_nothing_writte
     try:
         assert main.main(["eval", "run", "--dataset", DATASET, "--store"]) == Exit.NOT_READY
     finally:
-        served.compose("start", "postgres")
-        served.wait_for("/readyz", "ready", timeout=60)
+        # The health check of the container: the API's readiness can still be the one from before.
+        served.up("postgres")
+    until(lambda: _get(served, "/v1/evaluations").status_code == 200, timeout=60, what="the API")
     assert int(served.psql("SELECT count(*) FROM evaluation_results")) == before + 7
     found = _get(served, f"/v1/evaluations/{calls[0]}").json()["run"]
     assert (found["state"], sum(line["missing"] for line in found["summary"])) == ("running", 68)
