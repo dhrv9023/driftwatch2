@@ -3,10 +3,12 @@
 
 import json
 from collections.abc import Sequence
+from dataclasses import replace
 from itertools import chain, repeat
 from pathlib import Path
 from typing import Any
 
+import check_held_out
 import judge_validation as jv
 import labelling_kit
 import pytest
@@ -96,7 +98,7 @@ def test_the_order_of_the_steps_is_enforced(folder: Path, tmp_path: Path) -> Non
     with pytest.raises(Refused, match="not committed"):
         _run(folder, provider, tmp_path / "a.jsonl", committed=lambda _: False)
     assert provider.asked == []
-    assert not (folder / heldout.LEDGER).exists()
+    assert heldout.held_out_runs(folder) == []
 
 
 def test_the_freeze_needs_the_hash_in_the_pre_registration(folder: Path) -> None:
@@ -108,13 +110,13 @@ def test_the_freeze_needs_the_hash_in_the_pre_registration(folder: Path) -> None
 def test_a_passing_run_makes_exactly_this_judge_trusted(folder: Path, tmp_path: Path) -> None:
     provider = Judge([say("supported"), say("unsupported")])
     jv.freeze(folder, provider, PROMPT, CONTEXT)
-    found = _run(folder, provider, tmp_path / "held.jsonl")
+    found = _run(folder, provider, tmp_path / "held-out-1.jsonl")
     assert (found["status"], found["calls"], found["labelled"]) == ("TRUSTED", 300, 100)
     bound = judge.binding(provider.identity(provider.chat_model), PROMPT, CONTEXT)
-    held = jv.dataset_in(folder).file("judge_items", "held_out").sha256
-    assert heldout.judge_status(folder, bound, held) == "TRUSTED"
+    dataset = jv.dataset_in(folder)
+    assert heldout.judge_status(dataset, bound, tmp_path) == "TRUSTED"
     other = judge.binding(ModelIdentity("stub", "stub-chat", "x", frozenset()), PROMPT, CONTEXT)
-    assert heldout.judge_status(folder, other, held) == "ADVISORY"
+    assert heldout.judge_status(dataset, other, tmp_path) == "ADVISORY"
     record = json.loads(read_text(folder / heldout.VALIDATION))
     assert record["annotators"] == 1
     # A second run and later tuning need a reason; both leave it in the ledger.
@@ -124,6 +126,22 @@ def test_a_passing_run_makes_exactly_this_judge_trusted(folder: Path, tmp_path: 
         jv.tune(folder, provider, PROMPT, CONTEXT, tmp_path / "late.jsonl")
     assert len(provider.asked) == 300
     assert not (tmp_path / "again.jsonl").exists()
+
+
+def test_the_status_needs_the_same_judge_and_the_same_labels(folder: Path, tmp_path: Path) -> None:
+    provider = Judge([say("supported"), say("unsupported")])
+    dataset = jv.dataset_in(folder)
+    bound = judge.binding(provider.identity(provider.chat_model), PROMPT, CONTEXT)
+    assert heldout.judge_status(dataset, bound, tmp_path) == "ADVISORY"  # No validation yet.
+    jv.freeze(folder, provider, PROMPT, CONTEXT)
+    _run(folder, provider, tmp_path / "held-out-1.jsonl")
+    assert heldout.judge_status(dataset, bound, tmp_path) == "TRUSTED"
+    other = replace(bound, evaluator_version="2")
+    assert heldout.judge_status(dataset, other, tmp_path) == "ADVISORY"
+    path = folder / heldout.VALIDATION  # A validation for labels that were edited later.
+    record = json.loads(read_text(path)) | {"held_out_sha256": "4" * 64}
+    path.write_text(json.dumps(record), encoding="utf-8")
+    assert heldout.judge_status(dataset, bound, tmp_path) == "ADVISORY"
 
 
 def test_a_passing_run_on_ai_labels_stays_advisory(
@@ -163,7 +181,7 @@ def test_a_killed_run_has_used_the_held_out_set(folder: Path, tmp_path: Path) ->
     with pytest.raises(Killed):
         _run(folder, provider, tmp_path / "held.jsonl")
     assert len(rows(tmp_path / "held.jsonl")) == 1 + 5  # What was made is kept.
-    assert len(heldout.ledger(folder)) == 1
+    assert len(heldout.held_out_runs(folder)) == 1
     assert not (folder / heldout.VALIDATION).exists()
     with pytest.raises(Refused, match="a reason is needed"):
         _run(folder, Judge([say("supported")]), tmp_path / "second.jsonl")
@@ -230,5 +248,5 @@ def test_the_memory_is_sampled_and_a_gap_makes_the_run_invalid() -> None:
 
 
 def test_the_git_check_sees_an_untracked_file(tmp_path: Path) -> None:
-    assert jv.in_git([jv.ROOT / "CLAUDE.md"]) or not (jv.ROOT / ".git").exists()
-    assert not jv.in_git([jv.ROOT / "no-such-file"])
+    assert check_held_out.in_git([jv.ROOT / "CLAUDE.md"]) or not (jv.ROOT / ".git").exists()
+    assert not check_held_out.in_git([jv.ROOT / "no-such-file"])

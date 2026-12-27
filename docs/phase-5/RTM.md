@@ -146,6 +146,12 @@ Written 2026-12-27 before the code. The verbatim column is copied from the sourc
 | AR-13 | owner's Phase 5 prompt, part 4 | README quick start, CONTRIBUTING commands and API examples work literally from a fresh clone, against the real stack | audit rule | 9 | none: literal run from a fresh clone | stage I; self-review section 4 | fixture | built | none |
 | AR-14 | owner's Phase 5 prompt, part 4 | resource and quality claims state load, duration, machine, noise; no over-claiming | audit rule | 8 | none: review of the texts | self-review; self-review section 4 | fixture | built | none |
 
+## Fixes after the independent audit of 2026-12-27
+
+| Id | Source | Verbatim text | Type | Design element | Test ids | Proof or measurement | Evidence kind | Status | Owner action |
+|---|---|---|---|---|---|---|---|---|---|
+| F1 | independent audit, F1 (S2) | The held-out guard can be bypassed without a ledger entry | audit finding | P5-D25 | `test_a_changed_or_unlogged_raw_output_is_noticed`, `test_a_ledger_with_a_removed_or_changed_entry_is_noticed`, `test_a_ledger_with_one_entry_and_none_before_any_run_are_good`, `test_a_second_freeze_is_refused_or_logged_and_never_silent`, `test_a_trusted_record_needs_the_raw_output_that_gives_it`, `test_an_edited_validation_record_is_noticed_by_the_check`, `test_an_edited_validation_record_stops_the_engine`, `test_ledger_and_raw_output_deleted_together_are_noticed`, `test_the_ledger_deleted_alone_is_noticed`, `test_the_ledger_may_grow_and_must_then_be_committed`, `test_without_the_whole_history_the_check_fails`, `test_every_freeze_is_in_the_ledger_with_its_hashes`, `test_a_freeze_after_the_held_out_run_is_refused_or_logged_with_its_reason`, `test_a_freeze_that_is_not_in_the_ledger_is_not_used` | `check-held-out` in CI; [kill proofs](../evidence/phase-5/outputs/kill-held-out-f1.txt) | fixture | built | review P5-D25 |
+
 ## Not in scope
 
 | What | Source |

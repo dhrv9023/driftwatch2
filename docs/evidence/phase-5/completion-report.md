@@ -126,3 +126,11 @@ Assignments E1 to E24 are in PLAN section 6. **Done:** E1 to E8, E10 to E15, E21
 ## 13. New rows in the register
 
 In [PHASE_GATES](../../PHASE_GATES.md) section 6: labels by a person; pgvector 1.0.0; negation as the weak spot of the judge; a verdict that is named twice; the class of a refused connection.
+
+## 14. Addendum of 2026-12-27: independent audit, fixes and owner decisions
+
+Sections 1 to 13 describe the state before the audit. Where this addendum differs, it applies.
+
+### 14.1 Fix of F1: the records of the held-out set
+
+A deleted or altered ledger or raw output, a freeze outside the ledger and an edited validation record are now detected by `poe check-held-out`, in CI and by the commands themselves (P5-D25). The committed ledger and the result of the one held-out run are unchanged, and the new check passes on them. Nothing was run on the held-out set for this. Each protection was taken out once, and a test failed each time ([kill proofs](outputs/kill-held-out-f1.txt)). **It detects, it does not prevent:** a rewritten Git history, a run on a copy outside the repository and a direct call of the judge are not seen.

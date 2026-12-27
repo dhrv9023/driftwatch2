@@ -6,16 +6,24 @@ from pathlib import Path
 
 import pytest
 from driftwatch_evaluations import heldout
-from driftwatch_evaluations.files import Refused, write_text
+from driftwatch_evaluations.files import Refused, file_hash, text_hash, value_hash, write_text
 from driftwatch_evaluations.judge import Binding
 
 BINDING = Binding("m", "abc", "p" * 64, "1", {"temperature": 0, "seed": 42})
 INPUTS = heldout.Inputs("1" * 64, "2" * 64, "3" * 64, BINDING)
 
 
+def freeze(folder: Path, reason: str | None = None) -> str:
+    """The two steps of the command: the line in the ledger, then the record."""
+    text = json.dumps(INPUTS.as_dict() | {"prompt_version": "1"})
+    heldout.begin_freeze(folder, "f1", INPUTS, text_hash(text), reason)
+    write_text(folder / heldout.FREEZE, text)
+    return text
+
+
 @pytest.fixture
 def frozen(tmp_path: Path) -> Path:
-    write_text(tmp_path / heldout.FREEZE, json.dumps(INPUTS.as_dict() | {"prompt_version": "1"}))
+    freeze(tmp_path)
     return tmp_path
 
 
@@ -27,7 +35,7 @@ def test_nothing_runs_before_the_freeze(tmp_path: Path) -> None:
 
 def test_the_first_run_is_written_down_before_anything_else(frozen: Path) -> None:
     heldout.begin_held_out(frozen, "r1", INPUTS)
-    (line,) = heldout.ledger(frozen)
+    _, line = heldout.ledger(frozen)
     assert (line["kind"], line["run_id"], line["reason"]) == ("held_out", "r1", None)
     assert len(line["freeze_sha256"]) == 64
 
@@ -46,7 +54,7 @@ def test_the_first_run_is_written_down_before_anything_else(frozen: Path) -> Non
 def test_any_change_after_the_freeze_is_refused(frozen: Path, changed: heldout.Inputs) -> None:
     with pytest.raises(Refused, match="is not the one in use"):
         heldout.begin_held_out(frozen, "r1", changed)
-    assert heldout.ledger(frozen) == []
+    assert heldout.held_out_runs(frozen) == []
 
 
 def test_a_second_run_needs_a_reason_and_leaves_it(frozen: Path) -> None:
@@ -55,12 +63,12 @@ def test_a_second_run_needs_a_reason_and_leaves_it(frozen: Path) -> None:
         with pytest.raises(Refused, match="used already"):
             heldout.begin_held_out(frozen, "r2", INPUTS, reason)
     heldout.begin_held_out(frozen, "r2", INPUTS, "the laptop\nslept")
-    assert [line["reason"] for line in heldout.ledger(frozen)] == [None, "the laptop slept"]
+    assert [line["reason"] for line in heldout.held_out_runs(frozen)] == [None, "the laptop slept"]
 
 
 def test_tuning_after_the_held_out_run_needs_a_reason(frozen: Path) -> None:
     heldout.begin_tuning(frozen, "t1")
-    assert heldout.ledger(frozen) == []
+    assert len(heldout.ledger(frozen)) == 1  # The freeze; tuning before the run needs no line.
     heldout.begin_held_out(frozen, "r1", INPUTS)
     with pytest.raises(Refused, match="used already"):
         heldout.begin_tuning(frozen, "t2")
@@ -75,30 +83,55 @@ def test_a_held_out_item_cannot_be_in_a_development_set() -> None:
 
 
 def test_a_damaged_ledger_or_freeze_stops_the_run(frozen: Path) -> None:
-    write_text(frozen / heldout.LEDGER, "{broken\n")
-    with pytest.raises(Refused, match="ledger"):
-        heldout.begin_held_out(frozen, "r1", INPUTS)
+    for broken in ("{broken\n", "[]\n", '{"kind":"other"}\n', "\n"):
+        write_text(frozen / heldout.LEDGER, broken)
+        with pytest.raises(Refused, match="ledger"):
+            heldout.begin_held_out(frozen, "r1", INPUTS)
     write_text(frozen / heldout.FREEZE, "[]")
     with pytest.raises(Refused, match="is not the one in use"):
         heldout.begin_held_out(frozen, "r1", INPUTS)
 
 
-def test_the_status_needs_the_same_judge_and_the_same_labels(tmp_path: Path) -> None:
-    assert heldout.judge_status(tmp_path, BINDING, "3" * 64) == "ADVISORY"
-    record = {"binding": BINDING.as_dict(), "status": "TRUSTED", "held_out_sha256": "3" * 64}
-    record["labelled_by"] = "human"
-    write_text(tmp_path / heldout.VALIDATION, json.dumps(record))
-    assert heldout.judge_status(tmp_path, BINDING, "3" * 64) == "TRUSTED"
-    assert heldout.judge_status(tmp_path, BINDING, "4" * 64) == "ADVISORY"  # Labels edited later.
-    assert heldout.judge_status(tmp_path, BINDING, None) == "ADVISORY"
-    other = replace(BINDING, evaluator_version="2")
-    assert heldout.judge_status(tmp_path, other, "3" * 64) == "ADVISORY"
+def test_every_freeze_is_in_the_ledger_with_its_hashes(tmp_path: Path) -> None:
+    freeze(tmp_path)
+    (line,) = heldout.ledger(tmp_path)
+    assert line.pop("at")
+    assert line == {
+        "kind": "freeze",
+        "run_id": "f1",
+        "reason": None,
+        "after_held_out": False,
+        "freeze_sha256": file_hash(tmp_path / heldout.FREEZE),
+        "model_digest": "abc",
+        "prompt_sha256": "p" * 64,
+        "parameters_sha256": value_hash(BINDING.parameters),
+    }
 
 
-@pytest.mark.parametrize("labelled_by", ["ai", None, "Human", 1])
-def test_labels_that_are_not_human_never_make_a_judge_trusted(
-    tmp_path: Path, labelled_by: object
-) -> None:
-    record = {"binding": BINDING.as_dict(), "status": "TRUSTED", "held_out_sha256": "3" * 64}
-    write_text(tmp_path / heldout.VALIDATION, json.dumps(record | {"labelled_by": labelled_by}))
-    assert heldout.judge_status(tmp_path, BINDING, "3" * 64) == "ADVISORY"
+def test_a_freeze_after_the_held_out_run_is_refused_or_logged_with_its_reason(frozen: Path) -> None:
+    heldout.begin_held_out(frozen, "r1", INPUTS)
+    for reason in (None, " \n"):
+        with pytest.raises(Refused, match="a reason is needed"):
+            freeze(frozen, reason)
+    freeze(frozen, "a new held-out set is planned")
+    assert [(e["kind"], e.get("after_held_out"), e["reason"]) for e in heldout.ledger(frozen)] == [
+        ("freeze", False, None),
+        ("held_out", None, None),
+        ("freeze_refused", True, None),
+        ("freeze_refused", True, None),
+        ("freeze", True, "a new held-out set is planned"),
+    ]
+
+
+@pytest.mark.parametrize("labelled_by", ["ai", None, "Human"])
+def test_labels_that_are_not_human_never_make_a_judge_trusted(labelled_by: str | None) -> None:
+    assert heldout.capped("TRUSTED", labelled_by) == "ADVISORY"
+    assert heldout.capped("INCONCLUSIVE", labelled_by) == "INCONCLUSIVE"
+    assert heldout.capped("TRUSTED", "human") == "TRUSTED"
+
+
+def test_a_freeze_that_is_not_in_the_ledger_is_not_used(tmp_path: Path) -> None:
+    write_text(tmp_path / heldout.FREEZE, json.dumps(INPUTS.as_dict()))
+    with pytest.raises(Refused, match="not in the ledger"):
+        heldout.begin_held_out(tmp_path, "r1", INPUTS)
+    assert heldout.ledger(tmp_path) == []

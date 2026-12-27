@@ -75,7 +75,7 @@ A result that was never written, because the run was killed, counts as **0** as 
 | 1 | unexpected error |
 | 2 | wrong usage |
 | 3 | a needed service is not ready |
-| 4 | the dataset, a setting or the output file is refused |
+| 4 | the dataset, a setting, the output file or the validation record of the judge is refused |
 | 5 | the run finished with incomplete cases |
 | 6 | degraded (`health` only) |
 
@@ -96,6 +96,8 @@ Off by default (`DRIFTWATCH_JUDGE_MODEL=none`). It is one more evaluator, and th
 
 **It is advisory until it is validated.** The flag `advisory` is in every one of its results, in the summary, in the API and in the output of the command. Only a validation record for exactly the same model digest, prompt, evaluator version, parameters and held-out labels removes it, and only with the status TRUSTED. The rule was fixed first: [JUDGE-VALIDATION.md](JUDGE-VALIDATION.md).
 
+**The status is not taken from the record.** Who labelled comes from `dataset.json`, and labels that are not human can never give TRUSTED. Where the record claims TRUSTED, the verdicts in the raw output are scored again. If `judge-validation.json` says something else, `eval run` refuses to start, also without a judge, with exit code 4 and the name of the field.
+
 **Result of the validation (2026-12-27): `qwen2.5:7b` is ADVISORY.** On 98 held-out claims it agreed with the labels on `supported` or not in 95 cases (specificity 47 of 49, recall 48 of 49). That is above every minimum, but the labels were made by an AI and not by a person, so the rule does not allow TRUSTED. It named the right one of the four categories in 73 of 98 cases only: use it for `supported` or not, not for the kind of failure. Its two dangerous mistakes were claims with an added negation. Every figure, the disagreements and the limits: [results.md](../evidence/phase-5/results.md).
 
 The passages and the claim are marked as data. A small model can still be misled by a text that gives it orders; that is a reason for the validation, not something the marks exclude.
@@ -105,4 +107,4 @@ The passages and the claim are marked as data. A small model can still be misled
 - One corpus (the Prometheus documentation), English only.
 - One annotator made the labels, an AI and not a person, so nothing can be said about agreement between annotators.
 - An evaluation reads the sample application's own pipeline in process, not the traffic of a running service.
-- The guard of the held-out set stops mistakes. A person who edits the files is stopped by nothing; the Git history shows it.
+- **The guard of the held-out set detects changes, it does not prevent them.** `uv run poe check-held-out`, also a step in CI, fails if the ledger or a raw output was deleted or altered since it was committed, if a freeze or a run is not in the ledger, or if the validation record does not follow from the raw output. The commands for tuning, freezing and the held-out run refuse to go on in the same cases. **It does not see** a Git history that was itself rewritten, a run on a copy of the files outside the repository, or a script that calls the judge directly.

@@ -53,11 +53,6 @@ def latest_prompt(folder: Path) -> judge.Prompt:
     return judge.PROMPTS[version]
 
 
-def _held_out_hash(dataset: Dataset) -> str | None:
-    files = dataset.manifest.files
-    return next((f.sha256 for f in files if (f.kind, f.split) == ("judge_items", "held_out")), None)
-
-
 def _with_judge(
     settings: Settings, dataset: Dataset, provider: ModelProvider | None
 ) -> tuple[dict[str, Any], Evaluator | None]:
@@ -79,7 +74,7 @@ def _with_judge(
         advisory = True
     else:
         bound = judge.binding(identity, prompt, settings.judge_context_tokens)
-        status = heldout.judge_status(dataset.folder, bound, _held_out_hash(dataset))
+        status = heldout.judge_status(dataset, bound, heldout.evidence_of(dataset.folder))
         advisory = status != "TRUSTED"
         described |= {"binding": bound.as_dict(), "status": status}
     return described, judge.JudgeGroundedness(
@@ -103,6 +98,8 @@ def run(
         folder,
         chunking_id=chunking_id(settings.chunk_max_chars, settings.chunk_overlap_chars),
     )
+    # Also without a judge: a record that was changed by hand is never passed over in silence.
+    heldout.verified_record(dataset, heldout.evidence_of(folder))
     cases = dataset.cases(split)
     project_id = _project(project or settings.sample_project_id)
     writer = None

@@ -41,6 +41,7 @@ NEW_TEST_FILES: Final = (  # the test files that Phases 4 and 5 added
     "unit/test_dataset.py",
     "unit/test_evaluation_api.py",
     "unit/test_evaluators.py",
+    "unit/test_held_out_records.py",
     "unit/test_heldout_guard.py",
     "unit/test_judge.py",
     "unit/test_judge_validation.py",

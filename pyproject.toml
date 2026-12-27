@@ -87,4 +87,6 @@ build = "uv build --all-packages"
 verify-wheel = "python scripts/verify_wheel.py"
 # Numbers, names and links in the documents against the code.
 check-docs = "python scripts/check_docs.py"
-check = ["format-check", "lint", "types", "check-docs", "test"]
+# The held-out ledger, freeze, raw output and record against their Git history (P5-D25).
+check-held-out = "python scripts/check_held_out.py"
+check = ["format-check", "lint", "types", "check-docs", "check-held-out", "test"]

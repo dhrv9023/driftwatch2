@@ -7,7 +7,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any, Final
 
-from driftwatch_evaluations.dataset import CATEGORIES, Category
+from driftwatch_evaluations.dataset import CATEGORIES, Category, JudgeItem
 from driftwatch_evaluations.judge import Status
 
 Z95: Final = 1.959963984540054
@@ -120,6 +120,20 @@ def _metric(items: Sequence[Scored]) -> dict[str, Any]:
         "lower": lower,
         "upper": upper,
     }
+
+
+def scored(items: Sequence[JudgeItem], rows: Sequence[dict[str, Any]]) -> tuple[list[Scored], int]:
+    """The verdict of the majority for each labelled item, and the number of ``unsure`` ones."""
+    given: dict[str, list[Category | None]] = {item.item_id: [] for item in items}
+    for row in rows:
+        given[row["item_id"]].append(row["verdict"])
+    found, unsure = [], 0
+    for item in items:
+        if item.label == "unsure":
+            unsure += 1
+        else:
+            found.append(Scored(item.question_id, item.label, majority(given[item.item_id])))
+    return found, unsure
 
 
 def report(items: Sequence[Scored], unsure: int) -> dict[str, Any]:

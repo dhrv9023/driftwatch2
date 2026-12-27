@@ -1,0 +1,14 @@
+# Phase 5: fixes after the audit and closing of the records
+
+**How to resume:** branch `phase-5/implementation`. Check that the tree is clean and that the last pushed commit has green CI (five jobs), then go on with the first item that is not done. Never run the judge or the held-out set, never edit a label, never merge, tag or push `main`.
+
+Start, checked on 2026-12-27: head `40df43c`, clean tree, CI run 52125619682 green.
+
+| Item | Status | Commit | CI run |
+|---|---|---|---|
+| 1 F1, held-out records | done | the commit of this line | pending |
+| 2 F2, document check | next | | |
+| 3 Record corrections | open | | |
+| 4 Register | open | | |
+| 5 Status and completion report | open | | |
+| 6 Final verification in a fresh clone | open | | |

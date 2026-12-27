@@ -5,8 +5,10 @@
     uv run python scripts/judge_validation.py held-out
 
 ``tune`` reads development items only. ``freeze`` fixes the judge, the pre-registration and both
-label files by their hashes. ``held-out`` runs once: it writes its line to the ledger before the
-first call, and a second run needs a reason. Every call is written down as soon as it is made.
+label files by their hashes, and leaves a line in the ledger. ``held-out`` runs once: it writes its
+line to the ledger before the first call. A second run, and a freeze or tuning after the run, need
+a reason. Every command first compares the ledger and the raw outputs with their Git history
+(``check_held_out.py``). Every call is written down as soon as it is made.
 """
 
 from __future__ import annotations
@@ -16,7 +18,6 @@ import importlib
 import json
 import re
 import statistics as numbers
-import subprocess
 import sys
 import threading
 import time
@@ -28,14 +29,22 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
+import check_held_out
 import labelling_kit
 from build_dataset import FOLDER
 from driftwatch_core.redaction import redact_text
 from driftwatch_core.settings import Settings
 from driftwatch_evaluations import heldout, judge, statistics
-from driftwatch_evaluations.dataset import Category, Dataset, JudgeItem, Split, load
+from driftwatch_evaluations.dataset import Dataset, JudgeItem, Split, load
 from driftwatch_evaluations.evaluators import Passage
-from driftwatch_evaluations.files import Refused, canonical, file_hash, read_text, write_text
+from driftwatch_evaluations.files import (
+    Refused,
+    canonical,
+    file_hash,
+    read_text,
+    text_hash,
+    write_text,
+)
 from driftwatch_providers import ChatResult, ModelProvider, OllamaProvider, ProviderError
 from driftwatch_sample_rag import chunkset
 
@@ -104,25 +113,8 @@ def _chunks() -> Sequence[Any]:
     return chunkset.frozen_chunks()
 
 
-def scored(
-    items: Sequence[JudgeItem], rows: Sequence[dict[str, Any]]
-) -> tuple[list[statistics.Scored], int]:
-    """The verdict of the majority for each labelled item, and the number of ``unsure`` ones."""
-    given: dict[str, list[Category | None]] = {item.item_id: [] for item in items}
-    for row in rows:
-        given[row["item_id"]].append(row["verdict"])
-    found, unsure = [], 0
-    for item in items:
-        if item.label == "unsure":
-            unsure += 1
-        else:
-            verdict = statistics.majority(given[item.item_id])
-            found.append(statistics.Scored(item.question_id, item.label, verdict))
-    return found, unsure
-
-
 def summary(items: Sequence[JudgeItem], rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
-    found, unsure = scored(items, rows)
+    found, unsure = statistics.scored(items, rows)
     failures: dict[str, int] = {}
     for row in rows:
         if row["failure"] is not None:
@@ -213,6 +205,7 @@ def tune(
         [item.item_id for item in items],
         [item.item_id for item in items if item.question_id not in development],
     )
+    _intact(folder, output.parent)
     run_id = str(uuid.uuid4())
     heldout.begin_tuning(folder, run_id, reason)
     bound = judge.binding(provider.identity(provider.chat_model), prompt, context)
@@ -258,8 +251,19 @@ def choose(candidates: dict[str, tuple[dict[str, Any], int]]) -> str | None:
     return min(near, key=lambda model: (model == AUTHOR, passed[model][1]))
 
 
+def _intact(folder: Path, evidence: Path) -> None:
+    """The next line of the ledger may only follow the ones that were ever committed."""
+    if found := check_held_out.history(folder, evidence):
+        raise Refused(found[0])
+
+
 def freeze(
-    folder: Path, provider: ModelProvider, prompt: judge.Prompt, context: int
+    folder: Path,
+    provider: ModelProvider,
+    prompt: judge.Prompt,
+    context: int,
+    *,
+    reason: str | None = None,
 ) -> dict[str, Any]:
     """ADR-0006 item 2: the hash of the held-out file must stand in the pre-registration."""
     fixed = inputs(dataset_in(folder), provider, prompt, context)
@@ -271,7 +275,10 @@ def freeze(
         "prompt_version": prompt.version,
         "frozen_at": datetime.now(UTC).isoformat(timespec="seconds"),
     }
-    write_text(folder / heldout.FREEZE, json.dumps(record, indent=1) + "\n")
+    _intact(folder, EVIDENCE)
+    text = json.dumps(record, indent=1) + "\n"
+    heldout.begin_freeze(folder, str(uuid.uuid4()), fixed, text_hash(text), reason)
+    write_text(folder / heldout.FREEZE, text)
     return record
 
 
@@ -290,7 +297,9 @@ def held_out(
     fixed = inputs(dataset, provider, prompt, context)
     needed = [PRE_REGISTRATION, folder / heldout.FREEZE, folder / "dataset.json"]
     needed += [folder / file.name for file in dataset.manifest.files]
-    if not (committed or in_git)(needed):
+    if committed is None and (problems := check_held_out.mistakes(folder, output.parent)):
+        raise Refused(problems[0])
+    if not (committed or check_held_out.in_git)(needed):
         raise Refused("the freeze, the pre-registration or the labels are not committed")
     run_id = str(uuid.uuid4())
     heldout.begin_held_out(folder, run_id, fixed, reason)
@@ -300,8 +309,8 @@ def held_out(
         found = summary(items, calls(provider, prompt, items, PASSES, sink))
         found["rule_outcome"] = found["status"]
         found["labelled_by"] = dataset.manifest.labelled_by
-        if found["status"] == "TRUSTED" and found["labelled_by"] != "human":
-            found["status"] = "ADVISORY"  # Addendum of 2026-12-27 to the pre-registration.
+        # Addendum 1 of the pre-registration: never TRUSTED on labels that are not human.
+        found["status"] = heldout.capped(found["status"], found["labelled_by"])
         sink({"summary": found})
     record = {
         "status": found["status"],
@@ -318,19 +327,6 @@ def held_out(
     }
     write_text(folder / heldout.VALIDATION, json.dumps(record, indent=1) + "\n")
     return found
-
-
-def in_git(paths: Sequence[Path]) -> bool:
-    """Every file is tracked and has no change that is not committed."""
-    names = [str(path) for path in paths]
-    for command in (
-        ["git", "ls-files", "--error-unmatch", "--", *names],
-        ["git", "diff", "--quiet", "HEAD", "--", *names],
-    ):
-        done = subprocess.run(command, cwd=ROOT, capture_output=True, check=False)
-        if done.returncode != 0:
-            return False
-    return True
 
 
 def _header(
@@ -404,9 +400,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
         provider = _provider(settings, model)
         try:
             if given.action == "freeze":
-                shown = freeze(FOLDER, provider, prompt, context)
+                shown = freeze(FOLDER, provider, prompt, context, reason=given.reason)
             elif given.action == "held-out":
-                name = f"held-out-{len(heldout.ledger(FOLDER)) + 1}.jsonl"
+                name = f"held-out-{len(heldout.held_out_runs(FOLDER)) + 1}.jsonl"
                 shown = held_out(
                     FOLDER, provider, prompt, context, EVIDENCE / name, reason=given.reason
                 )
