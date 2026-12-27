@@ -261,3 +261,41 @@ def test_the_codes_are_fixed() -> None:
         ("INCOMPLETE", 5),
         ("DEGRADED", 6),
     ]
+
+
+# ----- where a file may be written (audit P5-F6, AR-18)
+
+
+def _eval(output: str) -> int:
+    return main.main(["eval", "run", "--dataset", DATASET, "--output", output])
+
+
+@pytest.mark.parametrize(
+    "content",
+    ["notes", "", '{"format": "driftwatch-dataset/1"}', '{"kind": "held_out"}\n{"a": 1}\n', "[1]"],
+)
+def test_a_file_that_is_not_a_run_is_never_replaced(content: str) -> None:
+    Path("mine.txt").write_text(content, encoding="utf-8")
+    assert _eval("mine.txt") == Exit.REFUSED
+    assert Path("mine.txt").read_text(encoding="utf-8") == content
+
+
+def test_evidence_is_never_replaced_not_even_a_run() -> None:
+    Path("evidence/outputs").mkdir(parents=True)
+    Path("evidence/MANIFEST.md").write_text("# files\n", encoding="utf-8")
+    assert _eval("evidence/outputs/new.json") == Exit.GOOD
+    before = Path("evidence/outputs/new.json").read_bytes()
+    assert _eval("evidence/outputs/new.json") == Exit.REFUSED
+    assert Path("evidence/outputs/new.json").read_bytes() == before
+
+
+def test_an_earlier_run_is_replaced() -> None:
+    assert _eval("run.json") == Exit.GOOD
+    first = _record_of("run.json")["run_id"]
+    assert _eval("run.json") == Exit.GOOD
+    assert _record_of("run.json")["run_id"] != first
+
+
+def _record_of(name: str) -> dict[str, Any]:
+    found: dict[str, Any] = json.loads(Path(name).read_text(encoding="utf-8"))
+    return found

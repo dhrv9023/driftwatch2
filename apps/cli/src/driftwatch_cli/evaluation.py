@@ -9,7 +9,7 @@ from driftwatch_core.settings import Settings
 from driftwatch_evaluations import heldout, judge, runner
 from driftwatch_evaluations.dataset import Dataset, Split, load
 from driftwatch_evaluations.evaluators import Evaluator, deterministic
-from driftwatch_evaluations.files import Refused, parse_json, read_text, write_text
+from driftwatch_evaluations.files import Refused, guard_output, parse_json, read_text, write_text
 from driftwatch_ingest.connections import make_engine
 from driftwatch_ingest.evaluations import EvaluationWriter
 from driftwatch_providers import (
@@ -93,7 +93,7 @@ def run(
     store: bool,
 ) -> runner.Run:
     """One complete run. Everything that can be refused is refused before the first model call."""
-    _apart(output, folder)
+    guard_output(output, (runner.FORMAT,))
     dataset = load(
         folder,
         chunking_id=chunking_id(settings.chunk_max_chars, settings.chunk_overlap_chars),
@@ -158,16 +158,6 @@ def _project(name: str) -> str:
         return TypeAdapter(Identifier).validate_python(name)
     except ValidationError:
         raise Refused("--project: not a valid project id") from None
-
-
-def _apart(output: Path, folder: Path) -> None:
-    """An output among the files of the dataset could replace one, or the record of the judge."""
-    try:
-        inside = output.resolve().is_relative_to(folder.resolve())
-    except (OSError, ValueError) as error:
-        raise Refused(f"--output: cannot be written ({type(error).__name__})") from None
-    if inside:
-        raise Refused("--output: must not be inside the dataset folder")
 
 
 def _write(output: Path, run: runner.Run) -> None:

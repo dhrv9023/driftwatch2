@@ -3,10 +3,13 @@
 import hashlib
 import json
 import os
+import re
+from collections.abc import Collection
 from pathlib import Path
 from typing import Any, Final
 
 MAX_BYTES: Final = 16 * 1024 * 1024
+_MARK: Final = re.compile(r"<!-- (driftwatch-[a-z-]+/\d+) -->\n")
 
 
 class Refused(Exception):
@@ -64,6 +67,43 @@ def parse_json(text: str, name: str) -> Any:
         line = error.lineno if isinstance(error, json.JSONDecodeError) else None
         where = f"{name}, line {line}" if line else name
         raise Refused(f"{where}: not valid JSON") from None
+
+
+def guard_output(path: Path, formats: Collection[str], option: str = "--output") -> None:
+    """Refuses a place where a file must not be written (P5-F6, P6-D24).
+
+    Never into the folder of a dataset; never over a file below a folder with a MANIFEST.md, which
+    is evidence; and over any other file only if it says that it is of one of ``formats``. A link
+    is followed first.
+    """
+    try:
+        target = path.resolve()
+        above = target.parents
+        if any((folder / "dataset.json").exists() for folder in above):
+            raise Refused(f"{option}: must not be inside a dataset folder")
+        if not target.exists():
+            return
+        if any((folder / "MANIFEST.md").exists() for folder in above):
+            raise Refused(f"{option}: must not replace a file of the evidence")
+        regular = target.is_file()
+    except (OSError, ValueError) as error:
+        raise Refused(f"{option}: cannot be written ({type(error).__name__})") from None
+    if not regular or _format_of(target) not in formats:
+        raise Refused(f"{option}: {path.name} exists and is not a file that this command wrote")
+
+
+def _format_of(path: Path) -> str | None:
+    """What a file says it is: ``format`` of a JSON object, or the mark of a Markdown report."""
+    try:
+        text = read_text(path)
+        mark = _MARK.match(text)
+        if mark is not None:
+            return mark[1]
+        value = parse_json(text, path.name)
+    except Refused:
+        return None
+    found = value.get("format") if isinstance(value, dict) else None
+    return found if isinstance(found, str) else None
 
 
 def write_text(path: Path, text: str) -> None:

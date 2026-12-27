@@ -22,7 +22,7 @@ With the default settings this needs no container and no model: the stub answers
 - **Groundedness is not truth.** It compares an answer with the passages that the model was given. A grounded answer is wrong if its passage is wrong, and a true answer is not grounded if no passage says it. No figure here detects hallucinations in general, and none is called so.
 - **There is no combined score.** The evaluators answer different questions, and an average would hide which one failed.
 - **The lexical evaluators compare words.** They check numbers, paths, names in code form and negation exactly, and other words without their endings. They cannot see that two different words mean the same, and never report `contradicted`: a contradiction is `unsupported` for them.
-- `answer_relevance` is the weakest signal. It takes an answer to a neighbouring question for a relevant one.
+- `answer_relevance` is the weakest signal. It takes an answer to a neighbouring question for a relevant one. Since version 2 (Phase 6, audit P5-F13) a question of stop words only does not apply; version 1 called every answer to it relevant. No question of `datasets/rag` is of that kind, so its figures are the same in both versions.
 
 Every deterministic evaluator has an accuracy bar, fixed before the code: [EVALUATOR-BARS.md](EVALUATOR-BARS.md). The result on the fixture:
 
@@ -51,7 +51,7 @@ Each result has a state:
 | `extraction_failed` | the answer has no claim, or more than the limit of 20 | **0** |
 | `not_applicable` | the case has no expectation, or the answer only says that the passages hold no answer | left out, and counted |
 
-A result that was never written, because the run was killed, counts as **0** as well (`missing`). `score` is the mean of the values over all cases that apply. `score_of_complete` leaves the failures out and only stands beside it. An answer that abstains is left out of the claim evaluators, but not of `answer_relevance` and `reference_correctness`, where it counts as 0: abstaining always is not a way to a good score.
+A result that was never written, because the run was killed, counts as **0** as well (`missing`). `score` is the mean of the values over all cases that apply. `score_of_complete` leaves the failures out and only stands beside it. The pooled `numerator` and `denominator` count every extracted claim, since Phase 6 also those of a case for which the judge gave no verdict at all (audit P5-F5). An answer that never came has no claims to count; it lowers the `score` only. An answer that abstains is left out of the claim evaluators, but not of `answer_relevance` and `reference_correctness`, where it counts as 0: abstaining always is not a way to a good score.
 
 ## Datasets
 
@@ -62,7 +62,7 @@ A result that was never written, because the run was killed, counts as **0** as 
 ## A run
 
 - Before the first question everything that can be refused is refused: dataset, settings, output file.
-- The record is one JSON file. It is never written into the dataset folder, where it could replace a dataset file or the record of the frozen judge. It names the dataset hash, model and digest, prompt and its hash, retrieval configuration, seed, sampling parameters, and name and version of every evaluator.
+- The record is one JSON file. It is never written into the folder of a dataset, never over a file of the evidence (a folder with a `MANIFEST.md`), and over any other file only if that is an earlier run record (Phase 6, audit P5-F6). It names the dataset hash, model and digest, prompt and its hash, retrieval configuration, seed, sampling parameters, and name and version of every evaluator.
 - `configuration_sha256` covers all of that; `results_sha256` covers every verdict and count. Two stub runs of one configuration have the same two hashes. **With Ollama the second can differ:** temperature is 0 and the seed is fixed, but identical output on a GPU is not guaranteed. `--repeats` (1 to 20) shows how much it varies.
 - `--store` also writes the run to PostgreSQL, each result as soon as it exists. A killed run stays visible as `running`.
 - **No text is stored**, neither in the file nor in the database, also not for a project on the capture allowlist: results hold ids, counts, verdicts and the SHA-256 of each claim. A hash can be guessed by someone who already has a candidate text.
