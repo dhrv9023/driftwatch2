@@ -210,14 +210,21 @@ def _run(stack: Stack, condition: str) -> tuple[str, dict[str, dict[str, int]]]:
     return marker, hits
 
 
+def _capture(stack: Stack, *projects: str) -> None:
+    """Each test sets its own condition, so that their order does not matter."""
+    if stack.capture != projects:
+        stack.capture = projects
+        stack.up("api", "worker", "sample-app")
+
+
 def test_with_capture_on_secrets_are_nowhere_and_text_only_in_the_stores(stack: Stack) -> None:
+    _capture(stack, PROJECT_ID)
     _, hits = _run(stack, "capture on")
     assert {name: found["secrets"] for name, found in hits.items() if found["secrets"]} == {}
     assert {name for name, found in hits.items() if found["marker"]} == STORES
 
 
 def test_with_capture_off_nothing_is_anywhere(stack: Stack) -> None:
-    stack.capture = ("another-project",)
-    stack.up("api", "worker", "sample-app")
+    _capture(stack, "another-project")
     _, hits = _run(stack, "capture off")
     assert {name: found for name, found in hits.items() if any(found.values())} == {}
