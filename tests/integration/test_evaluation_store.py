@@ -27,6 +27,8 @@ pytestmark = pytest.mark.integration
 
 OTHER = "other-project"
 OTHER_TOKEN = secrets.token_urlsafe(32)
+FULL = "project-with-many-runs"  # Of its own, so that OTHER stays empty in every order.
+FULL_TOKEN = secrets.token_urlsafe(32)
 DATASET = str(build_dataset.FOLDER)
 
 
@@ -36,6 +38,7 @@ def served() -> Iterator[Stack]:
     hashes = {
         PROJECT_ID: hashlib.sha256(stack.token.encode()).hexdigest(),
         OTHER: hashlib.sha256(OTHER_TOKEN.encode()).hexdigest(),
+        FULL: hashlib.sha256(FULL_TOKEN.encode()).hexdigest(),
     }
     stack.extra["DRIFTWATCH_PROJECT_TOKEN_HASHES"] = json.dumps(hashes)
     with stack:
@@ -167,7 +170,7 @@ def test_no_result_is_written_twice_or_out_of_range(writer: EvaluationWriter) ->
 
 def test_the_answers_are_bounded(served: Stack, writer: EvaluationWriter) -> None:
     """At the limit nothing is cut; one more, and the answer says that it is not complete."""
-    run = _made(OTHER, cases=MAX_RESULTS + 1, started_at="2026-12-28T10:00:00+00:00")
+    run = _made(FULL, cases=MAX_RESULTS + 1, started_at="2026-12-28T10:00:00+00:00")
     writer.begin(run, ["c1"])
     served.psql(
         "INSERT INTO evaluation_results SELECT "  # noqa: S608 - ids made here
@@ -176,19 +179,19 @@ def test_the_answers_are_bounded(served: Stack, writer: EvaluationWriter) -> Non
     )
     path = f"/v1/evaluations/{run['run_id']}"
     for truncated in (False, True):
-        body = _get(served, path, OTHER_TOKEN).json()
+        body = _get(served, path, FULL_TOKEN).json()
         assert (len(body["results"]), body["truncated"]) == (MAX_RESULTS, truncated)
         # The figures cover every result, also the ones that are not shown.
         assert body["run"]["summary"][0]["ok"] == MAX_RESULTS + truncated
         if not truncated:
             writer.add(run["run_id"], _result("last"))
     for _ in range(MAX_RUNS - 1):
-        writer.begin(_made(OTHER), ["c1"])
-    body = _get(served, "/v1/evaluations", OTHER_TOKEN).json()
+        writer.begin(_made(FULL), ["c1"])
+    body = _get(served, "/v1/evaluations", FULL_TOKEN).json()
     assert (len(body["runs"]), body["truncated"]) == (MAX_RUNS, False)
     assert body["runs"][0]["run_id"] == run["run_id"]  # The newest comes first.
-    writer.begin(_made(OTHER), ["c1"])
-    body = _get(served, "/v1/evaluations", OTHER_TOKEN).json()
+    writer.begin(_made(FULL), ["c1"])
+    body = _get(served, "/v1/evaluations", FULL_TOKEN).json()
     assert (len(body["runs"]), body["truncated"]) == (MAX_RUNS, True)
 
 
