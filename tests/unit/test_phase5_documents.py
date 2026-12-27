@@ -1,5 +1,6 @@
 """The documents of the evaluation engine against the code (gates P5-3, P5-10; AR-8)."""
 
+import json
 import re
 from pathlib import Path
 
@@ -102,3 +103,46 @@ def test_the_code_holds_the_pre_registered_values() -> None:
     assert {row[0].strip("`") for row in _table(text, "Category")} == set(dataset.CATEGORIES)
     named = set(re.findall(r"`([a-z0-9.]+[^`\s]*:?[^`\s]*)`", text[text.index("Candidates are") :]))
     assert set(jv.LICENCES) <= named
+
+
+def test_the_judge_report_has_the_figures_of_the_raw_output() -> None:
+    """The figures are computed again from the verdicts and the labels, not copied."""
+    evidence = Path(jv.EVIDENCE)
+    text = (evidence.parent / "results.md").read_text(encoding="utf-8")
+    items = jv.dataset_in(jv.FOLDER).judge_items("held_out")
+    lines = (evidence / "held-out-1.jsonl").read_text(encoding="utf-8").splitlines()
+    rows = [json.loads(line) for line in lines]
+    found = jv.summary(items, rows[1:-1])
+    assert (found["calls"], found["failed_calls"], found["unsure"]) == (300, {}, 2)
+    named = {"accuracy": "M1", "specificity": "M2", "recall": "M3"}
+    for metric, start in named.items():
+        value = found["metrics"][metric]
+        assert re.search(
+            rf"\| {start} [^|]*\| {value['hits']} of {value['total']}, {value['value']:.3f}"
+            rf" \| {value['lower']:.3f} to {value['upper']:.3f} \|",
+            text,
+        ), metric
+    for category, cells in found["confusion_matrix"].items():
+        order = ("supported", "contradicted", "unsupported", "insufficient_context")
+        counts = " | ".join(str(cells[name]) for name in order)
+        assert f"| {category} ({sum(cells.values())}) | {counts} |" in text
+    for category, row in found["per_category"].items():
+        assert (
+            f"| {category} | {row['true_positive']} of {row['said']}, {row['precision']:.3f} "
+            f"| {row['true_positive']} of {row['labelled']}, {row['recall']:.3f} "
+            f"| {row['f1']:.3f} | {row['specificity']:.3f} |"
+        ) in text
+    for raw in evidence.glob("dev-*-p1.jsonl"):
+        *_, last = raw.read_text(encoding="utf-8").splitlines()
+        score = json.loads(last)["summary"]["balanced_accuracy"]
+        row_text = next(line for line in text.splitlines() if f"(judge/{raw.name})" in line)
+        assert f"{score:.3f}" in row_text
+
+
+def test_the_judge_is_reported_as_advisory_with_the_reason() -> None:
+    record = json.loads((jv.FOLDER / "judge-validation.json").read_text(encoding="utf-8"))
+    assert (record["status"], record["labelled_by"]) == ("ADVISORY", "ai")
+    text = (Path(jv.EVIDENCE).parent / "results.md").read_text(encoding="utf-8")
+    assert "**Status: ADVISORY.**" in text
+    for needed in ("## 3. Disagreements", "## 4. Limits", "One annotator", "not with people"):
+        assert needed in text

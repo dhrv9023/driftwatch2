@@ -96,11 +96,13 @@ Off by default (`DRIFTWATCH_JUDGE_MODEL=none`). It is one more evaluator, and th
 
 **It is advisory until it is validated.** The flag `advisory` is in every one of its results, in the summary, in the API and in the output of the command. Only a validation record for exactly the same model digest, prompt, evaluator version, parameters and held-out labels removes it, and only with the status TRUSTED. The rule was fixed first: [JUDGE-VALIDATION.md](JUDGE-VALIDATION.md).
 
+**Result of the validation (2026-12-27): `qwen2.5:7b` is ADVISORY.** On 98 held-out claims it agreed with the labels on `supported` or not in 95 cases (specificity 47 of 49, recall 48 of 49). That is above every minimum, but the labels were made by an AI and not by a person, so the rule does not allow TRUSTED. It named the right one of the four categories in 73 of 98 cases only: use it for `supported` or not, not for the kind of failure. Its two dangerous mistakes were claims with an added negation. Every figure, the disagreements and the limits: [results.md](../evidence/phase-5/results.md).
+
 The passages and the claim are marked as data. A small model can still be misled by a text that gives it orders; that is a reason for the validation, not something the marks exclude.
 
 ## Limits
 
 - One corpus (the Prometheus documentation), English only.
-- One person labels, so nothing can be said about agreement between annotators.
+- One annotator made the labels, an AI and not a person, so nothing can be said about agreement between annotators.
 - An evaluation reads the sample application's own pipeline in process, not the traffic of a running service.
 - The guard of the held-out set stops mistakes. A person who edits the files is stopped by nothing; the Git history shows it.

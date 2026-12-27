@@ -2,11 +2,11 @@
 
 DriftWatch is intended to become a local-first platform that shows how an application built on language models behaves over time: whether requests fail or slow down, whether answer quality drops, and whether a new prompt or model is safe to release.
 
-**Status: Phase 5 in progress, offline evaluation.** Events are ingested, stored, measured and shown in dashboards. Answers can be evaluated offline; the optional local judge is not validated yet, so its verdicts are advisory.
+**Status: Phase 5 in progress, offline evaluation.** Events are ingested, stored, measured and shown in dashboards. Answers can be evaluated offline; the optional local judge was measured against labels made by an AI and not by people, so its verdicts are advisory ([result](docs/evidence/phase-5/results.md)).
 
 | Exists today | Does not exist yet |
 |---|---|
-| A versioned event contract, a validator and a Python SDK | Evaluation of live traffic, and a validated judge |
+| A versioned event contract, a validator and a Python SDK | Evaluation of live traffic, and a judge validated by people |
 | An ingestion API, a Redis queue, a worker and PostgreSQL | Detection of drift, and alerts about quality |
 | A sample question-answering application with traces, using a local model or a stub | Comparing prompts or models, and a release gate |
 | Metrics, alert rules, four Grafana dashboards and a read-only query API | DriftWatch's own user interface |

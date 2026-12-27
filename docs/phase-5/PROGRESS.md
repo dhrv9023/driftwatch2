@@ -11,15 +11,15 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | F done; G: labels made by an AI (D24), committed and compiled; no judge has run |
+| Stage | G done: judge measured, ADVISORY; H in progress (proof script) |
 | Base commit | `8f6a9e5` (`main`, tag `phase-4-complete`) |
 | Delegated decisions so far | D1 to D24 (PLAN section 3), assignments E1 to E24 (PLAN section 6) |
-| Open issues | On 2026-12-27 at 14:26 to 14:29 only 1.2 to 2.5 GB of memory were free, at 14:40 3.1 GB, below the 4 GB that a measurement needs; other programs of the owner used it. Integration tests run one file at a time |
-| Next action | With at least 4 GB free and on mains power: start Docker and the core Compose profile; `judge_validation.py tune --memory` for `qwen2.5:1.5b`, `granite4:3b`, `phi4-mini`, `qwen2.5:7b` with prompt 1; choose by the written rule; `freeze`; commit; `held-out` once. The status can be ADVISORY or INCONCLUSIVE only |
+| Open issues | The labels are made by an AI, so the human-labelled requirement stays open. Integration tests run one file at a time |
+| Next action | `poe proof-evaluation` until it passes, then `poe proof-evaluation-live`, the proofs of Phases 3 and 4 again, CI step; then stage I. The held-out set is used up: never run it or tune again |
 
 ## Stages
 
-| Stage | F done; G: labels made by an AI (D24), committed and compiled; no judge has run |
+| Stage | Result | Commit | CI |
 |---|---|---|---|
 | 0 Recon | done | with stage A | with stage A |
 | A Plan | done | `29ca025` | 52061121523, green (5 jobs) |
@@ -28,7 +28,7 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 | D Chunking freeze | done: `ck1-502a9c2e3d73a75c`, 137 chunks, five changes of the code found by the tests | `e7183db` | 52070342128, green (5 jobs) |
 | E Core build | done: `packages/evaluations`, `apps/cli`, migration 0005, two read-only endpoints, `datasets/rag`, the labelling kit's tools, judge selection, freeze and held-out run; 12 kill proofs; all 9 wheels verified; 3,277 unit and contract tests passed and one skipped (it needs the kit of stage F); 127 integration tests passed, two of them after an update for the new tables | `63be7fc`, `6566ee5` | 52073911825 failed: one integration test. It trusted a readiness answer from before the database restart; the test waits for the container's health check now. 52075563856, green (5 jobs) |
 | F Labelling kit | done: 160 claims with their passages, the guide, the label file and its check. The model answers were made once; the choice of claims was corrected twice before any label existed (PLAN 3.2) | `d4acaf3` | 52078188034, green (5 jobs) |
-| G Judge | in progress: rule for AI labels, 160 labels, dataset version 2; 3,296 unit and contract tests passed | `6f676b7`, `1f3c417`, `69c23c8` | 52084494069, green (5 jobs) |
+| G Judge | done: rule for AI labels, 160 labels, dataset version 2; four candidates measured, `qwen2.5:7b` frozen without tuning; the one held-out run: 95 of 98, status ADVISORY because the labels are AI-made; three disagreements read ([results](../evidence/phase-5/results.md)) | `6f676b7`, `1f3c417`, `69c23c8`, `6e33e4e` and the commit of this line | 52084494069 and 52111404531, green (5 jobs) |
 
 **Found in stage B:** two integration tests named the newest migration as `0003`; corrected to `0004`. The boundary fixture used `1.1` as its example of an unknown version; it is `1.2` now. The counter `driftwatch_events_rejected_total` keeps its label values: the four query codes cannot refuse an event.
 
