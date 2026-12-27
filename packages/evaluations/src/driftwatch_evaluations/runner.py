@@ -198,7 +198,8 @@ def summarise(
                 "applicable": applicable,
                 **counts,
                 "numerator": sum(r["numerator"] for r in own if r["state"] == "ok"),
-                "denominator": sum(r["denominator"] for r in own if r["state"] == "ok"),
+                # Every extracted claim, also of a case without a single verdict (P5-F5).
+                "denominator": sum(r["denominator"] for r in own),
                 "score": round(sum(values) / applicable, 6) if applicable else None,
                 "score_of_complete": round(sum(values) / len(values), 6) if values else None,
             }

@@ -199,3 +199,12 @@ def test_the_record_holds_no_text() -> None:
     text = json.dumps(_done(deterministic(20)).as_dict())
     for part in ("Kangaroos", "Samples", "How long", "SIGHUP"):
         assert part not in text
+
+
+def test_the_pooled_figures_hold_the_claims_of_a_failed_case() -> None:
+    """P5-F5: a judge without one verdict leaves its claims below the line."""
+    line = {"evaluator": "e", "state": "ok", "numerator": 2, "denominator": 3}
+    failed = {"evaluator": "e", "state": "incomplete", "numerator": 0, "denominator": 4}
+    found = summarise([line, failed], [{"name": "e", "version": "1"}], 2)[0]
+    assert (found["numerator"], found["denominator"]) == (2, 7)
+    assert found["score"] == round(2 / 3 / 2, 6)

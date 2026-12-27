@@ -162,7 +162,7 @@ _EVALUATION_FIGURES: Final = """
         count(*) FILTER (WHERE state = 'extraction_failed') AS extraction_failed,
         count(*) FILTER (WHERE state = 'not_applicable') AS not_applicable,
         coalesce(sum(numerator) FILTER (WHERE state = 'ok'), 0) AS numerator,
-        coalesce(sum(denominator) FILTER (WHERE state = 'ok'), 0) AS denominator,
+        coalesce(sum(denominator), 0) AS denominator,
         coalesce(sum(numerator::float8 / nullif(denominator, 0)) FILTER (WHERE state = 'ok'), 0)
             AS value_sum
     FROM evaluation_results
