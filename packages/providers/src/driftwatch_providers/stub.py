@@ -1,7 +1,8 @@
 """The deterministic stub (ADR-0010 item 3). No model, no network, the same answer every time.
 
 Its embeddings count hashed words, so texts that share words are similar. Its answer quotes the
-start of the first passage in the prompt. Results made with it are labelled ``stub``.
+start of the first passage in the prompt. Asked for a verdict, it looks for the claim word by
+word in the passages: a fixed rule, not a judgement. Results made with it are labelled ``stub``.
 """
 
 import hashlib
@@ -23,6 +24,7 @@ from driftwatch_providers.base import (
 DIMENSIONS: Final = 256
 _WORD: Final = re.compile(r"[^\W_]+")
 _PASSAGE: Final = re.compile(r'<passage id="([^"]+)">\n(.*?)\n</passage>', re.DOTALL)
+_CLAIM: Final = re.compile(r"<claim>\n(.*?)\n</claim>", re.DOTALL)
 
 
 class StubProvider:
@@ -40,7 +42,9 @@ class StubProvider:
             raise self._failure
         passage = _PASSAGE.search(user)
         text = self._answer
-        if text is None:
+        if text is None and "verdict" in schema.get("properties", {}):
+            text = _verdict(user)
+        elif text is None:
             answer = " ".join(passage.group(2).split())[:200] if passage else "No passage given."
             citations = [passage.group(1)] if passage else []
             text = json.dumps({"answer": answer, "citations": citations}, ensure_ascii=False)
@@ -58,6 +62,19 @@ class StubProvider:
 
     def close(self) -> None:
         return None
+
+
+def _verdict(user: str) -> str:
+    claim = _CLAIM.search(user)
+    words = _WORD.findall(claim.group(1).casefold()) if claim else []
+    wanted = " ".join(words)
+    found = [
+        source
+        for source, text in _PASSAGE.findall(user)
+        if wanted and f" {wanted} " in f" {' '.join(_WORD.findall(text.casefold()))} "
+    ]
+    verdict = "supported" if found else "unsupported"
+    return json.dumps({"verdict": verdict, "evidence": found})
 
 
 def _words(text: str) -> int:

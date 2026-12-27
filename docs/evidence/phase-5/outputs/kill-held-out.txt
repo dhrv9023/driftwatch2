@@ -1,0 +1,14 @@
+kind: kill proof (fixture) | stage E | each line: one change of the code, the first test that failed
+KILLED | a second held-out run needs no reason | FAILED tests/unit/test_heldout_guard.py::test_a_second_run_needs_a_reason_and_leaves_it
+KILLED | tuning after the held-out run needs no reason | FAILED tests/unit/test_heldout_guard.py::test_tuning_after_the_held_out_run_needs_a_reason
+KILLED | held-out items are allowed in a development set | FAILED tests/unit/test_heldout_guard.py::test_a_held_out_item_cannot_be_in_a_development_set
+KILLED | a changed freeze is accepted | FAILED tests/unit/test_heldout_guard.py::test_any_change_after_the_freeze_is_refused[changed0]
+KILLED | the validation of other labels counts | FAILED tests/unit/test_heldout_guard.py::test_the_status_needs_the_same_judge_and_the_same_labels
+KILLED | the validation of another judge counts | FAILED tests/unit/test_heldout_guard.py::test_the_status_needs_the_same_judge_and_the_same_labels
+KILLED | tuning does not check whose items it reads | FAILED tests/unit/test_judge_validation.py::test_a_held_out_item_in_the_development_file_stops_the_tuning
+KILLED | uncommitted labels are accepted | FAILED tests/unit/test_judge_validation.py::test_the_order_of_the_steps_is_enforced
+KILLED | the held-out hash need not be registered | FAILED tests/unit/test_judge_validation.py::test_the_freeze_needs_the_hash_in_the_pre_registration
+KILLED | the kit shows the split | FAILED tests/unit/test_labelling_kit.py::test_no_shown_file_gives_a_hint
+KILLED | a result keeps the text of a claim | FAILED tests/unit/test_runner.py::test_the_record_holds_no_text
+KILLED | the judge is not marked advisory | FAILED tests/unit/test_judge.py::test_every_other_status_keeps_the_judge_advisory[INCONCLUSIVE-INCONCLUSIVE]
+after restoring every file: 181 passed, 1 skipped in 32.17s

@@ -50,6 +50,8 @@ uv run --locked poe proof-observability-live
 
 To find tests that depend on their order, set the environment variable `DW_TEST_SEED` to a number: the test files, and the tests inside each file, then run in an order that this number decides.
 
+The evaluation dataset and the labelling kit (Phase 5) have tasks of their own: `uv run --locked poe dataset-build` makes `datasets/rag` again, `uv run --locked poe labels-check` checks the owner's label file. No program writes a label, and nobody but the owner does: see [docs/phase-5/JUDGE-VALIDATION.md](docs/phase-5/JUDGE-VALIDATION.md).
+
 Other tasks: `uv run --locked poe new-token <project_id>` prints a project token and the hash for `DRIFTWATCH_PROJECT_TOKEN_HASHES`; `uv run --locked poe reconcile` prints the reconciliation counts of a running stack (see [docs/phase-2/durability.md](docs/phase-2/durability.md)).
 
 To run the stack yourself, set `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD` (16 characters or more each) and `DRIFTWATCH_PROJECT_TOKEN_HASHES` in your environment, never in a tracked file, then `docker compose up --build --wait`. The API listens on `127.0.0.1:8000`. README.md, "Run it", has the commands for the whole system with dashboards.

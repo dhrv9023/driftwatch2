@@ -1,0 +1,136 @@
+"""The labelling kit (gates P5-6 and P5-13; C6). Answers and labels here are SYNTHETIC."""
+
+import csv
+import re
+from pathlib import Path
+
+import build_dataset
+import labelling_kit
+import pytest
+from driftwatch_evaluations.dataset import CATEGORIES, load
+from driftwatch_evaluations.files import Refused, parse_json, read_text
+from driftwatch_sample_rag.chunkset import CHUNKING_ID
+from kit_support import make_kit, synthetic_labels
+
+
+def test_the_kit_has_the_planned_size_and_is_the_same_every_time(tmp_path: Path) -> None:
+    generated, kit, hidden = make_kit(tmp_path)
+    items = labelling_kit.items_of(kit)
+    assert (len(items), len({i["question_id"] for i in items})) == (160, 40)
+    assert [i["item_id"] for i in items] == [f"i{n:03d}" for n in range(1, 161)]
+    labelling_kit.build(generated, tmp_path / "again", tmp_path / "hidden-again")
+    for path in [*kit.iterdir(), *hidden.iterdir()]:
+        other = tmp_path / ("again" if path.parent == kit else "hidden-again") / path.name
+        assert read_text(path) == read_text(other), path.name
+
+
+def test_no_shown_file_gives_a_hint(tmp_path: Path) -> None:
+    """Neither the origin of a claim, nor its split, nor a verdict (threat T9)."""
+    _, kit, hidden = make_kit(tmp_path)
+    origins = [parse_json(x, "o") for x in read_text(hidden / "origin.jsonl").splitlines()]
+    assert {o["split"] for o in origins} == {"development", "held_out"}
+    hints = {o["origin"] for o in origins} | {"held_out", "held-out", "origin", "altered"}
+    for path in kit.iterdir():
+        # kit.json proves which origin file belongs to the kit; it says nothing about an item.
+        text = read_text(path).replace("origin_sha256", "").casefold()
+        # The passages are quoted documents, which may use any word.
+        text = re.sub(r"^~~~~text$.*?^~~~~$", "", text, flags=re.MULTILINE | re.DOTALL)
+        assert [hint for hint in hints if hint in text] == [], path.name
+    keys = {"item_id", "question_id", "question", "claim", "sources", "chunking_id"}
+    assert all(set(item) == keys for item in labelling_kit.items_of(kit))
+
+
+def test_every_label_is_left_to_the_owner(tmp_path: Path) -> None:
+    generated, kit, hidden = make_kit(tmp_path)
+    label_file = kit / "labels.csv"
+    with label_file.open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    assert len(rows) == 160
+    assert {(row["label"], row["note"]) for row in rows} == {("", "")}
+    label_file.write_text("the owner's work", encoding="utf-8")
+    labelling_kit.build(generated, kit, hidden)
+    assert label_file.read_text(encoding="utf-8") == "the owner's work"
+
+
+def test_every_item_stands_in_the_pages_with_its_passages(tmp_path: Path) -> None:
+    _, kit, _ = make_kit(tmp_path)
+    pages = "".join(read_text(kit / f"items-{n}.md") for n in range(1, 5))
+    for item in labelling_kit.items_of(kit):
+        assert f"- **{item['item_id']}**: {item['claim']}\n" in pages
+        assert all(f"(`{source}`)" in pages for source in item["sources"])
+    assert len(re.findall(r"^## Set \d+$", pages, re.MULTILINE)) == 40
+
+
+def test_the_claims_of_one_question_differ_and_some_are_changed(tmp_path: Path) -> None:
+    _, kit, hidden = make_kit(tmp_path)
+    items = labelling_kit.items_of(kit)
+    for place in range(0, 160, 4):
+        assert len({item["claim"] for item in items[place : place + 4]}) == 4
+    origins = [parse_json(x, "o") for x in read_text(hidden / "origin.jsonl").splitlines()]
+    kinds = {o["origin"].split("_")[0] for o in origins}
+    assert kinds == {"answer", "altered"}
+
+
+@pytest.mark.parametrize(
+    ("claim", "expected"),
+    [
+        ("Blocks are kept for 15 days.", ("Blocks are kept for 30 days.", "number")),
+        ("It is 0 by default.", ("It is 5 by default.", "number")),
+        ("Set `--a.b` to start.", ("Set `--c.d` to start.", "name")),
+        ("The server is stateless.", ("The server is not stateless.", "negation")),
+        ("Nothing changes here.", None),
+    ],
+)
+def test_a_claim_is_changed_in_one_place(claim: str, expected: tuple[str, str] | None) -> None:
+    assert labelling_kit.altered(claim, ["`--c.d`"]) == expected
+
+
+def test_a_changed_kit_is_refused(tmp_path: Path) -> None:
+    _, kit, _ = make_kit(tmp_path)
+    page = kit / "items-1.md"
+    page.write_text(page.read_text(encoding="utf-8") + "x", encoding="utf-8")
+    with pytest.raises(Refused, match=r"items-1\.md was changed"):
+        labelling_kit.items_of(kit)
+
+
+def test_the_check_command_reports_and_changes_nothing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _, kit, _ = make_kit(tmp_path)
+    assert labelling_kit.check(kit / "labels.csv", kit) == 1
+    assert "0 of 160 items have a valid label" in capsys.readouterr().out
+    done = synthetic_labels(kit, tmp_path / "done.csv")
+    before = done.read_bytes()
+    assert labelling_kit.check(done, kit) == 0
+    assert "The file is complete and valid." in capsys.readouterr().out
+    assert done.read_bytes() == before
+
+
+def test_the_labels_are_compiled_as_they_are_and_only_when_complete(tmp_path: Path) -> None:
+    _, kit, _ = make_kit(tmp_path)
+    with pytest.raises(Refused):
+        build_dataset.build(tmp_path / "early", kit / "labels.csv", kit)
+    done = synthetic_labels(kit, tmp_path / "done.csv")
+    build_dataset.build(tmp_path / "dataset", done, kit)
+    dataset = load(tmp_path / "dataset", chunking_id=CHUNKING_ID)
+    development, held_out = dataset.judge_items("development"), dataset.judge_items("held_out")
+    assert (len(development), len(held_out)) == (60, 100)
+    split = labelling_kit.split()
+    assert {i.question_id for i in development} == split
+    assert not {i.question_id for i in held_out} & split
+    with done.open(encoding="utf-8", newline="") as file:
+        given = {row["item_id"]: row["label"] for row in csv.DictReader(file)}
+    assert {i.item_id: i.label for i in (*development, *held_out)} == given
+
+
+# ----- the committed kit
+
+
+@pytest.mark.skipif(not (labelling_kit.KIT / "kit.json").exists(), reason="made in stage F")
+def test_the_committed_kit_is_the_one_the_builder_makes(tmp_path: Path) -> None:
+    labelling_kit.build(labelling_kit.HIDDEN / "answers.json", tmp_path, tmp_path / "hidden")
+    for path in tmp_path.glob("*"):
+        if path.is_file() and path.name != "labels.csv":
+            assert read_text(path) == read_text(labelling_kit.KIT / path.name), path.name
+    guide = read_text(labelling_kit.KIT / "INSTRUCTIONS.md")
+    assert set(CATEGORIES) <= set(re.findall(r"`(\w+)`", guide))

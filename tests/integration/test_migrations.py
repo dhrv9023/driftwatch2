@@ -65,7 +65,7 @@ def test_down_then_up_on_the_database(stack: Stack) -> None:
     assert stack.psql("SELECT count(*) FROM pg_namespace WHERE nspname = 'sample_rag'") == "0"
     assert stack.psql("SELECT count(*) FROM pg_extension WHERE extname = 'vector'") == "0"
     _alembic(stack, "upgrade", "head")
-    assert stack.psql("SELECT version_num FROM alembic_version") == "0004"
+    assert stack.psql("SELECT version_num FROM alembic_version") == "0005"
 
 
 INSERT_THREE_FORMS = """
@@ -120,4 +120,17 @@ def test_0004_adds_columns_and_keeps_every_row(stack: Stack) -> None:
     _alembic(stack, "downgrade", "0003")
     assert (stack.psql(ADDED_BY_0004), stack.psql(rows)) == ("0", "3")
     _alembic(stack, "upgrade", "head")
+    stack.psql(REMOVE_THEM)
+
+
+def test_0005_adds_the_evaluation_tables_and_keeps_every_event(stack: Stack) -> None:
+    """Down loses the stored runs, as the migration says, and nothing else."""
+    tables = "SELECT count(*) FROM information_schema.tables WHERE table_name LIKE 'evaluation\\_%'"
+    stack.psql(INSERT_THREE_FORMS)
+    assert stack.psql(tables) == "4"
+    _alembic(stack, "downgrade", "0004")
+    rows = "SELECT count(*) FROM request_observations WHERE project_id = 'migration-0003'"
+    assert (stack.psql(tables), stack.psql(rows)) == ("0", "3")
+    _alembic(stack, "upgrade", "head")
+    assert (stack.psql(tables), stack.psql(rows)) == ("4", "3")
     stack.psql(REMOVE_THEM)

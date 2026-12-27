@@ -13,6 +13,7 @@ from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 import psycopg
@@ -27,7 +28,14 @@ from structlog.testing import capture_logs
 PROJECT = BASE["project_id"]
 T0 = datetime(2026, 1, 1, 12, tzinfo=UTC)
 WINDOW = "from=2026-01-01T12:00:00Z&to=2026-01-01T13:00:00Z"
-PATHS = ("/v1/summary", "/v1/timeseries", "/v1/requests/r-1")
+RUN_ID = "00000000-0000-4000-8000-0000000000aa"
+PATHS = (
+    "/v1/summary",
+    "/v1/timeseries",
+    "/v1/requests/r-1",
+    "/v1/evaluations",
+    f"/v1/evaluations/{RUN_ID}",
+)
 
 
 def figures(**changes: Any) -> dict[str, Any]:
@@ -132,6 +140,13 @@ class FakeReader:
 
     def request(self, project: str, request: str, *, may_show_content: bool) -> Any:
         return self._answer(project, request, may_show_content)
+
+    def evaluation_runs(self, project: str) -> Any:
+        return self._answer(project)
+
+    def evaluation_run(self, project: str, run: UUID) -> Any:
+        rows = self._answer(project, run)
+        return rows[0] if rows else None
 
 
 @pytest.fixture

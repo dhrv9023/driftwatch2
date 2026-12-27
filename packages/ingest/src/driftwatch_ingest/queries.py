@@ -7,6 +7,7 @@ stored numbers near the limit of their column would otherwise make the whole que
 from collections.abc import Mapping, Sequence
 from datetime import datetime, timedelta
 from typing import Any, Final
+from uuid import UUID
 
 from driftwatch_core.settings import Settings
 from sqlalchemy import Engine, create_engine, text
@@ -147,6 +148,66 @@ def make_query_engine(settings: Settings) -> Engine:
     )
 
 
+# ----- evaluation runs (ADR-0021 D16)
+
+MAX_RUNS: Final = 100
+MAX_RESULTS: Final = 1000
+
+# One line per run and evaluator that has stored results.
+_EVALUATION_FIGURES: Final = """
+    SELECT run_id, evaluator, min(evaluator_version) AS version, bool_or(advisory) AS advisory,
+        count(*) AS stored,
+        count(*) FILTER (WHERE state = 'ok') AS ok,
+        count(*) FILTER (WHERE state = 'incomplete') AS incomplete,
+        count(*) FILTER (WHERE state = 'extraction_failed') AS extraction_failed,
+        count(*) FILTER (WHERE state = 'not_applicable') AS not_applicable,
+        coalesce(sum(numerator) FILTER (WHERE state = 'ok'), 0) AS numerator,
+        coalesce(sum(denominator) FILTER (WHERE state = 'ok'), 0) AS denominator,
+        coalesce(sum(numerator::float8 / nullif(denominator, 0)) FILTER (WHERE state = 'ok'), 0)
+            AS value_sum
+    FROM evaluation_results
+"""
+_RUN_COLUMNS: Final = """
+    r.run_id, r.split, r.kind, r.state, r.started_at, r.finished_at, r.repeats,
+    r.expected_results, r.target, r.judge, r.evaluators, r.configuration_sha256,
+    r.results_sha256, r.dataset_sha256, d.dataset_id, d.version AS dataset_version, d.chunking_id
+"""
+_EVALUATION_RUNS: Final = text(
+    f"""
+    WITH chosen AS (
+        SELECT * FROM evaluation_runs WHERE project_id = :project
+        ORDER BY started_at DESC, run_id LIMIT :limit
+    ), figures AS (
+        {_EVALUATION_FIGURES} WHERE run_id IN (SELECT run_id FROM chosen) GROUP BY run_id, evaluator
+    )
+    SELECT {_RUN_COLUMNS},
+        coalesce((SELECT jsonb_agg(to_jsonb(f) - 'run_id') FROM figures f
+            WHERE f.run_id = r.run_id), '[]'::jsonb) AS figures
+    FROM chosen r JOIN evaluation_datasets d ON d.sha256 = r.dataset_sha256
+    ORDER BY r.started_at DESC, r.run_id
+    """  # noqa: S608 - fixed text only
+)
+_EVALUATION_RUN: Final = text(
+    f"""
+    WITH chosen AS (
+        SELECT * FROM evaluation_runs WHERE project_id = :project AND run_id = :run
+    ), figures AS (
+        {_EVALUATION_FIGURES} WHERE run_id IN (SELECT run_id FROM chosen) GROUP BY run_id, evaluator
+    ), shown AS (
+        SELECT case_id, repeat, evaluator, evaluator_version AS version, state, numerator,
+            denominator, advisory, reason, details
+        FROM evaluation_results WHERE run_id IN (SELECT run_id FROM chosen)
+        ORDER BY repeat, case_id, evaluator LIMIT :limit
+    )
+    SELECT {_RUN_COLUMNS},
+        coalesce((SELECT jsonb_agg(to_jsonb(f) - 'run_id') FROM figures f), '[]'::jsonb) AS figures,
+        coalesce((SELECT jsonb_agg(to_jsonb(s) ORDER BY s.repeat, s.case_id, s.evaluator)
+            FROM shown s), '[]'::jsonb) AS results
+    FROM chosen r JOIN evaluation_datasets d ON d.sha256 = r.dataset_sha256
+    """  # noqa: S608 - fixed text only
+)
+
+
 class Reader:
     """Runs one statement per call, so every answer is one consistent state."""
 
@@ -177,6 +238,16 @@ class Reader:
                 "max_bytes": MAX_CONTENT_BYTES,
             },
         )
+
+    def evaluation_runs(self, project: str) -> Sequence[Row]:
+        """At most MAX_RUNS + 1 runs, newest first."""
+        return self._rows(_EVALUATION_RUNS, {"project": project, "limit": MAX_RUNS + 1})
+
+    def evaluation_run(self, project: str, run: UUID) -> Row | None:
+        """One run with at most MAX_RESULTS + 1 results. None: unknown, or another project's."""
+        values = {"project": project, "run": run, "limit": MAX_RESULTS + 1}
+        rows = self._rows(_EVALUATION_RUN, values)
+        return rows[0] if rows else None
 
     def database_figures(self) -> tuple[int, int]:
         """The size of the database in bytes, and the connections to it."""

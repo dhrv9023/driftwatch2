@@ -33,12 +33,16 @@ def test_the_migration_created_the_tables(stack: Stack) -> None:
     ).splitlines()
     assert tables == [
         "alembic_version",
+        "evaluation_cases",
+        "evaluation_datasets",
+        "evaluation_results",
+        "evaluation_runs",
         "model_versions",
         "projects",
         "prompt_versions",
         "request_observations",
     ]
-    assert stack.psql("SELECT version_num FROM alembic_version") == "0004"
+    assert stack.psql("SELECT version_num FROM alembic_version") == "0005"
 
 
 def test_an_accepted_event_is_in_the_stream_before_the_202(stack: Stack) -> None:

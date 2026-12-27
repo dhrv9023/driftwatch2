@@ -134,8 +134,11 @@ class _Described(list[dict[str, Any]]):
     """Exception data made here, as opposed to a caller's field called ``exception``."""
 
 
-def configure_logging(settings: Settings) -> None:
-    """Send structlog and standard-library records through one pipeline. Safe to call again."""
+def configure_logging(settings: Settings, stream: TextIO | None = None) -> None:
+    """Send structlog and standard-library records through one pipeline. Safe to call again.
+
+    Services log to the standard output; a command line that prints results there names another.
+    """
     shared: list[Processor] = [
         structlog.contextvars.merge_contextvars,  # Correlation IDs bound by the caller.
         structlog.stdlib.add_log_level,
@@ -149,7 +152,7 @@ def configure_logging(settings: Settings) -> None:
     )
     render_exception = _exception_as_data if settings.log_format == "json" else _exception_as_text
 
-    handler = _Handler(sys.stdout, renderer)
+    handler = _Handler(stream or sys.stdout, renderer)
     handler.setFormatter(
         structlog.stdlib.ProcessorFormatter(
             foreign_pre_chain=[structlog.stdlib.ExtraAdder(), *shared],

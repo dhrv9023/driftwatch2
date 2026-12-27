@@ -37,6 +37,7 @@ WORD_NAMES = {
         "database_name",
         "database_user",
         "stream_prefix",
+        "judge_model",
         "api_host",
         "chat_model",
         "embedding_model",
@@ -106,6 +107,10 @@ def test_defaults_are_safe() -> None:
         "model_timeout_ms": 120_000,
         "model_context_tokens": 4096,
         "model_max_output_tokens": 512,
+        "judge_model": "none",
+        "judge_timeout_ms": 120_000,
+        "judge_context_tokens": 8192,
+        "eval_max_claims": 20,
         "chunk_max_chars": 1200,
         "chunk_overlap_chars": 150,
         "retrieval_top_k": 4,
@@ -486,6 +491,9 @@ WHOLE_NUMBERS = [
     ("model_timeout_ms", 100, 600_000),
     ("model_context_tokens", 512, 131_072),
     ("model_max_output_tokens", 1, 8192),
+    ("judge_timeout_ms", 1000, 600_000),
+    ("judge_context_tokens", 2048, 32_768),
+    ("eval_max_claims", 1, 100),
     ("chunk_max_chars", 200, 8000),
     ("chunk_overlap_chars", 0, 2000),
     ("retrieval_top_k", 1, 20),
@@ -634,7 +642,7 @@ def test_bad_token_hashes_stop_startup_without_quoting_them(
         for field in sorted(name.removeprefix(ENV_PREFIX).lower() for name in WORD_NAMES)
         for text in ["a b", "a/b", "a'b", 'a"b', "a;b", "a\\b", "é", "x" * 300]
         # A model tag may hold a slash, as in library/phi4-mini.
-        if not (text == "a/b" and field in {"chat_model", "embedding_model"})
+        if not (text == "a/b" and field in {"chat_model", "embedding_model", "judge_model"})
     ],
 )
 def test_names_and_hosts_reject_odd_characters(

@@ -1,4 +1,5 @@
-"""The three query endpoints (gates P4-7 and P4-9; docs/phase-4/query-api.md)."""
+"""The query endpoints (gates P4-7 and P4-9; docs/phase-4/query-api.md) and the two for
+evaluation runs (ADR-0021 D16; docs/phase-5/evaluation.md)."""
 
 import time
 from collections.abc import Callable
@@ -15,7 +16,7 @@ from driftwatch_ingest.queries import Reader
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
-from driftwatch_api import answers, parameters
+from driftwatch_api import answers, evaluation_answers, parameters
 from driftwatch_api.auth import Authenticator, Unauthorized
 from driftwatch_api.parameters import Parameters, Refused
 from driftwatch_api.query import Queries, QueryFailed, RateLimiter
@@ -138,6 +139,32 @@ def query_router(
             return await queries.run(work)
 
         return await answered("request", answer)
+
+    @router.get("/v1/evaluations")
+    async def get_evaluations(request: Request) -> JSONResponse:
+        async def answer() -> dict[str, Any]:
+            query = asked(request)
+
+            def work(reader: Reader) -> dict[str, Any]:
+                return evaluation_answers.runs(query.project, reader.evaluation_runs(query.project))
+
+            return await queries.run(work)
+
+        return await answered("evaluations", answer)
+
+    @router.get("/v1/evaluations/{run_id}")
+    async def get_evaluation(request: Request, run_id: str) -> JSONResponse:
+        async def answer() -> dict[str, Any] | None:
+            query = asked(request)
+            wanted = parameters.run_id(run_id)
+
+            def work(reader: Reader) -> dict[str, Any] | None:
+                row = reader.evaluation_run(query.project, wanted)
+                return None if row is None else evaluation_answers.one_run(query.project, row)
+
+            return await queries.run(work)
+
+        return await answered("evaluation", answer)
 
     return router
 

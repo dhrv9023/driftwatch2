@@ -190,6 +190,12 @@ class Settings(BaseModel):
     model_context_tokens: _Whole = _number(512, 131_072, 4096)
     model_max_output_tokens: _Whole = _number(1, 8192, 512)
 
+    # Offline evaluation (ADR-0021 3.1). The judge is optional; none means no judge.
+    judge_model: Annotated[str, _MODEL_TAG] = "none"
+    judge_timeout_ms: _Whole = _number(1000, 600_000, 120_000)
+    judge_context_tokens: _Whole = _number(2048, 32_768, 8192)
+    eval_max_claims: _Whole = _number(1, 100, 20)
+
     # Chunking and retrieval of the sample application (ADR-0019 D8, D9).
     chunk_max_chars: _Whole = _number(200, 8000, 1200)
     chunk_overlap_chars: _Whole = _number(0, 2000, 150)

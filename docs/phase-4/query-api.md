@@ -1,6 +1,6 @@
 # Query API
 
-Three read-only endpoints (gates P4-7 and P4-9). Decisions: [ADR-0020](../ADR/0020-phase-4-decisions.md) and [PLAN.md](PLAN.md), D6 to D20. Code: `apps/api` (`query_routes.py`, `parameters.py`, `query.py`, `answers.py`) and `packages/ingest` (`queries.py`, `pricing.py`).
+Three read-only endpoints (gates P4-7 and P4-9). Phase 5 adds two for evaluation runs, with the same access and errors: [evaluation.md](../phase-5/evaluation.md). Decisions: [ADR-0020](../ADR/0020-phase-4-decisions.md) and [PLAN.md](PLAN.md), D6 to D20. Code: `apps/api` (`query_routes.py`, `parameters.py`, `query.py`, `answers.py`) and `packages/ingest` (`queries.py`, `pricing.py`).
 
 | Endpoint | Answers | Parameters |
 |---|---|---|

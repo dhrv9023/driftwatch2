@@ -1,0 +1,28 @@
+[project]
+name = "driftwatch-cli"
+version = "0.1.0"
+description = "The driftwatch command: health and evaluation runs."
+requires-python = ">=3.14,<3.15"
+# Exact pins (ADR-0017 D2, ADR-0018 D26). The command line itself is argparse (ADR-0021 D17).
+dependencies = [
+    "driftwatch-core",
+    "driftwatch-evaluations",
+    "driftwatch-ingest",
+    "driftwatch-providers",
+    "driftwatch-sample-rag",
+    "httpx==0.29.0",
+]
+
+[project.scripts]
+driftwatch = "driftwatch_cli.main:run"
+
+[build-system]
+requires = ["uv_build==0.13.17"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+driftwatch-core = { workspace = true }
+driftwatch-evaluations = { workspace = true }
+driftwatch-ingest = { workspace = true }
+driftwatch-providers = { workspace = true }
+driftwatch-sample-rag = { workspace = true }

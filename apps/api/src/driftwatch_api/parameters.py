@@ -8,6 +8,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any, Final, NoReturn
+from uuid import UUID
 
 from driftwatch_core.errors import ErrorCode
 from driftwatch_core.validation import CURRENT_SCHEMA_VERSION, load_event_schema
@@ -31,6 +32,7 @@ _SCHEMA: Final[dict[str, Any]] = load_event_schema(CURRENT_SCHEMA_VERSION)
 # \Z, not $: Python's $ would also accept a line break at the end.
 _IDENTIFIER: Final = re.compile(_SCHEMA["$defs"]["identifier"]["pattern"].removesuffix("$") + r"\Z")
 _TIME: Final = re.compile(_SCHEMA["$defs"]["utc_timestamp"]["pattern"].removesuffix("$") + r"\Z")
+_UUID: Final = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\Z")
 EVENT_TYPES: Final[tuple[str, ...]] = tuple(_SCHEMA["properties"]["event_type"]["enum"])
 
 
@@ -88,6 +90,11 @@ class Parameters:
 
 def identifier(value: str, name: str) -> str:
     return value if _IDENTIFIER.match(value) else _invalid(name)
+
+
+def run_id(value: str) -> UUID:
+    """The usual form of a UUID only: ``UUID()`` would also take braces and a URN."""
+    return UUID(value) if _UUID.match(value) else _invalid("run_id")
 
 
 def window(values: dict[str, str], now: datetime) -> Window:
