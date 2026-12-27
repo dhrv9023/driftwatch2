@@ -2,13 +2,16 @@
 
 import json
 import re
+import shutil
+import tomllib
 from pathlib import Path
 
 import build_dataset
 import labelling_kit
+import pytest
 from driftwatch_evaluations.dataset import load
 from driftwatch_evaluations.evaluators import facts_present
-from driftwatch_evaluations.files import read_text
+from driftwatch_evaluations.files import Refused, read_text
 from driftwatch_evaluations.words import normal
 from driftwatch_sample_rag.chunkset import CHUNKING_ID
 from driftwatch_sample_rag.corpus import load_documents, load_questions
@@ -65,3 +68,21 @@ def test_the_labels_are_marked_as_made_by_an_ai() -> None:
     rows = read_text(labelling_kit.KIT / "labels.csv").splitlines()[1:]
     assert len(rows) == 160
     assert all(row.endswith(",,") for row in rows)
+
+
+def test_a_build_without_labels_never_drops_the_labelled_claims(tmp_path: Path) -> None:
+    folder = tmp_path / "rag"
+    shutil.copytree(build_dataset.FOLDER, folder)
+    before = {path.name: path.read_bytes() for path in folder.iterdir()}
+    with pytest.raises(Refused, match="labelled claims"):
+        build_dataset.build(folder)
+    assert {path.name: path.read_bytes() for path in folder.iterdir()} == before
+
+
+def test_the_documented_task_makes_the_committed_dataset_again() -> None:
+    """The arguments of ``poe dataset-build`` itself, not a copy of them."""
+    project = tomllib.loads((labelling_kit.ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    task = project["tool"]["poe"]["tasks"]["dataset-build"].split()
+    given = dict(zip(task[2::2], task[3::2], strict=True))
+    assert given["--labels"] == "docs/phase-5/labelling/labels-ai.csv"
+    assert given["--labelled-by"] == "ai"

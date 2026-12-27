@@ -1,0 +1,126 @@
+# DriftWatch: Phase 5 Completion Report
+
+- **Format:** roadmap section 5; evidence fields of PHASE_GATES section 1.1. **Date (UTC):** 2026-12-27.
+- **Branch:** `phase-5/implementation`, from `8f6a9e5` (`main`, tag `phase-4-complete`). Not merged, not tagged.
+- **Machines:** `home` (Windows 11 Home, about 15 GB RAM, 4 GB GPU; [PROGRESS](../../phase-5/PROGRESS.md)) and `ci`. **Kinds:** `stub`, `fixture` and `live-model`, named per item.
+- **Author:** Claude (AI), which wrote the code **and the labels**. **This is not an independent validation.**
+- **Gates:** none is closed. Closing them is the owner's decision.
+
+## 1. Verdict
+
+**Built, awaiting an independent audit and the owner's closeout, with one requirement open:** the roadmap (Phase 5, D, items 4 and 5; acceptance gate, item 2) and ADR-0006 ask for claims labelled by a **person**. The owner handed the labelling to the builder, so the 160 labels are made by an AI. The judge is therefore **ADVISORY** whatever its figures are, and "human-validated groundedness" has not been reached.
+
+## 2. What was built
+
+- **Error registry v2 and contract 1.1**, the owner's first task: names for the four failures of the query API; estimated token counts and a billed cost. Released files are unchanged.
+- **Evaluation engine** (`packages/evaluations`): versioned, hashed datasets; five deterministic evaluators, each above its bar; claims with their evidence; failures stay in the denominators.
+- **Optional local judge**, chosen among four installed models, frozen, and measured once on held-out claims.
+- **`driftwatch health` and `driftwatch eval run`** with fixed exit codes; results in PostgreSQL and two read-only endpoints.
+- **The rows of the register** for this phase, redaction of attributes among them.
+- **Tools:** the labelling kit, the held-out guard, `poe proof-evaluation` and `-live`.
+
+No Python dependency, image or model was added. Two images have a newer digest (redis, python).
+
+## 3. Stages
+
+| Stage | Commits | CI run | Result |
+|---|---|---|---|
+| A Plan | `29ca025` | 52061121523 | green |
+| B Contract 1.1, registry v2 | `dfe1b53` | 52063938027 | green |
+| C Register rows | `2e2f2c3`, `c0a0c66`, `7b87019`, `df5a0cf` | 52068710109 | green |
+| D Chunking freeze | `e7183db` | 52070342128 | green |
+| E Core | `63be7fc`, `6566ee5` | 52073911825, then 52075563856 | **red**: an integration test trusted a stale readiness answer; then green |
+| F Labelling kit | `d4acaf3`, `b5b4921` | 52078188034, 52079683567 | green |
+| G Labels, judge | `6f676b7`, `1f3c417`, `69c23c8`, `6e33e4e`, `1bba7a5` | 52084494069, 52111404531 | green |
+| H Proof | `f7ece86`, `0fbe7c0` | 52114925832 (`f7ece86`) | green |
+| I, J Self-review, records | this commit | see the owner's final report | |
+
+## 4. Gate matrix
+
+"Supported" means that evidence exists. **No gate is closed.** The tests of each gate are in the [RTM](../../phase-5/RTM.md); files with their hashes in the [manifest](MANIFEST.md).
+
+| Gate | State | Evidence | Kind |
+|---|---|---|---|
+| P5-1 dataset versioned, hashed, split | supported | `datasets/rag/dataset.json`; proof, held-out guard | fixture |
+| P5-2 reproducible | supported for the stub; **limited for a real model** | two runs with the same two hashes. Live, over three repeats: 2 of 15 cases did not always give the same figure, in each of three evaluators; temperature 0 does not guarantee the same output on a GPU | stub, live-model |
+| P5-3 independent evaluators, bars | supported | [evaluation.md](../../phase-5/evaluation.md), [bars](../../phase-5/EVALUATOR-BARS.md). The bars hold on constructed cases | fixture |
+| P5-4 claim-level groundedness | supported | tests, evaluation.md | fixture |
+| P5-5 repeats | supported | proof, stub and live: 3 repeats | stub, live-model |
+| P5-6 minimum pre-registered | supported | commit order: criterion `29ca025`, labels `1f3c417`, freeze `6e33e4e`, result `1bba7a5` | live-model |
+| P5-7 judge report | supported **for AI labels** | [results.md](results.md) | live-model |
+| P5-8 advisory flag | supported | proof: flag in every judge result, the summary, the API and the output | stub, live-model |
+| P5-9 judge unavailable | supported | proof: same deterministic results with the judge on, off and missing | stub |
+| P5-10 single annotator stated | supported; **the annotator is an AI** | results.md section 4 | fixture |
+| P5-11 judge output validated | supported | proof: 15 injected failures, each counted | stub |
+| P5-12 CLI | supported | CLI tests, proof | stub |
+| P5-13 guide before labels | supported | guide `d4acaf3`, labels `1f3c417` | fixture |
+
+**Open next to the gates:** RTM rows RD4, RD5, RG2 and G7: labels by a person.
+
+## 5. The judge
+
+`qwen2.5:7b`, prompt 1, 98 labelled held-out claims of 25 questions, 3 passes: accuracy 95 of 98 (0.969, lower bound 0.914), specificity 47 of 49 (0.959, 0.863), recall 48 of 49 (0.980, 0.893); no failed call in 300. The minimums are 0.80/0.70, 0.80/0.65 and 0.70. Four categories exactly right: 73 of 98. **These are figures of agreement with an AI's labels.** Both dangerous mistakes were claims with an added negation. Details and limits: [results.md](results.md).
+
+## 6. Tests
+
+| What | Result | Kind |
+|---|---|---|
+| `poe check`: format, lint, types for two systems, 13 document checks, unit and contract tests | 3,304 passed, 0 failed, 0 skipped | fixture |
+| The same tests in three random orders (at `f7ece86`) | 3,298 passed each time | fixture |
+| 127 integration tests, each alone in its own process | 127 passed, 0 failed, 0 skipped (at `0fbe7c0`) | stub |
+| `poe proof-evaluation` (`f7ece86`) | 14 scenarios, all checks passed, 75 s | stub |
+| `poe proof-evaluation-live` (`f7ece86`) | passed, 448 s | live-model |
+| Proofs of Phases 3 and 4 again | passed, stub and live | stub, live-model |
+| Kill proofs of the phase | every fault caught; files `outputs/kill-*.txt` | fixture |
+
+## 7. Privacy
+
+Evaluation stores no text at all: ids, counts, verdicts and a SHA-256 of each claim, also for a project on the capture allowlist. Tests search marker words in six channels; the proof searches the texts of the dataset and the corpus in four, stub and live. Attributes are redacted on intake now. **Not covered:** the claims of the labelling kit are committed text by a small model about public documentation (D22).
+
+## 8. DECISIONS FOR OWNER REVIEW
+
+All 24 delegated decisions, each with the rejected alternative and the cost of reversal, are in [PLAN section 3](../../phase-5/PLAN.md) and [ADR-0021](../../ADR/0021-phase-5-decisions.md), which is **Proposed**. The ones that deserve your attention first:
+
+| Id | Decision | Question for you |
+|---|---|---|
+| D24 | Labels by an AI; the judge can never be TRUSTED on them | Will a person label? 160 claims are about 4 hours. The recorded verdicts can then be compared without a new run |
+| JUDGE-VALIDATION section 5 | Minimums 0.80, 0.80 and 0.70, with lower bounds | Accept them, or set others for the next validation |
+| EVALUATOR-BARS | A bar for each deterministic evaluator | Accept |
+| D3, D4 | Fields of contract 1.1 | Final once you tag the phase |
+| D21 | Attributes are redacted before they are stored | Accept: it changes audited behaviour |
+| D11 | 20 harder questions, drafted by an AI, marked `draft` | Review them |
+| D16, D17 | Two endpoints and the exit codes | Later phases build on them |
+| not in the plan | No tuning of the judge's prompt, although 5 versions were allowed | results.md section 1 |
+
+## 9. Register rows of Phase 5
+
+Assignments E1 to E24 are in PLAN section 6. **Done:** E1 to E8, E10 to E15, E21 to E24. **Accepted:** E9 (Grafana short links), E16 (`all-minilm`). **Watched:** E17, the status 503 did not come back in any run of this phase. **Deferred:** E18 (vulnerability scan) and E19 (days, several processes) to Phase 11A, E20 (Grafana in a browser) to Phase 10A.
+
+**Behaviour of audited code that changed:** events of version 1.1 are accepted; error answers of the query API have a list `errors` beside `error`; a cost can be `measured` and a token count `estimated`; string attributes are redacted on intake; redaction knows more shapes. Limits, defaults, retry rules and the codes of registry v1 are the same.
+
+## 10. Known limits
+
+- **One annotator, an AI**, which also wrote the judge's prompt and the code. No agreement between people is known.
+- One corpus, in English; most claims are easier than real answers (results.md section 4).
+- The lexical evaluators compare words. They never say `contradicted`.
+- The judge needs about 5.4 GB for the model and, on this computer, splits it between GPU and memory; 4 s per claim.
+- The held-out set is used up. A new prompt or model needs new labelled claims.
+- The guard of the held-out set stops mistakes, not a person who edits files.
+
+## 11. NOT RUN and not verified
+
+- An independent audit, and any label by a person.
+- Agreement between annotators; other domains, languages and hardware.
+- Several evaluation runs at the same time; runs over hours; a laptop that sleeps during a run.
+- No resource measurement: no gate of this phase asks for one.
+- The live proof and the judge in CI: hosted checks never run a model.
+
+## 12. Corrections of the record
+
+- The message of commit `c0a0c66` names a wrong old digest of the redis image; the right one is in PROGRESS.
+- Commit `c9501fb` has a `Co-Authored-By` line that the instructions of this phase forbid. History is not rewritten.
+- The local image was older than the last code change in the first attempt at the proof; it was rebuilt before every run that counts.
+
+## 13. New rows in the register
+
+In [PHASE_GATES](../../PHASE_GATES.md) section 6: labels by a person; pgvector 1.0.0; negation as the weak spot of the judge; a verdict that is named twice; the class of a refused connection.

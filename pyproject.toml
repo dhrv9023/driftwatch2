@@ -70,7 +70,7 @@ proof = { cmd = "pytest -m integration tests/integration/test_scenarios.py", env
 proof-rag = "python scripts/proof_rag.py"
 proof-rag-live = "python scripts/proof_rag.py --live"
 # Offline evaluation (Phase 5): the dataset, the labelling kit and the owner's label file.
-dataset-build = "python scripts/build_dataset.py"
+dataset-build = "python scripts/build_dataset.py --labels docs/phase-5/labelling/labels-ai.csv --labelled-by ai"
 labels-generate = "python scripts/labelling_kit.py generate"
 labels-build = "python scripts/labelling_kit.py build"
 labels-check = "python scripts/labelling_kit.py check"

@@ -1,7 +1,7 @@
 """Makes ``datasets/rag`` from the approved questions and the drafts (gate P5-1, ADR-0021 D8, D11).
 
-    uv run poe dataset-build                                      the questions
-    uv run poe dataset-build --labels <file> --labelled-by human   and the labelled claims
+    uv run poe dataset-build                                       the committed dataset again
+    uv run poe dataset-build --labels <file> --labelled-by human   with the labels of a person
 
 The same input gives the same bytes; a test compares them with the committed files. A held-out
 question that the owner has not reviewed carries no expectation, so nothing unreviewed can count.
@@ -81,6 +81,8 @@ def build(
     """Version 1 holds the questions, version 2 also the labelled claims."""
     if (label_file is None) != (labelled_by is None):
         raise Refused("--labels and --labelled-by are needed together")
+    if label_file is None and (folder / "judge-items-held-out.jsonl").exists():
+        raise Refused("this dataset has labelled claims, and a build without --labels drops them")
     parts = [("cases", split, items) for split, items in cases().items()]
     if label_file is not None:
         parts += [("judge_items", s, items) for s, items in judge_items(label_file, kit).items()]

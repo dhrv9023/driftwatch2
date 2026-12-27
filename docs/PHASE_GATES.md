@@ -495,6 +495,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 - **Audit F9, verified.** [MODEL-SELECTION.md](phase-3/MODEL-SELECTION.md) section 1 says "it gets no further runs if it fails" only for `qwen2.5:7b`. The script applied this to every candidate that failed filter F2, so `granite4:3b` (GPU share 0.849) and `phi4-mini` (0.635) were not asked the questions either, and the output cites "procedure section 1" for them. The choice is unaffected: section 4 requires every filter to pass.
 - **Audit F12, verified.** ADR-0011 decides the profile membership of the Collector and the sample application "with a measurement". The `sample` profile (D19) was built first (`1cca512`, `ad0cdb9`) and measured afterwards (`b002aa2`). The verdict is unaffected: condition R ran with all services of the built profile, and `docker-compose.yml` has not changed since the measurement.
 
+**Dated note, 2026-12-27 (builder, Phase 5).** The outcome of every row below whose target is Phase 5 is in section 9 of the [Phase 5 completion report](evidence/phase-5/completion-report.md) and in [PLAN section 6](phase-5/PLAN.md); the rows themselves are unchanged. New rows are at the end of the table.
+
 | Parameter | Set in |
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
@@ -601,3 +603,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Load matrix, durations, worker counts | Phase 11A |
 | Repository visibility, default branch name | Phase 1: **decided 2026-12-20 by the owner**: public for now, `main` (ADR-0017, note of 2026-12-20) |
 | Decide history clean-up (rewrite, or a fresh public repository with squashed history) | **Deferred by owner decision 2026-12-20**: the exposure already exists and a rewrite would not recall copies. Target: decide before the repository is first linked from a resume or application, and no later than Phase 11A |
+| Phase 5 backlog, builder report (S2). The labels of the judge validation are made by an AI. The roadmap (Phase 5, D, items 4 and 5) and ADR-0006 ask for a person; until then the judge is ADVISORY | Owner: before any gate may rely on the judge (Phase 6) |
+| Phase 5 backlog, builder report (S3). pgvector 1.0.0 exists; a new major version of the image needs a decision record | Phase 11A |
+| Phase 5 backlog, builder report (S3). The judge accepted 2 of 15 held-out claims with an added negation, and it calls half of the contradictions `unsupported`. A better prompt or model needs new labelled held-out claims | Phase 6, if a judge is used there |
+| Phase 5 backlog, builder report (S4). A judge output that names `verdict` twice is read with the last one. The schema excludes it, and no recorded output has it. The change needs a new evaluator version | With the next version of the judge |
+| Phase 5 backlog, builder report (S4). With a time limit of 2 s or less, an Ollama that is not running is reported as `timeout` on Windows, not as `unavailable` | Phase 6A |

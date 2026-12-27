@@ -7,7 +7,7 @@
 
 ## Context
 
-Phase 5 evaluates answers offline and checks a local judge against labels that a person gave. The owner approved registry v2 and contract 1.1 as its first task (ADR-0020, addendum) and requires that chunking is frozen before a label exists (ADR-0019, addendum). ADR-0006 fixes the rule for the judge and leaves its metrics, values, sample size and interval to this phase.
+Phase 5 evaluates answers offline and checks a local judge against labels. The roadmap asks for labels from a person; they were made by an AI in the end (item 8, D24). The owner approved registry v2 and contract 1.1 as its first task (ADR-0020, addendum) and requires that chunking is frozen before a label exists (ADR-0019, addendum). ADR-0006 fixes the rule for the judge and leaves its metrics, values, sample size and interval to this phase.
 
 ## Decision
 
