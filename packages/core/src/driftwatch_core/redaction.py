@@ -141,7 +141,16 @@ _PATTERNS: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
 )
 _TEXT_FIELDS: Final = ("input_text", "output_text")
 _PASSAGE_FIELDS: Final = ("retrieved_passages", "documents")
-_SECRET_NAME: Final = re.compile(rf"(?i){_LABEL}\Z")
+# The name of an attribute is a whole, so it can be read more strictly than a word in a text: also
+# names whose values have no shape of their own (P5-F7). "tokens" is a count and stays.
+_SECRET_NAME: Final = re.compile(
+    rf"(?i)(?:{_LABEL}"
+    r"|(?<![a-z])(?:proxy[ _.-]?)?authori[sz]ation(?:[ _.-]?header)?"
+    r"|(?<![a-z])(?:set[ _.-]?)?cookies?(?:[ _.-]?header)?|(?<![a-z])bearer"
+    r"|secret[ _.-]?id|passwords|passphrases|passcodes|secrets"
+    r"|(?:api|access|private|signing|encryption|master|auth|session|shared)[ _.-]?keys"
+    r"|(?:credit|debit)[ _.-]?cards?(?:[ _.-]?(?:number|no|num))?|card[ _.-]?number)\Z"
+)
 # The contract's limit of an attribute value. A marker can make a value longer.
 _MAX_ATTRIBUTE_CHARS: Final = 256
 

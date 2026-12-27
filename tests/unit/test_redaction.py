@@ -169,3 +169,50 @@ def test_an_attribute_without_a_finding_keeps_the_exact_text_of_the_event() -> N
     event = {"attributes": {"note": "Gr\u00fc\u00dfe", "n": 1.50}, "content": None}
     text = json.dumps(event, indent=2)
     assert redact_event(event, text) == text
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "authorization",
+        "Authorization",
+        "proxy-authorization",
+        "http.authorization",
+        "cookie",
+        "Set-Cookie",
+        "session_cookies",
+        "secret_id",
+        "vault.secretId",
+        "passwords",
+        "bearer",
+        "credit_card",
+        "creditCard",
+        "credit_card_number",
+        "card_number",
+        "client_secrets",
+        "api_keys",
+        "authorization_header",
+    ],
+)
+def test_a_name_whose_value_has_no_shape_is_enough(name: str) -> None:
+    """P5-F7: these were stored as sent."""
+    assert redact_attributes({name: "x1"}) == {name: "[REDACTED:credentials]"}
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "cookie_count",
+        "authorization_mode",
+        "forbearer",
+        "tokens",
+        "total_tokens",
+        "card",
+        "credit_score",
+        "secret_idea",
+        "bearer_type",
+        "preauthorization_id",
+    ],
+)
+def test_a_name_that_only_looks_like_one_keeps_its_value(name: str) -> None:
+    assert redact_attributes({name: "x1"}) == {name: "x1"}

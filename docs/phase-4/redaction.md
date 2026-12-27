@@ -24,6 +24,7 @@ A value may be quoted (then it may hold spaces, line breaks and escaped quotes),
 Since Phase 5 the string values of an event's `attributes` are redacted as well, in the API before the event is queued ([ADR-0021](../ADR/0021-phase-5-decisions.md) D21). Until then they were stored as sent (closing audit F3).
 
 - The name counts: `{"db_password": "x"}` loses its whole value, because the name ends in one of the words above. Numbers and booleans stay.
+- Since Phase 6 (audit P5-F7) so do names that end in `authorization`, `cookie(s)`, `bearer`, `secret_id`, `passwords`, `secrets`, `api_keys` and the like, `credit_card` or `card_number`. A name such as `tokens` or `cookie_count` keeps its value.
 - A value that would be longer than the contract's 256 characters with its markers becomes `[REDACTED]`.
 - **Rows from before Phase 5 are not changed.** The query API hides known shapes when it shows them.
 - The names of attributes, and identifiers such as `request_id`, `operation` or a citation's `source_id`, are never redacted. **Never put a secret or personal data into an event outside of its content.**
