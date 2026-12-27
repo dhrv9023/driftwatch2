@@ -1,7 +1,7 @@
 """Compare what the documents say with what the code does: uv run --locked poe check-docs
 
 Part of ``poe check`` and of CI (docs/phase-4/PLAN.md section 8). It covers the numbers, names and
-links that the Phase 4 documents and the two entry documents state. Prints one line per mistake;
+links that the documents of Phases 4 and 5 and the two entry documents state. One line per mistake;
 exit status 0 only if there is none. It reads files and code, and needs no service.
 """
 
@@ -20,9 +20,14 @@ from prometheus_client import CollectorRegistry
 
 ROOT: Final = Path(__file__).resolve().parents[1]
 PHASE4: Final = ROOT / "docs" / "phase-4"
+PHASE5: Final = ROOT / "docs" / "phase-5"
+# Each matrix, with the least number of rows that a correct reading finds.
+MATRICES: Final = {"docs/phase-4/RTM.md": 60, "docs/phase-5/RTM.md": 114}
 STATUSES: Final = frozenset({"planned", "built", "verified", "open"})
-REGISTER_ROWS: Final = 17
-NEW_TEST_FILES: Final = (  # the test files that Phase 4 added
+# The rows of the register that each plan assigns: the letter of their ids and their number.
+REGISTERS: Final = {"docs/phase-4/PLAN.md": ("B", 17), "docs/phase-5/PLAN.md": ("E", 24)}
+NEW_TEST_FILES: Final = (  # the test files that Phases 4 and 5 added
+    "contract/test_contract_1_1.py",
     "contract/test_docs_check.py",
     "integration/test_dead_letter_retention.py",
     "integration/test_observability_stack.py",
@@ -62,35 +67,42 @@ def _test_names(paths: Iterable[Path]) -> set[str]:
 def matrix() -> Iterator[str]:
     """Every row of the RTM has known tests and an allowed status."""
     tests = _test_names((ROOT / "tests").rglob("test_*.py"))
+    for path, least in MATRICES.items():
+        yield from _matrix(path, least, tests)
+
+
+def _matrix(path: str, least: int, tests: set[str]) -> Iterator[str]:
     found = 0
-    for row in _rows(_read("docs/phase-4/RTM.md")):
+    for row in _rows(_read(path)):
         if len(row) != 10 or row[0] == "Id":
             continue
         found += 1
+        planned = row[8] == "planned" and row[5].startswith("planned: ")
         for name in re.findall(r"`(test_\w+)`", row[5]):
-            if name not in tests:
+            if name not in tests and not planned:
                 yield f"RTM {row[0]}: no test is called {name}"
         if row[8] not in STATUSES:
             yield f"RTM {row[0]}: unknown status {row[8]!r}"
         if row[8] == "verified" and "`test_" not in row[5] and not row[5].startswith("none: "):
             yield f"RTM {row[0]}: verified, but no test and no reason for that"
-    if found < 60:
-        yield f"RTM: only {found} rows were understood"
+    if found < least:
+        yield f"RTM: {path}: only {found} rows were understood"
 
 
 def tests_have_rows() -> Iterator[str]:
     """No new test is without a row of the RTM."""
-    text = _read("docs/phase-4/RTM.md")
+    text = "".join(map(_read, MATRICES))
     for name in sorted(_test_names(ROOT / "tests" / path for path in NEW_TEST_FILES)):
         if f"`{name}`" not in text:
             yield f"RTM: {name} belongs to no row"
 
 
 def register() -> Iterator[str]:
-    """All rows of the register for Phase 4 are assigned (condition C4)."""
-    ids = [row[0] for row in _rows(_read("docs/phase-4/PLAN.md")) if re.fullmatch(r"B\d+", row[0])]
-    if ids != [f"B{n}" for n in range(1, REGISTER_ROWS + 1)]:
-        yield "PLAN section 6 does not list B1 to B17 once each"
+    """All rows of the register for a phase are assigned in its plan."""
+    for path, (letter, count) in REGISTERS.items():
+        ids = [row[0] for row in _rows(_read(path)) if re.fullmatch(rf"{letter}\d+", row[0])]
+        if ids != [f"{letter}{n}" for n in range(1, count + 1)]:
+            yield f"{path}: section 6 does not list {letter}1 to {letter}{count} once each"
 
 
 def figures() -> Iterator[str]:
@@ -206,7 +218,12 @@ def pins() -> Iterator[str]:
 def commands() -> Iterator[str]:
     """Every ``poe`` task that a document names exists."""
     tasks = set(tomllib.loads(_read("pyproject.toml"))["tool"]["poe"]["tasks"])
-    paths = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", *PHASE4.glob("*.md")]
+    paths = [
+        ROOT / "README.md",
+        ROOT / "CONTRIBUTING.md",
+        *PHASE4.glob("*.md"),
+        *PHASE5.glob("*.md"),
+    ]
     for path in paths:
         text = path.read_text(encoding="utf-8")
         for task in re.findall(r"(?:`|run |--locked )poe ([a-z][a-z-]+)", text):
@@ -215,8 +232,14 @@ def commands() -> Iterator[str]:
 
 
 def links() -> Iterator[str]:
-    paths = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", *PHASE4.glob("*.md")]
+    paths = [
+        ROOT / "README.md",
+        ROOT / "CONTRIBUTING.md",
+        *PHASE4.glob("*.md"),
+        *PHASE5.glob("*.md"),
+    ]
     paths += (ROOT / "docs" / "evidence" / "phase-4").glob("*.md")
+    paths += (ROOT / "docs" / "evidence" / "phase-5").glob("*.md")
     for path in paths:
         for target in _LINK.findall(path.read_text(encoding="utf-8")):
             if not (path.parent / target).exists():

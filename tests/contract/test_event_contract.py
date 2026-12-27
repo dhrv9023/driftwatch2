@@ -105,9 +105,9 @@ def test_boundary_rules(case: Case) -> None:
     assert set(result.errors) == _expected(case)
 
 
-def test_every_active_code_and_no_reserved_code_is_produced_by_a_fixture() -> None:
+def test_exactly_the_codes_of_the_validator_are_produced_by_a_fixture() -> None:
     produced = {issue.code for case in INVALID + BOUNDARY for issue in _validate(case).errors}
-    active = {code for code, entry in error_registry().items() if entry.status == "active"}
+    active = {code for code, entry in error_registry().items() if entry.first_phase == 1}
     assert produced == active
 
 
@@ -371,7 +371,7 @@ def _keyword_values(node: Any, keyword: str) -> Iterable[str]:
 
 def test_schema_is_valid_closed_and_offline() -> None:
     Draft202012Validator.check_schema(SCHEMA)
-    assert {SCHEMA["properties"]["schema_version"]["const"]} == ACCEPTED_SCHEMA_VERSIONS
+    assert SCHEMA["properties"]["schema_version"]["const"] in ACCEPTED_SCHEMA_VERSIONS
     # attributes is a map: its values are constrained instead of its names being listed.
     open_objects = [node for node in _objects(SCHEMA) if node["additionalProperties"] is not False]
     assert open_objects == [SCHEMA["$defs"]["attributes"]]

@@ -10,7 +10,15 @@ from decimal import Decimal
 from typing import Any, Final
 
 from driftwatch_core.redaction import redact_content, redact_text
-from driftwatch_ingest.pricing import Catalog, Cost, add_costs, reported, total_tokens
+from driftwatch_ingest.pricing import (
+    Catalog,
+    Cost,
+    Tokens,
+    add_costs,
+    billed,
+    reported,
+    total_tokens,
+)
 from driftwatch_ingest.queries import MAX_EVENTS, MAX_GROUPS
 
 from driftwatch_api.parameters import Series, Window
@@ -42,7 +50,7 @@ def summary(project: str, window: Window, rows: Sequence[Row], catalog: Catalog)
                 "model": row["model"],
                 **_figures(row),
                 "total_tokens": _sum(row, "total_tokens", "with_total", derived=not reported_all),
-                "cost": _cost(cost, catalog),
+                "cost": _cost(cost),
                 # Null when an event has no duration: a part is not shown as the whole (D25).
                 "local_compute_ms": _whole(row["total_duration"])
                 if catalog.is_local(row["provider"], row["model"])
@@ -57,7 +65,7 @@ def summary(project: str, window: Window, rows: Sequence[Row], catalog: Catalog)
         "truncated": truncated,
         # One total per event type: a request event and its calls can report the same usage.
         "cost_by_event_type": {
-            name: _cost(unknown if truncated else add_costs(parts), catalog)
+            name: _cost(unknown if truncated else add_costs(parts))
             for name, parts in sorted(costs.items())
         },
         "pricing": _pricing(catalog),
@@ -109,7 +117,7 @@ def request(
         # with events left out there may be several (D25).
         "duration_ms": durations[0] if len(durations) == 1 and not truncated else None,
         "usage": usage,
-        "cost": _cost(cost, catalog),
+        "cost": _cost(cost),
         "local_compute_ms": None if truncated else _local_ms(counted, catalog),
         "pricing": _pricing(catalog),
         "traces": [{"trace_id": trace, "url": _trace_url(trace, trace_ui_url)} for trace in traces]
@@ -138,13 +146,10 @@ def _event(row: Row, catalog: Catalog, *, may_show_content: bool) -> dict[str, A
         **{name: row[name] for name in _PLAIN},
         "duration_ms": row["duration_ms"],
         "usage": {
-            "input_tokens": reported(row["input_tokens"]).as_dict(),
-            "output_tokens": reported(row["output_tokens"]).as_dict(),
-            "total_tokens": total_tokens(
-                row["total_tokens"], row["input_tokens"], row["output_tokens"]
-            ).as_dict(),
+            name: _event_tokens(row, name).as_dict()
+            for name in ("input_tokens", "output_tokens", "total_tokens")
         },
-        "cost": _cost(_event_cost(row, catalog), catalog),
+        "cost": _cost(_event_cost(row, catalog)),
         "attributes": {
             name: redact_text(value) if isinstance(value, str) else value
             for name, value in row["attributes"].items()
@@ -201,8 +206,18 @@ def _figures(row: Row) -> dict[str, Any]:
             "max": row["max_duration"],
             "events_without_value": row["events"] - row["with_duration"],
         },
-        "input_tokens": _sum(row, "input_tokens", "with_input"),
-        "output_tokens": _sum(row, "output_tokens", "with_output"),
+        "input_tokens": _sum(
+            row,
+            "input_tokens",
+            "with_input",
+            derived=row["with_measured_input"] != row["events"],
+        ),
+        "output_tokens": _sum(
+            row,
+            "output_tokens",
+            "with_output",
+            derived=row["with_measured_output"] != row["events"],
+        ),
     }
 
 
@@ -221,26 +236,49 @@ def _sum(row: Row, name: str, counted: str, *, derived: bool = False) -> dict[st
 
 
 def _group_cost(row: Row, catalog: Catalog) -> Cost:
-    complete = not row["without_usage"]  # Every event of the group has both numbers.
-    return catalog.cost(
-        row["provider"],
-        row["model"],
-        _whole(row["input_tokens"]) if complete else None,
-        _whole(row["output_tokens"]) if complete else None,
-    )
+    """What the provider billed, and a calculated cost for the events that say nothing of it."""
+    if row["billed_currencies"] > 1:
+        return Cost(None, "unknown", "mixed_currencies")
+    parts = []
+    if row["billed_events"]:
+        parts.append(billed(row["billed_amount"], row["billed_currency"]))
+    if row["billed_events"] < row["events"]:
+        complete = not row["without_usage"]  # Every one of these events has both numbers.
+        parts.append(
+            catalog.cost(
+                row["provider"],
+                row["model"],
+                _whole(row["unbilled_input"]) if complete else None,
+                _whole(row["unbilled_output"]) if complete else None,
+            )
+        )
+    return add_costs(parts)
 
 
 def _event_cost(row: Row, catalog: Catalog) -> Cost:
-    return catalog.cost(row["provider"], row["model"], row["input_tokens"], row["output_tokens"])
+    if row["billed_cost_amount"] is not None:
+        return billed(row["billed_cost_amount"], row["billed_cost_currency"])
+    tokens = (_event_tokens(row, name).value for name in ("input_tokens", "output_tokens"))
+    return catalog.cost(row["provider"], row["model"], *tokens)
+
+
+def _event_tokens(row: Row, name: str) -> Tokens:
+    if name != "total_tokens":
+        return reported(row[name], row[f"estimated_{name}"])
+    return total_tokens(
+        row["total_tokens"],
+        row["input_tokens"],
+        row["output_tokens"],
+        estimates=(
+            row["estimated_input_tokens"],
+            row["estimated_output_tokens"],
+            row["estimated_total_tokens"],
+        ),
+    )
 
 
 def _request_tokens(rows: Sequence[Row], name: str) -> dict[str, Any]:
-    parts = [
-        total_tokens(row["total_tokens"], row["input_tokens"], row["output_tokens"])
-        if name == "total_tokens"
-        else reported(row[name])
-        for row in rows
-    ]
+    parts = [_event_tokens(row, name) for row in rows]
     values = [part.value for part in parts if part.value is not None]
     complete = bool(parts) and len(values) == len(parts)
     estimated = any(part.state == "estimated" for part in parts)
@@ -262,11 +300,11 @@ def _local_ms(rows: Sequence[Row], catalog: Catalog) -> int | None:
     return round(sum(map(Decimal, times), Decimal(0)))
 
 
-def _cost(cost: Cost, catalog: Catalog) -> dict[str, Any]:
+def _cost(cost: Cost) -> dict[str, Any]:
     amount = None if cost.amount is None else format(cost.amount.normalize(), "f")
     return {
         "amount": amount,  # Text, because a JSON number would be read as an inexact float.
-        "currency": catalog.currency,
+        "currency": cost.currency,
         "state": cost.state,
         "basis": cost.basis,
     }

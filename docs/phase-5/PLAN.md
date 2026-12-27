@@ -175,7 +175,7 @@ Rows with the target "next contract version" that the owner did **not** approve 
 | Unit | `tests/unit` | dataset, claims, evaluators and their fixture, judge parsing, statistics, guard, labels, CLI, settings, redaction |
 | Contract | `tests/contract` | both contract versions through schema and views, both registries, chunk list, documents against code |
 | Integration (Linux CI, stub provider) | `tests/integration` | migrations, mixed versions through API and worker, evaluation store and API, privacy matrix, outages |
-| Proof | `poe proof-evaluation`, `poe proof-evaluation-live` | every gate end to end |
+| Proof | `proof-evaluation`, `proof-evaluation-live` | every gate end to end |
 
 Kill proofs only for privacy, contract versions and the held-out guard. Two fix loops per issue.
 

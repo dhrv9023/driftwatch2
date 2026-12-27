@@ -1,8 +1,8 @@
-"""Token and cost figures with their state (gates P4-3, P4-4; ADR-0020 D6 to D9).
+"""Token and cost figures with their state (gates P4-3, P4-4; ADR-0020 D6 to D9; ADR-0021).
 
-``measured``: the event carried the number. ``estimated``: calculated here. ``unknown``: missing,
-and the value is None, never zero. A cost is never ``measured``, because contract 1.0 has no field
-for a cost that a provider billed.
+``measured``: the event carried the number. ``estimated``: calculated here, or estimated by the
+producer (contract 1.1). ``unknown``: missing, and the value is None, never zero. A cost is
+``measured`` only if the event carries what the provider billed (ADR-0021 D4).
 
 A catalog file is never edited after its release: a price change is a new file with a new version,
 so that a cost can be calculated again from the version it names.
@@ -20,6 +20,8 @@ CURRENT_CATALOG: Final = "2026-12-26.1"
 ANY_MODEL: Final = "*"
 LOCAL_BASIS: Final = "local_no_provider_charge"
 PRICE_BASIS: Final = "catalog_price"
+BILLED_BASIS: Final = "provider_billed"
+MIXED_BASIS: Final = "provider_billed_and_catalog_price"
 _PER_MILLION: Final = 6
 
 
@@ -39,6 +41,7 @@ class Cost:
     amount: Decimal | None
     state: State
     basis: str
+    currency: str = "USD"
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,17 +53,42 @@ class Price:
     output_per_million: Decimal = Decimal(0)
 
 
-def reported(value: int | None) -> Tokens:
-    return Tokens(value, "unknown" if value is None else "measured")
+def reported(value: int | None, estimate: int | None = None) -> Tokens:
+    """The measured count, else the producer's estimate, else unknown."""
+    if value is not None:
+        return Tokens(value, "measured")
+    return Tokens(estimate, "unknown" if estimate is None else "estimated")
 
 
-def total_tokens(total: int | None, input_tokens: int | None, output_tokens: int | None) -> Tokens:
-    """The reported total, else the sum of both parts, else unknown."""
+def total_tokens(
+    total: int | None,
+    input_tokens: int | None,
+    output_tokens: int | None,
+    *,
+    estimates: tuple[int | None, int | None, int | None] = (None, None, None),
+) -> Tokens:
+    """The reported total, else the sum of both measured parts, else the producer's estimate of
+    the total, else the sum of the parts that exist in either form, else unknown.
+
+    ``estimates`` are those of the input, the output and the total. The summary query does the
+    same in SQL.
+    """
     if total is not None:
         return Tokens(total, "measured")
-    if input_tokens is None or output_tokens is None:
+    estimated_input, estimated_output, estimated_total = estimates
+    if input_tokens is not None and output_tokens is not None:
+        return Tokens(input_tokens + output_tokens, "estimated")
+    if estimated_total is not None:
+        return Tokens(estimated_total, "estimated")
+    parts = reported(input_tokens, estimated_input), reported(output_tokens, estimated_output)
+    if parts[0].value is None or parts[1].value is None:
         return Tokens(None, "unknown")
-    return Tokens(input_tokens + output_tokens, "estimated")
+    return Tokens(parts[0].value + parts[1].value, "estimated")
+
+
+def billed(amount: Decimal, currency: str) -> Cost:
+    """What the event says the provider charged. No catalog is asked."""
+    return Cost(amount, "measured", BILLED_BASIS, currency)
 
 
 class Catalog:
@@ -101,32 +129,44 @@ class Catalog:
         output_tokens: int | None,
     ) -> Cost:
         if provider is None:
-            return Cost(None, "unknown", "no_provider")
+            return Cost(None, "unknown", "no_provider", self.currency)
         price = self.price(provider, model)
         if price is None:
-            return Cost(None, "unknown", "no_price_entry")
+            return Cost(None, "unknown", "no_price_entry", self.currency)
         if price.local:  # Nothing is charged, whatever the number of tokens.
-            return Cost(Decimal(0), "estimated", LOCAL_BASIS)
+            return Cost(Decimal(0), "estimated", LOCAL_BASIS, self.currency)
         if input_tokens is None or output_tokens is None:
-            return Cost(None, "unknown", "tokens_unknown")
+            return Cost(None, "unknown", "tokens_unknown", self.currency)
         with localcontext(prec=80):  # Exact: no rounding for any token count of the contract.
             amount = (
                 input_tokens * price.input_per_million + output_tokens * price.output_per_million
             ).scaleb(-_PER_MILLION)
-        return Cost(amount, "estimated", PRICE_BASIS)
+        return Cost(amount, "estimated", PRICE_BASIS, self.currency)
 
 
 def add_costs(costs: list[Cost]) -> Cost:
-    """The sum. One unknown part makes the sum unknown; its reason is kept."""
+    """The sum. One unknown part makes the sum unknown; its reason is kept.
+
+    Amounts of different currencies are never added. A local call adds nothing in any currency.
+    """
     if not costs:
         return Cost(None, "unknown", "no_usage")
     for cost in costs:
         if cost.amount is None:
             return cost
+    charged = [cost for cost in costs if cost.basis != LOCAL_BASIS]
+    currencies = {cost.currency for cost in charged or costs}
+    if len(currencies) > 1:
+        return Cost(None, "unknown", "mixed_currencies")
     with localcontext(prec=80):
         amount = sum((cost.amount for cost in costs if cost.amount is not None), Decimal(0))
-    local = all(cost.basis == LOCAL_BASIS for cost in costs)
-    return Cost(amount, "estimated", LOCAL_BASIS if local else PRICE_BASIS)
+    bases = {cost.basis for cost in charged} or {LOCAL_BASIS}
+    return Cost(
+        amount,
+        "measured" if all(cost.state == "measured" for cost in costs) else "estimated",
+        bases.pop() if len(bases) == 1 else MIXED_BASIS,
+        currencies.pop(),
+    )
 
 
 def load_catalog(version: str = CURRENT_CATALOG) -> Catalog:

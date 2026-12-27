@@ -31,16 +31,37 @@ SELECT o.event_type, m.provider_name AS provider, m.model_id AS model,
     percentile_disc(ARRAY[0.5, 0.95, 0.99]) WITHIN GROUP (ORDER BY o.duration_ms) AS percentiles,
     max(o.duration_ms) AS max_duration,
     count(o.duration_ms) AS with_duration,
-    sum(o.input_tokens) AS input_tokens,
-    count(o.input_tokens) AS with_input,
-    sum(o.output_tokens) AS output_tokens,
-    count(o.output_tokens) AS with_output,
+    sum(coalesce(o.input_tokens, o.estimated_input_tokens)) AS input_tokens,
+    count(coalesce(o.input_tokens, o.estimated_input_tokens)) AS with_input,
+    count(o.input_tokens) AS with_measured_input,
+    sum(coalesce(o.output_tokens, o.estimated_output_tokens)) AS output_tokens,
+    count(coalesce(o.output_tokens, o.estimated_output_tokens)) AS with_output,
+    count(o.output_tokens) AS with_measured_output,
     sum(o.duration_ms::numeric) AS total_duration,
-    sum(coalesce(o.total_tokens, o.input_tokens::numeric + o.output_tokens)) AS total_tokens,
-    count(coalesce(o.total_tokens, o.input_tokens::numeric + o.output_tokens)) AS with_total,
+    sum(t.total) AS total_tokens,
+    count(t.total) AS with_total,
     count(o.total_tokens) AS with_reported_total,
-    count(*) FILTER (WHERE o.input_tokens IS NULL OR o.output_tokens IS NULL) AS without_usage
-FROM request_observations o LEFT JOIN model_versions m ON m.id = o.model_version_id
+    count(o.billed_cost_amount) AS billed_events,
+    sum(o.billed_cost_amount) AS billed_amount,
+    min(o.billed_cost_currency) AS billed_currency,
+    count(DISTINCT o.billed_cost_currency) AS billed_currencies,
+    sum(t.input) FILTER (WHERE o.billed_cost_amount IS NULL) AS unbilled_input,
+    sum(t.output) FILTER (WHERE o.billed_cost_amount IS NULL) AS unbilled_output,
+    count(*) FILTER (WHERE o.billed_cost_amount IS NULL AND (t.input IS NULL OR t.output IS NULL))
+        AS without_usage
+FROM request_observations o
+    CROSS JOIN LATERAL (
+        SELECT coalesce(o.input_tokens, o.estimated_input_tokens) AS input,
+            coalesce(o.output_tokens, o.estimated_output_tokens) AS output,
+            coalesce(
+                o.total_tokens,
+                o.input_tokens::numeric + o.output_tokens,
+                o.estimated_total_tokens,
+                coalesce(o.input_tokens, o.estimated_input_tokens)::numeric
+                    + coalesce(o.output_tokens, o.estimated_output_tokens)
+            ) AS total
+    ) t
+    LEFT JOIN model_versions m ON m.id = o.model_version_id
 WHERE o.project_id = :project AND o.occurred_at >= :start AND o.occurred_at < :end
 GROUP BY o.event_type, m.provider_name, m.model_id
 ORDER BY events DESC, o.event_type, provider NULLS FIRST, model NULLS FIRST
@@ -57,10 +78,12 @@ SELECT date_bin(:step, o.occurred_at, TIMESTAMPTZ '1970-01-01 00:00:00+00') AS b
     percentile_disc(ARRAY[0.5, 0.95, 0.99]) WITHIN GROUP (ORDER BY o.duration_ms) AS percentiles,
     max(o.duration_ms) AS max_duration,
     count(o.duration_ms) AS with_duration,
-    sum(o.input_tokens) AS input_tokens,
-    count(o.input_tokens) AS with_input,
-    sum(o.output_tokens) AS output_tokens,
-    count(o.output_tokens) AS with_output
+    sum(coalesce(o.input_tokens, o.estimated_input_tokens)) AS input_tokens,
+    count(coalesce(o.input_tokens, o.estimated_input_tokens)) AS with_input,
+    count(o.input_tokens) AS with_measured_input,
+    sum(coalesce(o.output_tokens, o.estimated_output_tokens)) AS output_tokens,
+    count(coalesce(o.output_tokens, o.estimated_output_tokens)) AS with_output,
+    count(o.output_tokens) AS with_measured_output
 FROM request_observations o
 WHERE o.project_id = :project AND o.event_type = :event_type
     AND o.occurred_at >= :start AND o.occurred_at < :end
@@ -84,6 +107,8 @@ SELECT c.event_id, c.event_type, c.occurred_at, c.received_at, c.environment, c.
     c.status, c.error_type, c.trace_id, c.span_id, c.parent_span_id, m.provider_name AS provider,
     m.model_id AS model, m.model_version, p.prompt_id, p.prompt_version,
     c.retrieval_config_version, c.duration_ms, c.input_tokens, c.output_tokens, c.total_tokens,
+    c.estimated_input_tokens, c.estimated_output_tokens, c.estimated_total_tokens,
+    c.billed_cost_amount, c.billed_cost_currency,
     c.attributes, s.captured, s.size_so_far <= :max_bytes AS fits,
     CASE WHEN :may_show AND s.size_so_far <= :max_bytes THEN c.content END AS content,
     CASE WHEN :may_show AND s.size_so_far <= :max_bytes THEN c.citations END AS citations

@@ -14,6 +14,7 @@ from sqlalchemy import (
     Identity,
     Index,
     MetaData,
+    Numeric,
     Table,
     Text,
     UniqueConstraint,
@@ -102,6 +103,12 @@ request_observations = Table(
     Column("input_tokens", BigInteger),
     Column("output_tokens", BigInteger),
     Column("total_tokens", BigInteger),
+    # Contract 1.1: a count that the producer estimated, and what the provider billed.
+    Column("estimated_input_tokens", BigInteger),
+    Column("estimated_output_tokens", BigInteger),
+    Column("estimated_total_tokens", BigInteger),
+    Column("billed_cost_amount", Numeric(24, 12)),
+    Column("billed_cost_currency", Text),
     Column("attributes", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
     Column("citations", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
     # SQL NULL when nothing was captured, never the JSON value null (ADR-0020 B1).

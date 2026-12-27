@@ -8,6 +8,7 @@ and the validator lets it through only for projects on the capture allowlist (AD
 import json
 import uuid
 from datetime import datetime
+from decimal import Decimal
 from typing import Any, Final
 
 from driftwatch_core.validation import CONTENT_FIELDS, parse_utc_timestamp
@@ -33,6 +34,11 @@ _COPIED: Final = (
     "input_tokens",
     "output_tokens",
     "total_tokens",
+    # Contract 1.1. An event of 1.0 has none of them.
+    "estimated_input_tokens",
+    "estimated_output_tokens",
+    "estimated_total_tokens",
+    "billed_cost_currency",
 )
 
 
@@ -45,6 +51,7 @@ def store_event(connection: Connection, text: str, received_at: datetime) -> boo
     content = event.get("content") or {}
     captured = {name: content[name] for name in CONTENT_FIELDS if content.get(name) is not None}
     row = {name: event.get(name) for name in _COPIED}
+    billed = event.get("billed_cost_amount")
     row |= {
         "event_id": uuid.UUID(event["event_id"]),
         "occurred_at": parse_utc_timestamp(event["occurred_at"]),
@@ -54,6 +61,7 @@ def store_event(connection: Connection, text: str, received_at: datetime) -> boo
         "attributes": event.get("attributes") or {},
         "citations": content.get("citations") or [],
         "content": captured or None,
+        "billed_cost_amount": None if billed is None else Decimal(billed),
     }
     result: Any = connection.execute(
         insert(request_observations)

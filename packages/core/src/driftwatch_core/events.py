@@ -26,6 +26,7 @@ from driftwatch_core.validation import (
 )
 
 _DEFS: Final[dict[str, dict[str, Any]]] = load_event_schema(CURRENT_SCHEMA_VERSION)["$defs"]
+_DEFS_1_1: Final[dict[str, dict[str, Any]]] = load_event_schema("1.1")["$defs"]
 
 
 def _string(definition: dict[str, Any]) -> Any:
@@ -74,6 +75,8 @@ Name = Annotated[str, _string(_DEFS["nullable_name"])]
 SourceId = Annotated[str, _string(_DEFS["source_id"]), AfterValidator(_no_tag_characters)]
 UtcTimestamp = Annotated[datetime, BeforeValidator(_timestamp)]
 TokenCount = Annotated[int, Field(ge=_DEFS["token_count"]["minimum"]), BeforeValidator(_integral)]
+MoneyAmount = Annotated[str, _string(_DEFS_1_1["money_amount"])]
+Currency = Annotated[str, _string(_DEFS_1_1["currency"])]
 
 AttributeKey = Annotated[str, _string(_DEFS["attributes"]["propertyNames"])]
 AttributeText = Annotated[str, _string(_DEFS["attributes"]["additionalProperties"])]
@@ -143,9 +146,10 @@ class Content(_View):
     citations: Annotated[_Citations | None, _OMITTABLE] = None
 
 
-class TelemetryEvent(_View):
+class _EventFields(_View):
+    """What every accepted version of the event has."""
+
     event_id: EventId
-    schema_version: Literal["1.0"]
     event_type: EventType
     occurred_at: UtcTimestamp
     project_id: Identifier
@@ -197,3 +201,30 @@ class TelemetryEvent(_View):
     @property
     def prompt(self) -> PromptReference:
         return PromptReference(prompt_id=self.prompt_id, prompt_version=self.prompt_version)
+
+
+class TelemetryEvent(_EventFields):
+    """An event of contract 1.0."""
+
+    schema_version: Literal["1.0"]
+
+
+class TelemetryEventV11(_EventFields):
+    """An event of contract 1.1. An estimate never stands beside a measured count of its kind."""
+
+    schema_version: Literal["1.1"]
+    estimated_input_tokens: TokenCount | None = None
+    estimated_output_tokens: TokenCount | None = None
+    estimated_total_tokens: TokenCount | None = None
+    billed_cost_amount: Annotated[MoneyAmount | None, _OMITTABLE] = None
+    billed_cost_currency: Annotated[Currency | None, _OMITTABLE] = None
+
+    @model_validator(mode="after")
+    def _added_rules(self) -> Self:
+        for kind in ("input", "output", "total"):
+            estimate = f"estimated_{kind}_tokens"
+            if getattr(self, f"{kind}_tokens") is not None and estimate in self.model_fields_set:
+                raise ValueError("an estimate is not allowed beside a measured count")
+        if (self.billed_cost_amount is None) != (self.billed_cost_currency is None):
+            raise ValueError("a billed cost needs both its amount and its currency")
+        return self

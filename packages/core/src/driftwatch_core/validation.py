@@ -20,8 +20,10 @@ from jsonschema.validators import extend
 
 from driftwatch_core.errors import ErrorCode
 
+# An event that names no version is checked against this one, so its errors stay the same.
 CURRENT_SCHEMA_VERSION: Final = "1.0"
-ACCEPTED_SCHEMA_VERSIONS: Final = frozenset({CURRENT_SCHEMA_VERSION})
+# 1.1 adds optional fields only (ADR-0021 D3 to D5).
+ACCEPTED_SCHEMA_VERSIONS: Final = frozenset({"1.0", "1.1"})
 
 # Citations carry identifiers only and are not content (ADR-0017 addendum A3).
 CONTENT_FIELDS: Final = ("input_text", "output_text", "retrieved_passages", "documents")

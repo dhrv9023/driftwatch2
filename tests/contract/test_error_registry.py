@@ -17,14 +17,19 @@ APPROVED: dict[str, tuple[str, int | None, bool, str, int]] = {
     "conditional_field_violation": ("api", 422, False, "active", 1),
     "attributes_limit_exceeded": ("api", 422, False, "active", 1),
     "content_capture_disabled": ("api", 422, False, "active", 1),
-    "payload_too_large": ("api", 413, False, "reserved", 2),
-    "batch_too_large": ("api", 413, False, "reserved", 2),
-    "rate_limited": ("api", 429, True, "reserved", 2),
-    "unauthorized": ("api", 401, False, "reserved", 2),
-    "queue_unavailable": ("api", 503, True, "reserved", 2),
-    "backpressure": ("api", 503, True, "reserved", 2),
-    "persistence_constraint_violation": ("dead_letter", None, False, "reserved", 2),
-    "retries_exhausted": ("dead_letter", None, False, "reserved", 2),
+    "payload_too_large": ("api", 413, False, "active", 2),
+    "batch_too_large": ("api", 413, False, "active", 2),
+    "rate_limited": ("api", 429, True, "active", 2),
+    "unauthorized": ("api", 401, False, "active", 2),
+    "queue_unavailable": ("api", 503, True, "active", 2),
+    "backpressure": ("api", 503, True, "active", 2),
+    "persistence_constraint_violation": ("dead_letter", None, False, "active", 2),
+    "retries_exhausted": ("dead_letter", None, False, "active", 2),
+    # ADR-0021 D1: the names that the query API of Phase 4 already returned.
+    "not_found": ("api", 404, False, "active", 4),
+    "database_unavailable": ("api", 503, True, "active", 4),
+    "query_timeout": ("api", 503, True, "active", 4),
+    "query_busy": ("api", 503, True, "active", 4),
 }
 
 
@@ -37,12 +42,29 @@ def test_registry_is_exactly_the_approved_list() -> None:
 
 
 def test_codes_are_unique_and_all_have_a_name() -> None:
-    source = files("driftwatch_core").joinpath("contracts/errors/v1.json")
+    source = files("driftwatch_core").joinpath("contracts/errors/v2.json")
     document = json.loads(source.read_text(encoding="utf-8"))
     codes = [entry["code"] for entry in document["codes"]]
-    assert document["version"] == 1
+    assert document["version"] == 2
     assert len(codes) == len(set(codes))
     assert codes == [code.value for code in ErrorCode]
+
+
+def test_no_released_code_was_renamed_or_given_another_meaning() -> None:
+    folder = files("driftwatch_core").joinpath("contracts/errors")
+    old, new = (
+        {e["code"]: e for e in json.loads(folder.joinpath(name).read_text("utf-8"))["codes"]}
+        for name in ("v1.json", "v2.json")
+    )
+    for code, entry in old.items():
+        # Only the note that something produces the code has moved, from reserved to active.
+        assert new[code] == entry | {"status": "active"}
+    assert set(new) - set(old) == {
+        "not_found",
+        "database_unavailable",
+        "query_timeout",
+        "query_busy",
+    }
 
 
 def test_http_status_is_null_only_for_dead_letter_codes() -> None:

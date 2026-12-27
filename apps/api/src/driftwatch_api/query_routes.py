@@ -19,7 +19,7 @@ from driftwatch_api import answers, parameters
 from driftwatch_api.auth import Authenticator, Unauthorized
 from driftwatch_api.parameters import Parameters, Refused
 from driftwatch_api.query import Queries, QueryFailed, RateLimiter
-from driftwatch_api.responses import API_VERSION, RETRY_AFTER_S, error_item, status_of
+from driftwatch_api.responses import API_VERSION, error_item, retry_headers, status_of
 
 log = structlog.get_logger("driftwatch.api")
 
@@ -74,11 +74,11 @@ def query_router(
             detail = refusal.code.value
         except QueryFailed as failure:
             metrics.query_failures.labels(reason=failure.reason).inc()
-            response = _error(503, failure.reason, retry=True)
+            response = _error(ErrorCode(failure.reason))
             detail = failure.reason
         else:
             found = content is not None
-            response = JSONResponse(content) if found else _error(404, "not_found")
+            response = JSONResponse(content) if found else _error(ErrorCode.NOT_FOUND)
             detail = "answered" if found else "not_found"
         response.headers.update(_NO_STORE)
         log.info("query_handled", query=name, status=response.status_code, outcome=detail)
@@ -144,12 +144,11 @@ def query_router(
 
 def _refused(refusal: Refused) -> JSONResponse:
     content = {"api_version": API_VERSION, "errors": [error_item(refusal.code, refusal.path)]}
-    headers = {"Retry-After": RETRY_AFTER_S} if refusal.code is ErrorCode.RATE_LIMITED else {}
+    headers = retry_headers(refusal.code)
     return JSONResponse(content, status_code=status_of(refusal.code), headers=headers)
 
 
-def _error(status: int, name: str, *, retry: bool = False) -> JSONResponse:
-    """A condition that the released error registry has no code for (ADR-0020 D18)."""
-    headers = {"Retry-After": RETRY_AFTER_S} if retry else {}
-    content = {"api_version": API_VERSION, "error": name}
-    return JSONResponse(content, status_code=status, headers=headers)
+def _error(code: ErrorCode) -> JSONResponse:
+    """A query without an answer. ``error`` is the form of Phase 4 and stays (ADR-0021 D2)."""
+    content = {"api_version": API_VERSION, "error": code.value, "errors": [error_item(code)]}
+    return JSONResponse(content, status_code=status_of(code), headers=retry_headers(code))

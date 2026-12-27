@@ -1,20 +1,22 @@
 # Event contract
 
-This page describes the telemetry event that DriftWatch accepts and the error codes it returns. Two files define the contract, and both ship in the `driftwatch-core` wheel:
+This page describes the telemetry event that DriftWatch accepts and the error codes it returns. Four files define the contract, and all ship in the `driftwatch-core` wheel:
 
-- [event.schema.json](../packages/core/src/driftwatch_core/contracts/events/1.0/event.schema.json): the event, as JSON Schema 2020-12. It is the source of truth.
-- [v1.json](../packages/core/src/driftwatch_core/contracts/errors/v1.json): the error codes.
+- [events/1.0](../packages/core/src/driftwatch_core/contracts/events/1.0/event.schema.json) and [events/1.1](../packages/core/src/driftwatch_core/contracts/events/1.1/event.schema.json): the event, as JSON Schema 2020-12. They are the source of truth.
+- [errors/v2.json](../packages/core/src/driftwatch_core/contracts/errors/v2.json): the error codes in use. [errors/v1.json](../packages/core/src/driftwatch_core/contracts/errors/v1.json) is the released first version.
 
-**Current version:** 1.0. **What exists today:** the contract, a Python validator, and the ingestion API that answers with the codes and statuses below ([api.md](phase-2/api.md)).
+**Released:** event 1.0 and error registry v1. **Not released until the tag of Phase 5:** event 1.1 and error registry v2 ([ADR-0021](ADR/0021-phase-5-decisions.md) D1 to D6). **What exists today:** the contract, a Python validator, and the ingestion API that answers with the codes and statuses below ([api.md](phase-2/api.md)).
 
-The tables under "Fields" and "Error codes" are checked against the two files by `tests/contract/test_contract_docs.py`. Keep their column order.
+The tables under "Fields" and "Error codes" are checked against these files by `tests/contract/test_contract_docs.py`. Keep their column order.
 
 ## Versioning
 
 - A released schema file is never edited. A change creates a new version.
 - **Minor version:** an added optional field, or an added enumeration value.
 - **Major version:** a removed or renamed field, a removed enumeration value, or a tighter rule.
-- The server accepts a fixed set of versions, currently only `1.0`, and rejects all others.
+- The server accepts a fixed set of versions, currently `1.0` and `1.1`, and rejects all others. An event without a version is checked against 1.0.
+- 1.1 adds optional fields and nothing else, so every valid 1.0 event is a valid 1.1 event once its version is changed. A program that reads 1.0 only refuses a 1.1 event. The Python SDK therefore writes `1.1` only when an event uses one of the added fields.
+- The released files are pinned by their SHA-256 in `tests/contract/test_contract_1_1.py`.
 - Unknown fields are rejected. A server must therefore be upgraded before the programs that send events.
 - An error code is never renamed or given a new meaning within a contract version.
 
@@ -121,9 +123,24 @@ Prompts, responses, passages and documents are rejected by default. They are acc
 
 For a project that is not in the allowlist, each content field that is present and not null is rejected with `content_capture_disabled`, even when it is empty. `citations` carry identifiers only and are always accepted.
 
+## Fields added in 1.1
+
+All are optional. An event of version 1.0 that has one of them is rejected with `unknown_field`.
+
+| Field | Type | Required | Nullable | Rule |
+|---|---|---|---|---|
+| `estimated_input_tokens` | integer | no | yes | 0 or more. Not allowed beside an `input_tokens` that is not null |
+| `estimated_output_tokens` | integer | no | yes | 0 or more. Not allowed beside an `output_tokens` that is not null |
+| `estimated_total_tokens` | integer | no | yes | 0 or more. Not allowed beside a `total_tokens` that is not null |
+| `billed_cost_amount` | string | conditional | no | Needs `billed_cost_currency`. Decimal text: `^(0\|[1-9][0-9]{0,11})(\.[0-9]{1,12})?$` |
+| `billed_cost_currency` | string | conditional | no | Needs `billed_cost_amount`. `^[A-Z]{3}$`, as in ISO 4217; the code is not looked up |
+
+- `input_tokens`, `output_tokens` and `total_tokens` keep their meaning: the runtime reported them. A count that the producer worked out itself belongs in the `estimated_` field.
+- The billed cost is what the provider charged for this call. It is text, because a JSON number may be read as an inexact float. Amounts of different currencies are never added.
+
 ## Error codes
 
-`api` codes can be returned to a client. `dead_letter` codes are internal reasons for an event that could not be stored, so they have no HTTP status. Codes marked `active` are produced today by the validator. Codes marked `reserved` belong to a later phase and nothing produces them yet.
+`api` codes can be returned to a client. `dead_letter` codes are internal reasons for an event that could not be stored, so they have no HTTP status. Codes marked `active` are produced today. A code marked `reserved` would belong to a later phase; there is none now.
 
 | Code | HTTP status | Retryable | Surface | Status | First phase | Meaning |
 |---|---|---|---|---|---|---|
@@ -136,14 +153,18 @@ For a project that is not in the allowlist, each content field that is present a
 | `conditional_field_violation` | 422 | no | api | active | 1 | A field is missing or present in conflict with another field |
 | `attributes_limit_exceeded` | 422 | no | api | active | 1 | Too many attributes, or an attribute key or string value that is too long |
 | `content_capture_disabled` | 422 | no | api | active | 1 | Content was sent for a project without content capture enabled on the server |
-| `payload_too_large` | 413 | no | api | reserved | 2 | The request body exceeds the size limit |
-| `batch_too_large` | 413 | no | api | reserved | 2 | The batch contains too many events |
-| `rate_limited` | 429 | yes | api | reserved | 2 | The rate limit was exceeded |
-| `unauthorized` | 401 | no | api | reserved | 2 | The project token is missing or not valid |
-| `queue_unavailable` | 503 | yes | api | reserved | 2 | The event queue cannot be reached. The event was not accepted |
-| `backpressure` | 503 | yes | api | reserved | 2 | The event queue is at its size guard. The event was not accepted |
-| `persistence_constraint_violation` | none (dead-letter) | no | dead_letter | reserved | 2 | The event broke a database constraint other than the unique `event_id` |
-| `retries_exhausted` | none (dead-letter) | no | dead_letter | reserved | 2 | The event used its retry budget without being persisted |
+| `payload_too_large` | 413 | no | api | active | 2 | The request body exceeds the size limit |
+| `batch_too_large` | 413 | no | api | active | 2 | The batch contains too many events |
+| `rate_limited` | 429 | yes | api | active | 2 | The rate limit was exceeded |
+| `unauthorized` | 401 | no | api | active | 2 | The project token is missing or not valid |
+| `queue_unavailable` | 503 | yes | api | active | 2 | The event queue cannot be reached. The event was not accepted |
+| `backpressure` | 503 | yes | api | active | 2 | The event queue is at its size guard. The event was not accepted |
+| `persistence_constraint_violation` | none (dead-letter) | no | dead_letter | active | 2 | The event broke a database constraint other than the unique `event_id` |
+| `retries_exhausted` | none (dead-letter) | no | dead_letter | active | 2 | The event used its retry budget without being persisted |
+| `not_found` | 404 | no | api | active | 4 | The project has no such resource. The answer is the same when it belongs to another project |
+| `database_unavailable` | 503 | yes | api | active | 4 | The database cannot be reached, so the query has no answer |
+| `query_timeout` | 503 | yes | api | active | 4 | The query ran longer than the server allows |
+| `query_busy` | 503 | yes | api | active | 4 | Too many queries are running, and none ended in time |
 
 ### Which failure gives which code
 
@@ -155,9 +176,21 @@ For a project that is not in the allowlist, each content field that is present a
 | A required field is missing | `missing_field` |
 | A broken pattern, enumeration, range, length or date; more than 256 citations; a character that a `source_id` may not contain (see "Identifier limits"); NaN, Infinity or an overflowing number, including an integer of any length; text that cannot be encoded as UTF-8; an attribute key of 64 characters or fewer that breaks the pattern | `invalid_value` |
 | An unknown field | `unknown_field` |
-| A broken conditional rule | `conditional_field_violation` |
+| A broken conditional rule, including an estimate beside a measured count and half a billed cost | `conditional_field_violation` |
 | More than 32 attributes, a key over 64 characters, a string value over 256 characters | `attributes_limit_exceeded` |
 | Content for a project that is not in the allowlist | `content_capture_disabled` |
+| A request body, or one event of a batch, over its size limit | `payload_too_large` |
+| More events in a batch than allowed | `batch_too_large` |
+| More events or queries in one second than allowed | `rate_limited` |
+| No valid project token, or an event for another project | `unauthorized` |
+| Redis cannot be reached | `queue_unavailable` |
+| The stream or the memory of Redis is at its limit | `backpressure` |
+| PostgreSQL refuses the row for good (dead letter) | `persistence_constraint_violation` |
+| The worker has used every attempt (dead letter) | `retries_exhausted` |
+| A query for a request that this project does not have | `not_found` |
+| A query while PostgreSQL cannot be reached | `database_unavailable` |
+| A query over its time limit | `query_timeout` |
+| A query while all query connections stay in use | `query_busy` |
 
 ### What an error contains
 

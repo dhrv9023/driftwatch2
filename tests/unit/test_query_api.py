@@ -42,8 +42,10 @@ def figures(**changes: Any) -> dict[str, Any]:
         "with_duration": 4,
         "input_tokens": Decimal(40),
         "with_input": 4,
+        "with_measured_input": 4,
         "output_tokens": Decimal(20),
         "with_output": 4,
+        "with_measured_output": 4,
     }
     return row | changes
 
@@ -58,6 +60,12 @@ def group(**changes: Any) -> dict[str, Any]:
         "with_total": 4,
         "with_reported_total": 4,
         "without_usage": 0,
+        "billed_events": 0,
+        "billed_amount": None,
+        "billed_currency": None,
+        "billed_currencies": 0,
+        "unbilled_input": Decimal(40),
+        "unbilled_output": Decimal(20),
     }
     return row | changes
 
@@ -85,6 +93,11 @@ def detail(**changes: Any) -> dict[str, Any]:
         "input_tokens": 10,
         "output_tokens": 5,
         "total_tokens": None,
+        "estimated_input_tokens": None,
+        "estimated_output_tokens": None,
+        "estimated_total_tokens": None,
+        "billed_cost_amount": None,
+        "billed_cost_currency": None,
         "attributes": {"k": "v", "n": 1},
         "captured": False,
         "fits": True,
@@ -189,7 +202,11 @@ def test_unknown_and_foreign_requests_get_the_same_answer(ask: Ask) -> None:
     """The statement returns no row in both cases, so nothing tells them apart."""
     answer = ask(FakeReader([]), "/v1/requests/not-mine")
     assert answer.status_code == 404
-    assert answer.json() == {"api_version": "1", "error": "not_found"}
+    assert answer.json() == {
+        "api_version": "1",
+        "error": "not_found",
+        "errors": [{"code": "not_found", "path": "", "keyword": None}],
+    }
 
 
 @pytest.mark.parametrize("path", PATHS)
@@ -621,7 +638,11 @@ def test_a_database_that_is_down_is_not_empty_data(ask: Ask, path: str, error: E
     reader.error = error
     answer = ask(reader, path)
     assert answer.status_code == 503
-    assert answer.json() == {"api_version": "1", "error": "database_unavailable"}
+    assert answer.json() == {
+        "api_version": "1",
+        "error": "database_unavailable",
+        "errors": [{"code": "database_unavailable", "path": "", "keyword": None}],
+    }
     assert answer.headers["retry-after"] == "1"
 
 
@@ -637,6 +658,8 @@ def test_slow_and_busy_have_names_of_their_own(ask: Ask, error: Exception, name:
     reader.error = error
     answer = ask(reader, "/v1/summary")
     assert (answer.status_code, answer.json()["error"]) == (503, name)
+    assert [item["code"] for item in answer.json()["errors"]] == [name]
+    assert answer.headers["retry-after"] == "1"
 
 
 def test_a_defect_is_a_500_without_details(ask: Ask) -> None:
@@ -734,3 +757,85 @@ def test_hanging_queries_leave_ingestion_alone(
             assert (await client.get("/v1/summary", token=TOKEN)).status_code == 200
 
     run(go)
+
+
+# ----- contract 1.1: estimated counts and the billed cost (ADR-0021 D3, D4)
+
+ESTIMATED = {
+    "input_tokens": None,
+    "output_tokens": None,
+    "estimated_input_tokens": 7,
+    "estimated_output_tokens": 2,
+}
+BILLED = {"billed_cost_amount": Decimal("0.250000000000"), "billed_cost_currency": "USD"}
+
+
+def test_an_estimated_count_is_never_called_measured(ask: Ask) -> None:
+    body = ask(FakeReader([detail(), detail(**ESTIMATED)]), "/v1/requests/r").json()
+    assert body["usage"]["input_tokens"] == _total(17, "estimated", 17)
+    assert body["events"][0]["usage"]["input_tokens"] == {"value": 10, "state": "measured"}
+    assert body["events"][1]["usage"] == {
+        "input_tokens": {"value": 7, "state": "estimated"},
+        "output_tokens": {"value": 2, "state": "estimated"},
+        "total_tokens": {"value": 9, "state": "estimated"},
+    }
+
+
+def test_a_group_with_one_estimate_is_estimated(ask: Ask) -> None:
+    row = group(with_measured_input=3, with_measured_output=4)
+    found = ask(FakeReader([row]), f"/v1/summary?{WINDOW}").json()["groups"][0]
+    assert found["input_tokens"] == _total(40, "estimated", 40)
+    assert found["output_tokens"] == _total(20, "measured", 20)
+    # D25 still holds: with a missing count there is no total, whatever the rest is.
+    partial = group(with_input=3, with_measured_input=2)
+    found = ask(FakeReader([partial]), f"/v1/summary?{WINDOW}").json()["groups"][0]
+    assert found["input_tokens"] == _total(None, "unknown", 40, missing=1)
+
+
+def test_a_billed_cost_is_measured_and_needs_no_price(ask: Ask) -> None:
+    paid = detail(provider="paid", **BILLED)
+    body = ask(FakeReader([paid]), "/v1/requests/r").json()
+    expected = {
+        "amount": "0.25",
+        "currency": "USD",
+        "state": "measured",
+        "basis": "provider_billed",
+    }
+    assert body["cost"] == body["events"][0]["cost"] == expected
+    # A local call beside it adds nothing, but its zero is calculated here.
+    body = ask(FakeReader([paid, detail()]), "/v1/requests/r").json()
+    assert body["cost"] == expected | {"state": "estimated"}
+    # One call without a known cost leaves no total.
+    body = ask(FakeReader([paid, detail(provider="paid")]), "/v1/requests/r").json()
+    assert body["cost"]["amount"] is None
+    assert body["cost"]["state"] == "unknown"
+
+
+def test_currencies_are_never_added(ask: Ask) -> None:
+    euro = detail(**(BILLED | {"billed_cost_currency": "EUR"}))
+    body = ask(FakeReader([detail(**BILLED), euro]), "/v1/requests/r").json()
+    assert (body["cost"]["amount"], body["cost"]["basis"]) == (None, "mixed_currencies")
+    alone = ask(FakeReader([euro]), "/v1/requests/r").json()
+    assert (alone["cost"]["amount"], alone["cost"]["currency"]) == ("0.25", "EUR")
+    row = group(billed_events=4, billed_amount=Decimal(1), billed_currencies=2)
+    body = ask(FakeReader([row]), f"/v1/summary?{WINDOW}").json()
+    assert body["groups"][0]["cost"]["basis"] == "mixed_currencies"
+    assert body["cost_by_event_type"]["model_invocation"]["amount"] is None
+
+
+def test_the_cost_of_a_group_that_is_billed_in_part(ask: Ask) -> None:
+    changes = {
+        "billed_amount": Decimal("1.5"),
+        "billed_currency": "USD",
+        "billed_currencies": 1,
+        "provider": "paid",
+    }
+    whole = group(billed_events=4, without_usage=0, **changes)
+    body = ask(FakeReader([whole]), f"/v1/summary?{WINDOW}").json()
+    assert body["groups"][0]["cost"]["state"] == "measured"
+    assert body["cost_by_event_type"]["model_invocation"]["amount"] == "1.5"
+    # Three billed events and one of a provider without a price: the part is not the whole.
+    part = group(billed_events=3, **changes)
+    body = ask(FakeReader([part]), f"/v1/summary?{WINDOW}").json()
+    assert body["groups"][0]["cost"]["amount"] is None
+    assert body["groups"][0]["cost"]["basis"] == "no_price_entry"

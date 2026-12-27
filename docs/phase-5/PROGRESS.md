@@ -11,18 +11,21 @@ Work only on branch `phase-5/implementation`. Read this file, [PLAN.md](PLAN.md)
 
 | Item | Value |
 |---|---|
-| Stage | A done, B next |
+| Stage | B done, C next |
 | Base commit | `8f6a9e5` (`main`, tag `phase-4-complete`) |
 | Delegated decisions so far | D1 to D23 (PLAN section 3), assignments E1 to E24 (PLAN section 6) |
 | Open issues | free memory with Docker running is 2 to 4 GB, so integration tests run one file at a time |
-| Next action | Stage B: registry v2 and contract 1.1 |
+| Next action | Stage C: redaction and attributes, image digests (one per commit), the other register rows |
 
 ## Stages
 
 | Stage | Status | Commit | CI run |
 |---|---|---|---|
 | 0 Recon | done | with stage A | with stage A |
-| A Plan | done | this commit | pending |
+| A Plan | done | `29ca025` | 52061121523, green (5 jobs) |
+| B Contract | done: registry v2, contract 1.1, migration 0004, query figures and errors, SDK, documents; 13 kill proofs; the wheels verified; 2,717 unit and contract tests and 115 integration tests passed | this commit | pending |
+
+**Found in stage B:** two integration tests named the newest migration as `0003`; corrected to `0004`. The boundary fixture used `1.1` as its example of an unknown version; it is `1.2` now. The counter `driftwatch_events_rejected_total` keeps its label values: the four query codes cannot refuse an event.
 
 ## First check (2026-12-27)
 
@@ -38,7 +41,7 @@ It failed at first: the tag `phase-4-complete` did not exist, and the run stoppe
 | Docker | started for this work; VM of about 3.8 GiB; no container or volume before |
 | Models installed | `qwen2.5:1.5b`, `qwen2.5:3b`, `qwen2.5:7b`, `phi4-mini`, `granite4:3b`, `nomic-embed-text:v1.5`, `all-minilm:l6-v2`. None loaded, none added |
 
-Suites at `8f6a9e5` before any change: **1,880 unit and 556 contract tests passed, none skipped**; 105 integration tests collected, result below.
+Suites at `8f6a9e5` before any change: **1,880 unit and 556 contract tests passed, none skipped**; **105 integration tests passed, none skipped**, one file at a time (0 containers and 0 volumes left).
 
 ## Files read (at `8f6a9e5`)
 

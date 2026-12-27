@@ -10,13 +10,18 @@ from driftwatch_core.validation import load_event_schema
 
 TEXT = (Path(__file__).parents[2] / "docs" / "CONTRACT.md").read_text(encoding="utf-8")
 SCHEMA = load_event_schema("1.0")
+SCHEMA_1_1 = load_event_schema("1.1")
 
 
 def _table(heading: str, columns: list[str]) -> dict[str, dict[str, str]]:
     """Read the first table under a heading, keyed by its first column."""
     section = TEXT.split(f"\n## {heading}\n")[1].split("\n## ")[0]
     lines = section.split("\n\n| ")[1].split("\n\n")[0].splitlines()
-    header, _, *body = [[cell.strip() for cell in line.strip("| ").split("|")] for line in lines]
+    # A vertical bar inside a cell is written with a backslash.
+    header, _, *body = [
+        [cell.strip().replace(r"\|", "|") for cell in re.split(r"(?<!\\)\|", line.strip("| "))]
+        for line in lines
+    ]
     assert header == columns
     rows = {}
     for cells in body:
@@ -28,6 +33,7 @@ def _table(heading: str, columns: list[str]) -> dict[str, dict[str, str]]:
 
 
 FIELDS = _table("Fields", ["Field", "Type", "Required", "Nullable", "Rule"])
+ADDED = _table("Fields added in 1.1", ["Field", "Type", "Required", "Nullable", "Rule"])
 CODES = _table(
     "Error codes",
     ["Code", "HTTP status", "Retryable", "Surface", "Status", "First phase", "Meaning"],
@@ -144,3 +150,21 @@ def test_failure_table_names_every_active_code_and_no_other() -> None:
     section = TEXT.split("\n### Which failure gives which code\n")[1].split("\n### ")[0]
     named = set(re.findall(r"\| `([a-z_]+)` \|$", section, re.MULTILINE))
     assert named == {c.value for c, entry in error_registry().items() if entry.status == "active"}
+
+
+def test_the_table_of_1_1_names_the_added_fields_and_no_other() -> None:
+    expected = {}
+    for name in SCHEMA_1_1["properties"].keys() - SCHEMA["properties"].keys():
+        reference = SCHEMA_1_1["properties"][name]["$ref"].removeprefix("#/$defs/")
+        types = SCHEMA_1_1["$defs"][reference]["type"]
+        types = types if isinstance(types, list) else [types]
+        required = "conditional" if name in SCHEMA_1_1["dependentRequired"] else "no"
+        expected[name] = (types[0], required, "yes" if "null" in types else "no")
+    assert expected == {
+        name: (row["Type"], row["Required"], row["Nullable"]) for name, row in ADDED.items()
+    }
+    for name, definition in (
+        ("billed_cost_amount", "money_amount"),
+        ("billed_cost_currency", "currency"),
+    ):
+        assert f"`{SCHEMA_1_1['$defs'][definition]['pattern']}`" in ADDED[name]["Rule"]
