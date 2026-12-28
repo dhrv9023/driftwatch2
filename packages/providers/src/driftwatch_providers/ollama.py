@@ -133,7 +133,9 @@ class OllamaProvider:
         response: httpx.Response | None = None
         try:
             response = self._http.request(method, path, json=body)
-        # The order matters: the first two are kinds of the last (P5-F14).
+        # The order matters: each is a kind of one further down (P5-F14).
+        except httpx.ConnectTimeout:  # Nobody took the call; the model was never asked.
+            failure = ProviderError("unavailable", model, "Ollama cannot be reached")
         except httpx.TimeoutException:
             failure = ProviderError("timeout", model, "no answer within the time limit")
         except httpx.TransportError:

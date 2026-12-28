@@ -3,6 +3,7 @@
 import json
 import math
 import secrets
+import socket
 import traceback
 from collections.abc import Callable
 from typing import Any, get_args
@@ -170,7 +171,7 @@ def _raise(error: type[httpx.TransportError]) -> Handler:
     ("handler", "kind"),
     [
         (_raise(httpx.ReadTimeout), "timeout"),
-        (_raise(httpx.ConnectTimeout), "timeout"),
+        (_raise(httpx.ConnectTimeout), "unavailable"),
         (_raise(httpx.ConnectError), "unavailable"),
         (_raise(httpx.RemoteProtocolError), "unavailable"),
         (_raise(httpx.ReadError), "unavailable"),
@@ -279,6 +280,25 @@ def test_every_request_error_of_httpx_has_a_kind(
     assert found.kind == kind
     assert "secret detail" not in str(found)
     assert found.__cause__ is None and found.__context__ is None
+
+
+def test_a_runtime_that_is_not_running_is_unavailable_with_a_short_limit() -> None:
+    """Windows repeats a refused connection for about 2 s, so a short limit ends it first."""
+    with socket.socket() as taken:
+        taken.bind(("127.0.0.1", 0))  # Bound and not listening: nobody answers here.
+        port = taken.getsockname()[1]
+        provider = OllamaProvider(
+            f"http://127.0.0.1:{port}",
+            chat_model="chat:1b",
+            embedding_model="embed:1b",
+            timeout_s=1.0,
+            context_tokens=512,
+            max_output_tokens=16,
+        )
+        with pytest.raises(ProviderError) as caught:
+            provider.chat("s", "u", {})
+        provider.close()
+    assert caught.value.kind == "unavailable"
 
 
 def test_an_address_that_is_no_url_has_a_kind() -> None:
