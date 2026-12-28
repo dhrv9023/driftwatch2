@@ -60,7 +60,7 @@ Work after the independent audit, by the owner's prompt "P6-FIX-CLOSE". Read [au
 |---|---|
 | Audited head, start of this work | `1df3e98` |
 | `main` | `efc34fa`, green (run 52240222003), tagged `phase-5-complete` |
-| Delegated decisions | P6-D26 to P6-D37, owner review pending |
+| Delegated decisions | P6-D26 to P6-D38, owner review pending |
 | Next action | rest of the single-test runs, then stage H |
 
 | Stage | Result | Commit | CI |
