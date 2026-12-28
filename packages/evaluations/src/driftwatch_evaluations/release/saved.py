@@ -5,10 +5,11 @@ holds ids, counts, times and hashes, never a question, an answer or a passage.
 """
 
 from pathlib import Path
-from typing import Annotated, Any, Final, Literal
+from typing import Annotated, Any, Final, Literal, Self
 
 from driftwatch_core.events import Identifier
 from pydantic import Field, StringConstraints
+from pydantic.functional_validators import model_validator
 
 from driftwatch_evaluations.dataset import Id
 from driftwatch_evaluations.files import Refused, parse_json, read_text, value_hash
@@ -51,6 +52,13 @@ class Score(Strict):
     state: Literal["ok", "incomplete", "not_applicable", "extraction_failed"]
     n: Count = 0
     d: Count = 0
+
+    @model_validator(mode="after")
+    def _is_a_share(self) -> Self:
+        """More hits than there was to hit would lift a mean above 1 and could hide a loss."""
+        if self.n > self.d:
+            raise ValueError("a numerator above its denominator")
+        return self
 
     @property
     def value(self) -> float | None:

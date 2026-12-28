@@ -207,6 +207,7 @@ def test_a_bad_candidate_in_an_invalid_run_is_invalid_and_not_a_regression() -> 
         (lambda run: _first(run)["cost"].update(amount="-1"), "amount"),
         (lambda run: _first(run).update(answer="text"), "answer"),
         (lambda run: run.update(repeats=11), "repeats"),
+        (lambda run: _first(run)["results"]["quality"].update(n=101, d=100), "quality"),
     ],
 )
 def test_what_is_no_saved_run_is_refused_with_the_place_only(change: Change, place: str) -> None:

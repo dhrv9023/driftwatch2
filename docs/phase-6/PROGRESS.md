@@ -12,7 +12,7 @@ Work only on branch `phase-6/implementation`. Read this file, [PLAN.md](PLAN.md)
 |---|---|
 | Base commit | `e73291e` (end of `phase-5/implementation`) |
 | Delegated decisions so far | P6-D1 to P6-D25 (PLAN section 3), owner review pending |
-| Next action | Green CI of the push of stages B to D, then stage E: `driftwatch release check`, the comparison API, the CI job |
+| Next action | Push of stage E with green CI; then the rest of stage F (three random orders, each test alone, proofs of Phases 2 to 5), G, H and last the measurement I |
 
 **The first check of the prompt was not met, and the owner changed it.** Phase 5 was not merged and not tagged when this phase began. The owner's words, 2026-12-27: "we will merge phase 5 and tag it in moerning , u can sart with phase 6 as soon as the phase 5 session is compelted". So this branch starts from the last commit of Phase 5 and not from `main`, and contract 1.1 and registry v2 are compared with that commit as long as the tag does not exist. The owner also asked to continue at stop conditions by the builder's own decision; each such case is recorded here.
 
@@ -23,8 +23,12 @@ Work only on branch `phase-6/implementation`. Read this file, [PLAN.md](PLAN.md)
 | 0 Recon | done, see below | with stage A | with stage A |
 | A Plan and pre-registration | done | `4e00a36` | run 52148518984 was cancelled by the next push; its content is covered by the run of stage B |
 | B Register fixes | done; the whole integration suite passed in three random orders (127 each, `outputs/integration-stage-b.txt`) | `0932f5c`, proof on `16aafcb` | run 52149766803 on `6276f84` and run 52157221609 on `16aafcb`, green |
-| C Version registry | done: database tests pass, 8 of 8 kill proofs caught (with stage D's store) | `0304f6c` and the commit of this line | see the next entry |
-| D Decision engine | done with the decision store and `poe check-decisions` | `7a95595` and the commit of this line | see the next entry |
+| C Version registry | done: database tests pass, 8 of 8 kill proofs caught (with stage D's store) | `0304f6c` | with stage D |
+| D Decision engine | done with the decision store and `poe check-decisions` | `7a95595`, `69ff9e3` | run 52204102959 on `69ff9e3` was **red**, see below |
+| E Command, API, CI step | done | `4eb1e78`, `982a6be`, `7d56e84` | with the next push |
+| F Integration proof | running | | |
+
+**Red CI on `69ff9e3`:** one of the integration tests, `test_the_migration_created_the_tables`, lists every table and did not know the two new ones. The product was right and the list was old. It was pushed because only the new integration files had been run on the computer, not the whole suite. Since then the whole suite runs from a clean clone before a push.
 
 ## Stage 0
 
@@ -44,5 +48,3 @@ Not committed: the first modules of the release package (`packages/evaluations/s
 **06:23, 2026-12-28:** 13 GB free again, work goes on. The whole integration suite runs in three random orders from a separate clone of `16aafcb`. Free memory was 2.7 to 3.3 GB meanwhile, below the 4 GB for starting more containers, so the database tests of stage C wait for it, and stage D, which needs no container, was written first.
 
 **07:10, 2026-12-28:** with nothing of the builder's running, 3.2 GB were free, because Docker's virtual machine keeps 2.9 GB. The rule for less than 4 GB (start fewer things) was applied: one small test stack at a time. The game launcher used 135 MB, so it was not closed.
-
-**Open for stage F:** the RTM rows and the document check do not name the test files of stages C and D yet.

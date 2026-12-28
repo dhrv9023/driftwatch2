@@ -52,7 +52,7 @@ A JSON file, for example [release/policies/sample-rag-1.json](../../release/poli
 | `quality[]` | thresholds 0 to 1 | `max_regression` against the baseline, `min_value` for the candidate |
 | `cost` | US dollars as text | `max_per_request`; `max_per_batch` for one answer to every case |
 | `latency` | ratio 1 to 100 | `max_p95_ratio` against the baseline, `max_p95_ms` for the candidate |
-| `missing_cost` | `fail` or `exclude` | an unknown cost makes the run invalid, or the case is left out and counted. Never zero |
+| `missing_cost` | `fail` or `exclude` | an unknown cost makes the run invalid, or the answer is left out; a case without any known cost is counted as excluded. Never zero |
 
 ## How it decides
 
