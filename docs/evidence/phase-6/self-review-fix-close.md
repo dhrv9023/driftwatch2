@@ -44,7 +44,7 @@ Tests and `poe proof-release` cover: killed after the run was stored and before 
 
 ## 6. Order and leftovers
 
-The whole integration suite in three random orders ([outputs/integration-orders-fix-close.txt](outputs/integration-orders-fix-close.txt)) ; 38 of the 262 tests also ran alone ([outputs/integration-alone-fix-close.txt](outputs/integration-alone-fix-close.txt)). The other tests did not run alone yet: the laptop was in use and short of memory. Nothing was left over.
+The whole integration suite in three random orders ([outputs/integration-orders-fix-close.txt](outputs/integration-orders-fix-close.txt)), and each of the 262 tests alone, in two parts ([outputs/integration-alone-fix-close.txt](outputs/integration-alone-fix-close.txt)). Between the parts the builder stopped, because less than 1 GB of memory was free. Nothing was left over.
 
 ## 7. What this review does not show
 

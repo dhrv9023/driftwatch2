@@ -374,6 +374,10 @@
    "52266588771": {
     "commit": "43395a0",
     "result": "green"
+   },
+   "52285932426": {
+    "commit": "26bd21d",
+    "result": "green"
    }
   },
   "gates": {
@@ -407,9 +411,11 @@
    "083f904": "docs: Phase 1 step F remove the temporary branch switch from the setup instructions",
    "0932f5c": "docs: Phase 6 B, document check covers Phase 6, released files of Phase 5 pinned, kill proofs",
    "16aafcb": "docs: Phase 6 progress, CI of stage B and state of the pause",
+   "1caffce": "test: a run that the store refuses is not decided",
    "1df3e98": "docs: Phase 6 H and I, live measurements, results, self-review, completion report and their check ag",
    "1f762e4": "fix: redaction finds prefixed, quoted and multi-line credentials; checks run beside the event loop; ",
    "262e158": "docs: Phase 6 stage A, requirements, plan and proposed ADR-0022",
+   "26bd21d": "docs: the range of the delegated decisions in the progress notes",
    "2ca3e14": "fix: audit F3, F6 and F7, the document check notices 82 of 82 false statements",
    "40df43c": "docs: the final check of Phase 5; integration tests in other orders",
    "43395a0": "test: the locked-table test uses the owner of its own stack",
@@ -417,6 +423,7 @@
    "4eb1e78": "feat: Phase 6 E, driftwatch release check and GET /v1/comparisons/{decision_id}",
    "50eae5e": "docs: Phase 0 baseline before remediation",
    "52cae2f": "fix: Phase 6 B, attributes are redacted by more names (P5-F7)",
+   "53258e0": "docs: stages F and G of the fix run; the document check compares every stated bound",
    "54c7cdf": "Merge P2-17 re-measurement and closeout",
    "5d9f2d9": "docs: Phase 6 audit triage, plan of the fixes, the owner's decisions O1 to O4 and ADR-0022 accepted",
    "6276f84": "docs: Phase 6 progress, paused while the working drive has less than 10 GB free",

@@ -189,7 +189,7 @@ Work after the independent audit of `1df3e98` (READY WITH LIMITATIONS: one S1, t
 |---|---|---|
 | Unit and contract tests | 4,000 passed, 0 failed, 1 skipped (a test of paths that Windows does not have) | fixture |
 | The whole integration suite, seeds 621, 622 and 623 | 621: 1 failed, 261 passed (a fault of the test, corrected); 622 and 623: 262 passed each | stub |
-| Each integration test alone | **not complete:** 38 of 262 were run and passed; stopped because the laptop was in use and had less than 1 GB of memory free | stub |
+| Each integration test alone | 262 passed, in two parts: 38 at `1caffce` and 224 at `53258e0` | stub |
 | Proofs of Phases 2 to 6 with the role of the application | passed | stub |
 | Changes put in on purpose | 60 of 61 changes caught; one changes nothing ([outputs](outputs/kill-fix-close.txt)) | fixture, stub |
 
