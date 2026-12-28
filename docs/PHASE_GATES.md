@@ -519,6 +519,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 
 **Dated note, 2026-12-27 (after the independent audit of Phase 5).** The findings that are not fixed have rows `P5-F…` at the end of the table; `P5-HL` is the labelling by the owner. F20 (the double `verdict` and the class of a refused connection) keeps its two earlier rows. All findings and what became of them: [audit-triage.md](evidence/phase-5/audit-triage.md).
 
+**Dated note, 2026-12-28 (after the independent audit of Phase 6).** The findings and what became of them: [audit-triage.md](phase-6/audit-triage.md). New rows `P6-F8` and `P6-R1` to `P6-R8` are at the end of the table. No gate of Phase 6 has been decided.
+
 | Parameter | Set in |
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
@@ -641,3 +643,12 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | **P5-F15** (S4; independent audit of Phase 5, F15; builder). The lexical evaluator needs about 12 s for one case at all limits together | Phase 7 |
 | **P5-F19** (S4; independent audit of Phase 5, F19; owner). Commit `c9501fb` has a co-author trailer (a no-reply address), and the message of `c0a0c66` names a wrong old digest. Both commits stay as they are, history is not rewritten (owner, 2026-12-27) | Phase 11A, with the history clean-up |
 | **P5-HL** (S2; independent audit of Phase 5, F18, and the owner's decision of 2026-12-27; owner). Human labels by the owner; re-run the judge once against them; then reconsider the ADVISORY status, the open gates P5-7 and P5-10 and the requirements RD4, RD5, RG2 and G7. Carries out the first Phase 5 row above | Owner-timed: after the whole project is built and before Phase 11A |
+| **P6-F8** (S3, S4; independent audit of Phase 6, F8; owner). Audit S3/S4 findings not itemised in the fix prompt: owner to supply audit-report.md | Immediately after the fix run of 2026-12-28 |
+| **P6-R1** (audit of Phase 6; builder). An A/A test with real variance in the answers (temperature above 0, or another runtime). With the present model an A/A test mostly tests the latency rules | Phase 7 |
+| **P6-R2** (audit of Phase 6, D2 and K1; owner, builder). More reviewed questions: q21 to q40 are AI-drafted and reviewed by nobody, and 40 questions cannot show a small loss | Phase 7 |
+| **P6-R3** (audit of Phase 6, K3; builder). The cost rule has never acted on live data: a local model costs 0 | With the first metered provider |
+| **P6-R4** (builder). Not tested: a gate run with a paid provider, a gate run with the judge on | With the first metered provider; after P5-HL |
+| **P6-R5** (builder). Not tested: two gate checks at the same time | Phase 11A |
+| **P6-R6** (builder). A judge metric can gate only with labels made by a person; it depends on P5-HL | With P5-HL |
+| **P6-R7** (builder). The owner role of the database can write a version, a run or a decision anew. Only a comparison with the listing in Git (`poe check-registry --expect`) finds it; nobody runs it on a schedule | Phase 11A |
+| **P6-R8** (builder). The fixes after the audit of `1df3e98` (F1, F2, F3 and the five uncaught changes) were not audited independently | Owner: before P6-1 and P6-8 are decided |
