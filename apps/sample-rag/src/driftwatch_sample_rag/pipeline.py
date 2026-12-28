@@ -74,7 +74,9 @@ class Pipeline:
         sender: EventSender,
         *,
         clock: Callable[[], float] = time.monotonic,
+        template: prompt.Template = prompt.DEFAULT,
     ) -> None:
+        self._template = template
         self._settings = settings
         self._provider = provider
         self._store = store
@@ -179,14 +181,14 @@ class Pipeline:
     def _answer(self, run: _Run, request: Step) -> dict[str, object]:
         config = self._retrieve(run)
         request.set(mapping.RETRIEVAL_CONFIG, config.version)
-        request.set(mapping.PROMPT_NAME, prompt.PROMPT_ID)
-        request.set(mapping.PROMPT_VERSION, prompt.VERSION)
+        request.set(mapping.PROMPT_NAME, self._template.prompt_id)
+        request.set(mapping.PROMPT_VERSION, self._template.version)
         model: ModelIdentity | None = None
         if run.passages:
             with self._tracing.step("prompt_construction") as step:
                 step.set(mapping.REQUEST_ID, run.request_id)
-                step.set(mapping.PROMPT_NAME, prompt.PROMPT_ID)
-                step.set(mapping.PROMPT_VERSION, prompt.VERSION)
+                step.set(mapping.PROMPT_NAME, self._template.prompt_id)
+                step.set(mapping.PROMPT_VERSION, self._template.version)
                 text = prompt.build_prompt(run.question, run.passages)
             model, answer, cited = self._generate(run, text)
         else:
@@ -208,7 +210,7 @@ class Pipeline:
                     for p in run.passages
                 ],
                 "model": _identity_body(model),
-                "prompt_version": prompt.VERSION,
+                "prompt_version": self._template.version,
                 "retrieval_config_version": config.version,
             }
 
@@ -253,11 +255,13 @@ class Pipeline:
             step.set(mapping.REQUEST_MODEL, name)
             step.set(mapping.MAX_TOKENS, self._settings.model_max_output_tokens)
             step.set(mapping.OUTPUT_TYPE, "json")
-            step.set(mapping.PROMPT_NAME, prompt.PROMPT_ID)
-            step.set(mapping.PROMPT_VERSION, prompt.VERSION)
+            step.set(mapping.PROMPT_NAME, self._template.prompt_id)
+            step.set(mapping.PROMPT_VERSION, self._template.version)
             model = self.identity(name)
             step.set(mapping.MODEL_DIGEST, model.digest)
-            result = self._provider.chat(prompt.SYSTEM, text, prompt.answer_schema(run.passages))
+            result = self._provider.chat(
+                self._template.system, text, prompt.answer_schema(run.passages)
+            )
             step.set(mapping.INPUT_TOKENS, result.usage.input_tokens)
             step.set(mapping.OUTPUT_TOKENS, result.usage.output_tokens)
             if result.finish_reason:

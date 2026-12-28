@@ -74,6 +74,8 @@ dataset-build = "python scripts/build_dataset.py --labels docs/phase-5/labelling
 labels-generate = "python scripts/labelling_kit.py generate"
 labels-build = "python scripts/labelling_kit.py build"
 labels-check = "python scripts/labelling_kit.py check"
+# Release gate (Phase 6): register a version of the sample application.
+release-register = "python scripts/register_release.py"
 # The Phase 4 proof: every gate end to end, with outages; writes ids, counts and checks.
 proof-observability = "python scripts/proof_observability.py"
 proof-observability-live = "python scripts/proof_observability.py --live"

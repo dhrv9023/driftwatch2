@@ -101,7 +101,7 @@ def run(
     # Also without a judge: a record that was changed by hand is never passed over in silence.
     heldout.verified_record(dataset, heldout.evidence_of(folder))
     cases = dataset.cases(split)
-    project_id = _project(project or settings.sample_project_id)
+    project_id = valid_project(project or settings.sample_project_id)
     writer = None
     engine = make_engine(settings) if store else None
     if engine is not None:
@@ -153,7 +153,7 @@ def run(
             engine.dispose()
 
 
-def _project(name: str) -> str:
+def valid_project(name: str) -> str:
     try:
         return TypeAdapter(Identifier).validate_python(name)
     except ValidationError:

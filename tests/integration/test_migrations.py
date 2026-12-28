@@ -65,7 +65,7 @@ def test_down_then_up_on_the_database(stack: Stack) -> None:
     assert stack.psql("SELECT count(*) FROM pg_namespace WHERE nspname = 'sample_rag'") == "0"
     assert stack.psql("SELECT count(*) FROM pg_extension WHERE extname = 'vector'") == "0"
     _alembic(stack, "upgrade", "head")
-    assert stack.psql("SELECT version_num FROM alembic_version") == "0005"
+    assert stack.psql("SELECT version_num FROM alembic_version") == "0006"
 
 
 INSERT_THREE_FORMS = """
@@ -133,4 +133,26 @@ def test_0005_adds_the_evaluation_tables_and_keeps_every_event(stack: Stack) -> 
     assert (stack.psql(tables), stack.psql(rows)) == ("0", "3")
     _alembic(stack, "upgrade", "head")
     assert (stack.psql(tables), stack.psql(rows)) == ("4", "3")
+    stack.psql(REMOVE_THEM)
+
+
+def test_0006_adds_the_release_tables_and_keeps_everything_else(stack: Stack) -> None:
+    """Down loses the versions and decisions, as the migration says, and the function with them."""
+    tables = (
+        "SELECT count(*) FROM information_schema.tables"
+        " WHERE table_name IN ('registry_versions', 'release_decisions')"
+    )
+    function = "SELECT count(*) FROM pg_proc WHERE proname = 'refuse_change'"
+    triggers = "SELECT count(*) FROM pg_trigger WHERE tgname LIKE '%\\_append\\_only'"
+    others = "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public'"
+    rows = "SELECT count(*) FROM request_observations WHERE project_id = 'migration-0003'"
+    stack.psql(INSERT_THREE_FORMS)
+    all_tables = int(stack.psql(others))
+    assert [stack.psql(sql) for sql in (tables, function, triggers)] == ["2", "1", "2"]
+    _alembic(stack, "downgrade", "0005")
+    assert [stack.psql(sql) for sql in (tables, function, triggers)] == ["0", "0", "0"]
+    assert int(stack.psql(others)) == all_tables - 2
+    _alembic(stack, "upgrade", "head")
+    assert [stack.psql(sql) for sql in (tables, function, triggers)] == ["2", "1", "2"]
+    assert stack.psql(rows) == "3"
     stack.psql(REMOVE_THEM)

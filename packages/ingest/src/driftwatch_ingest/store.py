@@ -36,6 +36,10 @@ metadata = MetaData(naming_convention=NAMING)
 EVENT_TYPES = ("request", "retrieval", "model_invocation", "tool_call", "evaluation")
 STATUSES = ("success", "error", "timeout", "cancelled")
 ENVIRONMENTS = ("development", "test", "production")
+REGISTRY_KINDS = ("prompt", "model", "retrieval", "release")
+OUTCOMES = ("pass", "regression", "invalid", "inconclusive")
+MAX_CONTENT_BYTES = 65_536
+MAX_ARTIFACT_BYTES = 1_048_576
 
 
 def _in(column: str, values: tuple[str, ...]) -> str:
@@ -216,4 +220,52 @@ Index(
     "ix_evaluation_runs_project_time",
     evaluation_runs.c.project_id,
     evaluation_runs.c.started_at,
+)
+
+
+def _hash_of(column: str) -> str:
+    return f"{column}_sha256 = encode(sha256(convert_to({column}, 'UTF8')), 'hex')"
+
+
+# The two tables below are append only: a trigger of migration 0006 refuses every change.
+registry_versions = Table(
+    "registry_versions",
+    metadata,
+    Column("project_id", Text, ForeignKey("projects.project_id"), primary_key=True),
+    Column("kind", Text, primary_key=True),
+    Column("name", Text, primary_key=True),
+    Column("version", BigInteger, primary_key=True, autoincrement=False),
+    Column("content", Text, nullable=False),
+    Column("content_sha256", Text, nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False, server_default=func.now()),
+    UniqueConstraint(
+        "project_id", "kind", "name", "content_sha256", name="uq_registry_versions_content"
+    ),
+    CheckConstraint(_in("kind", REGISTRY_KINDS), name="kind"),
+    CheckConstraint("version BETWEEN 1 AND 999999999", name="version"),
+    CheckConstraint(f"octet_length(content) <= {MAX_CONTENT_BYTES}", name="size"),
+    CheckConstraint(_hash_of("content"), name="hash"),
+)
+
+release_decisions = Table(
+    "release_decisions",
+    metadata,
+    Column("decision_id", UUID(as_uuid=True), primary_key=True),
+    Column("project_id", Text, ForeignKey("projects.project_id"), nullable=False),
+    Column("sequence", BigInteger, nullable=False),
+    Column("policy_id", Text, nullable=False),
+    Column("policy_version", Text, nullable=False),
+    Column("policy_sha256", Text, nullable=False),
+    Column("run_sha256", Text, nullable=False),
+    Column("outcome", Text, nullable=False),
+    Column("artifact", Text, nullable=False),
+    Column("artifact_sha256", Text, nullable=False),
+    Column("previous_sha256", Text, nullable=False),
+    Column("chain_sha256", Text, nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False, server_default=func.now()),
+    UniqueConstraint("project_id", "sequence", name="uq_release_decisions_sequence"),
+    CheckConstraint(_in("outcome", OUTCOMES), name="outcome"),
+    CheckConstraint("sequence >= 1", name="sequence"),
+    CheckConstraint(f"octet_length(artifact) <= {MAX_ARTIFACT_BYTES}", name="size"),
+    CheckConstraint(_hash_of("artifact"), name="hash"),
 )

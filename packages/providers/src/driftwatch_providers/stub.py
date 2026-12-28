@@ -60,6 +60,9 @@ class StubProvider:
             raise ProviderError("model_not_installed", model, "the stub has no such model")
         return ModelIdentity(self.name, model, "stub-1", frozenset({kinds[model]}))
 
+    def runtime(self) -> str | None:
+        return "stub"
+
     def close(self) -> None:
         return None
 

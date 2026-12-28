@@ -25,6 +25,16 @@ DETERMINISM: Final = (
 )
 
 
+def parameters(settings: Settings) -> dict[str, int]:
+    """The sampling parameters; temperature and seed are fixed in the provider (ADR-0019 D3)."""
+    return {
+        "temperature": 0,
+        "seed": 42,
+        "context_tokens": settings.model_context_tokens,
+        "max_output_tokens": settings.model_max_output_tokens,
+    }
+
+
 class MemoryStore:
     """The store of the pipeline without a database: an exact search by cosine similarity."""
 
@@ -70,13 +80,21 @@ def _nearest_first(passage: Found) -> tuple[float, str]:
 
 
 class SampleTarget:
-    def __init__(self, settings: Settings, provider: ModelProvider) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        provider: ModelProvider,
+        template: prompt.Template = prompt.DEFAULT,
+    ) -> None:
+        self._template = template
         self._settings = settings
         self._provider = provider
         self._store = MemoryStore()
         self._tracing = Tracing(settings.model_copy(update={"trace_export": "off"}))
         sender = EventSender(settings, None)
-        self._pipeline = Pipeline(settings, provider, self._store, self._tracing, sender)
+        self._pipeline = Pipeline(
+            settings, provider, self._store, self._tracing, sender, template=template
+        )
 
     def describe(self) -> dict[str, Any]:
         """Builds the index if there is none. Raises ProviderError when a model is missing."""
@@ -87,19 +105,14 @@ class SampleTarget:
             "provider": chat.provider,
             "model": chat.model,
             "digest": chat.digest,
-            "prompt_id": prompt.PROMPT_ID,
-            "prompt_version": prompt.VERSION,
-            "prompt_sha256": value_hash([prompt.SYSTEM, prompt.build_prompt("", ())]),
+            "prompt_id": self._template.prompt_id,
+            "prompt_version": self._template.version,
+            "prompt_sha256": value_hash([self._template.system, prompt.build_prompt("", ())]),
             "retrieval_config_version": config.version,
             "embedding_model": config.embedding.model,
             "embedding_digest": config.embedding.digest,
             "top_k": config.top_k,
-            "parameters": {
-                "temperature": 0,
-                "seed": 42,
-                "context_tokens": self._settings.model_context_tokens,
-                "max_output_tokens": self._settings.model_max_output_tokens,
-            },
+            "parameters": parameters(self._settings),
             "determinism": DETERMINISM,
         }
 

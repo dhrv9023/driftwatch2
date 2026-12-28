@@ -121,6 +121,10 @@ class OllamaProvider:
                 )
         raise ProviderError("model_not_installed", model, "run `ollama pull` for this model")
 
+    def runtime(self) -> str | None:
+        version = self._call("GET", "/api/version", self.chat_model).get("version")
+        return version if isinstance(version, str) and 0 < len(version) <= 200 else None
+
     def _call(
         self, method: str, path: str, model: str, body: dict[str, Any] | None = None
     ) -> dict[str, Any]:
