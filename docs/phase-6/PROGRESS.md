@@ -93,3 +93,7 @@ Work after the independent audit, by the owner's prompt "P6-FIX-CLOSE". Read [au
 - A question that fails in every repeat of the candidate and never in the baseline blocks (O2).
 - The A/A status is `INVALID` beside an invalid decision and `NOT_RUN` without data; before, both could say `PASS`.
 - `scripts/measure_fsync.py --output` no longer replaces a file that is not its own.
+
+## Owner decisions, 2026-12-28 (second card)
+
+Recorded from the owner's prompt "P6-CLOSE-RECORDS"; documents and the facts source only, no code, test, model or container. The owner's words and the present gate states: [completion report](../evidence/phase-6/completion-report.md), section 15. Next: the independent re-check of the fixes of F1 and F2 (a separate session), then the owner decides P6-1 and P6-8. The builder starts nothing more.

@@ -26,7 +26,7 @@
 
 - **Sensitivity (D2):** the smallest true loss of groundedness that is reported as a regression in at least 80 % of simulated runs is 0.25 (low noise) or 0.30 (noise of the live run). A regression is reachable under the rules.
 - **K1:** the first degraded prompt cost only 0.029 (groundedness) and 0.075 (citation support). More questions help only above the tolerance: a true loss of 0.20 is flagged in 80 % of runs with 40 questions and in 98 % with 200; a loss near 0.15 stays near 50 % at any size. (These figures are for the tolerance of 0.15.)
-- **K2:** q15 failed 3 of 3 times with the benign candidate and never in any other run. Two questions that always fail still pass the 5 % limit; a third makes the run invalid. The cause cannot be found from the stored data. The owner's decision O2 answers this.
+- **K2:** q15 failed 3 of 3 times with the benign candidate and never in any other run. (That candidate was pre-registered as benign; it was not harmless (it breaks q15 in every repeat).) Two questions that always fail still pass the 5 % limit; a third makes the run invalid. The cause cannot be found from the stored data. The owner's decision O2 answers this.
 - **K3:** the old tolerance of 0.15 was larger than any measured loss, and a uniform loss of 0.14 passed. The failure limit trips at 7 of 120 answers. The latency limit of 5,000 ms is about 5 times the baseline. The quality minimum of 0.30 stands against a baseline of 0.675. The cost is always 0 locally, so the cost rule has never acted on live data. The owner's decision O3 answers the first point.
 - The pass of the A/A test said little about quality, because the model repeats itself almost exactly; only the latency varied.
 - The example pipeline for a runner of one's own has never run.

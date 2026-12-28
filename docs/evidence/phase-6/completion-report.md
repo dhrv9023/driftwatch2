@@ -4,7 +4,7 @@
 - **Branch:** `phase-6/implementation`, from `e73291e` (end of `phase-5/implementation`; Phase 5 was neither merged nor tagged then). Not merged, not tagged.
 - **Machines:** `home` (Windows 11 Home, about 15 GB RAM, 4 GB GPU) and `ci`. **Kinds:** `stub`, `fixture` and `live-model`, named per item.
 - **Author:** Claude (AI), which wrote the code, the policy, the three prompts and half of the questions. **This is not an independent validation.**
-- **Gates:** none has been decided. That is the owner's part.
+- **Gates:** none has been decided at the time of sections 1 to 14. The owner's decisions of 2026-12-28 are in section 15.
 
 ## 1. Verdict
 
@@ -36,7 +36,7 @@ No dependency, image or model was added. The event contract is unchanged.
 
 "Ready": evidence exists. "Limited": evidence exists and a limit matters. The tests of each gate are in the [RTM](../../phase-6/RTM.md), files with their hashes in the [manifest](MANIFEST.md).
 
-| Gate | State | Evidence | Kind |
+| Gate | State when written | Evidence | Kind |
 |---|---|---|---|
 | P6-1 immutable versions | ready | tests; 8 of 8 kill proofs | fixture, stub |
 | P6-2 pairing, metadata | ready | tests, saved runs | fixture, live-model |
@@ -164,7 +164,7 @@ Work after the independent audit of `1df3e98` (READY WITH LIMITATIONS: one S1, t
 
 ### 14.3 Gate matrix after the fixes
 
-**No gate is closed.** Only the owner closes one.
+**When this table was written, no gate was closed.** Only the owner closes one. The present states are in section 15.2.
 
 | Gate | State | Evidence and what is missing | Kind |
 |---|---|---|---|
@@ -177,7 +177,7 @@ Work after the independent audit of `1df3e98` (READY WITH LIMITATIONS: one S1, t
 | P6-7 uncertainty | ready | intervals and seed in every decision | live-model |
 | P6-8 exit codes | limited | F2 is fixed and tested; no independent confirmation yet | stub |
 | P6-9 same decision again | ready | 4 of 4 repeated decisions of test 1, and 4 of 4 of version 2 | live-model, stub |
-| P6-10 degraded fails, in-policy passes | not met | both degraded prompts were inconclusive (exit code 12), not a regression. The benign candidate passed in test 1 and is a regression under version 2, because q15 always fails ([results-v2.md](results-v2.md)) | live-model |
+| P6-10 degraded fails, in-policy passes | not met | both degraded prompts were inconclusive (exit code 12), not a regression. The reworded candidate (pre-registered as benign; it was not harmless (it breaks q15 in every repeat)) passed in test 1 and is a regression under version 2 ([results-v2.md](results-v2.md)) | live-model |
 | P6-11 artifacts | ready | decisions of format 2 name what was verified | live-model |
 | P6-12 CI says its kind | ready | as before; the example pipeline has never run | stub |
 | P6-13 judge | ready | tests with four kinds of record; no judge ran | fixture |
@@ -228,6 +228,54 @@ Changed behaviour of audited code (AR-10): [PROGRESS](../../phase-6/PROGRESS.md)
 
 Registry digest `7b70b810ef63cdab4fe9178e607531ef3b6af0e8774c39423067c9276c6fd6f8` (P6-D30), of the registry of these runs.
 
-Questions for you: does P6-10 stay not met, and should one question that always fails block a candidate that is harmless otherwise (O2)?
+Questions for you: does P6-10 stay not met, and should one question that always fails block a candidate (O2)? The reworded prompt was pre-registered as benign; it was not harmless (it breaks q15 in every repeat). Both are answered in section 15.
 
 New register rows: `P6-F8` and `P6-R1` to `P6-R8` in [PHASE_GATES](../../PHASE_GATES.md), section 6.
+
+## 15. Owner decisions of 2026-12-28 (second card)
+
+These are the owner's decisions, recorded by the builder in the owner's words. The builder closed no gate.
+
+### 15.1 The decisions, verbatim
+
+- **D-A** GATES CLOSED BY THE OWNER: P6-2, P6-3, P6-4, P6-7, P6-9, P6-11, P6-12, P6-13, P6-14 are CLOSED. P6-5 and P6-6 are CLOSED AS LIMITED (the model hardly varies, so the A/A test and the repeats say little about quality). P6-1 and P6-8 stay OPEN until the independent re-check of the F1 and F2 fixes has been reported and triaged. P6-10 stays OPEN ("not met"): no live run has shown the gate catching a worse prompt (test 1
+  inconclusive, exit 12; test 2
+  inconclusive, exit 12, groundedness did not fall: mean change +0.035, 95% interval -0.090 to 0.160) or passing a harmless one (the reworded prompt, pre-registered as benign, was in fact NOT harmless: it broke question q15 in all 3 repeats and was blocked by the always-failing-question rule, exit 10).
+- **D-B** INDEPENDENT RE-CHECK: the owner asked for a short independent re-check of the F1 and F2 fixes before P6-1 and P6-8 can be decided; it is running in a separate session; its result is not known when you write.
+- **D-C** P6-10 NEXT STEP: a new test in Phase 7 (the failure-injection benchmark): retrieval-level degradation (wrong or empty retrieved context) and a truly harmless candidate, both pre-registered there, run there. No further live degradation test is run in Phase 6.
+- **D-D** The always-failing-question rule (owner decision O2 of the earlier card) is KEPT.
+- **D-E** The delegated decisions P6-D1 to P6-D25 and ADR-0022 were accepted earlier today by the owner; P6-D26 to P6-D38 (docs/phase-6/PLAN.md section 9.2) stay "owner review pending": do NOT mark them accepted.
+- **D-F** The owner has not yet supplied the audit's remaining S3 and S4 findings (F8).
+- **D-G** The independent audit and re-check are the only independent checks; the fix-close was the builder's own review.
+
+The words are unchanged; two line breaks were added in D-A. "You" in D-B is the builder, and "today" in D-E is 2026-12-28.
+
+### 15.2 Gate matrix, the owner's states
+
+This matrix replaces those of sections 4 and 14.3, which show what the builder reported before. The evidence is the one named there.
+
+| Gate | State | What is still needed |
+|---|---|---|
+| P6-1 immutable versions | **open, pending independent re-check** | the re-check of the F1 fix is reported and triaged |
+| P6-2 pairing, metadata | **closed by the owner on 2026-12-28** | nothing |
+| P6-3 rules, missing data | **closed by the owner on 2026-12-28** | nothing |
+| P6-4 fails closed | **closed by the owner on 2026-12-28** | nothing |
+| P6-5 A/A test | **closed as limited** | an A/A test with variance in the answers: `P6-R1` |
+| P6-6 repeats | **closed as limited** | the same: `P6-R1` |
+| P6-7 uncertainty | **closed by the owner on 2026-12-28** | nothing |
+| P6-8 exit codes | **open, pending independent re-check** | the re-check of the F2 fix is reported and triaged |
+| P6-9 same decision again | **closed by the owner on 2026-12-28** | nothing |
+| P6-10 degraded fails, in-policy passes | **open, not met** | the new test in Phase 7: `P6-R9` |
+| P6-11 artifacts | **closed by the owner on 2026-12-28** | nothing |
+| P6-12 CI says its kind | **closed by the owner on 2026-12-28** | nothing |
+| P6-13 judge | **closed by the owner on 2026-12-28** | nothing |
+| P6-14 comparison API | **closed by the owner on 2026-12-28** | nothing |
+
+### 15.3 What follows
+
+- The reworded prompt was pre-registered as benign; it was not harmless (it breaks q15 in every repeat). So P6-10 has neither half shown with a live model under version 2.
+- Checks by somebody other than the builder: the audit of `1df3e98`, and the re-check that is still running. **The fix-close was the builder's own review.** This record starts from `3830bd5` (run 52318598588, green).
+- P6-D26 to P6-D38 are still to be reviewed by the owner. `P6-F8` is open.
+- New register rows in [PHASE_GATES](../../PHASE_GATES.md), section 6: `P6-R9` (next step for P6-10, Phase 7) and `P6-R10` (the rule of O2 is kept).
+- The branch is not merged and `phase-6-complete` is not set; both are the owner's. Phase 6A and Phase 7 have not begun.
+- **Limit of the document check.** These states are compared word for word where they are recorded: section 15 and the tables and status lines of PHASE_GATES, PROJECT_STATUS and the RTM. A free sentence elsewhere is still compared with the states before the decisions (`gates` in `facts.json`), because the check and its tests were not to be changed: with the new states the check would reject the true sentence of ADR-0022 that its own decisions close no gate. 36 of 36 altered statements about the decisions were noticed, and the true text passes: [outputs](outputs/doc-check-owner-decisions.txt).

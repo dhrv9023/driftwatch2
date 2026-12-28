@@ -299,6 +299,27 @@ Decided by the project owner on 2026-12-27, not by the builder or the auditor. A
 | P6-13 | Judge-derived metrics are used for gating only if the validation record is passing and matches the judge identity (ADR-0006) | tests |
 | P6-14 | **Comparison API (F-46):** returns, for one baseline/candidate comparison, paired deltas, intervals, A/A status, repeat count, advisory-judge status and the gate decision with reason codes; unknown id returns 404; bounded and versioned | API tests |
 
+#### Owner decisions on the Phase 6 gates
+
+Decided by the project owner on 2026-12-28 (second card), not by the builder or the auditor. An independent audit of `1df3e98` gave the verdict READY WITH LIMITATIONS: one S1, two S2 ([triage](phase-6/audit-triage.md)). The gate wording above is unchanged. The fixes after the audit were made and reviewed by the builder only; an independent re-check of the fixes of F1 and F2 runs in a separate session, and its result was not known when this was written. The owner's words are in the [completion report](evidence/phase-6/completion-report.md), section 15.
+
+| Gate | Decision | Date | Evidence or reason |
+|---|---|---|---|
+| **P6-1** | OPEN | 2026-12-28 | Waits for the independent re-check of the F1 fix to be reported and triaged |
+| **P6-2** | CLOSED | 2026-12-28 | Tests and saved runs ([RTM](phase-6/RTM.md), G2) |
+| **P6-3** | CLOSED | 2026-12-28 | Tests ([RTM](phase-6/RTM.md), G3) |
+| **P6-4** | CLOSED | 2026-12-28 | Tests, proof and kill proofs ([RTM](phase-6/RTM.md), G4) |
+| **P6-5** | CLOSED AS LIMITED | 2026-12-28 | The model hardly varies, so the A/A test says little about quality ([results](evidence/phase-6/results-v2.md)) |
+| **P6-6** | CLOSED AS LIMITED | 2026-12-28 | The model hardly varies, so the repeats say little about quality |
+| **P6-7** | CLOSED | 2026-12-28 | Intervals and seed in every decision ([RTM](phase-6/RTM.md), G7) |
+| **P6-8** | OPEN | 2026-12-28 | Waits for the independent re-check of the F2 fix to be reported and triaged |
+| **P6-9** | CLOSED | 2026-12-28 | Repeated decisions with the same bytes ([RTM](phase-6/RTM.md), G9) |
+| **P6-10** | OPEN (not met) | 2026-12-28 | No live run has shown the gate catching a worse prompt (tests 1 and 2: inconclusive, exit code 12) or passing a harmless one: the reworded prompt was pre-registered as benign; it was not harmless (it breaks q15 in every repeat) and was blocked, exit code 10. Next step: `P6-R9` in Phase 7 |
+| **P6-11** | CLOSED | 2026-12-28 | Decision artifacts in JSON and Markdown ([RTM](phase-6/RTM.md), G11) |
+| **P6-12** | CLOSED | 2026-12-28 | CI summary and example pipeline; the example has never run ([RTM](phase-6/RTM.md), G12) |
+| **P6-13** | CLOSED | 2026-12-28 | Tests with four kinds of record; no judge ran ([RTM](phase-6/RTM.md), G13) |
+| **P6-14** | CLOSED | 2026-12-28 | API tests and proof ([RTM](phase-6/RTM.md), G14) |
+
 **Do not build:** automatic deployment or rollback, live detectors, UI.
 
 ### Phase 6A: Live detectors and basic alert model (v1; new)
@@ -519,7 +540,9 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 
 **Dated note, 2026-12-27 (after the independent audit of Phase 5).** The findings that are not fixed have rows `P5-F…` at the end of the table; `P5-HL` is the labelling by the owner. F20 (the double `verdict` and the class of a refused connection) keeps its two earlier rows. All findings and what became of them: [audit-triage.md](evidence/phase-5/audit-triage.md).
 
-**Dated note, 2026-12-28 (after the independent audit of Phase 6).** The findings and what became of them: [audit-triage.md](phase-6/audit-triage.md). New rows `P6-F8` and `P6-R1` to `P6-R8` are at the end of the table. No gate of Phase 6 has been decided.
+**Dated note, 2026-12-28 (after the independent audit of Phase 6).** The findings and what became of them: [audit-triage.md](phase-6/audit-triage.md). New rows `P6-F8` and `P6-R1` to `P6-R8` are at the end of the table. No gate of Phase 6 had been decided then.
+
+**Dated note, 2026-12-28 (after the owner's second card).** The owner decided the gates of Phase 6 (table in section 2). New rows: `P6-R9`, the next step for P6-10, and `P6-R10`, a decision that is made. `P6-F8` and `P6-R1` to `P6-R8` stay as they are; for `P6-R8` an independent re-check of the fixes of F1 and F2 is running, and its result is not known here.
 
 | Parameter | Set in |
 |---|---|
@@ -652,3 +675,5 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | **P6-R6** (builder). A judge metric can gate only with labels made by a person; it depends on P5-HL | With P5-HL |
 | **P6-R7** (builder). The owner role of the database can write a version, a run or a decision anew. Only a comparison with the listing in Git (`poe check-registry --expect`) finds it; nobody runs it on a schedule | Phase 11A |
 | **P6-R8** (builder). The fixes after the audit of `1df3e98` (F1, F2, F3 and the five uncaught changes) were not audited independently | Owner: before P6-1 and P6-8 are decided |
+| **P6-R9** (owner). P6-10 follow-up: pre-register and run retrieval-level degradation and a truly harmless candidate, with a metric shown to move under the degradation on a fixture first | Phase 7, the failure-injection benchmark |
+| **P6-R10** (owner). The rule that a question which always fails only with the candidate blocks a release (decision O2 of the earlier card) is KEPT | Decided by the owner on 2026-12-28 |

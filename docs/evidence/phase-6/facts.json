@@ -846,6 +846,10 @@
    "52294872862": {
     "commit": "bb56f99",
     "result": "green"
+   },
+   "52318598588": {
+    "commit": "3830bd5",
+    "result": "green"
    }
   },
   "gates": {
@@ -871,6 +875,15 @@
   "quotations": {
    "docs/phase-6/audit-triage.md": [
     "q15 failed 3 of 3 times with the benign candidate"
+   ],
+   "docs/evidence/phase-6/completion-report.md": [
+    "GATES CLOSED BY THE OWNER: P6-2, P6-3, P6-4, P6-7, P6-9, P6-11, P6-12, P6-13, P6-14 are CLOSED. P6-5 and P6-6 are CLOSED AS LIMITED (the model hardly varies, so the A/A test and the repeats say little about quality). P6-1 and P6-8 stay OPEN until the independent re-check of the F1 and F2 fixes has been reported and triaged. P6-10 stays OPEN (\"not met\"): no live run has shown the gate catching a worse prompt (test 1\n  inconclusive, exit 12; test 2\n  inconclusive, exit 12, groundedness did not fall: mean change +0.035, 95% interval -0.090 to 0.160) or passing a harmless one (the reworded prompt, pre-registered as benign, was in fact NOT harmless: it broke question q15 in all 3 repeats and was blocked by the always-failing-question rule, exit 10).",
+    "INDEPENDENT RE-CHECK: the owner asked for a short independent re-check of the F1 and F2 fixes before P6-1 and P6-8 can be decided; it is running in a separate session; its result is not known when you write.",
+    "P6-10 NEXT STEP: a new test in Phase 7 (the failure-injection benchmark): retrieval-level degradation (wrong or empty retrieved context) and a truly harmless candidate, both pre-registered there, run there. No further live degradation test is run in Phase 6.",
+    "The always-failing-question rule (owner decision O2 of the earlier card) is KEPT.",
+    "The delegated decisions P6-D1 to P6-D25 and ADR-0022 were accepted earlier today by the owner; P6-D26 to P6-D38 (docs/phase-6/PLAN.md section 9.2) stay \"owner review pending\": do NOT mark them accepted.",
+    "The owner has not yet supplied the audit's remaining S3 and S4 findings (F8).",
+    "The independent audit and re-check are the only independent checks; the fix-close was the builder's own review."
    ]
   },
   "commits": {
@@ -914,7 +927,8 @@
    "e0217c5": "Merge Phase 1 foundation",
    "e38cfa6": "fix: audit F1, the application has a database role of its own that cannot change a released version",
    "e73291e": "docs: Phase 5 audited and partly closed; status, owner decisions and completion report",
-   "efc34fa": "Merge Phase 5 evaluation and judge validation"
+   "efc34fa": "Merge Phase 5 evaluation and judge validation",
+   "3830bd5": "docs: second live measurements of Phase 6; P6-10 is still not met"
   },
   "counts": {
    "48 of 49": "outputs/kill-self-review.txt",
@@ -924,7 +938,8 @@
    "82 of 82": "tests/contract/test_phase6_statements.py",
    "14 of 82": "the same list without scripts/phase6_statements.py, 2026-12-28",
    "60 of 61": "outputs/kill-fix-close.txt",
-   "16 of 16": "outputs/kill-fix-close.txt"
+   "16 of 16": "outputs/kill-fix-close.txt",
+   "36 of 36": "outputs/doc-check-owner-decisions.txt"
   },
   "locked": {
    "docs/phase-6/PREREGISTRATION.md": "3a47ea67014376205d4413abadee403c4abb90c2b900cf4edf0d8f49f0daa919",
@@ -968,6 +983,22 @@
     "P6-12": "ready",
     "P6-13": "ready",
     "P6-14": "ready"
+   },
+   "15. Owner decisions of 2026-12-28 (second card)": {
+    "P6-1": "open, pending independent re-check",
+    "P6-2": "closed by the owner on 2026-12-28",
+    "P6-3": "closed by the owner on 2026-12-28",
+    "P6-4": "closed by the owner on 2026-12-28",
+    "P6-5": "closed as limited",
+    "P6-6": "closed as limited",
+    "P6-7": "closed by the owner on 2026-12-28",
+    "P6-8": "open, pending independent re-check",
+    "P6-9": "closed by the owner on 2026-12-28",
+    "P6-10": "open, not met",
+    "P6-11": "closed by the owner on 2026-12-28",
+    "P6-12": "closed by the owner on 2026-12-28",
+    "P6-13": "closed by the owner on 2026-12-28",
+    "P6-14": "closed by the owner on 2026-12-28"
    }
   },
   "gate_states": {
@@ -1025,10 +1056,6 @@
    ],
    [
     "docs/PROJECT_STATUS.md",
-    "no gate decided; P6-10 not met with a live model in test 1. Not merged, not tagged |"
-   ],
-   [
-    "docs/PROJECT_STATUS.md",
     "it is not merged and not tagged"
    ],
    [
@@ -1049,7 +1076,7 @@
    ],
    [
     "docs/evidence/phase-6/completion-report.md",
-    "Gates: none has been decided"
+    "Gates: none has been decided at the time of sections 1 to 14."
    ],
    [
     "docs/evidence/phase-6/completion-report.md",
@@ -1180,10 +1207,6 @@
     "The fixes were made and checked by the builder. Nobody has audited them."
    ],
    [
-    "docs/evidence/phase-6/completion-report.md",
-    "No gate is closed. Only the owner closes one."
-   ],
-   [
     "docs/evidence/phase-6/self-review-fix-close.md",
     "The fixes were NOT audited independently."
    ],
@@ -1225,7 +1248,7 @@
    ],
    [
     "docs/PROJECT_STATUS.md",
-    "the stronger degraded prompt was inconclusive too, and the harmless candidate was stopped"
+    "the stronger degraded prompt was inconclusive too, and the reworded candidate (pre-registered as benign; it was not harmless (it breaks q15 in every repeat)) was stopped"
    ],
    [
     "docs/evidence/phase-6/completion-report.md",
@@ -1238,6 +1261,222 @@
    [
     "docs/evidence/phase-6/completion-report.md",
     "| O4 | P6-D1 to P6-D25, ADR-0022 and the other values are accepted | recorded in the ADR |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-1 | OPEN | 2026-12-28 | Waits for the independent re-check of the F1 fix to be reported and triaged |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-2 | CLOSED | 2026-12-28 | Tests and saved runs ([RTM](phase-6/RTM.md), G2) |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-3 | CLOSED | 2026-12-28 | Tests ([RTM](phase-6/RTM.md), G3) |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-4 | CLOSED | 2026-12-28 | Tests, proof and kill proofs ([RTM](phase-6/RTM.md), G4) |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-5 | CLOSED AS LIMITED | 2026-12-28 | The model hardly varies, so the A/A test says little about quality ([results](evidence/phase-6/results-v2.md)) |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-6 | CLOSED AS LIMITED | 2026-12-28 | The model hardly varies, so the repeats say little about quality |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-7 | CLOSED | 2026-12-28 | Intervals and seed in every decision ([RTM](phase-6/RTM.md), G7) |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-8 | OPEN | 2026-12-28 | Waits for the independent re-check of the F2 fix to be reported and triaged |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-9 | CLOSED | 2026-12-28 | Repeated decisions with the same bytes ([RTM](phase-6/RTM.md), G9) |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-10 | OPEN (not met) | 2026-12-28 | No live run has shown the gate catching a worse prompt (tests 1 and 2: inconclusive, exit code 12) or passing a harmless one: the reworded prompt was pre-registered as benign; it was not harmless (it breaks q15 in every repeat) and was blocked, exit code 10. Next step: `P6-R9` in Phase 7 |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-11 | CLOSED | 2026-12-28 | Decision artifacts in JSON and Markdown ([RTM](phase-6/RTM.md), G11) |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-12 | CLOSED | 2026-12-28 | CI summary and example pipeline; the example has never run ([RTM](phase-6/RTM.md), G12) |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-13 | CLOSED | 2026-12-28 | Tests with four kinds of record; no judge ran ([RTM](phase-6/RTM.md), G13) |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-14 | CLOSED | 2026-12-28 | API tests and proof ([RTM](phase-6/RTM.md), G14) |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "Decided by the project owner on 2026-12-28 (second card), not by the builder or the auditor."
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-R9 (owner). P6-10 follow-up: pre-register and run retrieval-level degradation and a truly harmless candidate, with a metric shown to move under the degradation on a fixture first | Phase 7, the failure-injection benchmark |"
+   ],
+   [
+    "docs/PHASE_GATES.md",
+    "| P6-R10 (owner). The rule that a question which always fails only with the candidate blocks a release (decision O2 of the earlier card) is KEPT | Decided by the owner on 2026-12-28 |"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "An independent re-check of the fixes of F1 and F2 is pending; it runs in a separate session and its result is not known here."
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "The owner decided the gates on 2026-12-28 (second card). Closed: P6-2, P6-3, P6-4, P6-7, P6-9, P6-11, P6-12, P6-13 and P6-14. Closed as limited: P6-5 and P6-6; the model hardly varies, so the A/A test and the repeats say little about quality. Open until the re-check has been reported and triaged: P6-1 and P6-8. Open and not met: P6-10;"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "no live run has shown the gate catching a worse prompt or passing a harmless one. Its next step is a new, pre-registered test in Phase 7 (register row `P6-R9`); no further live degradation test is run in Phase 6."
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "Phase 6A is not started."
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "The judge stays ADVISORY, because its labels are written by an AI; the owner will label the claims, and that labelling must be finished before Phase 11A starts."
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "The merge of `phase-6/implementation` and the tag `phase-6-complete` are the owner's and have not happened."
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "The builder's decisions P6-D26 to P6-D38 wait for the owner's review."
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "The builder's own review is the only review of the fixes so far."
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "(1) the independent re-check of the fixes of F1 and F2 is reported and triaged, then the owner decides P6-1 and P6-8"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "Built, audited (READY WITH LIMITATIONS), fixed by the builder, independent re-check pending. Decided by the owner on 2026-12-28: nine gates closed; closed as limited: P6-5 and P6-6; open: P6-1, P6-8 and P6-10; P6-10 not met with a live model in test 1 or test 2. Not merged, not tagged |"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "| Phase 6: decide P6-1 to P6-14 | Done 2026-12-28 for eleven gates; P6-1, P6-8 and P6-10 stay open | Owner |"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "| Phase 6: independent re-check of the fixes of F1 and F2, then P6-1 and P6-8 | Pending, in a separate session | Owner |"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "| Phase 6: review P6-D26 to P6-D38 | Open | Owner |"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "| Phase 6: merge into `main`, tag `phase-6-complete` | Not done | Owner |"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "| Phase 7: new test for P6-10 (register row `P6-R9`) | Open, in Phase 7 | Owner, Claude |"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "| Phase 6 gates P6-1 to P6-14 | Nine closed and two closed as limited by the owner on 2026-12-28 (PHASE_GATES.md, Phase 6); P6-1, P6-8 and P6-10 are open. Phase 6A is not authorised by this |"
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "The fix-close was the builder's own review."
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "The builder closed no gate."
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "The reworded prompt was pre-registered as benign; it was not harmless (it breaks q15 in every repeat). So P6-10"
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "The reworded candidate (pre-registered as benign; it was not harmless (it breaks q15 in every repeat)) passed in test 1"
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "P6-D26 to P6-D38 are still to be reviewed by the owner. `P6-F8` is open."
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "When this table was written, no gate was closed. Only the owner closes one."
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| open | decide after the independent re-check of F1 (P6-1 stays open, 2026-12-28) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed by the owner on 2026-12-28 (P6-2) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed by the owner on 2026-12-28 (P6-3) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed by the owner on 2026-12-28 (P6-4) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed as limited by the owner on 2026-12-28 (P6-5) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed as limited by the owner on 2026-12-28 (P6-6) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed by the owner on 2026-12-28 (P6-7) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| open | decide after the independent re-check of F2 (P6-8 stays open, 2026-12-28) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed by the owner on 2026-12-28 (P6-9) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| open | not met and still open (owner, 2026-12-28); next step: register row `P6-R9`, Phase 7 |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed by the owner on 2026-12-28 (P6-11) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed by the owner on 2026-12-28 (P6-12) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed by the owner on 2026-12-28 (P6-13) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| built | none: closed by the owner on 2026-12-28 (P6-14) |"
+   ],
+   [
+    "docs/phase-6/RTM.md",
+    "| the owner decided on 2026-12-28 (PHASE_GATES, Phase 6) | fixture | built | decide P6-1, P6-8 and P6-10 |"
    ]
   ],
   "rtm": {
@@ -1247,10 +1486,48 @@
     "G10",
     "H2",
     "FC28",
-    "FC29"
+    "FC29",
+    "G1",
+    "G8"
    ],
    "planned": [],
-   "built": 114
+   "built": 112
+  },
+  "gates_note": "The states before the decisions of the second card. The present ones are in owner_gate_decisions; the check compares those through matrices, quotations and must_say. The check and its tests were not to be changed on 2026-12-28, and with closed gates here the check would reject a sentence of ADR-0022 that one of its tests needs.",
+  "owner_gate_decisions": {
+   "date": "2026-12-28",
+   "decided_by": "the owner",
+   "source": "the owner's prompt P6-CLOSE-RECORDS (second card)",
+   "gates": {
+    "P6-1": "open",
+    "P6-2": "closed",
+    "P6-3": "closed",
+    "P6-4": "closed",
+    "P6-5": "closed as limited",
+    "P6-6": "closed as limited",
+    "P6-7": "closed",
+    "P6-8": "open",
+    "P6-9": "closed",
+    "P6-10": "open",
+    "P6-11": "closed",
+    "P6-12": "closed",
+    "P6-13": "closed",
+    "P6-14": "closed"
+   },
+   "open_because": {
+    "P6-1": "independent re-check of F1 pending",
+    "P6-8": "independent re-check of F2 pending",
+    "P6-10": "not met"
+   },
+   "decisions": {
+    "D-A": "GATES CLOSED BY THE OWNER: P6-2, P6-3, P6-4, P6-7, P6-9, P6-11, P6-12, P6-13, P6-14 are CLOSED. P6-5 and P6-6 are CLOSED AS LIMITED (the model hardly varies, so the A/A test and the repeats say little about quality). P6-1 and P6-8 stay OPEN until the independent re-check of the F1 and F2 fixes has been reported and triaged. P6-10 stays OPEN (\"not met\"): no live run has shown the gate catching a worse prompt (test 1 inconclusive, exit 12; test 2 inconclusive, exit 12, groundedness did not fall: mean change +0.035, 95% interval -0.090 to 0.160) or passing a harmless one (the reworded prompt, pre-registered as benign, was in fact NOT harmless: it broke question q15 in all 3 repeats and was blocked by the always-failing-question rule, exit 10).",
+    "D-B": "INDEPENDENT RE-CHECK: the owner asked for a short independent re-check of the F1 and F2 fixes before P6-1 and P6-8 can be decided; it is running in a separate session; its result is not known when you write.",
+    "D-C": "P6-10 NEXT STEP: a new test in Phase 7 (the failure-injection benchmark): retrieval-level degradation (wrong or empty retrieved context) and a truly harmless candidate, both pre-registered there, run there. No further live degradation test is run in Phase 6.",
+    "D-D": "The always-failing-question rule (owner decision O2 of the earlier card) is KEPT.",
+    "D-E": "The delegated decisions P6-D1 to P6-D25 and ADR-0022 were accepted earlier today by the owner; P6-D26 to P6-D38 (docs/phase-6/PLAN.md section 9.2) stay \"owner review pending\": do NOT mark them accepted.",
+    "D-F": "The owner has not yet supplied the audit's remaining S3 and S4 findings (F8).",
+    "D-G": "The independent audit and re-check are the only independent checks; the fix-close was the builder's own review."
+   }
   }
  }
 }

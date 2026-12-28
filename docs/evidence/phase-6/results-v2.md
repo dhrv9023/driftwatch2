@@ -98,7 +98,7 @@ Not decided here, and nothing was tried:
 
 1. P6-10 stays not met, with this result as the reason.
 2. A new pre-registered test with metrics that can see the difference, more reviewed questions (`P6-R2`) or a model that follows instructions better. It belongs to a later phase.
-3. Whether one question that always fails should block (O2) a candidate that is harmless otherwise.
+3. Whether one question that always fails should block (O2) a candidate. The reworded prompt was pre-registered as benign; it was not harmless (it breaks q15 in every repeat).
 
 ## 6. Raw files
 

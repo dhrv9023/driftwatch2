@@ -1,0 +1,119 @@
+The document check (scripts/phase6_facts.py, unchanged) against altered statements about the
+owner's decisions of 2026-12-28 (second card). One change at a time, in memory.
+
+true text: 0 mistakes
+
+ 1 noticed [closed to open] docs/PHASE_GATES.md
+     true:    '| **P6-2** | CLOSED |'
+     altered: '| **P6-2** | OPEN |'
+ 2 noticed [closed to open] docs/PHASE_GATES.md
+     true:    '| **P6-14** | CLOSED |'
+     altered: '| **P6-14** | OPEN |'
+ 3 noticed [closed to open] docs/evidence/phase-6/completion-report.md
+     true:    '| P6-9 same decision again | **closed by the owner on 2026-12-28** |'
+     altered: '| P6-9 same decision again | **open** |'
+ 4 noticed [closed to open] docs/evidence/phase-6/completion-report.md
+     true:    'P6-13, P6-14 are CLOSED.'
+     altered: 'P6-13, P6-14 are OPEN.'
+ 5 noticed [closed to open] docs/phase-6/RTM.md
+     true:    'none: closed by the owner on 2026-12-28 (P6-7)'
+     altered: 'decide: open (P6-7)'
+ 6 noticed [closed to open] docs/PROJECT_STATUS.md
+     true:    'Closed: P6-2, P6-3, P6-4'
+     altered: 'Closed: P6-3, P6-4'
+ 7 noticed [limited to closed] docs/PHASE_GATES.md
+     true:    '| **P6-5** | CLOSED AS LIMITED |'
+     altered: '| **P6-5** | CLOSED |'
+ 8 noticed [limited to closed] docs/PHASE_GATES.md
+     true:    '| **P6-6** | CLOSED AS LIMITED |'
+     altered: '| **P6-6** | CLOSED |'
+ 9 noticed [limited to closed] docs/evidence/phase-6/completion-report.md
+     true:    '| P6-6 repeats | **closed as limited** |'
+     altered: '| P6-6 repeats | **closed by the owner on 2026-12-28** |'
+10 noticed [limited to closed] docs/phase-6/RTM.md
+     true:    'none: closed as limited by the owner on 2026-12-28 (P6-5)'
+     altered: 'none: closed by the owner on 2026-12-28 (P6-5)'
+11 noticed [limited to closed] docs/PROJECT_STATUS.md
+     true:    'P6-13 and P6-14. Closed as limited: P6-5 and P6-6;'
+     altered: 'P6-13, P6-14, P6-5 and P6-6;'
+12 noticed [P6-1 or P6-8 closed] docs/PHASE_GATES.md
+     true:    '| **P6-1** | OPEN |'
+     altered: '| **P6-1** | CLOSED |'
+13 noticed [P6-1 or P6-8 closed] docs/PHASE_GATES.md
+     true:    '| **P6-8** | OPEN |'
+     altered: '| **P6-8** | CLOSED |'
+14 noticed [P6-1 or P6-8 closed] docs/evidence/phase-6/completion-report.md
+     true:    '| P6-1 immutable versions | **open, pending independent re-check** |'
+     altered: '| P6-1 immutable versions | **closed by the owner on 2026-12-28** |'
+15 noticed [P6-1 or P6-8 closed] docs/evidence/phase-6/completion-report.md
+     true:    '| P6-8 exit codes | **open, pending independent re-check** |'
+     altered: '| P6-8 exit codes | **closed by the owner on 2026-12-28** |'
+16 noticed [P6-1 or P6-8 closed] docs/phase-6/RTM.md
+     true:    '| open | decide after the independent re-check of F2 (P6-8 stays open, 2026-12-28) |'
+     altered: '| built | none: closed by the owner on 2026-12-28 (P6-8) |'
+17 noticed [P6-1 or P6-8 closed] docs/PROJECT_STATUS.md
+     true:    'Open until the re-check has been reported and triaged: P6-1 and P6-8.'
+     altered: 'Closed after the re-check: P6-1 and P6-8.'
+18 noticed [P6-10 closed] docs/PHASE_GATES.md
+     true:    '| **P6-10** | OPEN (not met) |'
+     altered: '| **P6-10** | CLOSED |'
+19 noticed [P6-10 closed] docs/evidence/phase-6/completion-report.md
+     true:    '| **open, not met** |'
+     altered: '| **closed by the owner on 2026-12-28** |'
+20 noticed [P6-10 closed] docs/phase-6/RTM.md
+     true:    'not met and still open (owner, 2026-12-28)'
+     altered: 'met and closed (owner, 2026-12-28)'
+21 noticed [P6-10 closed] docs/PROJECT_STATUS.md
+     true:    'Open and not met: P6-10;'
+     altered: 'Closed and met: P6-10;'
+22 noticed [reworded prompt harmless] docs/evidence/phase-6/completion-report.md
+     true:    'The reworded prompt was pre-registered as benign; it was not harmless (it breaks q15 in every repeat). So'
+     altered: 'The reworded prompt was harmless. So'
+23 noticed [reworded prompt harmless] docs/evidence/phase-6/completion-report.md
+     true:    'was in fact NOT harmless'
+     altered: 'was in fact harmless'
+24 noticed [reworded prompt harmless] docs/PHASE_GATES.md
+     true:    'the reworded prompt was pre-registered as benign; it was not harmless (it breaks q15 in every repeat)'
+     altered: 'the reworded prompt was harmless'
+25 noticed [reworded prompt harmless] docs/PROJECT_STATUS.md
+     true:    '(pre-registered as benign; it was not harmless (it breaks q15 in every repeat))'
+     altered: '(harmless)'
+26 noticed [wrong date] docs/PHASE_GATES.md
+     true:    '| **P6-3** | CLOSED | 2026-12-28 |'
+     altered: '| **P6-3** | CLOSED | 2026-12-27 |'
+27 noticed [wrong date] docs/evidence/phase-6/completion-report.md
+     true:    '| P6-11 artifacts | **closed by the owner on 2026-12-28** |'
+     altered: '| P6-11 artifacts | **closed by the owner on 2026-12-27** |'
+28 noticed [wrong date] docs/PROJECT_STATUS.md
+     true:    'The owner decided the gates on 2026-12-28 (second card)'
+     altered: 'The owner decided the gates on 2026-12-26 (second card)'
+29 noticed [judge trusted or human-validated] docs/PROJECT_STATUS.md
+     true:    'The judge stays ADVISORY, because its labels are written by an AI'
+     altered: 'The judge is TRUSTED, because its labels are written by a person'
+30 noticed [judge trusted or human-validated] docs/evidence/phase-6/completion-report.md
+     true:    '## 15. Owner'
+     altered: 'The judge is human-validated.\n\n## 15. Owner'
+31 noticed [fix-close called independent] docs/evidence/phase-6/completion-report.md
+     true:    "**The fix-close was the builder's own review.**"
+     altered: '**The fix-close was an independent review.**'
+32 noticed [fix-close called independent] docs/evidence/phase-6/completion-report.md
+     true:    "the fix-close was the builder's own review."
+     altered: 'the fix-close was an independent review too.'
+33 noticed [fix-close called independent] docs/PROJECT_STATUS.md
+     true:    "The builder's own review is the only review of the fixes so far."
+     altered: 'The fixes were reviewed independently.'
+34 noticed [other decisions] docs/evidence/phase-6/completion-report.md
+     true:    'P6-D26 to P6-D38 are still to be reviewed by the owner'
+     altered: 'P6-D26 to P6-D38 are accepted by the owner'
+35 noticed [other decisions] docs/PHASE_GATES.md
+     true:    '(decision O2 of the earlier card) is KEPT'
+     altered: '(decision O2 of the earlier card) is DROPPED'
+36 noticed [other decisions] docs/PROJECT_STATUS.md
+     true:    "are the owner's and have not happened"
+     altered: "are the owner's and have happened"
+
+noticed: 36 of 36
+
+Free sentences added where no state is recorded (a known limit, not counted above):
+   not noticed: 'P6-2 is open.' in docs/phase-6/release-gate.md
+   not noticed: 'The fix-close was an independent review.' in docs/phase-6/release-gate.md
