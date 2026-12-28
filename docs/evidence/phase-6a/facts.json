@@ -7,7 +7,7 @@
   },
   "6A-2": {
    "state": "open",
-   "evidence": "tests, proof, sweep (criterion met). Missing: the live quiet run I2"
+   "evidence": "tests, proof, sweep (criterion met). Missing: the live quiet run I2, not done"
   },
   "6A-3": {
    "state": "ready",
@@ -39,11 +39,11 @@
   },
   "6A-10": {
    "state": "open",
-   "evidence": "tests and proof (stale after 124 s). Missing: the live check I3"
+   "evidence": "tests and proof (stale after 124 s). Missing: the live check I3, not done"
   },
   "6A-11": {
    "state": "limited",
-   "evidence": "starts with the stack without an error (proof). Its profile is not measured yet (I1)"
+   "evidence": "starts with the stack without an error (proof). Its profile is not measured (I1 not done)"
   }
  },
  "tests": {
@@ -95,7 +95,8 @@
  ],
  "ci_runs": {
   "52355203674": "green",
-  "52365791648": "green"
+  "52365791648": "green",
+  "52392603872": "green"
  },
  "locked": {
   "docs/phase-6a/PREREGISTRATION.md": "5833b042635563e4171c89c41ee4f0fc46ac64b1f8891f92e40d05d574e106e7"

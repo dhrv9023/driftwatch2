@@ -52,6 +52,8 @@ Every level:
 
 **What this does not show.** One model, one collection of documents, 40 questions of which 20 are AI drafts that nobody reviewed, and one laptop. The increase was multiplied in, evenly for every request; a real fault often hits some requests much and others not at all, and a change of the slowest few percent alone is not found by design. Drawing answers singly ignores that three of them belong to the same question. The bound of the false-alert rate holds for the difference between two sessions on the same evening, not for changes over days.
 
+**Sections 2 to 4: not done.** On 2026-12-29 the start condition "no browser" was not met for the two hours that the procedure allows ([completion report](completion-report.md), section 1).
+
 ## 2. Compose profile of the runner (I1), kinds `fixture` (A, D) and `live-model` (M)
 
 Procedure: pre-registration, section 5. A: core without the runner. D: with it. M: with it, while a model generates.

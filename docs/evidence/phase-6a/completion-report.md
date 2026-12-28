@@ -8,7 +8,9 @@
 
 ## 1. Verdict
 
-**Built, with evidence from tests, a proof and a sweep. The live measurements have not been made yet:** the Compose profile (I1), the quiet run (I2) and the staleness check (I3) are section 5 to 7 of the pre-registration. Until then the runner is in the core profile, as the pre-registration says, and the gates that need them are open. An independent audit and the owner's decision come after that.
+**Built, with evidence from tests, a proof and a sweep. The live measurements were NOT done.** On 2026-12-29 the profile measurement (I1) waited two hours for its start conditions, from about 03:19 to 05:19 local time. One was never met: a browser was running (background processes without a window). The pre-registration says that a measurement is then not done, and the rule was not changed. The quiet run (I2) and the staleness check (I3) have the same condition and were not started. No run was made, so there is no result, good or bad. The runner stays in the core profile, as the pre-registration says for the time until the measurement; that is not a decision about it.
+
+Short dry runs of the scripts worked before that; they keep nothing, use shortened times and are no evidence. **To finish:** no browser process, mains power, about four hours without use of the laptop, then `python scripts/measure_p6a.py i1` and `python scripts/measure_p6a.py i2`. After that an independent audit and the owner's decision.
 
 ## 2. What was built
 
@@ -31,8 +33,8 @@ No dependency from outside, no image and no model was added. The event contract 
 | D Detectors, sweep | `e59ed8b`, `fd867a8` | the same | green |
 | E Runner, Compose, CI | `27ada25` | the same | green |
 | F Proof, facts, guide | `dc542f5`, `1bd65d3` | the same | green |
-| G, H Self-review, records | the commit of this report | in the builder's final message | |
-| I Measurements | see section 1 | in the builder's final message | |
+| G, H Self-review, records | `c9b9483` | 52392603872 | green |
+| I Measurements | none | none | **not done**, see section 1 |
 
 ## 4. Gate matrix
 
@@ -42,7 +44,7 @@ No dependency from outside, no image and no model was added. The event contract 
 | Gate | State | Evidence |
 | --- | --- | --- |
 | 6A-1 | ready | configuration files, tests; values set before the code |
-| 6A-2 | open | tests, proof, sweep (criterion met). Missing: the live quiet run I2 |
+| 6A-2 | open | tests, proof, sweep (criterion met). Missing: the live quiet run I2, not done |
 | 6A-3 | ready | tests, proof, sweep (criterion met); `unknown` and `estimated` left out and counted |
 | 6A-4 | limited | tests, proof, sweep. Lexical groundedness only, 40 questions of which 20 were reviewed by nobody; the judge is off and ADVISORY |
 | 6A-5 | ready | tests of every state, proof with every service down, and the database refuses an `ok` without a baseline |
@@ -50,8 +52,8 @@ No dependency from outside, no image and no model was added. The event contract 
 | 6A-7 | ready | migration, store, suppression, references, kill of the runner at each step |
 | 6A-8 | ready | tests, proof, random queries |
 | 6A-9 | ready | ADR-0023, still Proposed; test of the imports |
-| 6A-10 | open | tests and proof (stale after 124 s). Missing: the live check I3 |
-| 6A-11 | limited | starts with the stack without an error (proof). Its profile is not measured yet (I1) |
+| 6A-10 | open | tests and proof (stale after 124 s). Missing: the live check I3, not done |
+| 6A-11 | limited | starts with the stack without an error (proof). Its profile is not measured (I1 not done) |
 <!-- /6a -->
 
 ## 5. The values of the detectors
@@ -223,7 +225,7 @@ All were made under delegation; [ADR-0023](../../ADR/0023-phase-6a-decisions.md)
 
 ## 12. NOT RUN and not verified
 
-- The measurements I1, I2 and I3: not yet.
+- **The measurements I1, I2 and I3: NOT DONE**, because a start condition was not met (section 1). So it is not known whether the detectors stay quiet on real traffic, nor what the runner costs the laptop.
 - An independent audit.
 - A real fault in a real application; another model, corpus or computer; traffic of real users.
 - More than a few hours of running; a database with weeks of detections.

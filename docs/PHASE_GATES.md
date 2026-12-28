@@ -643,7 +643,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Accessibility check tool; owner confirmation of WCAG 2.2 AA (10A-7) | Phase 10A |
 | A/A tolerance and repeats; N repeats; uncertainty method and level; minimum sample; policy thresholds; exit codes | Phase 6 |
 | Detector windows, baselines, methods, parameters, sample rate, severity levels; runner placement; alert fingerprint fields | **Set 2026-12-28 under delegation, owner review pending** ([pre-registration](phase-6a/PREREGISTRATION.md) section 1; ADR-0023) |
-| Compose profile membership of the detector runner (ADR-0011 amendment, decided with a measurement) | Phase 6A |
+| Compose profile membership of the detector runner (ADR-0011 amendment, decided with a measurement) | Phase 6A: **not measured yet**; core until then (Phase 6A completion report, section 1) |
 | Benchmark repeats, seeds, calibration/held-out split sizes, unit of analysis, severity grid; LLM-side benign-control decision | Phase 7 |
 | ML dataset design, drift thresholds, binning, correction method | Phase 8 |
 | Alert statuses, grouping and cooldown parameters | Phase 9 |

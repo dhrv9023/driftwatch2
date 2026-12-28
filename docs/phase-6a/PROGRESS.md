@@ -29,8 +29,8 @@ Phase 6 is not merged and `phase-6-complete` does not exist, so this branch star
 | D Detectors, sweep | done; the criterion was met by all four; run once | `e59ed8b`, `fd867a8` | 52365791648 green |
 | E Runner, Compose, CI | done | `27ada25` | 52365791648 green |
 | F Proof | done: 36 of 36 checks | `dc542f5` | 52365791648 green |
-| G, H Self-review, records | done: 80 mutations, probes, three random orders, fresh clone | this commit | pending |
-| I Measurements | dry runs passed; not measured yet | | |
+| G, H Self-review, records | done: 80 mutations, probes, three random orders, fresh clone | `c9b9483` | 52392603872 green |
+| I Measurements | **not done**: a browser was running for the two hours of waiting on 2026-12-29 | | |
 
 Order of work: detectors and the sweep came before the schema, because the schema stores what they give. Stages B to F were not pushed one by one but together, after the whole suites had run: a deviation from "push at every stage".
 
