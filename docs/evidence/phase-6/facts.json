@@ -297,6 +297,37 @@
      "skipped": 0
     },
     "source": "docs/evidence/phase-6/completion-report.md"
+   },
+   {
+    "what": "integration with the roles, seed 621",
+    "counts": {
+     "passed": 261,
+     "failed": 1
+    },
+    "source": "outputs/integration-orders-fix-close.txt"
+   },
+   {
+    "what": "integration with the roles, seeds 622 and 623",
+    "counts": {
+     "passed": 262
+    },
+    "source": "outputs/integration-orders-fix-close.txt"
+   },
+   {
+    "what": "unit and contract, c40d70e",
+    "counts": {
+     "passed": 4000,
+     "failed": 0,
+     "skipped": 1
+    },
+    "source": "docs/evidence/phase-6/completion-report.md"
+   },
+   {
+    "what": "the file of the query tests",
+    "counts": {
+     "passed": 36
+    },
+    "source": "outputs/integration-orders-fix-close.txt"
    }
   ],
   "ci_runs": {
@@ -339,6 +370,10 @@
    "52253574073": {
     "commit": "5d9f2d9",
     "result": "green"
+   },
+   "52266588771": {
+    "commit": "43395a0",
+    "result": "green"
    }
   },
   "gates": {
@@ -375,7 +410,9 @@
    "1df3e98": "docs: Phase 6 H and I, live measurements, results, self-review, completion report and their check ag",
    "1f762e4": "fix: redaction finds prefixed, quoted and multi-line credentials; checks run beside the event loop; ",
    "262e158": "docs: Phase 6 stage A, requirements, plan and proposed ADR-0022",
+   "2ca3e14": "fix: audit F3, F6 and F7, the document check notices 82 of 82 false statements",
    "40df43c": "docs: the final check of Phase 5; integration tests in other orders",
+   "43395a0": "test: the locked-table test uses the owner of its own stack",
    "4e00a36": "docs: Phase 6 pre-registration, values, prompts and policy before any code",
    "4eb1e78": "feat: Phase 6 E, driftwatch release check and GET /v1/comparisons/{decision_id}",
    "50eae5e": "docs: Phase 0 baseline before remediation",
@@ -408,7 +445,9 @@
    "8 of 8": "outputs/kill-registry.txt",
    "4 of 28": "audit of 1df3e98",
    "82 of 82": "tests/contract/test_phase6_statements.py",
-   "14 of 82": "the same list without scripts/phase6_statements.py, 2026-12-28"
+   "14 of 82": "the same list without scripts/phase6_statements.py, 2026-12-28",
+   "60 of 61": "outputs/kill-fix-close.txt",
+   "16 of 16": "outputs/kill-fix-close.txt"
   },
   "locked": {
    "docs/phase-6/PREREGISTRATION.md": "3a47ea67014376205d4413abadee403c4abb90c2b900cf4edf0d8f49f0daa919",
@@ -436,17 +475,33 @@
     "P6-12": "ready",
     "P6-13": "ready",
     "P6-14": "ready"
+   },
+   "14. Fix-close, 2026-12-28": {
+    "P6-1": "limited",
+    "P6-2": "ready",
+    "P6-3": "ready",
+    "P6-4": "ready",
+    "P6-5": "limited",
+    "P6-6": "limited",
+    "P6-7": "ready",
+    "P6-8": "limited",
+    "P6-9": "ready",
+    "P6-10": "not met",
+    "P6-11": "ready",
+    "P6-12": "ready",
+    "P6-13": "ready",
+    "P6-14": "ready"
    }
   },
   "gate_states": {
-   "P6-1": "ready",
+   "P6-1": "limited",
    "P6-2": "ready",
    "P6-3": "ready",
    "P6-4": "ready",
    "P6-5": "limited",
-   "P6-6": "ready",
+   "P6-6": "limited",
    "P6-7": "ready",
-   "P6-8": "ready",
+   "P6-8": "limited",
    "P6-9": "ready",
    "P6-10": "not met",
    "P6-11": "ready",
@@ -454,7 +509,14 @@
    "P6-13": "ready",
    "P6-14": "ready"
   },
-  "said": {},
+  "said": {
+   "docs/evidence/phase-6/results.md": [
+    [
+     "P6-10",
+     "not met"
+    ]
+   ]
+  },
   "must_say": [
    [
     "docs/PROJECT_STATUS.md",
@@ -635,6 +697,34 @@
    [
     "docs/phase-6/audit-triage.md",
     "| F8 | S3, S4 | Audit S3/S4 findings not itemised in the fix prompt: owner to supply audit-report.md "
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "The fixes were made and checked by the builder. Nobody has audited them."
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "No gate is closed. Only the owner closes one."
+   ],
+   [
+    "docs/evidence/phase-6/self-review-fix-close.md",
+    "The fixes were NOT audited independently."
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "The judge is ADVISORY; 160 labels are made by an AI; q21 to q40 are drafted by an AI and reviewed by nobody."
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "| O2 | A question that fails in every repeat of the candidate and never in the baseline must block | built: reason `question_always_fails`, exit code 10 |"
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "| O3 | Quality tolerance 0.10 instead of 0.15, as a new pre-registration; the old policy and results keep 0.15 | built: [sample-rag-2.json](../../../release/policies/sample-rag-2.json) is the default |"
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "| O4 | P6-D1 to P6-D25, ADR-0022 and the other values are accepted | recorded in the ADR |"
    ]
   ],
   "rtm": {

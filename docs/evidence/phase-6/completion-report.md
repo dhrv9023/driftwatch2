@@ -136,3 +136,90 @@ All of P6-D1 to P6-D25, with the rejected alternative and the way back, are in [
 | A case that fails in every repeat can pass | owner |
 | A/A test with a source of noise in the answers (temperature above 0, or another runtime) | Phase 7 |
 | Intervals too wide for changes below about 0.15: more reviewed questions | Phase 7 |
+
+## 14. Fix-close, 2026-12-28
+
+Work after the independent audit of `1df3e98` (READY WITH LIMITATIONS: one S1, two S2, four S3, five S4; [triage](../../phase-6/audit-triage.md)). Sections 1 to 13 describe the state before it. **The fixes were made and checked by the builder. Nobody has audited them.**
+
+### 14.1 The findings
+
+| Finding | What was done | Commit | Tests | Proof that they notice |
+|---|---|---|---|---|
+| F1 (S1) the application could rewrite a released version | The application has a database role of its own without the rights to do it; it refuses to run with a powerful one; the triggers always fire; `poe check-registry` compares the registry with a listing | `e38cfa6` | RTM FC1 to FC9 | 16 of 16 changes of the roles, the registry and its check are caught ([outputs](outputs/kill-fix-close.txt)). `test_before_the_fix_a_version_and_its_hash_could_be_rewritten` makes the attack on the old state |
+| F2 (S2) the hash of a saved run covered only its answers | Format 2 covers the whole run; releases, dataset, evaluators and evidence kind are verified before a decision; an unknown file counts as a fixture | `77b1975` | RTM FC10 to FC16 | 17 changes: 16 caught, one changes nothing. The attack of the audit gave exit code 0 on `5d9f2d9` and gives 11 now |
+| F3 (S2) the document check missed most false statements | Sentences made from the sources, known forms, tables ([PLAN](../../phase-6/PLAN.md), P6-D38) | `2ca3e14` | RTM FC25 | 82 of 82 false statements are noticed, 14 of 82 without the new part |
+| F5 (S3) M21, M23, M24, M28, M31 | A test for each; stricter code for the first three | `77b1975` | RTM FC17 to FC21 | each of the five is caught, by the test named in the RTM |
+| F6 (S3) wrong commit in the manifest | Entry corrected; every entry is compared with what its file says | `2ca3e14` | RTM FC26 | in the list of false statements |
+| F7 (S3) PROJECT_STATUS out of date | Corrected and checked | `2ca3e14` | RTM FC27 | in the list of false statements |
+| F8 (S3, S4) not itemised in the fix prompt | Register row `P6-F8`; the text of these findings is not in the repository | | FC28, open | |
+
+### 14.2 The owner's decisions, 2026-12-28
+
+| Id | Decision | State |
+|---|---|---|
+| O1 | P6-10: "Run a second test" | pre-registered in [version 2](../../phase-6/PREREGISTRATION-v2.md); **not run yet**: it is the last step |
+| O2 | A question that fails in every repeat of the candidate and never in the baseline must block | built: reason `question_always_fails`, exit code 10 |
+| O3 | Quality tolerance 0.10 instead of 0.15, as a new pre-registration; the old policy and results keep 0.15 | built: [sample-rag-2.json](../../../release/policies/sample-rag-2.json) is the default |
+| O4 | P6-D1 to P6-D25, ADR-0022 and the other values are accepted | recorded in the ADR |
+
+### 14.3 Gate matrix after the fixes
+
+**No gate is closed.** Only the owner closes one.
+
+| Gate | State | Evidence and what is missing | Kind |
+|---|---|---|---|
+| P6-1 immutable versions | limited | F1 is fixed and tested; no independent confirmation yet. The owner role of the database can still rewrite, which is only found by comparison | stub, fixture |
+| P6-2 pairing, metadata | ready | tests; what was in use is recorded and compared | fixture, live-model |
+| P6-3 rules, missing data | ready | tests | fixture |
+| P6-4 fails closed | ready | tests, proof, kill proofs | fixture, stub |
+| P6-5 A/A test | limited | test 1: 0 false fails in 30 trials, upper bound 0.095, with almost no noise in quality; again with version 2 as the last step | live-model |
+| P6-6 repeats | limited | 3 repeats, recorded; they tell little, because the model repeats itself | live-model |
+| P6-7 uncertainty | ready | intervals and seed in every decision | live-model |
+| P6-8 exit codes | limited | F2 is fixed and tested; no independent confirmation yet | stub |
+| P6-9 same decision again | ready | 4 of 4 repeated decisions of test 1; again with version 2 as the last step | live-model, stub |
+| P6-10 degraded fails, in-policy passes | not met | test 1 was inconclusive; the second, pre-registered test is the last step | live-model |
+| P6-11 artifacts | ready | decisions of format 2 name what was verified | live-model |
+| P6-12 CI says its kind | ready | as before; the example pipeline has never run | stub |
+| P6-13 judge | ready | tests with four kinds of record; no judge ran | fixture |
+| P6-14 comparison API | ready | API tests, proof | stub |
+
+### 14.4 Tests
+
+| What | Result | Kind |
+|---|---|---|
+| Unit and contract tests | 4,000 passed, 0 failed, 1 skipped (a test of paths that Windows does not have) | fixture |
+| The whole integration suite, seeds 621, 622 and 623 | 621: 1 failed, 261 passed (a fault of the test, corrected); 622 and 623: 262 passed each | stub |
+| Each integration test alone | **not complete:** 38 of 262 were run and passed; stopped because the laptop was in use and had less than 1 GB of memory free | stub |
+| Proofs of Phases 2 to 6 with the role of the application | passed | stub |
+| Changes put in on purpose | 60 of 61 changes caught; one changes nothing ([outputs](outputs/kill-fix-close.txt)) | fixture, stub |
+
+The [self-review of the fixes](self-review-fix-close.md) has the probes and what they found.
+
+### 14.5 DECISIONS FOR OWNER REVIEW
+
+P6-D26 to P6-D38 with reason, rejected alternative and way back: [PLAN](../../phase-6/PLAN.md), section 9.2. First:
+
+| Id | What was decided | Question for you |
+|---|---|---|
+| D26, D28 | Two database roles; the application refuses a powerful one | Accept a second password for Compose? An existing volume needs one step |
+| D30 | The digest of the registry is kept in Git | Who compares it, and how often? |
+| D32 | Every decision needs PostgreSQL; an unknown file is a fixture | Accept: somebody with the password of the application can still insert a made-up run |
+| D34 | A/A status `INVALID` beside an invalid decision | Accept |
+| D36 | Policy format 2; the command uses version 2 by default | Accept |
+| D38 | Three kinds of document check; a free false sentence is still not noticed | Accept |
+| PREREGISTRATION-v2 | "Never in the baseline" means both arms of the baseline; at least 1.0 GB of free memory; the words of the second degraded prompt | Accept |
+
+Changed behaviour of audited code (AR-10): [PROGRESS](../../phase-6/PROGRESS.md), section "Behaviour of audited code that changed".
+
+### 14.6 Limits, and what was not verified
+
+- The fixes were not audited independently.
+- Whoever has the owner password of the database can rewrite everything there. Nobody runs the comparison on a schedule.
+- The password of the application is enough to add a made-up run or release. It cannot change an old one.
+- The document check knows its forms and quotations only.
+- Not run: a gate with a paid provider, a gate with the judge on, two gate checks at once, the example pipeline.
+- The judge is ADVISORY; 160 labels are made by an AI; q21 to q40 are drafted by an AI and reviewed by nobody.
+- **Deviation:** stages B, C, D and E share one push. The whole suites ran on the combined tree.
+- **Disclosure:** while the builder looked up the auditor's list of false statements in its own session record, other text of the audit report was shown to it. It was not used; `P6-F8` waits for the owner.
+
+New register rows: `P6-F8` and `P6-R1` to `P6-R8` in [PHASE_GATES](../../PHASE_GATES.md), section 6.

@@ -1,0 +1,72 @@
+evidence kind: fixture and stub (kill proof). One change at a time in a throwaway copy of the tree, then pytest -x.
+C, D, G: unit tests of the gate. R: tests of the roles, the registry and the decisions on a real PostgreSQL.
+
+C01 | F2: an unregistered release is accepted | caught | tests/unit/test_release_verification.py::test_a_made_up_run_that_calls_itself_live_cannot_pass
+C02 | F2: other content than the registered one is accepted | caught | tests/unit/test_release_verification.py::test_an_imported_run_that_does_not_fit_is_invalid[other
+C03 | F2: the release asked for and the one that ran may differ | caught | tests/unit/test_release_verification.py::test_an_imported_run_that_does_not_fit_is_invalid[asked
+C04 | F2: a corrupt registry row is accepted | caught | tests/unit/test_release_verification.py::test_a_release_whose_rows_are_corrupt_is_not_accepted
+C05 | F2: another dataset is accepted | caught | tests/unit/test_release_verification.py::test_an_imported_run_that_does_not_fit_is_invalid[other
+C06 | F2: other evaluators are accepted | caught | tests/unit/test_release_verification.py::test_an_imported_run_that_does_not_fit_is_invalid[other
+C07 | F2: an advisory evaluator is accepted | caught | tests/unit/test_release_verification.py::test_an_imported_run_that_does_not_fit_is_invalid[advisory
+C08 | F2: the evidence kind is not verified | caught | tests/unit/test_release_verification.py::test_a_made_up_run_that_calls_itself_live_cannot_pass
+C09 | F2: the provider of the registered model is not compared | caught | tests/unit/test_release_verification.py::test_even_a_stored_run_is_verified
+C10 | F2: every file counts as a run of the runner | caught | tests/unit/test_release_verification.py::test_an_imported_run_counts_as_a_fixture_and_says_so
+C11 | F2: the hash of the whole run is not checked | caught | tests/unit/test_release_verification.py::test_the_hash_covers_the_whole_run[<lambda>1]
+C12 | F2: the hash leaves out the evidence kind | caught | tests/unit/test_release_verification.py::test_the_hash_covers_the_whole_run[<lambda>3]
+C13 | F2: an unverified run of format 2 is decided | caught | tests/unit/test_release_verification.py::test_the_engine_does_not_decide_a_run_of_format_2_that_nobody_verified
+C14 | F2: what verify found does not reach the decision | caught | tests/unit/test_release_verification.py::test_a_made_up_run_that_calls_itself_live_cannot_pass
+C15 | F2: an imported run keeps the label of the file | caught | tests/unit/test_release_verification.py::test_a_made_up_run_that_calls_itself_live_cannot_pass
+C16 | F2: format 1 may carry fields of format 2 | caught | tests/unit/test_release_verification.py::test_the_formats_cannot_be_mixed[provider]
+C17 | F2: the lookup of a run ignores the project | changes nothing, see below
+D01 | M21: an A/A test without data says PASS | caught | tests/unit/test_release_policy_v2.py::test_an_aa_comparison_without_data_is_not_a_pass
+D02 | M21: PASS stays beside an invalid decision | caught | tests/unit/test_release_policy_v2.py::test_an_aa_comparison_beside_an_invalid_decision_is_not_a_pass
+D03 | M23: another retrieval setup is not noticed before a run | caught | tests/unit/test_release_policy_v2.py::test_another_retrieval_or_user_form_is_found_before_the_first_question
+D04 | M24: another user form is not noticed before a run | caught | tests/unit/test_release_policy_v2.py::test_another_retrieval_or_user_form_is_found_before_the_first_question
+D05 | M23, M24: what was in use is not compared at the decision | caught | tests/unit/test_release_verification.py::test_an_imported_run_that_does_not_fit_is_invalid[other
+D06 | only one look at what was in use is enough | caught | tests/unit/test_release_verification.py::test_an_imported_run_that_does_not_fit_is_invalid[not
+D07 | M28: the unknown cost of a failed answer disappears | caught | tests/unit/test_release_policy_v2.py::test_the_cost_of_a_failed_answer_stays_unknown
+D08 | M31: the folder of a decision on a saved run is not guarded | caught | tests/unit/test_output_guard.py::test_no_command_writes_to_a_bad_place[saved
+D09 | the guard forgets the Markdown file | caught | tests/unit/test_release_check.py::test_a_file_of_somebody_else_is_never_replaced[decision.md]
+D10 | O2: also a question that failed in the baseline blocks | caught | tests/unit/test_release_policy_v2.py::test_a_question_that_always_fails[once
+D11 | O2: one failed repeat is enough | caught | tests/unit/test_release_policy_v2.py::test_a_question_that_always_fails[two
+D12 | O2: the rule needs three repeats | caught | tests/unit/test_release_policy_v2.py::test_a_question_that_always_fails[never
+D13 | O2: the rule applies with one repeat | caught | tests/unit/test_release_policy_v2.py::test_a_question_that_always_fails[one
+D14 | O2: the rule never blocks | caught | tests/unit/test_release_policy_v2.py::test_a_question_that_always_fails[never
+D15 | O2: the repeated baseline counts as the candidate | caught | tests/unit/test_release_policy_v2.py::test_a_question_that_always_fails[never
+D16 | O3: the default is version 1 of the policy | caught | tests/unit/test_release_policy_v2.py::test_the_command_uses_version_2_unless_told_otherwise
+D17 | O3: the tolerance of version 2 is 0.15 | caught | tests/unit/test_release_policy_v2.py::test_version_2_is_the_registered_one
+D18 | O3: < becomes <= at the tolerance | caught | tests/unit/test_release_policy_v2.py::test_the_tolerance_is_one_tenth[700000-pass-groundedness_lexical]
+D19 | O3: >= becomes > for a pass | caught | tests/unit/test_release_policy_v2.py::test_the_tolerance_is_one_tenth[700000-pass-groundedness_lexical]
+G01 | inconclusive passes | caught | tests/unit/test_release_decision.py::test_a_change_that_chance_could_explain_is_inconclusive
+G02 | exit code of inconclusive is 0 | caught | tests/unit/test_release_decision.py::test_a_change_that_chance_could_explain_is_inconclusive
+G03 | exit codes of regression and invalid change places | caught | tests/unit/test_release_verification.py::test_a_made_up_run_that_calls_itself_live_cannot_pass
+G04 | an unpaired answer is accepted | caught | tests/unit/test_release_decision.py::test_it_fails_closed[answer
+G05 | the seed is ignored | caught | tests/unit/test_release_decision.py::test_another_seed_changes_the_interval_and_not_the_measured_change
+G06 | a judge that nobody validated gates | caught | tests/unit/test_release_decision.py::test_the_judge_gates_only_with_a_passing_record_for_itself[None-binding0-False]
+G07 | labels of an AI are enough for the judge | caught | tests/unit/test_release_decision.py::test_the_judge_gates_only_with_a_passing_record_for_itself[record3-binding3-False]
+G08 | the share of failed answers: > becomes >= | caught | tests/unit/test_release_policy_v2.py::test_the_order_of_the_outcomes_stays
+G09 | a run whose storing failed is decided | caught | tests/unit/test_release_verification.py::test_a_run_that_the_store_refuses_is_not_decided
+R01 | the application may update a version | caught | tests/integration/test_database_roles.py::test_the_role_is_set_up_twice_without_a_change
+R02 | the application may delete a stored run | caught | tests/integration/test_database_roles.py::test_the_role_is_set_up_twice_without_a_change
+R03 | the application is a superuser | caught | tests/integration/test_database_roles.py::test_the_role_is_set_up_twice_without_a_change
+R04 | the application may make roles | caught | tests/integration/test_database_roles.py::test_the_role_is_set_up_twice_without_a_change
+R05 | rights that a role had before stay | caught | tests/integration/test_database_roles.py::test_a_right_that_was_given_by_hand_is_found_at_the_next_connection
+R06 | a powerful role is not refused at run time | caught | tests/integration/test_database_roles.py::test_the_application_refuses_to_run_with_a_powerful_role[make_engine0]
+R07 | a role that is still powerful after the setup is accepted | caught | tests/integration/test_database_roles.py::test_a_role_that_is_in_another_role_stops_the_migration
+R09 | the triggers of 0007 fire only in the usual mode | caught | tests/integration/test_database_roles.py::test_before_the_fix_a_version_and_its_hash_could_be_rewritten
+R10 | the table of runs has no trigger | caught | tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table
+R11 | a content that does not fit its hash is not reported | caught | tests/integration/test_database_roles.py::test_the_command_finds_a_version_that_the_owner_wrote_anew
+R12 | a version that the owner wrote anew is not reported | caught | tests/integration/test_database_roles.py::test_the_command_finds_a_version_that_the_owner_wrote_anew
+R13 | a decision may name a release that is not registered | caught | tests/integration/test_release_stack.py::test_the_check_of_the_registry_follows_runs_and_releases
+R14 | a decision may name a run that is not stored | caught | tests/integration/test_release_stack.py::test_the_check_of_the_registry_follows_runs_and_releases
+R15 | a run is found in every project | caught | tests/integration/test_release_stack.py::test_a_stored_run_stays_in_its_project
+R16 | two migrations do not take turns | caught | tests/integration/test_database_roles.py::test_two_migrations_at_the_same_time_take_turns
+R17 | the password is sent as text | caught | tests/integration/test_database_roles.py::test_a_new_password_is_taken_over_and_never_sent_as_text
+
+60 of 61 caught
+
+C17 changes nothing: the hash of a run covers its project_id, so a lookup in other projects finds no other run. R15 makes the same change in the store itself, and that is caught.
+First round: C04, C07, C09, C17, G09, R10, R13, R14, R17 were not caught.
+C04, C07, C09, G09: tests were added. R17: the test did not switch on the log that it searched; it does now.
+R13, R14: the test that notices them was not in the list of that round. R10: the container used an image without the change; caught with an image built from the changed tree.
+R08 was planned and left out: R07 covers it.

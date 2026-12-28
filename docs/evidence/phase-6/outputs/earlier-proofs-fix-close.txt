@@ -1,0 +1,5 @@
+kind: stub | home | the proofs of Phases 2 to 5 again, every service with the role of the application
+poe proof (Phase 2) runs test_scenarios.py, which is part of the integration suite: integration-orders-fix-close.txt
+proof_evaluation: exit code 0; stub: PASSED in 85 s
+proof_observability: exit code 0; stub: PASSED in 109 s
+proof_rag: exit code 0; stub: PASSED

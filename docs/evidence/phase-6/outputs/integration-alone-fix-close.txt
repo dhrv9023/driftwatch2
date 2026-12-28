@@ -1,0 +1,39 @@
+kind: stub | home | NOT COMPLETE: 38 of the 262 integration tests in a pytest process of their own, two at a time; code of 1caffce. Stopped because less than 1 GB of memory was free
+rc=0 tests/integration/test_accept_stack.py::test_redis_runs_with_the_planned_durability_settings 1 passed in 60.54s (0:01:00)
+rc=0 tests/integration/test_accept_stack.py::test_the_migration_created_the_tables 1 passed in 62.04s (0:01:02)
+rc=0 tests/integration/test_accept_stack.py::test_a_wrong_token_is_refused 1 passed in 42.74s
+rc=0 tests/integration/test_accept_stack.py::test_an_accepted_event_is_in_the_stream_before_the_202 1 passed in 45.27s
+rc=0 tests/integration/test_accept_stack.py::test_readiness_is_ready_with_both_stores_up 1 passed in 41.63s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[UPDATE {t} SET project_id = project_id-registry_versions] 1 passed in 43.18s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[UPDATE {t} SET project_id = project_id-release_runs] 1 passed in 33.33s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[UPDATE {t} SET project_id = project_id-release_decisions] 1 passed in 34.18s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DELETE FROM {t}-registry_versions] 1 passed in 27.76s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DELETE FROM {t}-release_runs] 1 passed in 25.87s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DELETE FROM {t}-release_decisions] 1 passed in 22.76s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[TRUNCATE {t}-registry_versions] 1 passed in 24.18s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[TRUNCATE {t}-release_runs] 1 passed in 22.51s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[TRUNCATE {t}-release_decisions] 1 passed in 22.57s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} ADD COLUMN more text-registry_versions] 1 passed in 23.58s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} ADD COLUMN more text-release_runs] 1 passed in 23.68s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} ADD COLUMN more text-release_decisions] 1 passed in 24.89s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} DISABLE TRIGGER USER-registry_versions] 1 passed in 22.83s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} DISABLE TRIGGER USER-release_runs] 1 passed in 35.99s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} DISABLE TRIGGER USER-release_decisions] 1 passed in 35.38s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} OWNER TO CURRENT_USER-release_runs] 1 passed in 37.41s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} OWNER TO CURRENT_USER-registry_versions] 1 passed in 38.77s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TRIGGER {t}_append_only ON {t}-registry_versions] 1 passed in 40.63s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} OWNER TO CURRENT_USER-release_decisions] 1 passed in 41.09s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TRIGGER {t}_append_only ON {t}-release_runs] 1 passed in 44.51s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TRIGGER {t}_append_only ON {t}-release_decisions] 1 passed in 51.56s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE TRIGGER mine BEFORE INSERT ON {t} FOR EACH ROW EXECUTE FUNCTION refuse_change()-release_runs] 1 passed in 31.29s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE TRIGGER mine BEFORE INSERT ON {t} FOR EACH ROW EXECUTE FUNCTION refuse_change()-registry_versions] 1 passed in 38.53s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE RULE mine AS ON INSERT TO {t} DO INSTEAD NOTHING-registry_versions] 1 passed in 32.02s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE TRIGGER mine BEFORE INSERT ON {t} FOR EACH ROW EXECUTE FUNCTION refuse_change()-release_decisions] 1 passed in 32.69s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE RULE mine AS ON INSERT TO {t} DO INSTEAD NOTHING-release_runs] 1 passed in 44.44s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE RULE mine AS ON INSERT TO {t} DO INSTEAD NOTHING-release_decisions] 1 passed in 44.86s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TABLE {t}-registry_versions] 1 passed in 50.17s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TABLE {t}-release_runs] 1 passed in 51.53s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TABLE {t}-release_decisions] 1 passed in 47.45s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} FROM '/tmp/rows'-registry_versions] 1 passed in 49.23s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} FROM '/tmp/rows'-release_runs] 1 passed in 35.09s
+rc=0 tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} FROM '/tmp/rows'-release_decisions] 1 passed in 36.11s

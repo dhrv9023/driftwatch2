@@ -1,0 +1,61 @@
+kind: stub | home | poe proof-release at c40d70e, every service with the role of the application; its lines
+- the gate with the stub
+- the outcomes, by command and API
+- deciding again
+- a saved run with another label
+- the runtime fails
+- the model is pulled again
+- the command is killed
+- PostgreSQL and Redis restart
+- hostile questions
+- privacy, capture off and on
+- the chain of decisions
+- the role of the application
+PASS  a release is registered
+PASS  the stub's decision passes with exit code 0
+PASS  the decision says that no model ran
+PASS  the command says that no model ran
+PASS  a candidate within the policy passes: exit code 0
+PASS  a degraded prompt is a regression: exit code 10
+PASS  an unknown candidate is invalid: exit code 11
+PASS  the reason is named
+PASS  API and command give the same decision
+PASS  another project's decision is not found, exactly like one that does not exist
+PASS  a decision made again is the same byte for byte
+PASS  a decision made again has the same exit code
+PASS  a run with another label is invalid: exit code 11
+PASS  it is not shown as live
+PASS  it is shown as imported
+PASS  a runtime that stops makes the run invalid
+PASS  failed answers are named
+PASS  three busy moments are counted and do not stop the check
+PASS  three busy moments are no regression
+PASS  a model that was pulled again is invalid
+PASS  the mismatch is named
+PASS  no question was asked
+PASS  a killed check leaves a run that says running
+PASS  a killed check stores no decision
+PASS  a killed run cannot pass
+PASS  the restart happened during the check
+PASS  a restart of the services does not disturb a check
+PASS  a hostile question is refused
+PASS  no refusal repeats what was sent
+PASS  the canaries were in the answers
+PASS  the registry is as it was written
+PASS  there is something to search in: database dump
+PASS  there is something to search in: registry records
+PASS  there is something to search in: saved run
+PASS  there is something to search in: decision (JSON)
+PASS  there is something to search in: decision (Markdown)
+PASS  there is something to search in: listing of the registry
+PASS  there is something to search in: output and log of the command
+PASS  there is something to search in: answer of the API
+PASS  there is something to search in: logs of the services
+PASS  there is something to search in: metrics of the API
+PASS  there is something to search in: this record
+PASS  no answer, question or secret in any channel, with capture off and on
+PASS  a prompt is in the registry only, not in a saved run or a report
+PASS  the chain of all decisions holds
+PASS  the application cannot change an append-only table
+PASS  every version, run and decision fits its hash
+stub: PASSED in 177 s

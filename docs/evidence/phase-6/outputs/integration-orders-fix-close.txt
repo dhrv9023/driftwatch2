@@ -1,0 +1,6 @@
+kind: stub | home | the whole integration suite in three random orders from a clean clone
+c40d70e DW_TEST_SEED=621: 1 failed, 261 passed in 988.37s (0:16:28)
+  the failure: test_a_locked_table_ends_in_a_time_out took its lock on another stack (a fault of the test, corrected in 43395a0; its file then: 36 passed)
+1caffce DW_TEST_SEED=622: 262 passed in 967.54s (0:16:07)
+1caffce DW_TEST_SEED=623: 262 passed in 1495.96s (0:24:55)
+after them: 0 containers, 0 volumes

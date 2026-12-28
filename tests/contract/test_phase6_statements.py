@@ -171,6 +171,25 @@ def test_every_false_statement_is_noticed(
     assert list(phase6_facts.mistakes(_with(path, old, new)))
 
 
+def test_a_right_figure_elsewhere_does_not_hide_a_wrong_one() -> None:
+    """The report states the bound in more than one table; each of them is compared."""
+    text = check_docs._read(R)
+    parts = text.split("upper bound 0.095")
+    assert len(parts) > 2
+    for place in range(1, len(parts)):
+        begin, end = (
+            "upper bound 0.095".join(parts[:place]),
+            "upper bound 0.095".join(parts[place:]),
+        )
+        changed = f"{begin}upper bound 0.050{end}"
+
+        def read(path: str, changed: str = changed) -> str:
+            return changed if path == R else check_docs._read(path)
+
+        found = list(phase6_facts.mistakes(read))
+        assert any("upper bound 0.050" in one for one in found)
+
+
 def test_the_manifest_agrees_with_the_files() -> None:
     facts = json.loads(check_docs._read(phase6_facts.FACTS))
     assert list(phase6_statements._manifest(check_docs._read, facts["recorded"])) == []

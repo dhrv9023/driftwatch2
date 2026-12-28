@@ -61,7 +61,7 @@ Work after the independent audit, by the owner's prompt "P6-FIX-CLOSE". Read [au
 | Audited head, start of this work | `1df3e98` |
 | `main` | `efc34fa`, green (run 52240222003), tagged `phase-5-complete` |
 | Delegated decisions | P6-D26 to P6-D37, owner review pending |
-| Next action | stage E |
+| Next action | rest of the single-test runs, then stage H |
 
 | Stage | Result | Commit | CI |
 |---|---|---|---|
@@ -70,7 +70,12 @@ Work after the independent audit, by the owner's prompt "P6-FIX-CLOSE". Read [au
 | B Two database roles (F1) | done: the application connects as `driftwatch_app`, which owns nothing and can change no version, run or decision; migration 0007; `poe check-registry` | `e38cfa6` | with stage D |
 | C Saved runs (F2) | done: format 2, `release_runs`, the run is verified against the registry and the store before a decision | `77b1975` | with stage D |
 | D Five mutants, O2, O3 | done: each of the five changes is noticed by a test; the rule for questions that always fail; policy version 2 is the default | `77b1975` | with the next push |
-| E Documents (F3, F6, F7, F8) | done: 82 of 82 false statements in 12 categories are noticed (without the new part of the check 14 of 82); manifest and status corrected | the commit of this line | with the next push |
+| E Documents (F3, F6, F7, F8) | done: 82 of 82 false statements in 12 categories are noticed (without the new part of the check 14 of 82); manifest and status corrected | `43395a0` | run 52266588771 green, stages B to E |
+| F Hostile and repeated tests | done except the single-test runs: three random orders, 60 of 61 changes caught and one that changes nothing, 19 probes. 38 of the 262 integration tests ran alone; stopped for lack of memory | the commit of this line | with the next push |
+| G Records | done; the results of the live runs are missing | the commit of this line | with the next push |
+| H Measurement | **not started** | | |
+
+**16:18 (IST), 2026-12-28:** less than 1 GB of memory was free, because the laptop is in use. The builder stopped its own test run and removed its containers. No program of the owner was touched.
 
 **Deviation:** stages B, C and D were developed one after the other but share one push, because they change the same functions and the same tests. The whole suites ran on the combined tree and not after each stage.
 

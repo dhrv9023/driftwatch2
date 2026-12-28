@@ -234,6 +234,16 @@ def _met(path: str, text: str, recorded: dict[str, Any]) -> Iterator[str]:
             yield f"{path}: {gate} is {', '.join(sorted(known))}, not {told}"
 
 
+def _bounds(path: str, text: str, derived: dict[str, Any]) -> Iterator[str]:
+    """Every upper bound of an A/A test, also where the right one is written a second time."""
+    if not derived:
+        return
+    known = {f"{one['aa']['bounds'][1]:.3f}" for one in (derived, derived.get("v2")) if one}
+    for told in re.findall(r"\bupper bound (\d\.\d+)", text):
+        if told not in known:
+            yield f"{path}: upper bound {told}: the trials give {', '.join(sorted(known))}"
+
+
 # ----- 3. tables
 
 
@@ -391,6 +401,7 @@ def mistakes(read: Read, facts: dict[str, Any], documents: tuple[str, ...]) -> I
         text = read(path).replace("**", "")
         yield from _patterns(path, text, recorded)
         yield from _met(path, text, recorded)
+        yield from _bounds(path, text, facts["derived"])
     yield from _tables(read, recorded)
     yield from _matrix(read, recorded)
     yield from _manifest(read, recorded)
