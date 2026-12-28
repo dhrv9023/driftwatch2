@@ -157,7 +157,7 @@ Work after the independent audit of `1df3e98` (READY WITH LIMITATIONS: one S1, t
 
 | Id | Decision | State |
 |---|---|---|
-| O1 | P6-10: "Run a second test" | pre-registered in [version 2](../../phase-6/PREREGISTRATION-v2.md); **not run yet**: it is the last step |
+| O1 | P6-10: "Run a second test" | pre-registered in [version 2](../../phase-6/PREREGISTRATION-v2.md) and run once: inconclusive, exit code 12; expected was a regression ([results-v2.md](results-v2.md)) |
 | O2 | A question that fails in every repeat of the candidate and never in the baseline must block | built: reason `question_always_fails`, exit code 10 |
 | O3 | Quality tolerance 0.10 instead of 0.15, as a new pre-registration; the old policy and results keep 0.15 | built: [sample-rag-2.json](../../../release/policies/sample-rag-2.json) is the default |
 | O4 | P6-D1 to P6-D25, ADR-0022 and the other values are accepted | recorded in the ADR |
@@ -172,12 +172,12 @@ Work after the independent audit of `1df3e98` (READY WITH LIMITATIONS: one S1, t
 | P6-2 pairing, metadata | ready | tests; what was in use is recorded and compared | fixture, live-model |
 | P6-3 rules, missing data | ready | tests | fixture |
 | P6-4 fails closed | ready | tests, proof, kill proofs | fixture, stub |
-| P6-5 A/A test | limited | test 1: 0 false fails in 30 trials, upper bound 0.095, with almost no noise in quality; again with version 2 as the last step | live-model |
+| P6-5 A/A test | limited | test 1: 0 false fails in 30 trials, upper bound 0.095, with almost no noise in quality; version 2: PASS with the same figures, one trial inconclusive by latency, and again no noise in quality ([results-v2.md](results-v2.md)) | live-model |
 | P6-6 repeats | limited | 3 repeats, recorded; they tell little, because the model repeats itself | live-model |
 | P6-7 uncertainty | ready | intervals and seed in every decision | live-model |
 | P6-8 exit codes | limited | F2 is fixed and tested; no independent confirmation yet | stub |
-| P6-9 same decision again | ready | 4 of 4 repeated decisions of test 1; again with version 2 as the last step | live-model, stub |
-| P6-10 degraded fails, in-policy passes | not met | test 1 was inconclusive; the second, pre-registered test is the last step | live-model |
+| P6-9 same decision again | ready | 4 of 4 repeated decisions of test 1, and 4 of 4 of version 2 | live-model, stub |
+| P6-10 degraded fails, in-policy passes | not met | both degraded prompts were inconclusive (exit code 12), not a regression. The benign candidate passed in test 1 and is a regression under version 2, because q15 always fails ([results-v2.md](results-v2.md)) | live-model |
 | P6-11 artifacts | ready | decisions of format 2 name what was verified | live-model |
 | P6-12 CI says its kind | ready | as before; the example pipeline has never run | stub |
 | P6-13 judge | ready | tests with four kinds of record; no judge ran | fixture |
@@ -221,5 +221,13 @@ Changed behaviour of audited code (AR-10): [PROGRESS](../../phase-6/PROGRESS.md)
 - The judge is ADVISORY; 160 labels are made by an AI; q21 to q40 are drafted by an AI and reviewed by nobody.
 - **Deviation:** stages B, C, D and E share one push. The whole suites ran on the combined tree.
 - **Disclosure:** while the builder looked up the auditor's list of false statements in its own session record, other text of the audit report was shown to it. It was not used; `P6-F8` waits for the owner.
+
+### 14.7 The second live measurements
+
+[results-v2.md](results-v2.md), commit `bb56f99`, all runs valid, none repeated. M1: PASS. M2: inconclusive, exit code 12, expected 10. M3: regression, exit code 10, expected 0. M4: the same bytes. **P6-10 is not met.** The second degraded prompt did not lower groundedness: +0.035 (-0.090 to 0.160). Nothing was changed after the result.
+
+Registry digest `7b70b810ef63cdab4fe9178e607531ef3b6af0e8774c39423067c9276c6fd6f8` (P6-D30), of the registry of these runs.
+
+Questions for you: does P6-10 stay not met, and should one question that always fails block a candidate that is harmless otherwise (O2)?
 
 New register rows: `P6-F8` and `P6-R1` to `P6-R8` in [PHASE_GATES](../../PHASE_GATES.md), section 6.

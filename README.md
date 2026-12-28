@@ -2,7 +2,7 @@
 
 DriftWatch is intended to become a local-first platform that shows how an application built on language models behaves over time: whether requests fail or slow down, whether answer quality drops, and whether a new prompt or model is safe to release.
 
-**Status: Phase 6 (release gate) is built, not audited and not merged; Phase 5 (offline evaluation) is built and audited.** Events are ingested, stored, measured and shown in dashboards. Answers can be evaluated offline; the optional local judge was measured against labels made by an AI and not by people, so its verdicts are advisory ([result](docs/evidence/phase-5/results.md)). In its first live test the gate stopped a deliberately degraded prompt only as inconclusive, not as a regression ([result](docs/evidence/phase-6/results.md)).
+**Status: Phase 6 (release gate) is built and audited, and not merged; the fixes after the audit were not audited again; Phase 5 (offline evaluation) is built and audited.** Events are ingested, stored, measured and shown in dashboards. Answers can be evaluated offline; the optional local judge was measured against labels made by an AI and not by people, so its verdicts are advisory ([result](docs/evidence/phase-5/results.md)). In two live tests the gate stopped a deliberately degraded prompt only as inconclusive, not as a regression ([first](docs/evidence/phase-6/results.md), [second](docs/evidence/phase-6/results-v2.md)); in the second it also stopped a candidate that was meant to be harmless.
 
 | Exists today | Does not exist yet |
 |---|---|

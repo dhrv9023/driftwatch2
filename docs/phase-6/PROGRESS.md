@@ -61,7 +61,7 @@ Work after the independent audit, by the owner's prompt "P6-FIX-CLOSE". Read [au
 | Audited head, start of this work | `1df3e98` |
 | `main` | `efc34fa`, green (run 52240222003), tagged `phase-5-complete` |
 | Delegated decisions | P6-D26 to P6-D38, owner review pending |
-| Next action | stage H |
+| Next action | fresh clone, green CI, then stop. The owner: review, then the gates |
 
 | Stage | Result | Commit | CI |
 |---|---|---|---|
@@ -72,8 +72,8 @@ Work after the independent audit, by the owner's prompt "P6-FIX-CLOSE". Read [au
 | D Five mutants, O2, O3 | done: each of the five changes is noticed by a test; the rule for questions that always fail; policy version 2 is the default | `77b1975` | with the next push |
 | E Documents (F3, F6, F7, F8) | done: 82 of 82 false statements in 12 categories are noticed (without the new part of the check 14 of 82); manifest and status corrected | `43395a0` | run 52266588771 green, stages B to E |
 | F Hostile and repeated tests | done: three random orders, 60 of 61 changes caught and one that changes nothing, 19 probes. Each of the 262 integration tests also ran alone, without a failure | `26bd21d`; the single tests: the commit of this line | run 52285932426 green |
-| G Records | done; the results of the live runs are missing | `26bd21d` | run 52285932426 green |
-| H Measurement | **not started** | | |
+| G Records | done | `26bd21d` | run 52285932426 green |
+| H Measurement | done, all runs valid: A/A test passed; degraded prompt: exit code 12, expected 10; reworded prompt: exit code 10, expected 0; decided again: the same bytes. P6-10 is not met ([results](../evidence/phase-6/results-v2.md)) | measured at `bb56f99` | run 52294872862 green |
 
 **16:18 (IST), 2026-12-28:** less than 1 GB of memory was free, because the laptop is in use. The builder stopped its own test run and removed its containers. No program of the owner was touched. At 16:44 there was enough memory again, and the work went on.
 

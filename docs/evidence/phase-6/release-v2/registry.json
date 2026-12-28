@@ -1,0 +1,81 @@
+{
+ "format": "driftwatch-registry/1",
+ "versions": [
+  [
+   "sample-rag",
+   "model",
+   "qwen2.5:1.5b",
+   1,
+   "57e351ea31c0f29f949fea21ad3b1a61b0538358a3b90c288a79f70255a2dc5e"
+  ],
+  [
+   "sample-rag",
+   "prompt",
+   "sample-rag-answer",
+   1,
+   "03cc3c3caf9456c17836cfcf7cf6a79ef74458e107a050a4385952bd5aa48c13"
+  ],
+  [
+   "sample-rag",
+   "prompt",
+   "sample-rag-answer",
+   2,
+   "537b3342cc056f2b40bb36caa7f2564d687c4e9a2bf67e66d625185cc1feb666"
+  ],
+  [
+   "sample-rag",
+   "prompt",
+   "sample-rag-answer",
+   3,
+   "d473946ae2e2e8bd0b3d35ab44d988fc6093eb33529a3bc3aed800ee21416726"
+  ],
+  [
+   "sample-rag",
+   "release",
+   "sample-rag",
+   1,
+   "ac758ea4648565e1df12055a3dbc5d2266ec2257b4f45245e960c2fef6c2b80d"
+  ],
+  [
+   "sample-rag",
+   "release",
+   "sample-rag",
+   2,
+   "f969a24c74cbff355e7793975cf54d5c449ddf3edcaa14c6ba1cea53cf78497f"
+  ],
+  [
+   "sample-rag",
+   "release",
+   "sample-rag",
+   3,
+   "48422b947dabda499f3ce04e75d7fae0040d66d94c7a710cde1fcc151586ec53"
+  ],
+  [
+   "sample-rag",
+   "retrieval",
+   "sample-rag-retrieval",
+   1,
+   "d7f74a8fc3924c7f27796691a334f98330355b39aef3221167c4d6152b436f97"
+  ]
+ ],
+ "runs": [
+  [
+   "sample-rag",
+   "6c3b14e8-c63e-48a3-8011-26faf50d1a46",
+   "69f72e97e7fe05fd84cd77fc5f975a1bcbc9ff1d6cb6aff6007e5e817b9fff99"
+  ],
+  [
+   "sample-rag",
+   "a0e352c8-01f6-44a9-8004-c63df42c3aea",
+   "b4d8acb725b6864340fcb12eca5e0ac7a8b9f7c696fcba632535625f63b4053f"
+  ]
+ ],
+ "chains": [
+  [
+   "sample-rag",
+   2,
+   "71b9650dc250abb210a6dd67a81cf5f72257acc53ac49c3717835254eac5e4f4"
+  ]
+ ],
+ "digest": "7b70b810ef63cdab4fe9178e607531ef3b6af0e8774c39423067c9276c6fd6f8"
+}
