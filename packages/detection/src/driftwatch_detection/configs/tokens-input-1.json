@@ -1,0 +1,45 @@
+{
+  "format": "driftwatch-detector/1",
+  "detector_id": "tokens-input",
+  "detector_version": "1",
+  "signal": {
+    "kind": "tokens_input",
+    "event_type": "model_invocation",
+    "column": "input_tokens",
+    "statuses": [
+      "success"
+    ]
+  },
+  "window": {
+    "length_s": 300,
+    "step_s": 300,
+    "settle_s": 60,
+    "look_back_s": 3600,
+    "parts": 5,
+    "least_parts": 4,
+    "max_revisions": 10
+  },
+  "baseline": {
+    "source": "declared_period",
+    "selection": "newest_ending_before_the_window",
+    "min_length_s": 300,
+    "max_length_s": 604800
+  },
+  "minimum_sample": {
+    "window": 40,
+    "baseline": 120
+  },
+  "sample": {
+    "rate": 1.0,
+    "seed": "driftwatch-6a-1",
+    "window_cap": 5000,
+    "baseline_cap": 5000
+  },
+  "method": {
+    "name": "median_ratio_and_rank_test",
+    "least_change": 1.25,
+    "alpha": 0.001,
+    "critical_change": 2.0
+  },
+  "evaluators": null
+}

@@ -1,0 +1,53 @@
+{
+  "format": "driftwatch-detector/1",
+  "detector_id": "quality",
+  "detector_version": "1",
+  "signal": {
+    "kind": "quality",
+    "event_type": "request",
+    "column": "content",
+    "statuses": [
+      "success"
+    ]
+  },
+  "window": {
+    "length_s": 600,
+    "step_s": 600,
+    "settle_s": 60,
+    "look_back_s": 3600,
+    "parts": 5,
+    "least_parts": 4,
+    "max_revisions": 10
+  },
+  "baseline": {
+    "source": "declared_period",
+    "selection": "newest_ending_before_the_window",
+    "min_length_s": 300,
+    "max_length_s": 604800
+  },
+  "minimum_sample": {
+    "window": 60,
+    "baseline": 180
+  },
+  "sample": {
+    "rate": 0.75,
+    "seed": "driftwatch-6a-1",
+    "window_cap": 200,
+    "baseline_cap": 400
+  },
+  "method": {
+    "name": "mean_drop_and_rank_test",
+    "least_change": 0.2,
+    "alpha": 0.001,
+    "critical_change": 0.4
+  },
+  "evaluators": {
+    "basis": "groundedness_lexical",
+    "basis_version": "1",
+    "shown": {
+      "answer_relevance": "2",
+      "citation_support": "1"
+    },
+    "max_claims": 20
+  }
+}
