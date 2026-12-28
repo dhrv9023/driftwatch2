@@ -16,6 +16,7 @@ from typing import Final
 
 import phase5_facts
 import phase6_facts
+import phase6a_facts
 from driftwatch_api import parameters
 from driftwatch_core.settings import Settings
 from driftwatch_ingest import metrics, pricing, queries
@@ -418,9 +419,15 @@ def facts_of_phase_6() -> Iterator[str]:
     yield from phase6_facts.mistakes(_read)
 
 
+def facts_of_phase_6a() -> Iterator[str]:
+    """The generated tables, figures and records of Phase 6A."""
+    yield from phase6a_facts.mistakes(_read)
+
+
 CHECKS: Final = (
     facts,
     facts_of_phase_6,
+    facts_of_phase_6a,
     alert_thresholds,
     measured,
     matrix,

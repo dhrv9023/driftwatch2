@@ -4,14 +4,17 @@ DriftWatch is intended to become a local-first platform that shows how an applic
 
 **Status: Phase 6 (release gate) is built and audited, and not merged; the fixes after the audit were not audited again; Phase 5 (offline evaluation) is built and audited.** Events are ingested, stored, measured and shown in dashboards. Answers can be evaluated offline; the optional local judge was measured against labels made by an AI and not by people, so its verdicts are advisory ([result](docs/evidence/phase-5/results.md)). In two live tests the gate stopped a deliberately degraded prompt only as inconclusive, not as a regression ([first](docs/evidence/phase-6/results.md), [second](docs/evidence/phase-6/results-v2.md)); in the second it also stopped a candidate that was meant to be harmless.
 
+**Phase 6A (live detectors and a basic alert model) is built on its own branch and was not audited.** Its detection power was measured with recorded answers and made-up increases, not with a real fault ([the detectors](docs/phase-6a/live-detection.md)).
+
 | Exists today | Does not exist yet |
 |---|---|
 | A versioned event contract, a validator and a Python SDK | Evaluation of live traffic, and a judge validated by people |
-| An ingestion API, a Redis queue, a worker and PostgreSQL | Detection of drift, and alerts about quality |
+| An ingestion API, a Redis queue, a worker and PostgreSQL | Detection of slow drift, and of anything that nobody declared a baseline for |
 | A sample question-answering application with traces, using a local model or a stub | Deployment or rollback of a release |
 | Metrics, alert rules, four Grafana dashboards and a read-only query API | DriftWatch's own user interface |
 | Offline evaluation of the sample application with a small dataset, and a release gate that compares two versions | A gate decision that rests on a judge's verdict |
-| Optional capture of content, off by default, with redaction and a retention time | Sending alerts to anyone |
+| Optional capture of content, off by default, with redaction and a retention time | Sending alerts to anyone, and acknowledging or closing them |
+| Detectors of latency, token usage and lexical groundedness on live traffic, with alerts in a read-only API | A proof that they find faults of real operation |
 
 ## Getting the code
 
@@ -84,6 +87,7 @@ This needs Docker with Linux containers, and about 3.8 GiB of memory for it. Eve
 | `http://127.0.0.1:3000` | Grafana dashboards, read-only, no login. New figures need about 20 s |
 | `http://127.0.0.1:9090/alerts` | Alert rules in Prometheus |
 | `http://127.0.0.1:16686` | Traces in Jaeger |
+| `http://127.0.0.1:8000/v1/alerts`, `/v1/detectors` | [Alerts and the state of the detectors](docs/phase-6a/live-detection.md); the same token. Without a declared baseline every detector says `insufficient_data` |
 | `http://127.0.0.1:8000/v1/summary` | [Query API](docs/phase-4/query-api.md); needs the token as `Authorization: Bearer ...` |
 
 `docker compose --profile sample --profile observe down` stops it; with `--volumes` the stored data is deleted as well. To use a real model, see [the sample application](docs/phase-3/sample-rag.md).
@@ -134,8 +138,8 @@ Settings come from environment variables or an optional `.env` file. [.env.examp
 
 | Path | Contents |
 |---|---|
-| `packages/` | Contract and settings (`core`), storage and metrics (`ingest`), model providers (`providers`), offline evaluation (`evaluations`), the SDK (`python-sdk`) |
-| `apps/` | The API, the worker, the sample application and the command `driftwatch` |
+| `packages/` | Contract and settings (`core`), storage and metrics (`ingest`), model providers (`providers`), offline evaluation (`evaluations`), detectors (`detection`), the SDK (`python-sdk`) |
+| `apps/` | The API, the worker, the detector runner, the sample application and the command `driftwatch` |
 | `datasets/` | The evaluation dataset |
 | `infra/` | Configuration of the Collector, Prometheus and Grafana |
 | `migrations/` | The database schema |
@@ -161,6 +165,7 @@ Anything that was not run is listed as NOT RUN.
 
 - [docs/CONTRACT.md](docs/CONTRACT.md): the event format and the error codes
 - [docs/phase-5/evaluation.md](docs/phase-5/evaluation.md): offline evaluation, its metrics, denominators and limits
+- [docs/phase-6a/live-detection.md](docs/phase-6a/live-detection.md): detectors, baselines, states and alerts
 - [docs/phase-4/query-api.md](docs/phase-4/query-api.md) and [docs/phase-4/metrics.md](docs/phase-4/metrics.md): reading the figures, and what they mean
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to work on the project
 - [docs/ROADMAP.md](docs/ROADMAP.md): the plan, phase by phase

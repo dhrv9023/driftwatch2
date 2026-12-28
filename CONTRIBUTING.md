@@ -65,6 +65,14 @@ uv run --locked poe proof-release
 
 `uv run --locked poe release-register --prompt FILE` registers a release and `uv run --locked poe check-decisions --database` checks the chain of the stored decisions: see [docs/phase-6/release-gate.md](docs/phase-6/release-gate.md).
 
+Phase 6A has one for the detectors: usual traffic and an increase, alerts and their API, a project without capture, restarts and kills of the runner, outages of every service, a stopped runner, and a search for text in every channel. CI runs it. It takes about four minutes, because a stopped runner counts as stale after two. It writes to `docs/evidence/phase-6a/outputs/`:
+
+```text
+uv run --locked poe proof-detection
+```
+
+`uv run --locked poe detector-sweep` refuses to run: its result was recorded once and is never replaced. `uv run --locked python scripts/detector_sweep.py --check` computes it again and compares. The detectors themselves are described in [docs/phase-6a/live-detection.md](docs/phase-6a/live-detection.md).
+
 To find tests that depend on their order, set the environment variable `DW_TEST_SEED` to a number: the test files, and the tests inside each file, then run in an order that this number decides.
 
 The evaluation dataset and the labelling kit (Phase 5) have tasks of their own: `uv run --locked poe dataset-build` makes `datasets/rag` again, `uv run --locked poe labels-check` checks `labels.csv` (it reports missing labels as long as nobody has filled it). No script writes a label. The committed labels were made by an AI (`labels-ai.csv`), and `labels.csv` stays empty for a person: see [docs/phase-5/JUDGE-VALIDATION.md](docs/phase-5/JUDGE-VALIDATION.md).
@@ -160,5 +168,6 @@ From Phase 2 (ADR-0017 D9; gates P2-8 and P2-12); the migrations are in `migrati
 - Each migration can be applied and reverted on a clean database, and a test proves both.
 - A pull request that needs a schema change contains its migration.
 - Never edit a migration that has been applied; fix forward with a new migration.
+- Migration `0008` adds the schema `detection` and its rights for the application role; its downgrade drops all baselines, detections and alerts.
 - Migration `0002` adds the `vector` extension and the schema `sample_rag`; its downgrade drops the sample application's index, which is built again on the next start.
 - The downgrade of the first migration (`0001`) drops every table and all of its data; use it on clean development databases only, never on one that holds events you need.

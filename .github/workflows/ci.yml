@@ -89,7 +89,7 @@ jobs:
   integration:
     name: integration (linux)
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -115,6 +115,8 @@ jobs:
       # this job says "stub": a hosted runner never decides about a real model (gate P6-12).
       - name: Release gate proof (evidence kind stub, no model)
         run: uv run --locked poe proof-release
+      - name: Detection proof (evidence kind stub, no model)
+        run: uv run --locked poe proof-detection
 
   secret-scan:
     name: secret-scan (${{ matrix.name }})

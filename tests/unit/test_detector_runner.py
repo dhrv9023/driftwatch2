@@ -271,7 +271,14 @@ def _any(names: set[str], *prefixes: str) -> set[str]:
 def test_the_runner_and_the_ingestion_path_do_not_know_each_other() -> None:
     runner = _imports("apps/detector") | _imports("packages/detection")
     assert _any(runner, "driftwatch_ingest.detection_store")  # The search works.
-    foreign = ("driftwatch_api", "driftwatch_worker", "redis", "driftwatch_providers", "httpx")
+    foreign = (
+        "driftwatch_api",
+        "driftwatch_worker",
+        "redis",
+        "driftwatch_providers",
+        "httpx",
+        "opentelemetry",
+    )
     assert not _any(runner, *foreign, "driftwatch_ingest.queue", "driftwatch_judge")
     for folder in ("apps/api", "apps/worker", "packages/ingest", "packages/core"):
         assert not _any(_imports(folder), "driftwatch_detector", "driftwatch_detection")

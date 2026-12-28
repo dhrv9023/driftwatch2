@@ -1,0 +1,13 @@
+{
+ "about": "What no file can give again, for Phase 6A. Gates are closed by the owner only.",
+ "gates": {},
+ "tests": {},
+ "counts": [],
+ "ci_runs": {
+  "52355203674": "green"
+ },
+ "locked": {
+  "docs/phase-6a/PREREGISTRATION.md": "5833b042635563e4171c89c41ee4f0fc46ac64b1f8891f92e40d05d574e106e7"
+ },
+ "must_say": []
+}

@@ -92,6 +92,8 @@ proof-evaluation-live = "python scripts/proof_evaluation.py --live"
 detector-baseline = "python -m driftwatch_detector.declare"
 # The sensitivity sweep of the detectors (Phase 6A): recorded noise, no service.
 detector-sweep = "python scripts/detector_sweep.py"
+# The Phase 6A proof: events in, detections and alerts out, with outages and kills.
+proof-detection = "python scripts/proof_detection.py"
 new-token = "python scripts/new_token.py"
 reconcile = "python scripts/reconcile.py"
 build = "uv build --all-packages"

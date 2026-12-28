@@ -91,7 +91,7 @@ Checked in this order; the first that holds is the answer.
 | `insufficient_data` | `no_events` | no event of the signal in the window: no traffic, ingestion stopped, Redis or the worker down |
 | `not_evaluable` | `nothing_measured` | events are there, and none has the value: all tokens unknown or estimated, no durations, no captured content |
 | `insufficient_data` | `no_baseline` | none was declared |
-| `insufficient_data` | `baseline_overlaps_window` | the newest baseline ends after the window starts |
+| `insufficient_data` | `baseline_overlaps_window` | every declared one ends after the window starts |
 | `insufficient_data` | `window_too_small` | fewer values than the minimum |
 | `insufficient_data` | `uneven_window` | values in too few fifths of the window: it stopped or began in the middle |
 | `insufficient_data` | `baseline_too_small` | fewer values than the minimum |
@@ -148,7 +148,7 @@ Privacy matrix: HTTP bodies, logs, metrics, database rows of `detection`, API an
 | Values read for a window or a baseline | 5,000, chosen by hash; the total is counted |
 | Contents read for quality | 200 for a window, 400 for a baseline, each at most 256 KiB |
 | Length of a baseline | 5 minutes to 7 days |
-| Record | 64 KiB |
+| Record | 128 KiB; the largest alert needs about 90 KiB |
 | References of an alert | 70, each at most 700 characters |
 | List of alerts | 1 to 100, default 50; time range at most 31 days |
 | Statement of the runner | 10 s |
@@ -174,7 +174,7 @@ Assets: captured content, the truth of a "quiet" answer, the ingestion path. Act
 
 ## 10. Shared files that change
 
-Only additions, each with a test: `pyproject.toml` and `uv.lock` (two workspace members, tasks), `Dockerfile` if a member must be named there, `compose.yaml` (service), `.env.example` and `settings.py` (new settings), `apps/api` `app.py` and `main.py` (router, metric), CI workflow, `tests/integration` helpers and the tests that list all tables or the newest migration, `scripts/check_docs.py` (matrix, register, new test files), README, CONTRIBUTING, PROJECT_STATUS, `docs/PHASE_GATES.md` section 6 (register rows of this phase only), `docs/ADR/README.md`. J4 changes `packages/providers`, which is not under audit. **No file of Phase 6 named in the owner's rules changes**; a hash test compares them with the base.
+Only additions, each with a test: `pyproject.toml` and `uv.lock` (two workspace members, tasks), `Dockerfile` if a member must be named there, `docker-compose.yml` (service), `.env.example` and `settings.py` (new settings), `apps/api` `app.py` and `main.py` (router, metric), CI workflow, `tests/integration` helpers and the tests that list all tables or the newest migration, `scripts/check_docs.py` (matrix, register, new test files), README, CONTRIBUTING, PROJECT_STATUS, `docs/PHASE_GATES.md` section 6 (register rows of this phase only), `docs/ADR/README.md`. J4 changes `packages/providers`, which is not under audit. **No file of Phase 6 named in the owner's rules changes**; a hash test compares them with the base.
 
 ## 11. Interpretations (R-22)
 

@@ -1,0 +1,390 @@
+{
+ "header": "evidence kind: stub; traffic made from recorded figures, no model was called",
+ "evidence_kind": "stub",
+ "started": "2026-12-28T18:37:45+00:00",
+ "commit": "27ada25+changes",
+ "settings": {
+  "detector_interval_s": 2,
+  "increase": 2.0,
+  "ungrounded_share": 0.75
+ },
+ "scenarios": {
+  "clean start": {
+   "log": [
+    "{\"detectors\": [\"latency\", \"tokens-input\", \"tokens-output\", \"quality\"], \"event\": \"detector_started\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T18:37:52.288073Z\"}",
+    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"ff79357b-7f76-5cff-98d7-d661b7669a8e\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T18:37:52.329147Z\"}",
+    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"46381a74-3f1b-5239-aed3-71180f965bec\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T18:37:52.335314Z\"}",
+    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"c9c884e0-2ee5-510f-9680-ec9169d1cccd\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T18:37:52.341294Z\"}",
+    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"8accee0d-3b2f-59da-9945-8c2bfa66c349\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T18:37:52.347650Z\"}"
+   ],
+   "states": [
+    "insufficient_data",
+    "not_evaluable"
+   ]
+  },
+  "without capture": {
+   "states": {
+    "latency": "ok:no_shift",
+    "quality": "not_evaluable:capture_off",
+    "tokens-input": "ok:no_shift",
+    "tokens-output": "ok:no_shift"
+   },
+   "statements_with_content": 0
+  },
+  "replay": {
+   "usual": {
+    "latency": "ok:no_shift",
+    "quality": "ok:no_shift",
+    "tokens-input": "ok:no_shift",
+    "tokens-output": "ok:no_shift"
+   },
+   "increase": {
+    "latency": "detected:shift",
+    "quality": "detected:shift",
+    "tokens-input": "detected:shift",
+    "tokens-output": "detected:shift"
+   },
+   "alerts": [
+    {
+     "detector_id": "quality",
+     "severity": "critical",
+     "message": "Lexical groundedness: the mean is 0.78 below that of the baseline (limit 0.2).",
+     "window_start": "2026-12-28T18:00:00.000000+00:00",
+     "evidence": {
+      "baseline": {
+       "events": 360,
+       "excluded": {},
+       "late": 360,
+       "sampled": 281,
+       "shown": {
+        "answer_relevance": {
+         "answers": 281,
+         "mean": 1.0,
+         "version": "2"
+        },
+        "by_status": {
+         "success": 360
+        },
+        "citation_support": {
+         "answers": 281,
+         "mean": 1.0,
+         "version": "1"
+        },
+        "without_verdict": 0
+       },
+       "usable": 360
+      },
+      "evaluator": {
+       "name": "groundedness_lexical",
+       "sample_rate": 0.75,
+       "sample_seed": "driftwatch-6a-1",
+       "version": "1"
+      },
+      "figures": {
+       "baseline_mean": 1.0,
+       "drop": 0.78125,
+       "p_value": 1.0843450230195082e-61,
+       "window_mean": 0.21875
+      },
+      "judge": {
+       "advisory": true,
+       "basis": false,
+       "reason": "judge_off",
+       "status": "ADVISORY"
+      },
+      "limits": {
+       "alpha": 0.001,
+       "critical_change": 0.4,
+       "least_change": 0.2,
+       "method": "mean_drop_and_rank_test",
+       "minimum_baseline": 180,
+       "minimum_window": 60
+      },
+      "window": {
+       "events": 120,
+       "excluded": {},
+       "late": 120,
+       "sampled": 96,
+       "shown": {
+        "answer_relevance": {
+         "answers": 96,
+         "mean": 0.21875,
+         "version": "2"
+        },
+        "by_status": {
+         "success": 120
+        },
+        "citation_support": {
+         "answers": 96,
+         "mean": 0.21875,
+         "version": "1"
+        },
+        "without_verdict": 0
+       },
+       "usable": 120
+      }
+     }
+    },
+    {
+     "detector_id": "tokens-output",
+     "severity": "critical",
+     "message": "Output tokens: the median is 2.29 times that of the baseline (limit 1.25).",
+     "window_start": "2026-12-28T18:00:00.000000+00:00",
+     "evidence": {
+      "baseline": {
+       "events": 360,
+       "excluded": {},
+       "late": 360,
+       "sampled": 360,
+       "shown": {
+        "by_status": {
+         "success": 360
+        }
+       },
+       "usable": 360
+      },
+      "figures": {
+       "baseline_median": 41.0,
+       "baseline_p95": 106.0,
+       "p_value": 1.3680887991355497e-22,
+       "ratio": 2.292682927,
+       "window_median": 94.0,
+       "window_p95": 136.0
+      },
+      "limits": {
+       "alpha": 0.001,
+       "critical_change": 2.0,
+       "least_change": 1.25,
+       "method": "median_ratio_and_rank_test",
+       "minimum_baseline": 120,
+       "minimum_window": 40
+      },
+      "window": {
+       "events": 60,
+       "excluded": {},
+       "late": 60,
+       "sampled": 60,
+       "shown": {
+        "by_status": {
+         "success": 60
+        }
+       },
+       "usable": 60
+      }
+     }
+    },
+    {
+     "detector_id": "tokens-input",
+     "severity": "warning",
+     "message": "Input tokens: the median is 1.97 times that of the baseline (limit 1.25).",
+     "window_start": "2026-12-28T18:00:00.000000+00:00",
+     "evidence": {
+      "baseline": {
+       "events": 360,
+       "excluded": {},
+       "late": 360,
+       "sampled": 360,
+       "shown": {
+        "by_status": {
+         "success": 360
+        }
+       },
+       "usable": 360
+      },
+      "figures": {
+       "baseline_median": 895.0,
+       "baseline_p95": 1183.0,
+       "p_value": 1.5736895647629147e-35,
+       "ratio": 1.966480447,
+       "window_median": 1760.0,
+       "window_p95": 2282.0
+      },
+      "limits": {
+       "alpha": 0.001,
+       "critical_change": 2.0,
+       "least_change": 1.25,
+       "method": "median_ratio_and_rank_test",
+       "minimum_baseline": 120,
+       "minimum_window": 40
+      },
+      "window": {
+       "events": 60,
+       "excluded": {},
+       "late": 60,
+       "sampled": 60,
+       "shown": {
+        "by_status": {
+         "success": 60
+        }
+       },
+       "usable": 60
+      }
+     }
+    },
+    {
+     "detector_id": "latency",
+     "severity": "warning",
+     "message": "Latency: the median is 1.96 times that of the baseline (limit 1.25).",
+     "window_start": "2026-12-28T18:00:00.000000+00:00",
+     "evidence": {
+      "baseline": {
+       "events": 360,
+       "excluded": {},
+       "late": 360,
+       "sampled": 360,
+       "shown": {
+        "by_status": {
+         "success": 360
+        }
+       },
+       "usable": 360
+      },
+      "figures": {
+       "baseline_median": 679.8,
+       "baseline_p95": 1265.091,
+       "p_value": 9.475486216714399e-26,
+       "ratio": 1.958174463,
+       "window_median": 1331.167,
+       "window_p95": 2546.466
+      },
+      "limits": {
+       "alpha": 0.001,
+       "critical_change": 2.0,
+       "least_change": 1.25,
+       "method": "median_ratio_and_rank_test",
+       "minimum_baseline": 120,
+       "minimum_window": 40
+      },
+      "window": {
+       "events": 60,
+       "excluded": {},
+       "late": 60,
+       "sampled": 60,
+       "shown": {
+        "by_status": {
+         "success": 60
+        }
+       },
+       "usable": 60
+      }
+     }
+    }
+   ]
+  },
+  "interfaces": {
+   "alerts": 4,
+   "pages": 4,
+   "hostile": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ]
+  },
+  "restarts": {
+   "alerts_before": 4,
+   "alerts_after": 4
+  },
+  "worker killed": {
+   "while_down": {
+    "latency": "insufficient_data:no_events",
+    "quality": "insufficient_data:no_events",
+    "tokens-input": "insufficient_data:no_events",
+    "tokens-output": "insufficient_data:no_events"
+   },
+   "afterwards": {
+    "latency": "ok:no_shift",
+    "quality": "ok:no_shift",
+    "tokens-input": "ok:no_shift",
+    "tokens-output": "ok:no_shift"
+   }
+  },
+  "redis down": {
+   "while_down": {
+    "latency": "insufficient_data:no_events",
+    "quality": "insufficient_data:no_events",
+    "tokens-input": "insufficient_data:no_events",
+    "tokens-output": "insufficient_data:no_events"
+   },
+   "only_failures": {
+    "latency": "not_evaluable:nothing_measured",
+    "quality": "not_evaluable:nothing_measured",
+    "tokens-input": "not_evaluable:nothing_measured",
+    "tokens-output": "not_evaluable:nothing_measured"
+   }
+  },
+  "postgres down": {
+   "statuses": [
+    503,
+    503
+   ]
+  },
+  "silence": {
+   "stale_at_once": false,
+   "stale_after_s": 124.2,
+   "fresh_after_s": 4.7
+  },
+  "isolation of content": {
+   "hits": {
+    "answers of the new endpoints": 0,
+    "tables of the detectors": 0,
+    "log of the runner": 0,
+    "log of the API": 0,
+    "metrics of the detector": 0,
+    "metrics of the api": 0
+   },
+   "in_the_observations": 3360
+  },
+  "invariant": {
+   "detections": 283,
+   "states": {
+    "detected": 7,
+    "insufficient_data": 226,
+    "not_evaluable": 30,
+    "ok": 20
+   }
+  }
+ },
+ "checks": {
+  "the runner starts with the stack and is fresh": true,
+  "the log of the start has no error": true,
+  "without any event no detector is ok": true,
+  "every accepted event is stored": true,
+  "a baseline is declared": true,
+  "without capture quality is not evaluable, and the others are ok": true,
+  "no statement named the content while no project had capture": true,
+  "without a baseline nothing is ok": true,
+  "usual traffic again is ok for every detector": true,
+  "the increase is detected by every detector": true,
+  "one alert for each condition, although it lasted two windows": true,
+  "alerts have verified records, a baseline, a fingerprint and typed references": true,
+  "the judge is advisory and not the basis": true,
+  "with capture on the content is read": true,
+  "get gives what the list gives": true,
+  "the pages together are the list": true,
+  "filters choose": true,
+  "another project's alert is an unknown one, though the request ids are the same": true,
+  "hostile parameters are refused": true,
+  "a project cannot be named, and no token opens nothing": true,
+  "restart and kill of the runner add no alert": true,
+  "and no detection": true,
+  "worker down: insufficient data, never ok": true,
+  "the late events are judged afterwards": true,
+  "Redis down: events are refused": true,
+  "Redis down: insufficient data, never ok": true,
+  "a window of failed requests only is never ok": true,
+  "PostgreSQL down: 503, not an empty list": true,
+  "the runner recovers by itself and doubles nothing": true,
+  "a stopped runner is shown as stale in time": true,
+  "started again it is fresh, without a second alert": true,
+  "the search finds the canary where it belongs": true,
+  "no text of a request is in a channel of the detectors": true,
+  "there was something to search in": true,
+  "no detection of all of them is ok or detected without its data": true,
+  "all four states occurred, and no other": true
+ },
+ "passed": true,
+ "seconds": 221
+}
