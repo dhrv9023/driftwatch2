@@ -1,12 +1,101 @@
 {
  "about": "What no file can give again, for Phase 6A. Gates are closed by the owner only.",
- "gates": {},
- "tests": {},
+ "gates": {
+  "6A-1": {
+   "state": "ready",
+   "evidence": "configuration files, tests; values set before the code"
+  },
+  "6A-2": {
+   "state": "open",
+   "evidence": "tests, proof, sweep (criterion met). Missing: the live quiet run I2"
+  },
+  "6A-3": {
+   "state": "ready",
+   "evidence": "tests, proof, sweep (criterion met); `unknown` and `estimated` left out and counted"
+  },
+  "6A-4": {
+   "state": "limited",
+   "evidence": "tests, proof, sweep. Lexical groundedness only, 40 questions of which 20 were reviewed by nobody; the judge is off and ADVISORY"
+  },
+  "6A-5": {
+   "state": "ready",
+   "evidence": "tests of every state, proof with every service down, and the database refuses an `ok` without a baseline"
+  },
+  "6A-6": {
+   "state": "ready",
+   "evidence": "statements recorded: none names the content; a database role that cannot read content is enough"
+  },
+  "6A-7": {
+   "state": "ready",
+   "evidence": "migration, store, suppression, references, kill of the runner at each step"
+  },
+  "6A-8": {
+   "state": "ready",
+   "evidence": "tests, proof, random queries"
+  },
+  "6A-9": {
+   "state": "ready",
+   "evidence": "ADR-0023, still Proposed; test of the imports"
+  },
+  "6A-10": {
+   "state": "open",
+   "evidence": "tests and proof (stale after 124 s). Missing: the live check I3"
+  },
+  "6A-11": {
+   "state": "limited",
+   "evidence": "starts with the stack without an error (proof). Its profile is not measured yet (I1)"
+  }
+ },
+ "tests": {
+  "Unit and contract tests (`fixture`)": [
+   "4,333 passed, 0 failed, 1 skipped: a path case that Windows does not have",
+   "`7002781`, fresh clone"
+  ],
+  "The whole integration suite, seeds 631, 632 and 633 (`stub`)": [
+   "310 passed each time",
+   "`7002781`, fresh clone"
+  ],
+  "Each of the new integration tests alone (`stub`)": [
+   "48 passed",
+   "`7002781`, fresh clone"
+  ],
+  "Proofs of Phases 2 to 6 again (`stub`)": [
+   "five of five passed",
+   "`7002781`, fresh clone"
+  ],
+  "`poe proof-detection` (`stub`)": [
+   "36 of 36 checks",
+   "`7002781`, fresh clone"
+  ],
+  "Faults put in on purpose (`fixture`, `stub`)": [
+   "78 of 80 caught at first, all 80 after two tests were added",
+   "`dc542f5` with the added tests"
+  ],
+  "False statements in documents (`fixture`)": [
+   "53 of 53 noticed",
+   "the commit of this report"
+  ],
+  "Build and `verify-wheel`": [
+   "every wheel passed, the two new ones among them",
+   "`7002781`, fresh clone"
+  ],
+  "gitleaks over the whole history": [
+   "0 findings",
+   "`7002781`"
+  ]
+ },
  "counts": [
-  "45 of 45"
+  "53 of 53",
+  "49 of 50",
+  "50 of 50",
+  "29 of 30",
+  "30 of 30",
+  "78 of 80",
+  "80 of 80"
  ],
  "ci_runs": {
-  "52355203674": "green"
+  "52355203674": "green",
+  "52365791648": "green"
  },
  "locked": {
   "docs/phase-6a/PREREGISTRATION.md": "5833b042635563e4171c89c41ee4f0fc46ac64b1f8891f92e40d05d574e106e7"

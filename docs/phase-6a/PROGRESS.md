@@ -12,7 +12,7 @@ Work only on branch `phase-6a/implementation`. Read this file, [PLAN.md](PLAN.md
 |---|---|
 | Base commit | `2f28df1`, the end of `phase-6/implementation` |
 | Delegated decisions so far | A6-D1 to A6-D28 (PLAN section 3), owner review pending |
-| Next action | Stage G: mutations, probes, random orders, records; then stage I |
+| Next action | Stage I: `python scripts/measure_p6a.py i1`, then `i2`, on the quiet laptop with no browser running; then the results into results.md, facts.json and the reports |
 
 ## Base decision
 
@@ -24,11 +24,13 @@ Phase 6 is not merged and `phase-6-complete` does not exist, so this branch star
 |---|---|---|---|
 | 0 Recon | done, see below | with stage A | with stage A |
 | A Plan and pre-registration | done | `0725e66`, `5943b45` | 52355203674 green |
-| B Register rows, facts, document check | done: J1, J2 (rule) and J4; J3 is deferred | `8245be6` | with the next push |
-| C Schema, store, APIs | done | `dfeafe1`, `cc0ef2d` | with the next push |
-| D Detectors, sweep | done; the criterion was met by all four; run once | `e59ed8b`, `fd867a8` | with the next push |
-| E Runner, Compose, CI | done | `27ada25` | with the next push |
-| F Proof | done: 36 of 36 checks | `dc542f5` | with the next push |
+| B Register rows, facts, document check | done: J1, J2 (rule) and J4; J3 is deferred | `8245be6` | 52365791648 green |
+| C Schema, store, APIs | done | `dfeafe1`, `cc0ef2d` | 52365791648 green |
+| D Detectors, sweep | done; the criterion was met by all four; run once | `e59ed8b`, `fd867a8` | 52365791648 green |
+| E Runner, Compose, CI | done | `27ada25` | 52365791648 green |
+| F Proof | done: 36 of 36 checks | `dc542f5` | 52365791648 green |
+| G, H Self-review, records | done: 80 mutations, probes, three random orders, fresh clone | this commit | pending |
+| I Measurements | dry runs passed; not measured yet | | |
 
 Order of work: detectors and the sweep came before the schema, because the schema stores what they give. Stages B to F were not pushed one by one but together, after the whole suites had run: a deviation from "push at every stage".
 

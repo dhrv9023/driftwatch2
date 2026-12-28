@@ -13,6 +13,7 @@ import pytest
 
 G, RES = phase6a_facts.GUIDE, phase6a_facts.RESULTS
 PRE = phase6a_facts.PREREGISTRATION
+REP, MAN = phase6a_facts.REPORT, phase6a_facts.MANIFEST
 README, ADR = "README.md", "docs/ADR/0023-phase-6a-decisions.md"
 
 FALSE = {
@@ -86,6 +87,20 @@ FALSE = {
         (README, "**Phase 6A (live", "Gate 6A-1 is closed. **Phase 6A (live"),
         (ADR, "## Context", "6A-7 was closed on 2026-12-28.\n\n## Context"),
         (G, "**What it does not do.**", "6A-10 is closed. **What it does not do.**"),
+    ],
+    "report and manifest": [
+        (REP, "| 6A-4 | limited |", "| 6A-4 | ready |"),
+        (REP, "310 passed each time", "320 passed each time"),
+        (REP, "78 of 80 caught at first", "80 of 80 caught at first"),
+        (REP, "without a second alert | pass |", "without a second alert | **fail** |"),
+        (REP, "| metrics of the api | 0 |", "| metrics of the api | 3 |"),
+        (REP, "| A6-D14 | **The judge is off", "| A6-D14 | **The judge is on"),
+        (
+            MAN,
+            "(outputs/proof-detection.json) | stub |",
+            "(outputs/proof-detection.json) | live-model |",
+        ),
+        (MAN, "(outputs/probes.txt)", "(outputs/probe.txt)"),
     ],
 }
 

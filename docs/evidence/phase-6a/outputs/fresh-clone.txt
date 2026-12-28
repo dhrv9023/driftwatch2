@@ -1,0 +1,73 @@
+A fresh clone of 7002781, 2026-12-29. Each command as CONTRIBUTING.md and README.md have it. Kinds: fixture (check) and stub (a whole system, no model).
+
+check exit=0 seconds=393 ::  4333 passed, 1 skipped, 310 deselected in 324.98s (0:05:24) 
+image exit=0 seconds=22 :: 
+order-631 exit=0 seconds=1008 ::  310 passed in 1004.93s (0:16:44) 
+order-632 exit=0 seconds=1005 ::  310 passed in 1002.64s (0:16:42) 
+order-633 exit=0 seconds=994 ::  310 passed in 992.21s (0:16:32) 
+alone passed=48 failed=0 seconds=697
+proof exit=0 seconds=226 ::  15 passed in 224.37s (0:03:44) 
+proof-rag exit=0 seconds=58 :: 
+proof-observability exit=0 seconds=99 :: 
+proof-evaluation exit=0 seconds=74 :: PASS  after three failed calls in a row the judge is not asked again
+proof-release exit=0 seconds=175 :: PASS  failed answers are named
+proof-detection exit=0 seconds=222 :: PASS  a window of failed requests only is never ok
+ledger exit=0 seconds=2 :: 
+decisions exit=0 seconds=4 :: 
+build exit=0 seconds=1 :: 
+verify exit=0 seconds=34 :: verify-wheel: driftwatch_worker-0.1.0-py3-none-any.whl passed
+leaks exit=0 seconds=2 :: 
+
+Left over afterwards: 0 containers, 0 volumes.
+
+README, Run it: up exit 0; all ten services healthy or up, detector among them; question 200; /v1/alerts, /v1/detectors, /v1/summary 200; Grafana, Prometheus, Jaeger 200; a baseline declared with the command of the guide; 0 errors in the log of the detector; down exit 0.
+
+Each new integration test alone:
+passed tests/integration/test_detection_store.py::test_0008_adds_a_schema_and_changes_nothing_else
+passed tests/integration/test_detection_store.py::test_the_migration_works_for_a_new_role_and_for_a_known_one
+passed tests/integration/test_detection_store.py::test_the_role_has_exactly_these_rights_on_the_new_tables
+passed tests/integration/test_detection_store.py::test_the_application_cannot_change_or_remove_a_record[configurations]
+passed tests/integration/test_detection_store.py::test_the_application_cannot_change_or_remove_a_record[baselines]
+passed tests/integration/test_detection_store.py::test_the_application_cannot_change_or_remove_a_record[alerts]
+passed tests/integration/test_detection_store.py::test_the_application_cannot_change_or_remove_a_record[detections]
+passed tests/integration/test_detection_store.py::test_the_application_cannot_change_or_remove_a_record[evidence_references]
+passed tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[configurations]
+passed tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[baselines]
+passed tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[alerts]
+passed tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[detections]
+passed tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[evidence_references]
+passed tests/integration/test_detection_store.py::test_a_role_that_could_change_a_record_gets_no_connection
+passed tests/integration/test_detection_store.py::test_the_database_refuses_a_state_without_its_reasons
+passed tests/integration/test_detection_store.py::test_a_version_keeps_its_configuration
+passed tests/integration/test_detection_store.py::test_the_limits_of_a_declared_baseline
+passed tests/integration/test_detection_store.py::test_an_increase_gives_alerts_and_a_replay_none
+passed tests/integration/test_detection_store.py::test_unknown_and_estimated_tokens_are_left_out_and_counted
+passed tests/integration/test_detection_store.py::test_only_unknown_tokens_cannot_be_evaluated
+passed tests/integration/test_detection_store.py::test_timeouts_count_as_slow_and_errors_do_not_count
+passed tests/integration/test_detection_store.py::test_nothing_at_all_and_one_event_are_not_ok
+passed tests/integration/test_detection_store.py::test_late_events_and_a_new_baseline_are_seen
+passed tests/integration/test_detection_store.py::test_a_window_is_evaluated_at_most_ten_times
+passed tests/integration/test_detection_store.py::test_the_sample_of_the_database_is_the_one_of_the_code
+passed tests/integration/test_detection_store.py::test_the_edges_of_a_window
+passed tests/integration/test_detection_store.py::test_without_capture_no_statement_touches_content
+passed tests/integration/test_detection_store.py::test_a_role_that_cannot_read_content_is_enough_without_capture
+passed tests/integration/test_detection_store.py::test_one_alert_while_the_condition_lasts
+passed tests/integration/test_detection_store.py::test_the_order_of_evaluation_does_not_matter
+passed tests/integration/test_detection_store.py::test_another_condition_gives_another_alert
+passed tests/integration/test_detection_store.py::test_the_fingerprint_names_the_condition_and_nothing_else
+passed tests/integration/test_detection_store.py::test_two_runners_at_once_make_one_alert
+passed tests/integration/test_detection_store.py::test_two_windows_stored_at_once_make_one_alert
+passed tests/integration/test_detection_store.py::test_a_revision_is_stored_once
+passed tests/integration/test_detection_store.py::test_an_alert_and_its_detection_come_together
+passed tests/integration/test_detection_store.py::test_a_killed_runner_loses_and_doubles_nothing[before-storing-0]
+passed tests/integration/test_detection_store.py::test_a_killed_runner_loses_and_doubles_nothing[between-alert-and-detection-0]
+passed tests/integration/test_detection_store.py::test_a_killed_runner_loses_and_doubles_nothing[after-storing-1]
+passed tests/integration/test_detection_store.py::test_a_killed_runner_loses_and_doubles_nothing[before-heartbeat-3]
+passed tests/integration/test_detection_store.py::test_a_changed_alert_is_found
+passed tests/integration/test_detection_store.py::test_a_changed_baseline_counts_as_none
+passed tests/integration/test_detection_store.py::test_alerts_of_another_project_do_not_exist
+passed tests/integration/test_detection_store.py::test_the_list_goes_by_pages_and_filters
+passed tests/integration/test_detection_store.py::test_the_references_are_bounded
+passed tests/integration/test_detection_store.py::test_the_heartbeat_counts_the_cycles
+passed tests/integration/test_detection_store.py::test_only_the_first_hundred_projects_are_watched_and_the_rest_is_counted
+passed tests/integration/test_detection_store.py::test_the_plain_engine_of_the_application_is_not_the_one_of_the_runner

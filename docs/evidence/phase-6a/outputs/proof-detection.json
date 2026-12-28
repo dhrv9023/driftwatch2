@@ -1,8 +1,8 @@
 {
  "header": "evidence kind: stub; traffic made from recorded figures, no model was called",
  "evidence_kind": "stub",
- "started": "2026-12-28T18:37:45+00:00",
- "commit": "27ada25+changes",
+ "started": "2026-12-28T21:35:20+00:00",
+ "commit": "7002781",
  "settings": {
   "detector_interval_s": 2,
   "increase": 2.0,
@@ -11,11 +11,11 @@
  "scenarios": {
   "clean start": {
    "log": [
-    "{\"detectors\": [\"latency\", \"tokens-input\", \"tokens-output\", \"quality\"], \"event\": \"detector_started\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T18:37:52.288073Z\"}",
-    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"ff79357b-7f76-5cff-98d7-d661b7669a8e\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T18:37:52.329147Z\"}",
-    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"46381a74-3f1b-5239-aed3-71180f965bec\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T18:37:52.335314Z\"}",
-    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"c9c884e0-2ee5-510f-9680-ec9169d1cccd\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T18:37:52.341294Z\"}",
-    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"8accee0d-3b2f-59da-9945-8c2bfa66c349\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T18:37:52.347650Z\"}"
+    "{\"detectors\": [\"latency\", \"tokens-input\", \"tokens-output\", \"quality\"], \"event\": \"detector_started\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T21:35:26.413987Z\"}",
+    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"ce4286f7-6a75-5d86-8b95-3664fbf91a84\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T21:35:26.448624Z\"}",
+    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"44768a70-93cc-5306-933a-f1a14cddff66\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T21:35:26.452833Z\"}",
+    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"c7c70f81-25d3-5698-989e-f5a98f6247fd\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T21:35:26.457194Z\"}",
+    "{\"project_id\": \"other-project\", \"detector\": \"latency\", \"detection_id\": \"fa1a46f0-9b34-54e5-9c83-44b1adfd6ea2\", \"state\": \"insufficient_data\", \"reason\": \"no_events\", \"alert_id\": null, \"new_alert\": false, \"event\": \"window_evaluated\", \"level\": \"info\", \"logger\": \"driftwatch.detector\", \"timestamp\": \"2026-12-28T21:35:26.461202Z\"}"
    ],
    "states": [
     "insufficient_data",
@@ -48,17 +48,17 @@
     {
      "detector_id": "quality",
      "severity": "critical",
-     "message": "Lexical groundedness: the mean is 0.78 below that of the baseline (limit 0.2).",
-     "window_start": "2026-12-28T18:00:00.000000+00:00",
+     "message": "Lexical groundedness: the mean is 0.77 below that of the baseline (limit 0.2).",
+     "window_start": "2026-12-28T21:00:00.000000+00:00",
      "evidence": {
       "baseline": {
        "events": 360,
        "excluded": {},
        "late": 360,
-       "sampled": 281,
+       "sampled": 260,
        "shown": {
         "answer_relevance": {
-         "answers": 281,
+         "answers": 260,
          "mean": 1.0,
          "version": "2"
         },
@@ -66,7 +66,7 @@
          "success": 360
         },
         "citation_support": {
-         "answers": 281,
+         "answers": 260,
          "mean": 1.0,
          "version": "1"
         },
@@ -82,9 +82,9 @@
       },
       "figures": {
        "baseline_mean": 1.0,
-       "drop": 0.78125,
-       "p_value": 1.0843450230195082e-61,
-       "window_mean": 0.21875
+       "drop": 0.769230769,
+       "p_value": 2.0574870289335093e-56,
+       "window_mean": 0.23076923076923078
       },
       "judge": {
        "advisory": true,
@@ -104,19 +104,19 @@
        "events": 120,
        "excluded": {},
        "late": 120,
-       "sampled": 96,
+       "sampled": 91,
        "shown": {
         "answer_relevance": {
-         "answers": 96,
-         "mean": 0.21875,
+         "answers": 91,
+         "mean": 0.230769,
          "version": "2"
         },
         "by_status": {
          "success": 120
         },
         "citation_support": {
-         "answers": 96,
-         "mean": 0.21875,
+         "answers": 91,
+         "mean": 0.230769,
          "version": "1"
         },
         "without_verdict": 0
@@ -129,7 +129,7 @@
      "detector_id": "tokens-output",
      "severity": "critical",
      "message": "Output tokens: the median is 2.29 times that of the baseline (limit 1.25).",
-     "window_start": "2026-12-28T18:00:00.000000+00:00",
+     "window_start": "2026-12-28T21:00:00.000000+00:00",
      "evidence": {
       "baseline": {
        "events": 360,
@@ -177,7 +177,7 @@
      "detector_id": "tokens-input",
      "severity": "warning",
      "message": "Input tokens: the median is 1.97 times that of the baseline (limit 1.25).",
-     "window_start": "2026-12-28T18:00:00.000000+00:00",
+     "window_start": "2026-12-28T21:00:00.000000+00:00",
      "evidence": {
       "baseline": {
        "events": 360,
@@ -225,7 +225,7 @@
      "detector_id": "latency",
      "severity": "warning",
      "message": "Latency: the median is 1.96 times that of the baseline (limit 1.25).",
-     "window_start": "2026-12-28T18:00:00.000000+00:00",
+     "window_start": "2026-12-28T21:00:00.000000+00:00",
      "evidence": {
       "baseline": {
        "events": 360,
@@ -323,7 +323,7 @@
   },
   "silence": {
    "stale_at_once": false,
-   "stale_after_s": 124.2,
+   "stale_after_s": 122.6,
    "fresh_after_s": 4.7
   },
   "isolation of content": {
@@ -338,11 +338,11 @@
    "in_the_observations": 3360
   },
   "invariant": {
-   "detections": 283,
+   "detections": 291,
    "states": {
     "detected": 7,
-    "insufficient_data": 226,
-    "not_evaluable": 30,
+    "insufficient_data": 231,
+    "not_evaluable": 33,
     "ok": 20
    }
   }
