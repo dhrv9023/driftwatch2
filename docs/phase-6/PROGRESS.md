@@ -61,9 +61,29 @@ Work after the independent audit, by the owner's prompt "P6-FIX-CLOSE". Read [au
 | Audited head, start of this work | `1df3e98` |
 | `main` | `efc34fa`, green (run 52240222003), tagged `phase-5-complete` |
 | Delegated decisions | P6-D26 to P6-D37, owner review pending |
-| Next action | stage B |
+| Next action | stage E |
 
 | Stage | Result | Commit | CI |
 |---|---|---|---|
 | 0 Recon | first check passed: branch at the audited head, tag there, `main` green. 3,807 unit and contract tests passed. Start: 4.6 GB of memory and 12.9 GB of disk free, mains power, no container, no model loaded | none | |
 | A Plan, pre-registration version 2 | done | the commits of this line | with the next push |
+| B Two database roles (F1) | done: the application connects as `driftwatch_app`, which owns nothing and can change no version, run or decision; migration 0007; `poe check-registry` | `e38cfa6` | with stage D |
+| C Saved runs (F2) | done: format 2, `release_runs`, the run is verified against the registry and the store before a decision | the commit of this line | with stage D |
+| D Five mutants, O2, O3 | done: each of the five changes is noticed by a test; the rule for questions that always fail; policy version 2 is the default | the commit of this line | with the next push |
+
+**Deviation:** stages B, C and D were developed one after the other but share one push, because they change the same functions and the same tests. The whole suites ran on the combined tree and not after each stage.
+
+**The attack of the audit was made again first.** On `5d9f2d9`, `test_a_made_up_run_that_calls_itself_live_cannot_pass` fails: the made-up run ends with exit code 0. `test_before_the_fix_a_version_and_its_hash_could_be_rewritten` shows on migration 0006, with the old role, that a version and its hash could be written anew.
+
+### Behaviour of audited code that changed (AR-10)
+
+- API, worker, example service, sample pipeline and command connect as `driftwatch_app`. A role with too much power is refused at each new connection. That looks like a database that is not there: the ingest API still accepts events, the worker waits, queries answer 503.
+- Compose needs one more password, `DRIFTWATCH_DATABASE_OWNER_PASSWORD`; `DRIFTWATCH_DATABASE_PASSWORD` now belongs to the application. The way from an old volume is in [release-gate.md](release-gate.md).
+- Every decision needs PostgreSQL, also with `--saved-run` and without `--store`.
+- The run is stored before the decision. A run that could not be stored cannot be used for a live decision later.
+- A saved run that the store does not know counts as imported, and its evidence kind is `fixture`.
+- New saved runs, decisions and policies have format 2. Formats 1 stay readable; the decisions of test 1 are still reproduced byte for byte.
+- `--policy` may be left out; the default is `release/policies/sample-rag-2.json`.
+- A question that fails in every repeat of the candidate and never in the baseline blocks (O2).
+- The A/A status is `INVALID` beside an invalid decision and `NOT_RUN` without data; before, both could say `PASS`.
+- `scripts/measure_fsync.py --output` no longer replaces a file that is not its own.

@@ -52,15 +52,14 @@ def check(connection: Connection) -> tuple[dict[str, Any], list[str]]:
     r = release_runs.c
     runs = []
     for row in connection.execute(
-        select(release_runs)
-        .order_by(r.project_id, r.content_sha256)
-        .execution_options(yield_per=5)
+        select(release_runs).order_by(r.project_id, r.content_sha256).execution_options(yield_per=5)
     ):
         if _hash(row.content) != row.content_sha256:
             wrong.append(f"{row.project_id}: run {row.run_id}: does not match its hash")
         runs.append([row.project_id, str(row.run_id), row.content_sha256])
     wrong += check_chain(connection)[1]
-    wrong += _references(connection, {tuple(item) for item in versions})
+    stored = {(item[0], item[2]) for item in runs}
+    wrong += _references(connection, {tuple(item) for item in versions}, stored)
     d = release_decisions.c
     chains: dict[str, list[Any]] = {}
     for row in connection.execute(
@@ -101,8 +100,11 @@ def compare(connection: Connection, listing: dict[str, Any], kept: dict[str, Any
     return wrong
 
 
-def _references(connection: Connection, versions: set[tuple[Any, ...]]) -> Iterator[str]:
-    """A decision that is not ``invalid`` compared two releases, so both must be registered."""
+def _references(
+    connection: Connection, versions: set[tuple[Any, ...]], runs: set[tuple[str, str]]
+) -> Iterator[str]:
+    """A decision that is not ``invalid`` compared two releases, so both must be registered. If it
+    says that the runner made its run, the run must be stored."""
     d = release_decisions.c
     rows = connection.execute(
         select(d.project_id, d.decision_id, d.artifact)
@@ -112,17 +114,22 @@ def _references(connection: Connection, versions: set[tuple[Any, ...]]) -> Itera
     )
     for row in rows:
         try:
-            releases = json.loads(row.artifact)["releases"]
+            artifact = json.loads(row.artifact)
+            releases = artifact["releases"]
+            origin = artifact.get("verified", {}).get("origin")
+            run = (row.project_id, artifact["run"]["sha256"])
             named = {
                 (row.project_id, kind, part["name"], part["version"], part["content_sha256"])
                 for arm in ("baseline", "candidate")
                 for kind, part in ((kind, releases[arm][kind]) for kind in _PARTS)
             }
-        except (ValueError, KeyError, TypeError):
+        except ValueError, KeyError, TypeError:
             yield f"decision {row.decision_id}: does not say which releases it compared"
             continue
         if not named <= versions:
             yield f"decision {row.decision_id}: names a release that is not registered"
+        if origin == "runner" and run not in runs:
+            yield f"decision {row.decision_id}: its run is not in the store"
 
 
 def _hash(content: str) -> str:

@@ -23,12 +23,11 @@ from driftwatch_evaluations.release.decision import (
     REASONS,
     Decision,
     JudgeRecord,
-    decide,
 )
 from driftwatch_evaluations.release.policy import policy_of
 from driftwatch_evaluations.release.report import json_text, markdown_text
 from driftwatch_evaluations.release.saved import BadRun, load_run
-from release_support import BINDING, answer, changed, policy, saved_run, score, sealed
+from release_support import BINDING, answer, changed, decide, policy, saved_run, score, sealed
 
 COST = {"max_per_request": "0.01"}
 RATIO = {"max_p95_ratio": 1.5}
@@ -542,8 +541,9 @@ import json, sys
 from driftwatch_evaluations.release.decision import decide
 from driftwatch_evaluations.release.policy import policy_of
 from driftwatch_evaluations.release.report import json_text, markdown_text
+from driftwatch_evaluations.release.verify import Checked
 run, policy = json.loads(sys.stdin.buffer.read())
-artifact = decide(run, policy_of(policy, "p"), None).artifact
+artifact = decide(run, policy_of(policy, "p"), None, Checked("runner")).artifact
 sys.stdout.buffer.write((json_text(artifact) + markdown_text(artifact)).encode())
 """
 

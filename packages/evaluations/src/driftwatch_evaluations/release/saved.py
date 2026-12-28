@@ -25,7 +25,8 @@ from driftwatch_evaluations.release.versions import (
 )
 from driftwatch_evaluations.runner import Kind
 
-FORMAT: Final = "driftwatch-release-run/1"
+FORMAT: Final = "driftwatch-release-run/2"
+FORMAT_1: Final = "driftwatch-release-run/1"
 ARMS: Final = ("baseline", "candidate", "repeat")
 MAX_EVALUATORS: Final = 20
 _MAX_OBSERVATIONS: Final = MAX_CASES * MAX_REPEATS
@@ -110,8 +111,18 @@ class ReleaseUsed(Strict):
         )
 
 
+class InUse(Strict):
+    """The hashes of what the runner really used, built from the program and the provider."""
+
+    prompt: Sha256
+    model: Sha256
+    retrieval: Sha256
+
+
 class Arm(Strict):
     used: ReleaseUsed
+    # Format 2: before the first and after the last answer (P6-D35).
+    in_use: Annotated[list[InUse], Field(max_length=2)] | None = None
     answers: Annotated[list[Answered], Field(max_length=_MAX_OBSERVATIONS)]
 
 
@@ -139,7 +150,7 @@ class RuntimeUsed(Strict):
 
 
 class SavedRun(Strict):
-    format: Literal["driftwatch-release-run/1"]
+    format: Literal["driftwatch-release-run/1", "driftwatch-release-run/2"]
     run_id: Annotated[str, StringConstraints(pattern=r"^[0-9a-f-]{36}$")]
     project_id: Identifier
     kind: Kind
@@ -150,12 +161,38 @@ class SavedRun(Strict):
     dataset: DatasetUsed
     evaluators: Annotated[list[EvaluatorUsed], Field(max_length=MAX_EVALUATORS)]
     judge: dict[str, Any]
+    provider: Known | None = None
     runtime: RuntimeUsed
     repeats: Annotated[int, Field(ge=0, le=MAX_REPEATS)]
     order: Annotated[list[ArmName], Field(max_length=3 * MAX_REPEATS)]
     problems: Annotated[list[Problem], Field(max_length=10)]
     arms: dict[ArmName, Arm]
     answers_sha256: Sha256
+    run_sha256: Sha256 | None = None
+
+    @model_validator(mode="after")
+    def _fits_its_format(self) -> Self:
+        """A run of format 2 cannot leave out what format 1 did not have."""
+        new = (self.provider, self.run_sha256, *(arm.in_use for arm in self.arms.values()))
+        if any((value is None) == (self.format == FORMAT) for value in new):
+            raise ValueError("provider, run_sha256 and in_use belong to format 2")
+        return self
+
+    @property
+    def whole(self) -> bool:
+        """Whether its own hash covers everything; that of format 1 covers the answers only."""
+        return self.format == FORMAT
+
+
+def run_hash(value: dict[str, Any]) -> str:
+    """Over the whole run as plain JSON values, except this hash itself (P6-D31)."""
+    return value_hash({name: item for name, item in value.items() if name != "run_sha256"})
+
+
+def sealed(value: dict[str, Any]) -> dict[str, Any]:
+    """The run of format 2 with both of its hashes."""
+    found = value | {"answers_sha256": answers_hash(value["arms"])}
+    return found | {"run_sha256": run_hash(found)}
 
 
 def answers_hash(arms: dict[str, Any]) -> str:

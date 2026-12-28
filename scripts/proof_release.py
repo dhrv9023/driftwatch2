@@ -31,14 +31,19 @@ sys.path.insert(0, str(ROOT / "tests" / "integration"))
 
 import httpx  # noqa: E402
 import proof_rag as phase3  # noqa: E402
-from driftwatch_evaluations.release.saved import ARMS  # noqa: E402
+from driftwatch_core.database_role import APPEND_ONLY  # noqa: E402
+from driftwatch_core.settings import Settings  # noqa: E402
+from driftwatch_evaluations.release.saved import ARMS, sealed  # noqa: E402
+from driftwatch_ingest.connections import make_engine  # noqa: E402
 from driftwatch_providers import StubProvider  # noqa: E402
+from pydantic import SecretStr  # noqa: E402
 from sample_client import until  # noqa: E402
+from sqlalchemy.exc import DBAPIError  # noqa: E402
 from stack import PROJECT_ID, Stack  # noqa: E402
 
 OUT: Final = ROOT / "docs" / "evidence" / "phase-6" / "outputs" / "proof-release.json"
 DATASET: Final = ROOT / "datasets" / "rag"
-POLICY: Final = ROOT / "release" / "policies" / "stub-1.json"
+POLICY: Final = ROOT / "release" / "policies" / "stub-2.json"
 PROMPTS: Final = ROOT / "release" / "prompts"
 COMMAND: Final = str(Path(sys.executable).with_name("driftwatch"))
 OTHER: Final = "other-project"
@@ -257,6 +262,41 @@ class Proof(phase3.Proof):
                 hashes.add(hashlib.sha256(raw).hexdigest())
         return {"different_decisions": len(hashes)}
 
+    def imported(self) -> dict[str, Any]:
+        """The attack of audit finding F2: a real run, relabelled, with hashes that fit."""
+        run = json.loads((self.folder / "stub" / "saved-run.json").read_text("utf-8"))
+        path = self.folder / "relabelled.json"
+        path.write_text(json.dumps(sealed(run | {"kind": "live-model"})), encoding="utf-8")
+        code = self.run(self.arguments("relabelled", "--saved-run", str(path), "--store"), {})
+        artifact = self.artifact("relabelled")
+        self.check("a run with another label is invalid: exit code 11", code == 11)
+        self.check("the reason is named", self.codes("relabelled") == ["evidence_kind_mismatch"])
+        self.check("it is not shown as live", artifact["evidence_kind"] == "fixture")
+        self.check("it is shown as imported", artifact["verified"]["origin"] == "imported")
+        return {"exit_code": code, "evidence_kind": artifact["evidence_kind"]}
+
+    def roles(self) -> dict[str, Any]:
+        """Audit finding F1: the application cannot change what it wrote."""
+        refused = 0
+        engine = make_engine(
+            Settings(
+                database_port=self.stack.postgres_port,
+                database_password=SecretStr(self.stack.database_password),
+            )
+        )
+        for table in APPEND_ONLY:
+            for statement in ("UPDATE {} SET project_id = NULL", "DELETE FROM {}"):
+                try:
+                    with engine.begin() as connection:
+                        connection.exec_driver_sql(statement.format(table))
+                except DBAPIError:
+                    refused += 1
+        engine.dispose()
+        self.check("the application cannot change an append-only table", refused == 6)
+        script = [sys.executable, str(ROOT / "scripts" / "check_registry.py")]
+        self.check("every version, run and decision fits its hash", self.run(script, {}) == 0)
+        return {"refused": refused}
+
     # ----- what fails
 
     def model_fails(self) -> dict[str, Any]:
@@ -444,6 +484,7 @@ def main() -> int:
         proof.scenario("the gate with the stub", proof.stub_gate)
         proof.scenario("the outcomes, by command and API", proof.outcomes)
         proof.scenario("deciding again", proof.again)
+        proof.scenario("a saved run with another label", proof.imported)
         proof.scenario("the runtime fails", proof.model_fails)
         proof.scenario("the model is pulled again", proof.model_moves)
         proof.scenario("the command is killed", proof.killed)
@@ -451,6 +492,7 @@ def main() -> int:
         proof.scenario("hostile questions", proof.hostile)
         proof.scenario("privacy, capture off and on", proof.privacy)
         proof.scenario("the chain of decisions", proof.chain)
+        proof.scenario("the role of the application", proof.roles)
     record |= {"scenarios": proof.scenarios, "checks": proof.checks}
     record |= {"passed": all(proof.checks.values()), "seconds": round(time.monotonic() - began)}
     target = Path(os.environ.get("DW_PROOF_RELEASE_OUTPUT", OUT))

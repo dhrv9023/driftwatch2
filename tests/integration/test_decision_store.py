@@ -9,13 +9,12 @@ from typing import Any
 
 import pytest
 from driftwatch_core.settings import load_settings
-from driftwatch_evaluations.release.decision import decide
 from driftwatch_evaluations.release.report import json_text
 from driftwatch_ingest.connections import make_engine
 from driftwatch_ingest.decisions import DecisionRefused, DecisionStore, check_chain
 from driftwatch_ingest.registry import Corrupt
 from driftwatch_ingest.store import MAX_ARTIFACT_BYTES
-from release_support import policy, saved_run
+from release_support import decide, policy, saved_run
 from sqlalchemy import Connection, Engine, text
 from sqlalchemy.exc import IntegrityError, ProgrammingError
 from stack import Stack

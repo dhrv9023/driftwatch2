@@ -9,10 +9,9 @@ from typing import Any
 import httpx
 import pytest
 from accept_support import BASE, TOKEN, Client, FakeQueue, make_settings, run
-from driftwatch_evaluations.release.decision import decide
 from driftwatch_evaluations.release.report import json_text
 from driftwatch_ingest.registry import Corrupt
-from release_support import policy, saved_run
+from release_support import decide, policy, saved_run
 from test_query_api import RUN_ID, FakeReader
 
 PATH = f"/v1/comparisons/{RUN_ID}"

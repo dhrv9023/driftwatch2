@@ -23,13 +23,16 @@ from driftwatch_evaluations.release.saved import (
     SavedRun,
     answers_hash,
     parse_run,
+    run_hash,
 )
+from driftwatch_evaluations.release.verify import Checked
 
-FORMAT: Final = "driftwatch-decision/1"
+FORMAT: Final = "driftwatch-decision/2"
+FORMAT_1: Final = "driftwatch-decision/1"  # The two decisions of test 1.
 _NAMESPACE: Final = uuid.UUID("6f0f3a52-5d0c-5f5e-9d0e-0d1f7a6b0006")
 
 Outcome = Literal["pass", "regression", "invalid", "inconclusive"]
-Check = Literal["PASS", "FAIL", "NOT_RUN"]
+Check = Literal["PASS", "FAIL", "NOT_RUN", "INVALID"]
 EXIT_CODES: Final[dict[Outcome, int]] = {
     "pass": 0,
     "regression": 10,
@@ -37,11 +40,17 @@ EXIT_CODES: Final[dict[Outcome, int]] = {
     "inconclusive": 12,
 }
 # In the order in which they are listed; the first that is there decides the outcome (P6-D13).
+MIN_ALWAYS: Final = 2  # Repeats from which on "always" means something (O2).
 REASONS: Final[dict[str, Outcome]] = {
     "run_corrupt": "invalid",
     "run_incomplete": "invalid",
     "unknown_baseline": "invalid",
     "unknown_candidate": "invalid",
+    "release_not_registered": "invalid",
+    "release_content_mismatch": "invalid",
+    "dataset_mismatch": "invalid",
+    "evaluator_mismatch": "invalid",
+    "evidence_kind_mismatch": "invalid",
     "pairing_broken": "invalid",
     "metadata_mismatch": "invalid",
     "metadata_unverified": "invalid",
@@ -54,6 +63,7 @@ REASONS: Final[dict[str, Outcome]] = {
     "judge_not_validated": "invalid",
     "aa_failed": "inconclusive",
     "aa_not_run": "inconclusive",
+    "question_always_fails": "regression",
     "quality_regression": "regression",
     "quality_below_minimum": "regression",
     "cost_above_limit": "regression",
@@ -107,15 +117,29 @@ def judge_state(run: SavedRun, record: JudgeRecord | None) -> dict[str, Any]:
     }
 
 
-def decide(value: dict[str, Any], policy: Policy, record: JudgeRecord | None) -> Decision:
-    """``value`` is the saved run as plain JSON. Raises BadRun if it is no saved run at all."""
+def decide(
+    value: dict[str, Any], policy: Policy, record: JudgeRecord | None, checked: Checked | None
+) -> Decision:
+    """``value`` is the saved run as plain JSON. Raises BadRun if it is no saved run at all.
+
+    ``checked`` is what ``verify`` found out about the run. None only makes a decision of format 1
+    again, as the committed ones of test 1 are; the command never does that.
+    """
     run = parse_run(value)
+    if checked is None and run.whole:
+        raise ValueError("a run of format 2 is verified before it is decided")
     judge = judge_state(run, record)
     run_sha256 = value_hash(value)
     found = _Reasons()
     _structure(value, run, found)
     whole = not found.codes
+    for code, where in () if checked is None else checked.findings:
+        found.add(code, where)
     _conditions(run, policy, judge, found)
+    always = _always_failing(run, policy) if whole else None
+    if always is not None and policy.content.block_always_failing:
+        for case_id in always["blocking"]:
+            found.add("question_always_fails", case_id)
 
     cases = run.dataset.cases
     rules: list[Judged] = []
@@ -147,16 +171,21 @@ def decide(value: dict[str, Any], policy: Policy, record: JudgeRecord | None) ->
     if status == "NOT_RUN":
         found.add("aa_not_run")
     outcome = found.outcome()
-    artifact = {
-        "format": FORMAT,
-        "decision_id": str(
-            uuid.uuid5(_NAMESPACE, value_hash([run.project_id, run_sha256, policy.sha256, judge]))
-        ),
+    if checked is not None and outcome == "invalid" and status != "NOT_RUN":
+        status = "INVALID"  # Beside an invalid decision a PASS would prove nothing (P6-D34).
+    about = [run.project_id, run_sha256, policy.sha256, judge]
+    kind = run.kind
+    if checked is not None:
+        about.append(checked.as_dict())
+        kind = "fixture" if checked.fixture_only else run.kind
+    artifact: dict[str, Any] = {
+        "format": FORMAT_1 if checked is None else FORMAT,
+        "decision_id": str(uuid.uuid5(_NAMESPACE, value_hash(about))),
         "project_id": run.project_id,
         "outcome": outcome,
         "exit_code": EXIT_CODES[outcome],
         "reasons": found.listed(),
-        "evidence_kind": run.kind,
+        "evidence_kind": kind,
         "asked": dict(run.asked),
         "same_release": run.asked.get("baseline") == run.asked.get("candidate"),
         "releases": {
@@ -194,7 +223,45 @@ def decide(value: dict[str, Any], policy: Policy, record: JudgeRecord | None) ->
         "judge": judge,
         "arms": {name: _about(run.arms[name]) for name in ARMS if name in run.arms},
     }
+    if checked is not None:
+        artifact["verified"] = checked.as_dict() | {
+            "run_format": run.format,
+            "hash_covers": "whole run" if run.whole else "answers only",
+        }
+    if policy.content.block_always_failing is not None:
+        artifact["always_failing"] = always
     return Decision(artifact)
+
+
+def _always_failing(run: SavedRun, policy: Policy) -> dict[str, Any]:
+    """PREREGISTRATION-v2 section 3. The baseline is both of its arms.
+
+    ``blocking``: every answer of the candidate failed and none of the baseline."""
+    found: dict[str, Any] = {
+        "blocks": policy.content.block_always_failing,
+        "applies": run.repeats >= MIN_ALWAYS,
+        "blocking": [],
+        "pre_existing": [],
+        "sometimes_in_baseline": [],
+    }
+    if not found["applies"]:
+        return found
+    failed: dict[str, list[bool]] = {}
+    before: dict[str, list[bool]] = {}
+    for name, arm in run.arms.items():
+        side = failed if name == "candidate" else before
+        for answer in arm.answers:
+            side.setdefault(answer.case_id, []).append(answer.error is not None)
+    for case_id in run.dataset.cases:
+        if not all(failed[case_id]):
+            continue
+        if not any(before[case_id]):
+            found["blocking"].append(case_id)
+        elif all(before[case_id]):
+            found["pre_existing"].append(case_id)
+        else:
+            found["sometimes_in_baseline"].append(case_id)
+    return found
 
 
 class _Reasons:
@@ -222,6 +289,8 @@ class _Reasons:
 def _structure(value: dict[str, Any], run: SavedRun, found: _Reasons) -> None:
     """What must hold before a figure can be computed at all."""
     if answers_hash(value["arms"]) != run.answers_sha256:
+        found.add("run_corrupt")
+    if run.whole and run_hash(value) != run.run_sha256:
         found.add("run_corrupt")
     for problem in run.problems:
         found.add(problem)
@@ -253,6 +322,8 @@ def _conditions(run: SavedRun, policy: Policy, judge: dict[str, Any], found: _Re
             continue
         if not arm.used.verifiable:
             found.add("metadata_unverified", name)
+        if run.whole:
+            _in_use(arm, name, found)
         failed = sum(answer.error is not None for answer in arm.answers)
         if arm.answers and failed / len(arm.answers) > policy.content.max_failure_rate:
             found.add("failure_rate_exceeded", name)
@@ -260,6 +331,17 @@ def _conditions(run: SavedRun, policy: Policy, judge: dict[str, Any], found: _Re
     for rule in policy.content.quality:
         if rule.metric in advisory and judge["status"] != "TRUSTED":
             found.add("judge_not_validated", rule.metric)
+
+
+def _in_use(arm: Arm, name: str, found: _Reasons) -> None:
+    """What really ran, before and after, against what is registered (P6-D35)."""
+    seen = arm.in_use or []
+    if len(seen) != 2:
+        found.add("metadata_unverified", name)
+    parts = (arm.used.prompt, arm.used.model, arm.used.retrieval)
+    wanted = tuple(part.content_sha256 for part in parts)
+    if any((one.prompt, one.model, one.retrieval) != wanted for one in seen):
+        found.add("metadata_mismatch", name)
 
 
 def _repeat_status(rules: Sequence[Judged]) -> Check:

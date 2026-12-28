@@ -22,6 +22,7 @@ import httpx
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "tests" / "integration"))
 
+from driftwatch_evaluations.files import guard_output
 from driftwatch_sdk import build_event
 from stack import PROJECT_ID, Stack
 
@@ -140,6 +141,7 @@ def choose(rows: list[dict[str, object]]) -> str:
 
 
 def main(output: Path) -> int:
+    guard_output(output, ())  # A measurement gets a new file, never the place of another.
     rows = [row for name, (fsync, wait) in POLICIES.items() for row in measure(name, fsync, wait)]
     chosen = choose(rows)
     result = {

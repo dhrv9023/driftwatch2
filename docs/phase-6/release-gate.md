@@ -13,13 +13,13 @@ uv run --locked poe release-register --prompt release/prompts/baseline.json
 uv run --locked poe release-register --prompt release/prompts/reworded.json
 ```
 
-4. Check the second against the first. With the stub use `release/policies/stub-1.json`: it answers in a few milliseconds, so a ratio of its times is noise.
+4. Check the second against the first. With the stub use `release/policies/stub-2.json`: it answers in a few milliseconds, so a ratio of its times is noise.
 
 ```text
-uv run --locked driftwatch release check --baseline sample-rag@1 --candidate sample-rag@2 --dataset datasets/rag --policy release/policies/sample-rag-1.json --output release-check
+uv run --locked driftwatch release check --baseline sample-rag@1 --candidate sample-rag@2 --dataset datasets/rag --output release-check
 ```
 
-The folder then holds `saved-run.json` (every observation, no text), `decision.json` and `decision.md`.
+`--policy` is `release/policies/sample-rag-2.json` unless you say something else. The folder then holds `saved-run.json` (every observation, no text), `decision.json` and `decision.md`.
 
 ## Releases and versions
 
@@ -49,8 +49,8 @@ What this gives and what it does not:
 | Code | Outcome | Meaning |
 |---|---|---|
 | 0 | `pass` | every rule passed, and the baseline could not be told from itself |
-| 10 | `regression` | at least one rule failed |
-| 11 | `invalid` | the run or its data do not allow a decision: incomplete, too few cases or repeats, too many failed answers, unknown release, unknown digest, missing cost or time, a judge without validation |
+| 10 | `regression` | at least one rule failed, or a question always fails that never failed before |
+| 11 | `invalid` | the run or its data do not allow a decision: incomplete, too few cases or repeats, too many failed answers, unknown release, unknown digest, missing cost or time, a judge without validation, a saved run that is not what it says |
 | 12 | `inconclusive` | the figures allow both answers, or the gate also finds a difference between the baseline and itself |
 | 1 to 4 | none | unexpected error, wrong usage, a service is missing, a file or setting is refused |
 
@@ -58,7 +58,7 @@ Treat every code except 0 as "do not release". All reasons are listed, not only 
 
 ## The policy
 
-A JSON file, for example [release/policies/sample-rag-1.json](../../release/policies/sample-rag-1.json). Unknown fields, repeated keys, contradictions and a policy without a rule are refused. Once a decision has used a version, the same version with other content is refused.
+A JSON file, for example [release/policies/sample-rag-2.json](../../release/policies/sample-rag-2.json), the default. Version 1 has a tolerance of 0.15 and decided test 1; version 2 has 0.10 and the rule for questions that always fail (owner decisions O3 and O2). Every decision holds the whole policy with its version, and a decision under version 1 can still be made again. Unknown fields, repeated keys, contradictions and a policy without a rule are refused. Once a decision has used a version, the same version with other content is refused.
 
 | Field | Range | Meaning |
 |---|---|---|
@@ -70,6 +70,7 @@ A JSON file, for example [release/policies/sample-rag-1.json](../../release/poli
 | `cost` | US dollars as text | `max_per_request`; `max_per_batch` for one answer to every case |
 | `latency` | ratio 1 to 100 | `max_p95_ratio` against the baseline, `max_p95_ms` for the candidate |
 | `missing_cost` | `fail` or `exclude` | an unknown cost makes the run invalid, or the answer is left out; a case without any known cost is counted as excluded. Never zero |
+| `block_always_failing` | `true` or `false` | whether a question blocks that every repeat of the candidate failed and no answer of the baseline. Policy format 2 must say it; format 1 cannot |
 
 ## How it decides
 
@@ -79,18 +80,38 @@ A JSON file, for example [release/policies/sample-rag-1.json](../../release/poli
 - The third arm is the A/A comparison. If the gate finds a difference between the baseline and itself, it blames no candidate.
 - A judge's results are shown as advisory. They can decide only after a person has validated exactly that judge, and that record is read again for every decision. Today there is no such validation, and the gate runs no judge.
 
+- A question that fails in every repeat of the candidate and never in the baseline blocks: reason `question_always_fails` with its id. "The baseline" is both of its arms. A question that always failed before too is listed as pre-existing and does not block; one that also failed sometimes is listed as well. With one repeat the rule does not apply. An invalid run stays invalid: three such questions among 40 are more failed answers than the policy allows.
+
+## What a saved run must be
+
+A saved run can come from anywhere, so nothing in it is believed. Before every decision, with its own reason and outcome `invalid`:
+
+| Checked | Reason |
+|---|---|
+| its hash over the whole run (format 2) | `run_corrupt` |
+| both releases are registered in the project of the run | `release_not_registered` |
+| they have exactly the content that the run names, and are the ones asked for | `release_content_mismatch` |
+| the prompt, the model and the retrieval that really ran, before and after, are the registered ones | `metadata_mismatch`, `metadata_unverified` |
+| the dataset is the one given with `--dataset`, with the same questions and drafts | `dataset_mismatch` |
+| the evaluators are the present ones in their present versions | `evaluator_mismatch` |
+| the evidence kind follows from the provider that ran and the registered model | `evidence_kind_mismatch` |
+
+The runner puts its complete run into the table `release_runs` before it decides. A file is recognised by its hash there. A file that is not there is **imported**: it counts as evidence kind `fixture`, whatever it says, and one that says something else is invalid. So a decision can say `live-model` only for a run that the runner itself made and stored. Honest limits: somebody with the password of the application can add a made-up run to the table, and if storing a run fails, its file cannot be used for a live decision later; run the check again.
+
+Runs of format 1, from before 2026-12-28, are still read. Their hash covers the answers only, and every output says "format 1: hash covers answers only". They were never in the store, so they count as fixtures. The committed evidence in format 1 is everything under `docs/evidence/phase-6/release/`.
+
 ## Deciding again
 
 ```text
-uv run --locked driftwatch release check --saved-run release-check/saved-run.json --dataset datasets/rag --policy release/policies/sample-rag-1.json --store
+uv run --locked driftwatch release check --saved-run release-check/saved-run.json --dataset datasets/rag --store
 ```
 
-Needs no model, and PostgreSQL only with `--store`. The same saved run, policy and judge record give the same decision, byte for byte. This is also the way back after a crash:
+Needs no model, but PostgreSQL: it knows the run and the releases. `--store` also keeps the decision. The same saved run, policy and judge record give the same decision, byte for byte. This is also the way back after a crash:
 
 | Stopped | Then |
 |---|---|
-| during the run | the saved run says `running`; it can only become `invalid`. Start again |
-| after the run, before or after the decision was stored | decide again as above; nothing is stored twice |
+| during the run, or before the run was stored | the file can only become `invalid`. Start again |
+| after the run was stored, before or after the decision was stored | decide again as above; nothing is stored twice |
 
 ## Reading a decision
 
@@ -106,6 +127,6 @@ Needs no model, and PostgreSQL only with `--store`. The same saved run, policy a
 
 - The metrics compare words, not truth. A prompt can be tuned to them.
 - 20 of the 40 questions were drafted by an AI and reviewed by nobody. Every decision says so.
-- With 40 cases only changes larger than about 0.15 can be told apart with confidence.
+- With 40 cases the interval around a change of a metric reached about 0.05 to 0.15 to each side in test 1, so a change near the tolerance of 0.10 ends as `inconclusive`.
 - P95 latency belongs to the machine and the hour of the run.
 - Local models cost nothing in the catalog, so the cost rule matters only for metered providers.

@@ -5,11 +5,14 @@ from collections.abc import Callable
 from typing import Any
 
 from driftwatch_evaluations.files import text_hash
+from driftwatch_evaluations.release import decision, saved
+from driftwatch_evaluations.release.decision import Decision, JudgeRecord
 from driftwatch_evaluations.release.policy import Policy, policy_of
-from driftwatch_evaluations.release.saved import answers_hash
+from driftwatch_evaluations.release.verify import Checked
 
 ScoreOf = Callable[[str, int, int], Any]  # (arm, number of the case, repeat)
 PARAMETERS = {"temperature": 0, "seed": 42, "context_tokens": 4096, "max_output_tokens": 512}
+VERIFIED = Checked("runner")
 BINDING = {"model": "judge", "digest": "d", "prompt_version": "1"}
 
 
@@ -66,8 +69,34 @@ def answer(case_id: str, repeat: int, results: dict[str, Any], **changes: Any) -
 
 
 def sealed(run: dict[str, Any]) -> dict[str, Any]:
-    run["answers_sha256"] = answers_hash(run["arms"])
-    return run
+    """With hashes that fit, so that only the change under test is wrong."""
+    if run["format"] == saved.FORMAT:
+        return saved.sealed(run)
+    return run | {"answers_sha256": saved.answers_hash(run["arms"])}
+
+
+def in_use(version: int = 1) -> dict[str, str]:
+    parts = used(version)
+    return {name: parts[name]["content_sha256"] for name in ("prompt", "model", "retrieval")}
+
+
+def as_format_1(run: dict[str, Any]) -> dict[str, Any]:
+    """The same run as the first version of the gate wrote it."""
+    old: dict[str, Any] = copy.deepcopy(run) | {"format": saved.FORMAT_1}
+    del old["provider"], old["run_sha256"]
+    for arm in old["arms"].values():
+        del arm["in_use"]
+    return sealed(old)
+
+
+def decide(
+    run: dict[str, Any],
+    under: Policy,
+    record: JudgeRecord | None = None,
+    checked: Checked | None = VERIFIED,
+) -> Decision:
+    """The engine on a run that was found to be what it says."""
+    return decision.decide(run, under, record, checked)
 
 
 def saved_run(
@@ -83,8 +112,9 @@ def saved_run(
     arms = {
         arm: {
             "used": used(2 if arm == "candidate" else 1),
+            "in_use": [in_use(2 if arm == "candidate" else 1)] * 2,
             "answers": [
-                answer(name, r, {metric: score(value(arm, n, r))}, **more(arm, n, r))
+                answer(name, r, {metric: score(value(arm, n, r))}) | more(arm, n, r)
                 for r in range(1, repeats + 1)
                 for n, name in enumerate(names)
             ],
@@ -92,7 +122,7 @@ def saved_run(
         for arm in ("baseline", "candidate", "repeat")
     }
     run = {
-        "format": "driftwatch-release-run/1",
+        "format": "driftwatch-release-run/2",
         "run_id": "00000000-0000-4000-8000-000000000001",
         "project_id": "p",
         "kind": "fixture",
@@ -110,6 +140,7 @@ def saved_run(
         },
         "evaluators": [{"name": metric, "version": "1", "advisory": False}],
         "judge": {"state": "off"},
+        "provider": "fixture",
         "runtime": {"system": "any", "python": "3.14", "determinism": "made up"},
         "repeats": repeats,
         "order": ["baseline", "candidate", "repeat"] * repeats,

@@ -1,12 +1,15 @@
-"""The live measurements of Phase 6, I1 to I4, exactly as in docs/phase-6/PREREGISTRATION.md.
+"""The live measurements M1 to M4, exactly as in docs/phase-6/PREREGISTRATION-v2.md.
 
     uv run python scripts/measure_release.py --dry-run    # two trials with the stub, elsewhere
     uv run python scripts/measure_release.py              # the whole sequence, about two hours
 
 Home laptop, Windows only. Every observation is saved, valid or not, under
-docs/evidence/phase-6/release. Nothing there is replaced: a started file is continued at the next
+docs/evidence/phase-6/release-v2. Nothing there is replaced: a started file is continued at the next
 trial, and a check that has its folder is not run again. No question, answer or prompt is written.
 What the figures mean is computed from these files by scripts/phase6_facts.py, not here.
+
+The first measurements, I1 to I4 of version 1, were made by this script as it was at `d015841`;
+their files under docs/evidence/phase-6/release stay as they are.
 """
 
 from __future__ import annotations
@@ -35,25 +38,27 @@ from driftwatch_core.settings import Settings, load_settings  # noqa: E402
 from driftwatch_evaluations.dataset import Dataset  # noqa: E402
 from driftwatch_evaluations.evaluators import deterministic  # noqa: E402
 from driftwatch_evaluations.release.policy import load_policy  # noqa: E402
-from driftwatch_evaluations.release.saved import answers_hash  # noqa: E402
+from driftwatch_evaluations.release.saved import sealed  # noqa: E402
+from driftwatch_evaluations.release.verify import used_by  # noqa: E402
 from driftwatch_evaluations.release.versions import Release  # noqa: E402
 from driftwatch_ingest.connections import make_engine  # noqa: E402
 from driftwatch_ingest.pricing import load_catalog  # noqa: E402
 from driftwatch_ingest.registry import Registry  # noqa: E402
 from stack import Stack  # noqa: E402
 
-OUT: Final = ROOT / "docs" / "evidence" / "phase-6" / "release"
+OUT: Final = ROOT / "docs" / "evidence" / "phase-6" / "release-v2"
 DATASET: Final = ROOT / "datasets" / "rag"
 PROMPTS: Final = ROOT / "release" / "prompts"
 POLICIES: Final = ROOT / "release" / "policies"
 COMMAND: Final = str(Path(sys.executable).with_name("driftwatch"))
 TRIALS: Final = 30
-MAX_ATTEMPTS: Final = 2  # Section 6: an invalid run is repeated once.
-# Section 4: A B B A A B. "candidate" is the same release as "baseline".
+MAX_ATTEMPTS: Final = 2  # Section 7: an invalid run is repeated once.
+# Section 6: A B B A A B. "candidate" is the same release as "baseline".
 ORDER: Final = ("baseline", "candidate", "candidate", "baseline", "baseline", "candidate")
 MAX_GAP_S: Final = 120.0
-RELEASES: Final = {"baseline": 1, "degraded": 2, "reworded": 3}
-CHECKS: Final = {"i2-degraded": "degraded", "i3-within-policy": "reworded"}
+MIN_FREE_MB: Final = 1024  # 1.0 GB
+RELEASES: Final = {"baseline": 1, "degraded-2": 2, "reworded": 3}
+CHECKS: Final = {"m2-degraded-2": "degraded-2", "m3-reworded": "reworded"}
 
 
 def _now() -> str:
@@ -73,17 +78,26 @@ def conditions() -> dict[str, Any]:
 
 
 def problems(
-    before: dict[str, Any], after: dict[str, Any], gap_s: float, mine: set[str]
+    before: dict[str, Any], after: dict[str, Any], gap_s: float, mine: set[str], run: dict[str, Any]
 ) -> list[str]:
-    """Section 6, without a look at any figure of quality or latency."""
+    """Section 7, without a look at any figure of quality or latency."""
     found = []
     if gap_s > MAX_GAP_S:
         found.append(f"{gap_s:.0f} s between two answers")
     if not (before["on_mains"] and after["on_mains"]):
         found.append("on battery")
-    loaded = {m["name"].removesuffix(":latest") for m in (*before["models"], *after["models"])}
-    if loaded - mine:
+    loaded = [{m["name"].removesuffix(":latest") for m in one["models"]} for one in (before, after)]
+    if (loaded[0] | loaded[1]) - mine:
         found.append("another model was loaded")
+    if run["provider"] == "ollama" and not mine <= loaded[1]:
+        found.append("a model was unloaded")
+    if min(before["available_mb"], after["available_mb"]) < MIN_FREE_MB:
+        found.append("less than 1.0 GB of memory free")
+    errors = [answer["error"] or "" for arm in run["arms"].values() for answer in arm["answers"]]
+    if any("unavailable" in error for error in errors):
+        found.append("Ollama gave a connection error")
+    if run["state"] != "completed":
+        found.append("the run is not complete")
     return found
 
 
@@ -104,7 +118,7 @@ def trial(settings: Settings, side: release.Side, dataset: Dataset) -> tuple[dic
     )
     run["order"] = list(ORDER)
     run["arms"] = {
-        name: {"used": release._used(side.release), "answers": []}
+        name: {"used": used_by(side.release), "in_use": [side.in_use()], "answers": []}
         for name in ("baseline", "candidate")
     }
     gap, last = 0.0, time.time()
@@ -114,13 +128,15 @@ def trial(settings: Settings, side: release.Side, dataset: Dataset) -> tuple[dic
         for case in cases:
             run["arms"][name]["answers"].append(side.answer(case, repeat, evaluators))
             gap, last = max(gap, time.time() - last), time.time()
+    after = side.in_use()
+    for arm in run["arms"].values():
+        arm["in_use"].append(after)
     run |= {"state": "completed", "finished_at": release._now()}
-    run["answers_sha256"] = answers_hash(run["arms"])
-    return run, gap
+    return sealed(run), gap
 
 
 def aa(settings: Settings, found: Release, out: Path, trials: int, mine: set[str]) -> None:
-    path = out / "i1-aa-trials.jsonl"
+    path = out / "m1-aa-trials.jsonl"
     lines = path.read_text("utf-8").splitlines() if path.exists() else []
     done = [json.loads(line) for line in lines]
     dataset = release._dataset(settings, DATASET)
@@ -140,7 +156,7 @@ def aa(settings: Settings, found: Release, out: Path, trials: int, mine: set[str
                 one = {
                     "trial": number,
                     "attempt": len(mine_so_far) + 1,
-                    "invalid": problems(before, after, gap, mine),
+                    "invalid": problems(before, after, gap, mine, run),
                     "longest_gap_s": round(gap, 1),
                     "before": before,
                     "after": after,
@@ -170,7 +186,7 @@ def _command(env: dict[str, str], folder: Path, *more: str, policy: Path) -> int
 
 
 def check(env: dict[str, str], out: Path, name: str, policy: Path, mine: set[str]) -> None:
-    """I2 or I3: the real command, once; a second time only after an invalid run."""
+    """M2 or M3: the real command, once; a second time only after an invalid run."""
     for attempt in range(1, MAX_ATTEMPTS + 1):
         kept = out / (name if attempt == 1 else f"{name}-attempt-{attempt}")
         if not kept.exists():
@@ -184,10 +200,11 @@ def check(env: dict[str, str], out: Path, name: str, policy: Path, mine: set[str
                 if not made.is_dir():
                     raise SystemExit(f"{name}: exit code {code} and no output")
                 shutil.copytree(made, kept)
+            run = json.loads((kept / "saved-run.json").read_text("utf-8"))
             told = {
                 "exit_code": code,
                 "unexplained_s": round(unexplained(kept), 1),
-                "invalid": problems(before, after, unexplained(kept), mine),
+                "invalid": problems(before, after, unexplained(kept), mine, run),
                 "before": before,
                 "after": after,
             }
@@ -198,8 +215,8 @@ def check(env: dict[str, str], out: Path, name: str, policy: Path, mine: set[str
 
 
 def again(env: dict[str, str], out: Path, policy: Path) -> None:
-    """I4: two more processes, with another order of every hash."""
-    path = out / "i4-repeated-decisions.json"
+    """M4: two more processes, with another order of every hash."""
+    path = out / "m4-repeated-decisions.json"
     if path.exists():
         return
     found: dict[str, Any] = {}
@@ -221,12 +238,12 @@ def again(env: dict[str, str], out: Path, policy: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Live measurements of Phase 6")
+    parser = argparse.ArgumentParser(description="Live measurements of Phase 6, version 2")
     parser.add_argument("--dry-run", action="store_true", help="two trials with the stub")
     dry = parser.parse_args().dry_run
     out = Path(tempfile.mkdtemp(prefix="dw-dry-")) if dry else OUT
     out.mkdir(parents=True, exist_ok=True)
-    policy = POLICIES / ("stub-1.json" if dry else "sample-rag-1.json")
+    policy = POLICIES / ("stub-2.json" if dry else "sample-rag-2.json")
     load_policy(policy)
     dirty = old.run(["git", "status", "--porcelain", "--untracked-files=no"]).strip()
     if dirty and not dry:
@@ -265,6 +282,11 @@ def main() -> int:
         for name in CHECKS:
             check(env, out, name, policy, mine)
         again(env, out, policy)
+        # The digest of the registry as it is now, read as the application (P6-D30).
+        listing = [sys.executable, str(ROOT / "scripts" / "check_registry.py"), "--write"]
+        subprocess.run(
+            [*listing, str(out / "registry.json")], env=env, cwd=out, check=True, timeout=600
+        )
         if not dry:
             for model in old.ollama_ps():  # Only the two that this script loaded.
                 name = model["name"].removesuffix(":latest")

@@ -5,9 +5,9 @@ from pathlib import Path
 
 import check_decisions
 import pytest
-from driftwatch_evaluations.release.decision import JudgeRecord, decide
+from driftwatch_evaluations.release.decision import JudgeRecord
 from driftwatch_evaluations.release.report import json_text, markdown_text
-from release_support import policy, saved_run
+from release_support import decide, policy, saved_run
 
 
 @pytest.fixture

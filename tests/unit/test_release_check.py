@@ -9,7 +9,8 @@ from typing import Any
 import pytest
 from driftwatch_cli import main, release, releases
 from driftwatch_core.settings import Settings, load_settings
-from driftwatch_evaluations.release.saved import answers_hash, parse_run
+from driftwatch_evaluations.files import text_hash
+from driftwatch_evaluations.release.saved import parse_run
 from driftwatch_ingest.decisions import DecisionRefused
 from driftwatch_ingest.evaluations import WriteFailed
 from driftwatch_providers import (
@@ -18,7 +19,7 @@ from driftwatch_providers import (
     ProviderError,
     StubProvider,
 )
-from release_support import policy, saved_run
+from release_support import policy, sealed
 from test_release_versions import MemoryRegistry
 
 ROOT = Path(__file__).parents[2]
@@ -48,6 +49,19 @@ class MemoryDecisions:
         return True
 
 
+class MemoryRuns:
+    def __init__(self) -> None:
+        self.kept: dict[tuple[str, str], str] = {}
+
+    def add(self, project_id: str, run_id: str, content: str) -> str:
+        sha256 = text_hash(content)
+        self.kept[project_id, sha256] = content
+        return sha256
+
+    def has(self, project_id: str, sha256: str) -> bool:
+        return (project_id, sha256) in self.kept
+
+
 class PromptedStub(StubProvider):
     """Answers off the subject when it is given the degraded prompt."""
 
@@ -63,6 +77,7 @@ class World:
     def __init__(self) -> None:
         self.registry = MemoryRegistry()
         self.decisions = MemoryDecisions()
+        self.runs = MemoryRuns()
         self.provider: Callable[[], StubProvider] = PromptedStub
 
 
@@ -79,6 +94,7 @@ def world(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> World:
     monkeypatch.setattr(release, "make_engine", lambda settings: Engine())
     monkeypatch.setattr(release, "Registry", lambda engine: made.registry)
     monkeypatch.setattr(release, "DecisionStore", lambda engine: made.decisions)
+    monkeypatch.setattr(release, "RunStore", lambda engine: made.runs)
     monkeypatch.setattr(release, "make_provider", lambda settings: made.provider())
     return made
 
@@ -428,9 +444,10 @@ def test_the_exit_codes_of_phase_5_keep_their_meaning() -> None:
 
 
 def test_an_inconclusive_run_has_its_own_code(world: World, policy_file: Path) -> None:
-    run = saved_run(metric="groundedness_lexical")
+    _registered(world, "baseline", "reworded")
+    _check(policy_file, *BOTH)
+    run = json.loads(Path("release-check/saved-run.json").read_text(encoding="utf-8"))
     del run["arms"]["repeat"]
-    run["answers_sha256"] = answers_hash(run["arms"])
-    Path("run.json").write_text(json.dumps(run), encoding="utf-8")
+    Path("run.json").write_text(json.dumps(sealed(run | {"kind": "fixture"})), encoding="utf-8")
     assert _check(policy_file, "--saved-run", "run.json") == main.Exit.INCONCLUSIVE
     assert re.search(r"A/A status \| NOT_RUN", Path("release-check/decision.md").read_text())

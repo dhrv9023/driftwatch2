@@ -1,8 +1,9 @@
 """Joins the parts of ``release check``: releases, passes, saved run, decision, store, files.
 
 The order is what makes a killed check recoverable (PLAN of Phase 6, section 5): the saved run is
-written after every pass, the decision is stored before its files are written, and deciding again
-on the same saved run gives the same decision and the same bytes.
+written after every pass and put into the store when it is complete, the decision is stored before
+its files are written, and deciding again on the same saved run gives the same decision and the
+same bytes. A run that is not in the store is an imported one (P6-D32).
 """
 
 import json
@@ -13,23 +14,24 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Final
+from typing import Any, Final, Literal
 
 from driftwatch_core.settings import Settings
 from driftwatch_evaluations import heldout
 from driftwatch_evaluations.dataset import Case, Dataset, load
 from driftwatch_evaluations.evaluators import Evaluator, deterministic
-from driftwatch_evaluations.files import Refused, guard_output, write_text
+from driftwatch_evaluations.files import Refused, canonical, guard_output, value_hash, write_text
 from driftwatch_evaluations.release import decision as deciding
-from driftwatch_evaluations.release import saved
+from driftwatch_evaluations.release import saved, verify
 from driftwatch_evaluations.release.decision import Decision, JudgeRecord
 from driftwatch_evaluations.release.policy import MAX_CASES, Policy, load_policy
 from driftwatch_evaluations.release.report import json_text, markdown_text
-from driftwatch_evaluations.release.versions import Release, parse_reference
+from driftwatch_evaluations.release.versions import Release, content_hash, parse_reference
 from driftwatch_ingest.connections import make_engine
 from driftwatch_ingest.decisions import DecisionRefused, DecisionStore
 from driftwatch_ingest.pricing import Catalog, add_costs, load_catalog
 from driftwatch_ingest.registry import Corrupt, Registry
+from driftwatch_ingest.runs import RunRefused, RunStore
 from driftwatch_providers import (
     ChatResult,
     EmbeddingResult,
@@ -130,6 +132,19 @@ class Side:
             release.prompt.prompt_id, release.prompt.label, release.prompt.system
         )
         self._target = SampleTarget(self._settings, self._provider, template)
+
+    @property
+    def provider(self) -> str:
+        return self._provider.name
+
+    def in_use(self) -> dict[str, str]:
+        """The hashes of what would run now, for the saved run (P6-D35)."""
+        now = self.release.prompt.model_copy(update={"user_form": releases.user_form()})
+        return {
+            "prompt": content_hash(now),
+            "model": content_hash(releases.model_in_use(self._settings, self._provider)),
+            "retrieval": content_hash(releases.retrieval_in_use(self._settings, self._provider)),
+        }
 
     def problem(self) -> saved.Problem | None:
         """Whether what would run now is what was registered."""
@@ -272,8 +287,13 @@ def check(settings: Settings, options: Options, baseline: str, candidate: str) -
             run["problems"] = list(dict.fromkeys(problems))
         else:
             _execute(run, sides, cases, evaluators, options.output)
-        _write_run(options.output, run)
-        return _decide(run, policy, dataset, options.output, decisions)
+        run = _write_run(options.output, run)
+        try:
+            RunStore(engine).add(project, run["run_id"], canonical(run))
+        except RunRefused as error:
+            raise Refused(f"saved run: {error}") from None
+        checked = _verified(engine, run, dataset, evaluators)
+        return _decide(run, policy, dataset, options.output, decisions, checked)
     finally:
         for side in sides.values():
             side.close()
@@ -281,19 +301,41 @@ def check(settings: Settings, options: Options, baseline: str, candidate: str) -
 
 
 def again(settings: Settings, options: Options, path: Path, *, store: bool) -> Decision:
-    """Decides on a run that was saved before. Needs no model, and a database only to store."""
+    """Decides on a run that was saved before. Needs no model. It needs the database, which says
+    whether the runner made this run and whether its releases are registered."""
     _guard(options.output, run_too=False)
     policy = load_policy(options.policy)
     dataset = _dataset(settings, options.dataset)
     run = saved.load_run(path)
-    engine = make_engine(settings) if store else None
+    evaluators = deterministic(settings.eval_max_claims)
+    engine = make_engine(settings)
     try:
-        return _decide(
-            run, policy, dataset, options.output, None if engine is None else DecisionStore(engine)
-        )
+        checked = _verified(engine, run, dataset, evaluators)
+        decisions = DecisionStore(engine) if store else None
+        return _decide(run, policy, dataset, options.output, decisions, checked)
     finally:
-        if engine is not None:
-            engine.dispose()
+        engine.dispose()
+
+
+def _verified(
+    engine: Any, value: dict[str, Any], dataset: Dataset, evaluators: Sequence[Evaluator]
+) -> verify.Checked:
+    """Looks up what the run says it used, in the project of the run."""
+    run = saved.parse_run(value)
+    known = RunStore(engine).has(run.project_id, value_hash(value))
+    registry = Registry(engine)
+    registered: dict[str, Release | Literal["corrupt"] | None] = {}
+    for name, arm in run.arms.items():
+        part = arm.used.release
+        try:
+            registered[name] = releases.find(registry, run.project_id, part.name, part.version)
+        except Corrupt:
+            registered[name] = "corrupt"
+    cases = [*dataset.cases("development"), *dataset.cases("held_out")]
+    expected = verify.Expected(
+        _dataset_used(dataset, cases), [(item.name, item.version) for item in evaluators]
+    )
+    return verify.verify(run, "runner" if known else "imported", registered, expected)
 
 
 def _dataset(settings: Settings, folder: Path) -> Dataset:
@@ -310,6 +352,17 @@ def _policy_is_free(store: DecisionStore, project: str, policy: Policy) -> None:
         raise Refused(f"--policy: {error}") from None
 
 
+def _dataset_used(dataset: Dataset, cases: Sequence[Case]) -> dict[str, Any]:
+    return {
+        "id": dataset.manifest.dataset_id,
+        "version": dataset.manifest.version,
+        "sha256": dataset.sha256,
+        "chunking_id": dataset.manifest.chunking_id,
+        "cases": [case.case_id for case in cases],
+        "drafts": [case.case_id for case in cases if case.status == "draft"],
+    }
+
+
 def _new_run(
     settings: Settings,
     project: str,
@@ -324,23 +377,17 @@ def _new_run(
         "format": saved.FORMAT,
         "run_id": str(uuid.uuid4()),
         "project_id": project,
-        "kind": "stub" if settings.model_provider == "stub" else "live-model",
+        "kind": verify.kind_of(settings.model_provider),
         "state": "running",
         "started_at": _now(),
         "finished_at": None,
         "asked": asked,
-        "dataset": {
-            "id": dataset.manifest.dataset_id,
-            "version": dataset.manifest.version,
-            "sha256": dataset.sha256,
-            "chunking_id": dataset.manifest.chunking_id,
-            "cases": [case.case_id for case in cases],
-            "drafts": [case.case_id for case in cases if case.status == "draft"],
-        },
+        "dataset": _dataset_used(dataset, cases),
         "evaluators": [
             {"name": e.name, "version": e.version, "advisory": False} for e in evaluators
         ],
         "judge": {"state": "off"},
+        "provider": settings.model_provider,
         "runtime": {
             "system": platform.system() or "unknown",
             "python": platform.python_version(),
@@ -350,7 +397,6 @@ def _new_run(
         "order": order,
         "problems": [],
         "arms": {},
-        "answers_sha256": saved.answers_hash({}),
     }
 
 
@@ -369,8 +415,15 @@ def _execute(
     }
     for side in sides.values():
         side.prepare()
+    before = {name: side.in_use() for name, side in sides.items()}
+    run["provider"] = sides["baseline"].provider
     run["arms"] = {
-        name: {"used": _used(side.release), "answers": []} for name, side in by_arm.items()
+        name: {
+            "used": verify.used_by(side.release),
+            "in_use": [before["candidate" if name == "candidate" else "baseline"]],
+            "answers": [],
+        }
+        for name, side in by_arm.items()
     }
     _write_run(output, run)
     for number, name in enumerate(run["order"]):
@@ -379,26 +432,17 @@ def _execute(
         for case in cases:
             run["arms"][name]["answers"].append(side.answer(case, number // 3 + 1, evaluators))
         _write_run(output, run)
-    for side in sides.values():  # A model can be pulled again while the check runs.
+    for key, side in sides.items():  # A model can be pulled again while the check runs.
         try:
             state = side.problem()
+            after = side.in_use()
+            for name in ("candidate",) if key == "candidate" else ("baseline", "repeat"):
+                run["arms"][name]["in_use"].append(after)
         except ProviderError:
             state = "metadata_unverified"
         if state is not None and state not in run["problems"]:
             run["problems"].append(state)
     run |= {"state": "completed", "finished_at": _now()}
-
-
-def _used(release: Release) -> dict[str, Any]:
-    return {
-        "release": release.part.as_dict(),
-        "prompt": release.content.prompt.as_dict(),
-        "prompt_label": release.prompt.label,
-        "model": release.content.model.as_dict(),
-        "model_content": release.model.as_dict(),
-        "retrieval": release.content.retrieval.as_dict(),
-        "retrieval_content": release.retrieval.as_dict(),
-    }
 
 
 def _decide(
@@ -407,10 +451,11 @@ def _decide(
     dataset: Dataset,
     output: Path,
     store: DecisionStore | None,
+    checked: verify.Checked,
 ) -> Decision:
     """Decided, then stored, then written."""
     record = judge_record(dataset)
-    made = deciding.decide(run, policy, record)
+    made = deciding.decide(run, policy, record, checked)
     text = json_text(made.artifact)
     if store is not None:
         try:
@@ -425,15 +470,18 @@ def _decide(
 def _guard(output: Path, *, run_too: bool = True) -> None:
     if output.exists() and not output.is_dir():
         raise Refused("--output: is not a folder")
-    guard_output(output / JSON_FILE, (deciding.FORMAT,))
-    guard_output(output / MARKDOWN_FILE, (deciding.FORMAT,))
+    decisions = (deciding.FORMAT, deciding.FORMAT_1)
+    guard_output(output / JSON_FILE, decisions)
+    guard_output(output / MARKDOWN_FILE, decisions)
     if run_too:
-        guard_output(output / RUN_FILE, (saved.FORMAT,))
+        guard_output(output / RUN_FILE, (saved.FORMAT, saved.FORMAT_1))
 
 
-def _write_run(output: Path, run: dict[str, Any]) -> None:
-    run["answers_sha256"] = saved.answers_hash(run["arms"])
-    _write(output / RUN_FILE, json.dumps(run, indent=1, ensure_ascii=False) + "\n")
+def _write_run(output: Path, run: dict[str, Any]) -> dict[str, Any]:
+    """The run with its hashes, as it was written."""
+    whole = saved.sealed(run)
+    _write(output / RUN_FILE, json.dumps(whole, indent=1, ensure_ascii=False) + "\n")
+    return whole
 
 
 def _write(path: Path, text: str) -> None:

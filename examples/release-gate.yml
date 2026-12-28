@@ -49,7 +49,7 @@ jobs:
         run: >-
           uv run --locked driftwatch release check
           --baseline "$BASELINE" --candidate "$CANDIDATE"
-          --dataset datasets/rag --policy release/policies/sample-rag-1.json
+          --dataset datasets/rag
           --output release-check
       - name: Show the decision
         if: always()

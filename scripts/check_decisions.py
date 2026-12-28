@@ -13,10 +13,11 @@ from typing import Any, Final
 
 from driftwatch_core.settings import load_settings
 from driftwatch_evaluations.files import Refused, parse_json, read_text
-from driftwatch_evaluations.release.decision import JudgeRecord, decide
+from driftwatch_evaluations.release.decision import FORMAT, JudgeRecord, decide
 from driftwatch_evaluations.release.policy import policy_of
 from driftwatch_evaluations.release.report import json_text, markdown_text
 from driftwatch_evaluations.release.saved import BadRun, load_run
+from driftwatch_evaluations.release.verify import Checked
 from driftwatch_ingest.connections import make_engine
 from driftwatch_ingest.decisions import DecisionStore
 from driftwatch_ingest.evaluations import WriteFailed
@@ -36,11 +37,16 @@ def problem(folder: Path) -> str | None:
         if judge["record"] is not None:
             binding = run["judge"].get("binding", {}) if judge["matches"] else {}
             record = JudgeRecord(judge["record"], judge["labelled_by"], binding)
-        artifact = decide(run, policy_of(content, "policy"), record).artifact
+        checked = None  # Format 1: the two decisions of test 1.
+        if value["format"] == FORMAT:
+            seen = value["verified"]
+            found = tuple((item["code"], item["where"]) for item in seen["findings"])
+            checked = Checked(seen["origin"], found)
+        artifact = decide(run, policy_of(content, "policy"), record, checked).artifact
         report = read_text(folder / "decision.md")
     except (Refused, BadRun) as error:
         return str(error)
-    except (KeyError, TypeError, AttributeError) as error:
+    except (KeyError, TypeError, AttributeError, ValueError) as error:
         return f"decision.json: not a decision ({type(error).__name__})"
     if json_text(artifact) != stored:
         return "decision.json: the saved run gives another decision"

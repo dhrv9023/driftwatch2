@@ -21,13 +21,15 @@ from driftwatch_core.settings import ConfigurationError, load_settings
 from driftwatch_evaluations.files import Refused
 from driftwatch_evaluations.release import policy as release_policy
 from driftwatch_evaluations.release.decision import Decision
-from driftwatch_evaluations.release.report import KINDS
+from driftwatch_evaluations.release.report import KINDS, origin_text
 from driftwatch_evaluations.release.saved import BadRun
 from driftwatch_evaluations.runner import MAX_REPEATS
 from driftwatch_ingest.evaluations import WriteFailed
 from driftwatch_providers import ProviderError
 
 from driftwatch_cli import evaluation, release
+
+DEFAULT_POLICY: Final = Path("release/policies/sample-rag-2.json")  # Owner decision O3.
 
 DEFAULT_API: Final = "http://127.0.0.1:8000"
 
@@ -83,7 +85,9 @@ def _parser() -> argparse.ArgumentParser:
     check.add_argument("--saved-run", type=Path, help="decide on this run instead of a new one")
     check.add_argument("--store", action="store_true", help="with --saved-run: keep the decision")
     check.add_argument("--dataset", type=Path, required=True, help="folder with dataset.json")
-    check.add_argument("--policy", type=Path, required=True, help="a file of release/policies")
+    check.add_argument(
+        "--policy", type=Path, default=DEFAULT_POLICY, help="default: %(default)s (the newest)"
+    )
     check.add_argument(
         "--repeats",
         type=_release_repeats,
@@ -220,6 +224,7 @@ def _show(made: Decision) -> None:
     artifact = made.artifact
     _print(f"decision {artifact['decision_id']}: {made.outcome} (exit code {made.exit_code})")
     _print(f"evidence kind: {KINDS[artifact['evidence_kind']]}")
+    _print(f"saved run: {origin_text(artifact['verified'])}")
     data, policy = artifact["dataset"], artifact["policy"]
     _print(
         f"{data['cases']} cases ({data['unreviewed_draft_cases']} unreviewed drafts), "

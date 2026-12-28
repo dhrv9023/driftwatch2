@@ -80,7 +80,7 @@ def _trials() -> dict[str, Any]:
     for one in attempts:
         if one["invalid"]:
             continue
-        artifact = decide(one["run"], policy, None).artifact
+        artifact = decide(one["run"], policy, None, None).artifact
         counted[_outcome_of_trial(artifact)] += 1
         for item in artifact["rules"]:
             rules.setdefault(item["rule"], Counter())[item["verdict"]] += 1
@@ -113,7 +113,7 @@ def _check(folder: Path) -> dict[str, Any]:
     kept = json.loads((folder / "decision.json").read_text("utf-8"))
     told = json.loads((folder / "conditions.json").read_text("utf-8"))
     run = json.loads((folder / "saved-run.json").read_text("utf-8"))
-    artifact = decide(run, load_policy(POLICY), None).artifact
+    artifact = decide(run, load_policy(POLICY), None, None).artifact
     # The stored decision knows the record of the judge, which changes its id and that part only.
     same = json_text(artifact | {k: kept[k] for k in ("judge", "decision_id")}) == json_text(kept)
     return {

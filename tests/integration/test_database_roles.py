@@ -6,6 +6,7 @@ stack of the test session and have a role of their own, so nothing here can dist
 
 # ruff: noqa: S608 - the statements are constants of this file; no text from outside is in them.
 
+import json
 import os
 import secrets
 import subprocess
@@ -129,7 +130,6 @@ _CONTENT = "content = 'x', content_sha256 = encode(sha256('x'), 'hex')"
         "DROP TRIGGER {t}_append_only ON {t}",
         "CREATE TRIGGER mine BEFORE INSERT ON {t} FOR EACH ROW EXECUTE FUNCTION refuse_change()",
         "CREATE RULE mine AS ON INSERT TO {t} DO INSTEAD NOTHING",
-        "GRANT UPDATE ON {t} TO CURRENT_USER",
         "DROP TABLE {t}",
         "COPY {t} FROM '/tmp/rows'",
         "COPY {t} TO '/tmp/rows'",
@@ -143,7 +143,6 @@ def test_the_application_cannot_change_an_append_only_table(
 ) -> None:
     with pytest.raises(DBAPIError) as caught, app.begin() as connection:
         connection.exec_driver_sql(statement.format(t=table))
-    # GRANT and OWNER say it in another way, but never go through.
     assert _state(caught.value) == _DENIED
 
 
@@ -159,7 +158,6 @@ def test_the_application_cannot_change_an_append_only_table(
         "ALTER ROLE CURRENT_USER BYPASSRLS",
         "GRANT driftwatch TO CURRENT_USER",
         "GRANT pg_write_server_files TO CURRENT_USER",
-        "CREATE DATABASE another",
         "CREATE SCHEMA mine",
         "CREATE TABLE public.mine (a int)",
         "CREATE TEMPORARY TABLE mine (a int)",
@@ -189,6 +187,24 @@ def test_the_application_cannot_change_an_append_only_table(
 def test_the_application_cannot_get_more_power(app: Engine, statement: str) -> None:
     with pytest.raises(DBAPIError) as caught, app.begin() as connection:
         connection.exec_driver_sql(statement)
+    assert _state(caught.value) == _DENIED
+
+
+def test_the_application_cannot_give_itself_a_right(app: Engine) -> None:
+    """PostgreSQL answers such a GRANT with a warning only, so the effect is what counts."""
+    may = "SELECT has_table_privilege('registry_versions', 'UPDATE, DELETE, TRUNCATE, TRIGGER')"
+    with app.begin() as connection:
+        connection.exec_driver_sql("GRANT ALL ON registry_versions TO CURRENT_USER")
+        connection.exec_driver_sql("GRANT ALL ON registry_versions TO PUBLIC")
+        assert connection.scalar(text(may)) is False
+
+
+def test_the_application_cannot_make_a_database(app: Engine) -> None:
+    with (
+        app.connect().execution_options(isolation_level="AUTOCOMMIT") as connection,
+        pytest.raises(DBAPIError) as caught,
+    ):
+        connection.exec_driver_sql("CREATE DATABASE another")
     assert _state(caught.value) == _DENIED
 
 
@@ -395,12 +411,15 @@ def test_a_right_that_was_given_by_hand_is_found_at_the_next_connection(scratch:
 
 
 def test_the_services_do_not_get_the_password_of_the_owner(stack: Stack) -> None:
-    for service in ("api", "worker"):
-        names = stack.compose(
-            "exec", "-T", service, "python", "-c", "import os; print(*sorted(os.environ))"
-        ).split()
-        assert "DRIFTWATCH_DATABASE_PASSWORD" in names
-        assert "DRIFTWATCH_DATABASE_OWNER_PASSWORD" not in names
+    every = ("--profile", "sample", "--profile", "observe")
+    services = json.loads(stack.compose(*every, "config", "--format", "json"))["services"]
+    assert {"api", "worker", "migrate", "postgres", "sample-app"} <= set(services)
+    having = {
+        name
+        for name, service in services.items()
+        if stack.owner_password in (service.get("environment") or {}).values()
+    }
+    assert having == {"postgres", "migrate"}
 
 
 def test_the_same_role_or_password_twice_is_a_configuration_error(scratch: Scratch) -> None:

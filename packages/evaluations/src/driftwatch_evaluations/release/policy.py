@@ -16,7 +16,7 @@ from driftwatch_evaluations.dataset import Id
 from driftwatch_evaluations.files import parse_json, read_text, value_hash
 from driftwatch_evaluations.release.versions import Strict, checked
 
-FORMAT: Final = "driftwatch-policy/1"
+FORMAT: Final = "driftwatch-policy/2"
 MAX_POLICY_BYTES: Final = 64 * 1024
 MAX_REPEATS: Final = 10
 MAX_CASES: Final = 200
@@ -67,7 +67,7 @@ class LatencyRule(Strict):
 
 
 class PolicyContent(Strict):
-    format: Literal["driftwatch-policy/1"]
+    format: Literal["driftwatch-policy/1", "driftwatch-policy/2"]
     policy_id: Id
     version: Id
     min_repeats: Annotated[int, Field(ge=1, le=MAX_REPEATS)]
@@ -77,9 +77,25 @@ class PolicyContent(Strict):
     resamples: Annotated[int, Field(ge=1000, le=MAX_RESAMPLES)]
     seed: Annotated[int, Field(ge=0, le=2**31 - 1)]
     missing_cost: Literal["fail", "exclude"] = "fail"
+    # A question that every repeat of the candidate failed and no answer of the baseline (O2).
+    block_always_failing: bool | None = None
     quality: Annotated[list[QualityRule], Field(max_length=20, default_factory=list)]
     cost: CostRule | None = None
     latency: LatencyRule | None = None
+
+    @model_validator(mode="after")
+    def _fits_its_format(self) -> Self:
+        """Format 1 had no such field; format 2 must say it, so that nobody loses it unseen."""
+        if (self.format == "driftwatch-policy/2") != (self.block_always_failing is not None):
+            raise ValueError("block_always_failing belongs to format 2, and must be there")
+        return self
+
+    def as_dict(self) -> dict[str, Any]:
+        """Without the field that format 1 does not have, so its hash is what it always was."""
+        found = super().as_dict()
+        if self.block_always_failing is None:
+            del found["block_always_failing"]
+        return found
 
     @model_validator(mode="after")
     def _has_rules(self) -> Self:
