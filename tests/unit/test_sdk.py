@@ -161,3 +161,22 @@ def test_the_example_sends_one_event(
     )
     assert example.main() == 0
     assert capsys.readouterr().out == "queued 1, rejected 0\n"
+
+
+@pytest.mark.parametrize(
+    ("fields", "version"),
+    [
+        ({}, "1.0"),
+        ({"input_tokens": 3}, "1.0"),
+        ({"estimated_input_tokens": 3}, "1.1"),
+        ({"billed_cost_amount": "0.01", "billed_cost_currency": "USD"}, "1.1"),
+    ],
+)
+def test_an_event_names_1_1_only_when_it_needs_it(fields: dict[str, Any], version: str) -> None:
+    text = build_event(project_id="p", request_id="r", operation="o", **fields)
+    assert json.loads(text)["schema_version"] == version
+
+
+def test_half_a_billed_cost_is_refused_locally() -> None:
+    with pytest.raises(InvalidEvent, match="conditional_field_violation"):
+        build_event(project_id="p", request_id="r", operation="o", billed_cost_amount="1")

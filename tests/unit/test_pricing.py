@@ -12,6 +12,7 @@ from driftwatch_ingest.pricing import (
     Catalog,
     Cost,
     add_costs,
+    billed,
     load_catalog,
     reported,
     total_tokens,
@@ -143,3 +144,46 @@ def test_a_faulty_catalog_is_refused(entry: dict[str, Any]) -> None:
 def test_a_model_may_have_one_price_only() -> None:
     with pytest.raises(ValueError, match="duplicate"):
         _catalog(_metered(), _metered())
+
+
+def test_a_measured_count_wins_over_an_estimate() -> None:
+    assert reported(5, None).as_dict() == {"value": 5, "state": "measured"}
+    assert reported(None, 5).as_dict() == {"value": 5, "state": "estimated"}
+    assert reported(None, 0).as_dict() == {"value": 0, "state": "estimated"}
+
+
+@pytest.mark.parametrize(
+    ("total", "parts", "estimates", "value", "state"),
+    [
+        (9, (4, 4), (None, None, 7), 9, "measured"),
+        (None, (4, 4), (None, None, 7), 8, "estimated"),
+        (None, (4, None), (None, None, 7), 7, "estimated"),
+        (None, (4, None), (None, 3, None), 7, "estimated"),
+        (None, (None, None), (1, 2, None), 3, "estimated"),
+        (None, (4, None), (None, None, None), None, "unknown"),
+        (None, (None, None), (1, None, None), None, "unknown"),
+    ],
+)
+def test_a_total_with_estimates(
+    total: int | None,
+    parts: tuple[int | None, int | None],
+    estimates: tuple[int | None, int | None, int | None],
+    value: int | None,
+    state: str,
+) -> None:
+    found = total_tokens(total, *parts, estimates=estimates)
+    assert found.as_dict() == {"value": value, "state": state}
+
+
+def test_adding_billed_and_calculated_costs() -> None:
+    paid = billed(Decimal("0.3"), "USD")
+    euro = billed(Decimal("0.3"), "EUR")
+    priced = Cost(Decimal(1), "estimated", "catalog_price")
+    local = Cost(Decimal(0), "estimated", "local_no_provider_charge")
+    assert add_costs([paid, paid]) == Cost(Decimal("0.6"), "measured", "provider_billed")
+    assert add_costs([paid, priced]) == Cost(
+        Decimal("1.3"), "estimated", "provider_billed_and_catalog_price"
+    )
+    assert add_costs([local, euro]) == Cost(Decimal("0.3"), "estimated", "provider_billed", "EUR")
+    for mixed in ([paid, euro], [priced, euro], [local, paid, euro]):
+        assert add_costs(mixed) == Cost(None, "unknown", "mixed_currencies")

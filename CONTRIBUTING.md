@@ -14,7 +14,7 @@ gitleaks git --redact .
 gitleaks dir --redact .
 ```
 
-The parts of `uv run --locked poe check` can be run alone: `uv run --locked poe format-check`, `uv run --locked poe lint`, `uv run --locked poe types`, `uv run --locked poe check-docs` (numbers, names and links in the documents against the code) and `uv run --locked poe test`. To format the code, run `uv run --locked ruff format .`.
+The parts of `uv run --locked poe check` can be run alone: `uv run --locked poe format-check`, `uv run --locked poe lint`, `uv run --locked poe types`, `uv run --locked poe check-docs` (names, links and many of the figures in the documents against the code and the recorded facts; row AR-8 of [the Phase 5 matrix](docs/phase-5/RTM.md) lists what is covered and what is not), `uv run --locked poe check-held-out` (the records of the held-out set against their Git history; it needs a full clone and committed files) and `uv run --locked poe test`. To format the code, run `uv run --locked ruff format .`.
 
 gitleaks is a separate program, version 8.30.1. Download it from its [release page](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) and compare the SHA-256 with the vendor's checksum file. Always use `--redact`, so that a secret it finds is not printed. With an installed `.venv`, `gitleaks dir` ends with exit status 1 and two false findings in the package `sqlalchemy` (`orm/mapped_collection.py`, `orm/unitofwork.py`); any other finding is a real question. CI scans a checkout without `.venv`.
 
@@ -48,7 +48,18 @@ uv run --locked poe proof-observability
 uv run --locked poe proof-observability-live
 ```
 
+Phase 5 has one for evaluation runs, both contract versions, and failures of the judge and of every service. CI runs the first command. They write to `docs/evidence/phase-5/outputs/`:
+
+```text
+uv run --locked poe proof-evaluation
+uv run --locked poe proof-evaluation-live
+```
+
+The live one also needs the frozen judge, `ollama pull qwen2.5:7b`. The held-out set is used up: do not run `scripts/judge_validation.py held-out` again.
+
 To find tests that depend on their order, set the environment variable `DW_TEST_SEED` to a number: the test files, and the tests inside each file, then run in an order that this number decides.
+
+The evaluation dataset and the labelling kit (Phase 5) have tasks of their own: `uv run --locked poe dataset-build` makes `datasets/rag` again, `uv run --locked poe labels-check` checks `labels.csv` (it reports missing labels as long as nobody has filled it). No script writes a label. The committed labels were made by an AI (`labels-ai.csv`), and `labels.csv` stays empty for a person: see [docs/phase-5/JUDGE-VALIDATION.md](docs/phase-5/JUDGE-VALIDATION.md).
 
 Other tasks: `uv run --locked poe new-token <project_id>` prints a project token and the hash for `DRIFTWATCH_PROJECT_TOKEN_HASHES`; `uv run --locked poe reconcile` prints the reconciliation counts of a running stack (see [docs/phase-2/durability.md](docs/phase-2/durability.md)).
 

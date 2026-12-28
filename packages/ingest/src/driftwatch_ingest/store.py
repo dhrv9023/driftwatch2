@@ -7,6 +7,7 @@ later edit to this file cannot change what an applied migration did. A test comp
 from sqlalchemy import (
     TIMESTAMP,
     BigInteger,
+    Boolean,
     CheckConstraint,
     Column,
     Float,
@@ -14,6 +15,7 @@ from sqlalchemy import (
     Identity,
     Index,
     MetaData,
+    Numeric,
     Table,
     Text,
     UniqueConstraint,
@@ -102,6 +104,12 @@ request_observations = Table(
     Column("input_tokens", BigInteger),
     Column("output_tokens", BigInteger),
     Column("total_tokens", BigInteger),
+    # Contract 1.1: a count that the producer estimated, and what the provider billed.
+    Column("estimated_input_tokens", BigInteger),
+    Column("estimated_output_tokens", BigInteger),
+    Column("estimated_total_tokens", BigInteger),
+    Column("billed_cost_amount", Numeric(24, 12)),
+    Column("billed_cost_currency", Text),
     Column("attributes", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
     Column("citations", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
     # SQL NULL when nothing was captured, never the JSON value null (ADR-0020 B1).
@@ -133,4 +141,79 @@ Index(
     "ix_request_observations_prompt_time",
     request_observations.c.prompt_version_id,
     request_observations.c.occurred_at,
+)
+
+
+# Offline evaluation (roadmap Phase 5 E, ADR-0021 D15). No text of a question, answer or claim.
+
+SPLITS = ("development", "held_out")
+RUN_KINDS = ("stub", "fixture", "live-model")
+RUN_STATES = ("running", "completed")
+RESULT_STATES = ("ok", "incomplete", "not_applicable", "extraction_failed")
+
+evaluation_datasets = Table(
+    "evaluation_datasets",
+    metadata,
+    Column("sha256", Text, primary_key=True),
+    Column("dataset_id", Text, nullable=False),
+    Column("version", Text, nullable=False),
+    Column("chunking_id", Text, nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False, server_default=func.now()),
+)
+
+evaluation_cases = Table(
+    "evaluation_cases",
+    metadata,
+    Column("dataset_sha256", Text, ForeignKey("evaluation_datasets.sha256"), primary_key=True),
+    Column("case_id", Text, primary_key=True),
+    Column("split", Text, nullable=False),
+    CheckConstraint(_in("split", SPLITS), name="split"),
+)
+
+evaluation_runs = Table(
+    "evaluation_runs",
+    metadata,
+    Column("run_id", UUID(as_uuid=True), primary_key=True),
+    Column("project_id", Text, ForeignKey("projects.project_id"), nullable=False),
+    Column("dataset_sha256", Text, ForeignKey("evaluation_datasets.sha256"), nullable=False),
+    Column("split", Text, nullable=False),
+    Column("kind", Text, nullable=False),
+    # A killed run stays "running"; its missing results are counted by every reader.
+    Column("state", Text, nullable=False),
+    Column("started_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("finished_at", TIMESTAMP(timezone=True)),
+    Column("repeats", BigInteger, nullable=False),
+    Column("expected_results", BigInteger, nullable=False),
+    Column("target", JSONB, nullable=False),
+    Column("judge", JSONB, nullable=False),
+    Column("evaluators", JSONB, nullable=False),
+    Column("configuration_sha256", Text, nullable=False),
+    Column("results_sha256", Text),
+    CheckConstraint(_in("split", SPLITS), name="split"),
+    CheckConstraint(_in("kind", RUN_KINDS), name="kind"),
+    CheckConstraint(_in("state", RUN_STATES), name="state"),
+)
+
+evaluation_results = Table(
+    "evaluation_results",
+    metadata,
+    Column("run_id", UUID(as_uuid=True), ForeignKey("evaluation_runs.run_id"), primary_key=True),
+    Column("case_id", Text, primary_key=True),
+    Column("repeat", BigInteger, primary_key=True),
+    Column("evaluator", Text, primary_key=True),
+    Column("evaluator_version", Text, nullable=False),
+    Column("state", Text, nullable=False),
+    Column("numerator", BigInteger, nullable=False),
+    Column("denominator", BigInteger, nullable=False),
+    Column("advisory", Boolean, nullable=False),
+    Column("reason", Text),
+    Column("details", JSONB, nullable=False),
+    CheckConstraint(_in("state", RESULT_STATES), name="state"),
+    CheckConstraint("numerator BETWEEN 0 AND denominator", name="share"),
+)
+
+Index(
+    "ix_evaluation_runs_project_time",
+    evaluation_runs.c.project_id,
+    evaluation_runs.c.started_at,
 )

@@ -1,0 +1,10 @@
+kind: fixture | poe labels-check on SYNTHETIC files (labels by position, made by a program, kept outside the repository; no label of the owner)
+the empty template: exit 1; The file is not ready yet. problems shown: 50; first: line 2: i001: no label yet; file unchanged: True
+complete: exit 0; The file is complete and valid. problems shown: 0; file unchanged: True
+one row deleted: exit 1; The file is not ready yet. problems shown: 1; first: i005 is missing; file unchanged: True
+one label empty: exit 1; The file is not ready yet. problems shown: 1; first: line 6: i005: no label yet; file unchanged: True
+a mistyped label: exit 1; The file is not ready yet. problems shown: 1; first: line 6: i005: the label is not one of supported, contradicted, unsupported, insufficient_context, unsure; file unchanged: True
+one row twice: exit 1; The file is not ready yet. problems shown: 1; first: line 7: i005 is already on line 6; file unchanged: True
+an unknown item: exit 1; The file is not ready yet. problems shown: 1; first: line 162: there is no item 'i999'; file unchanged: True
+another chunking id: exit 1; The file is not ready yet. problems shown: 1; first: line 6: i005: the chunking id was changed; file unchanged: True
+semicolons, CRLF and a byte order mark: exit 0; The file is complete and valid. problems shown: 0; file unchanged: True

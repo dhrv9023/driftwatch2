@@ -422,7 +422,7 @@ def _invalid_cases(canary: str) -> dict[str, bytes]:
     }
 
 
-def test_s09_invalid_inputs(stack: Stack) -> None:
+def test_s09_invalid_inputs(stack: Stack, monkeypatch: pytest.MonkeyPatch) -> None:
     canary = "canary" + secrets.token_hex(10)
     seen: dict[str, Any] = {}
     for expected, payload in _invalid_cases(canary).items():
@@ -460,6 +460,13 @@ def test_s09_invalid_inputs(stack: Stack) -> None:
         limited.headers.get("retry-after"),
     ]
     time.sleep(int(limited.headers.get("retry-after", "1")) + 1)  # Leave the window empty.
+    # And the queue: a worker of the next test would store these accepted events first.
+    worker = WorkerProcess(stack, **FAST)
+    try:
+        with stores(stack, monkeypatch) as s:
+            until(lambda: s.depth() == 0, what="drain")
+    finally:
+        worker.kill()
     logs = stack.compose("logs", "--no-color", "api")
     record(
         "09_invalid_inputs",

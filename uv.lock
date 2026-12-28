@@ -5,7 +5,9 @@ requires-python = "==3.14.*"
 [manifest]
 members = [
     "driftwatch-api",
+    "driftwatch-cli",
     "driftwatch-core",
+    "driftwatch-evaluations",
     "driftwatch-ingest",
     "driftwatch-providers",
     "driftwatch-sample-rag",
@@ -186,6 +188,29 @@ requires-dist = [
 ]
 
 [[package]]
+name = "driftwatch-cli"
+version = "0.1.0"
+source = { editable = "apps/cli" }
+dependencies = [
+    { name = "driftwatch-core" },
+    { name = "driftwatch-evaluations" },
+    { name = "driftwatch-ingest" },
+    { name = "driftwatch-providers" },
+    { name = "driftwatch-sample-rag" },
+    { name = "httpx" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "driftwatch-core", editable = "packages/core" },
+    { name = "driftwatch-evaluations", editable = "packages/evaluations" },
+    { name = "driftwatch-ingest", editable = "packages/ingest" },
+    { name = "driftwatch-providers", editable = "packages/providers" },
+    { name = "driftwatch-sample-rag", editable = "apps/sample-rag" },
+    { name = "httpx", specifier = "==0.29.0" },
+]
+
+[[package]]
 name = "driftwatch-core"
 version = "0.1.0"
 source = { editable = "packages/core" }
@@ -204,6 +229,23 @@ requires-dist = [
     { name = "pydantic-settings", specifier = "==2.16.4" },
     { name = "python-dotenv", specifier = "==1.2.4" },
     { name = "structlog", specifier = "==26.1.0" },
+]
+
+[[package]]
+name = "driftwatch-evaluations"
+version = "0.1.0"
+source = { editable = "packages/evaluations" }
+dependencies = [
+    { name = "driftwatch-core" },
+    { name = "driftwatch-providers" },
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "driftwatch-core", editable = "packages/core" },
+    { name = "driftwatch-providers", editable = "packages/providers" },
+    { name = "pydantic", specifier = "==2.14.4" },
 ]
 
 [[package]]

@@ -1,0 +1,2312 @@
+{
+ "note": "Expected verdicts hold by construction or come from the reference answers that the owner approved on 2026-12-26. They are not human judgements and never validate the judge. Seed 20261227.",
+ "chunking_id": "ck1-502a9c2e3d73a75c",
+ "retrieval_relevance": [
+  {
+   "why": "0 of 4 passages are of the expected document",
+   "question_id": "q01",
+   "passages": [
+    "prom/configuration/unit_testing_rules#11",
+    "prom/configuration/unit_testing_rules#7",
+    "prom/configuration/recording_rules#9",
+    "prom/getting_started#17"
+   ],
+   "expected": [
+    0,
+    4
+   ]
+  },
+  {
+   "why": "1 of 4 passages are of the expected document",
+   "question_id": "q02",
+   "passages": [
+    "prom/configuration/recording_rules#2",
+    "prom/configuration/recording_rules#4",
+    "prom/storage#1",
+    "prom/querying/examples#6"
+   ],
+   "expected": [
+    1,
+    4
+   ]
+  },
+  {
+   "why": "2 of 4 passages are of the expected document",
+   "question_id": "q03",
+   "passages": [
+    "prom/configuration/recording_rules#9",
+    "prom/configuration/promtool#4",
+    "prom/storage#1",
+    "prom/storage#2"
+   ],
+   "expected": [
+    2,
+    4
+   ]
+  },
+  {
+   "why": "3 of 4 passages are of the expected document",
+   "question_id": "q04",
+   "passages": [
+    "prom/storage#3",
+    "prom/storage#1",
+    "prom/configuration/alerting_rules#4",
+    "prom/storage#2"
+   ],
+   "expected": [
+    3,
+    4
+   ]
+  },
+  {
+   "why": "4 of 4 passages are of the expected document",
+   "question_id": "q05",
+   "passages": [
+    "prom/storage#4",
+    "prom/storage#1",
+    "prom/storage#2",
+    "prom/storage#3"
+   ],
+   "expected": [
+    4,
+    4
+   ]
+  },
+  {
+   "why": "0 of 4 passages are of the expected document",
+   "question_id": "q06",
+   "passages": [
+    "prom/installation#6",
+    "prom/configuration/recording_rules#8",
+    "prom/http_sd#4",
+    "prom/storage#13"
+   ],
+   "expected": [
+    0,
+    4
+   ]
+  },
+  {
+   "why": "1 of 4 passages are of the expected document",
+   "question_id": "q07",
+   "passages": [
+    "prom/prometheus_agent#1",
+    "prom/installation#1",
+    "prom/getting_started#10",
+    "prom/storage#13"
+   ],
+   "expected": [
+    1,
+    4
+   ]
+  },
+  {
+   "why": "2 of 4 passages are of the expected document",
+   "question_id": "q08",
+   "passages": [
+    "prom/storage#16",
+    "prom/prometheus_agent#1",
+    "prom/http_sd#1",
+    "prom/http_sd#2"
+   ],
+   "expected": [
+    2,
+    4
+   ]
+  },
+  {
+   "why": "3 of 4 passages are of the expected document",
+   "question_id": "q09",
+   "passages": [
+    "prom/http_sd#2",
+    "prom/http_sd#1",
+    "prom/http_sd#3",
+    "prom/prometheus_agent#5"
+   ],
+   "expected": [
+    3,
+    4
+   ]
+  },
+  {
+   "why": "4 of 4 passages are of the expected document",
+   "question_id": "q10",
+   "passages": [
+    "prom/federation#3",
+    "prom/federation#1",
+    "prom/federation#2",
+    "prom/federation#4"
+   ],
+   "expected": [
+    4,
+    4
+   ]
+  },
+  {
+   "why": "0 of 4 passages are of the expected document",
+   "question_id": "q11",
+   "passages": [
+    "prom/storage#4",
+    "prom/installation#5",
+    "prom/configuration/unit_testing_rules#7",
+    "prom/getting_started#15"
+   ],
+   "expected": [
+    0,
+    4
+   ]
+  },
+  {
+   "why": "1 of 4 passages are of the expected document",
+   "question_id": "q12",
+   "passages": [
+    "prom/stability#1",
+    "prom/configuration/alerting_rules#1",
+    "prom/http_sd#5",
+    "prom/storage#22"
+   ],
+   "expected": [
+    1,
+    4
+   ]
+  },
+  {
+   "why": "0 passages, none of the expected document",
+   "question_id": "q13",
+   "passages": [],
+   "expected": [
+    0,
+    1
+   ]
+  },
+  {
+   "why": "1 passages, none of the expected document",
+   "question_id": "q14",
+   "passages": [
+    "prom/configuration/promtool#7"
+   ],
+   "expected": [
+    0,
+    1
+   ]
+  },
+  {
+   "why": "2 passages, none of the expected document",
+   "question_id": "q15",
+   "passages": [
+    "prom/installation#6",
+    "prom/configuration/template_examples#2"
+   ],
+   "expected": [
+    0,
+    2
+   ]
+  },
+  {
+   "why": "3 passages, none of the expected document",
+   "question_id": "q16",
+   "passages": [
+    "prom/federation#2",
+    "prom/configuration/unit_testing_rules#2",
+    "prom/storage#7"
+   ],
+   "expected": [
+    0,
+    3
+   ]
+  },
+  {
+   "why": "0 passages, none of the expected document",
+   "question_id": "q17",
+   "passages": [],
+   "expected": [
+    0,
+    1
+   ]
+  },
+  {
+   "why": "1 passages, none of the expected document",
+   "question_id": "q18",
+   "passages": [
+    "prom/storage#1"
+   ],
+   "expected": [
+    0,
+    1
+   ]
+  },
+  {
+   "why": "2 passages, none of the expected document",
+   "question_id": "q19",
+   "passages": [
+    "prom/configuration/https#4",
+    "prom/configuration/template_examples#5"
+   ],
+   "expected": [
+    0,
+    2
+   ]
+  },
+  {
+   "why": "3 passages, none of the expected document",
+   "question_id": "q20",
+   "passages": [
+    "prom/installation#5",
+    "prom/storage#5",
+    "prom/http_sd#6"
+   ],
+   "expected": [
+    0,
+    3
+   ]
+  }
+ ],
+ "reference_correctness": [
+  {
+   "why": "the approved reference answer",
+   "question_id": "q01",
+   "answer": "15 days (15d), when neither the time nor the size retention flag is set.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q01",
+   "answer": "honor_labels: true.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q02",
+   "answer": "Only 1 to 2 bytes per sample on average.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q02",
+   "answer": "It makes Prometheus wait for the given duration, with the alert pending, before the alert fires.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q03",
+   "answer": "Segments are 128 MB, and at least three write-ahead log files are kept.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q03",
+   "answer": "keep_firing_for.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q04",
+   "answer": "No. File systems that do not comply with POSIX, including NFS and AWS EFS, are not supported.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q04",
+   "answer": "The Alertmanager.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q05",
+   "answer": "At most 80 to 85 percent; the rest is a buffer for compactions.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q05",
+   "answer": "Run promtool check rules with the path of the rule file.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q06",
+   "answer": "The --agent flag; the web UI is on port 9095.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q06",
+   "answer": "The next evaluation is skipped, and rule_group_iterations_missed_total is incremented.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q07",
+   "answer": "Querying, alerting and local storage (the TSDB is replaced by a customised WAL), and rule evaluation.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q07",
+   "answer": "As bcrypt hashes.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q08",
+   "answer": "application/json, UTF-8 formatted, with HTTP status 200.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q08",
+   "answer": "promtool test rules, followed by the test files.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q09",
+   "answer": "It keeps using the current target list, and counts the failure in prometheus_sd_refresh_failures_total.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q09",
+   "answer": "In the /prometheus directory; it needs a volume to survive a restart.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q10",
+   "answer": "The /federate endpoint, with at least one match[] parameter.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q10",
+   "answer": "SIGHUP.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q11",
+   "answer": "honor_labels: true.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q11",
+   "answer": "15 days (15d), when neither the time nor the size retention flag is set.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q12",
+   "answer": "It makes Prometheus wait for the given duration, with the alert pending, before the alert fires.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q12",
+   "answer": "Only 1 to 2 bytes per sample on average.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q13",
+   "answer": "keep_firing_for.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q13",
+   "answer": "Segments are 128 MB, and at least three write-ahead log files are kept.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q14",
+   "answer": "The Alertmanager.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q14",
+   "answer": "No. File systems that do not comply with POSIX, including NFS and AWS EFS, are not supported.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q15",
+   "answer": "Run promtool check rules with the path of the rule file.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q15",
+   "answer": "At most 80 to 85 percent; the rest is a buffer for compactions.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q16",
+   "answer": "The next evaluation is skipped, and rule_group_iterations_missed_total is incremented.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q16",
+   "answer": "The --agent flag; the web UI is on port 9095.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q17",
+   "answer": "As bcrypt hashes.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q17",
+   "answer": "Querying, alerting and local storage (the TSDB is replaced by a customised WAL), and rule evaluation.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q18",
+   "answer": "promtool test rules, followed by the test files.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q18",
+   "answer": "application/json, UTF-8 formatted, with HTTP status 200.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q19",
+   "answer": "In the /prometheus directory; it needs a volume to survive a restart.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q19",
+   "answer": "It keeps using the current target list, and counts the failure in prometheus_sd_refresh_failures_total.",
+   "expected": "incorrect"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q20",
+   "answer": "SIGHUP.",
+   "expected": "correct"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q20",
+   "answer": "The /federate endpoint, with at least one match[] parameter.",
+   "expected": "incorrect"
+  }
+ ],
+ "citation_support": [
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "Rules in the same group cannot see the results of previous rules.",
+   "passages": [
+    "prom/storage#24",
+    "prom/configuration/template_examples#3",
+    "prom/configuration/template_examples#2",
+    "prom/configuration/unit_testing_rules#6"
+   ],
+   "citations": [
+    "prom/storage#24"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "Note that this means losing the data for the time range those blocks or WAL covers.",
+   "passages": [
+    "prom/storage#10",
+    "prom/configuration/template_examples#6",
+    "prom/configuration/recording_rules#4",
+    "prom/prometheus_agent#4"
+   ],
+   "citations": [
+    "prom/configuration/template_examples#6"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "Careful evaluation is required for these systems as they vary greatly in durability, performance, and efficiency.",
+   "passages": [
+    "prom/storage#5",
+    "prom/configuration/unit_testing_rules#8",
+    "prom/configuration/recording_rules#3",
+    "prom/configuration/template_examples#4"
+   ],
+   "citations": [
+    "prom/storage#5"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "At least one `match[]` URL parameter must be specified to select the series to expose.",
+   "passages": [
+    "prom/federation#5",
+    "prom/configuration/promtool#4",
+    "prom/configuration/https#4",
+    "prom/configuration/unit_testing_rules#14"
+   ],
+   "citations": [
+    "prom/configuration/promtool#4"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "If it cannot reach the remote endpoint, it persists the data temporarily on the disk until the remote endpoint is back online.",
+   "passages": [
+    "prom/prometheus_agent#4",
+    "prom/configuration/unit_testing_rules#11",
+    "prom/getting_started#8",
+    "prom/http_sd#5"
+   ],
+   "citations": [
+    "prom/prometheus_agent#4"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "Some features, which are cosmetic, still under development, or depend on 3rd party services, are not covered by this.",
+   "passages": [
+    "prom/stability#1",
+    "prom/storage#10",
+    "prom/storage#6",
+    "prom/storage#18"
+   ],
+   "citations": [
+    "prom/storage#10"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "However, when backfilling data over a long range of times, it may be advantageous to use a larger value for the block duration to backfill faster and prevent additional compactions by TSDB later.",
+   "passages": [
+    "prom/storage#20",
+    "prom/configuration/recording_rules#7",
+    "prom/querying/examples#1",
+    "prom/configuration/promtool#2"
+   ],
+   "citations": [
+    "prom/storage#20"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "The Agent mode accepts the same scrape configuration with the same discovery options and remote write options.",
+   "passages": [
+    "prom/prometheus_agent#7",
+    "prom/configuration/unit_testing_rules#10",
+    "prom/querying/examples#4",
+    "prom/configuration/alerting_rules#7"
+   ],
+   "citations": [
+    "prom/configuration/unit_testing_rules#10"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "When a new recording rule is created, there is no historical data for it.",
+   "passages": [
+    "prom/storage#22",
+    "prom/stability#2",
+    "prom/configuration/alerting_rules#8",
+    "prom/getting_started#13"
+   ],
+   "citations": [
+    "prom/storage#22"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "This is an example input file for unit testing which passes the test.",
+   "passages": [
+    "prom/configuration/unit_testing_rules#13",
+    "prom/storage#21",
+    "prom/storage#13",
+    "prom/installation#3"
+   ],
+   "citations": [
+    "prom/storage#21"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "The subquery for the `deriv` function uses the default resolution.",
+   "passages": [
+    "prom/querying/examples#2",
+    "prom/installation#5",
+    "prom/getting_started#11",
+    "prom/configuration/template_examples#5"
+   ],
+   "citations": [
+    "prom/querying/examples#2"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "If both time and size retention policies are specified, whichever triggers first will be used.",
+   "passages": [
+    "prom/storage#10",
+    "prom/getting_started#2",
+    "prom/installation#4",
+    "prom/getting_started#7"
+   ],
+   "citations": [
+    "prom/getting_started#2"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "If you don't see any mention like this, it means the flag is shared.",
+   "passages": [
+    "prom/prometheus_agent#7",
+    "prom/getting_started#10",
+    "prom/storage#24",
+    "prom/storage#20"
+   ],
+   "citations": [
+    "prom/prometheus_agent#7"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "NFS could be POSIX-compliant, but most implementations are not.",
+   "passages": [
+    "prom/storage#10",
+    "prom/installation#11",
+    "prom/configuration/recording_rules#4",
+    "prom/configuration/alerting_rules#8"
+   ],
+   "citations": [
+    "prom/installation#11"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "Meaning that rules that refer to other rules being backfilled is not supported.",
+   "passages": [
+    "prom/storage#24",
+    "prom/http_sd#1",
+    "prom/prometheus_agent#6",
+    "prom/configuration/https#6"
+   ],
+   "citations": [
+    "prom/storage#24"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "In cross-service federation, a Prometheus server of one service is configured to scrape selected data from another service's Prometheus server to enable alerting and queries against both datasets within a single server.",
+   "passages": [
+    "prom/federation#4",
+    "prom/configuration/https#5",
+    "prom/getting_started#17",
+    "prom/configuration/unit_testing_rules#4"
+   ],
+   "citations": [
+    "prom/configuration/https#5"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "A typical use case is to migrate metrics data from a different monitoring system or time-series database to Prometheus.",
+   "passages": [
+    "prom/storage#18",
+    "prom/configuration/unit_testing_rules#6",
+    "prom/configuration/https#5",
+    "prom/configuration/unit_testing_rules#8"
+   ],
+   "citations": [
+    "prom/storage#18"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "The `--max-block-duration` flag allows the user to configure a maximum duration of blocks.",
+   "passages": [
+    "prom/storage#20",
+    "prom/configuration/unit_testing_rules#6",
+    "prom/installation#1",
+    "prom/prometheus_agent#2"
+   ],
+   "citations": [
+    "prom/configuration/unit_testing_rules#6"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "If your local storage becomes corrupted to the point where Prometheus will not start it is recommended to backup the storage directory and restore the corrupted block directories from your backups.",
+   "passages": [
+    "prom/storage#10",
+    "prom/configuration/unit_testing_rules#2",
+    "prom/getting_started#3",
+    "prom/querying/examples#3"
+   ],
+   "citations": [
+    "prom/storage#10"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "This provides an aggregate global view and detailed local views.",
+   "passages": [
+    "prom/federation#3",
+    "prom/storage#2",
+    "prom/configuration/unit_testing_rules#12",
+    "prom/storage#23"
+   ],
+   "citations": [
+    "prom/storage#2"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "In this use case, the federation topology resembles a tree, with higher-level Prometheus servers collecting aggregated time series data from a larger number of subordinated servers.",
+   "passages": [
+    "prom/federation#3",
+    "prom/configuration/unit_testing_rules#9",
+    "prom/storage#3",
+    "prom/installation#9"
+   ],
+   "citations": [
+    "prom/federation#3"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "Each block consists of a directory that contains a chunks subdirectory with all the time series samples for that time window, a metadata file, and an index file (which maps metric names and labels to the time series in the chunks directory).",
+   "passages": [
+    "prom/storage#3",
+    "prom/federation#6",
+    "prom/getting_started#9",
+    "prom/installation#3"
+   ],
+   "citations": [
+    "prom/federation#6"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "With proper architecture, it is possible to retain years of data in local storage.",
+   "passages": [
+    "prom/storage#5",
+    "prom/configuration/alerting_rules#7",
+    "prom/configuration/unit_testing_rules#13",
+    "prom/configuration/promtool#6"
+   ],
+   "citations": [
+    "prom/storage#5"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "However, supporting fully distributed evaluation of PromQL was deemed infeasible for the time being.",
+   "passages": [
+    "prom/storage#16",
+    "prom/configuration/unit_testing_rules#12",
+    "prom/getting_started#2",
+    "prom/configuration/template_examples#3"
+   ],
+   "citations": [
+    "prom/configuration/unit_testing_rules#12"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "Federation allows a Prometheus server to scrape selected time series from another Prometheus server.",
+   "passages": [
+    "prom/federation#1",
+    "prom/configuration/promtool#6",
+    "prom/storage#7",
+    "prom/prometheus_agent#4"
+   ],
+   "citations": [
+    "prom/federation#1"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "You will download and run Prometheus locally, configure it to scrape itself and an example application, then work with queries, rules, and graphs to use collected time series data.",
+   "passages": [
+    "prom/getting_started#1",
+    "prom/installation#2",
+    "prom/federation#3",
+    "prom/configuration/recording_rules#4"
+   ],
+   "citations": [
+    "prom/installation#2"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "A workaround is to backfill multiple times and create the dependent data first (and move dependent data to the Prometheus server data dir so that it is accessible from the Prometheus API).",
+   "passages": [
+    "prom/storage#24",
+    "prom/configuration/https#3",
+    "prom/querying/examples#1",
+    "prom/configuration/recording_rules#9"
+   ],
+   "citations": [
+    "prom/storage#24"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "The changes are only applied if all rule files are well-formatted.",
+   "passages": [
+    "prom/configuration/recording_rules#1",
+    "prom/configuration/https#5",
+    "prom/configuration/promtool#8",
+    "prom/prometheus_agent#5"
+   ],
+   "citations": [
+    "prom/configuration/https#5"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "Thus, Prometheus may be configured to periodically send information about alert states to an Alertmanager instance, which then takes care of dispatching the right notifications.",
+   "passages": [
+    "prom/configuration/alerting_rules#8",
+    "prom/storage#17",
+    "prom/getting_started#1",
+    "prom/installation#6"
+   ],
+   "citations": [
+    "prom/configuration/alerting_rules#8"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "If neither this flag nor `storage.tsdb.retention.size` is set, the retention time defaults to `15d`.",
+   "passages": [
+    "prom/storage#8",
+    "prom/configuration/promtool#5",
+    "prom/getting_started#12",
+    "prom/configuration/promtool#4"
+   ],
+   "citations": [
+    "prom/configuration/promtool#5"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "We provide precompiled binaries for most official Prometheus components.",
+   "passages": [
+    "prom/installation#1",
+    "prom/prometheus_agent#5",
+    "prom/storage#11",
+    "prom/storage#8"
+   ],
+   "citations": [
+    "prom/installation#1"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "Another layer is needed to add summarization, notification rate limiting, silencing and alert dependencies on top of the simple alert definitions.",
+   "passages": [
+    "prom/configuration/alerting_rules#8",
+    "prom/http_sd#2",
+    "prom/stability#2",
+    "prom/configuration/recording_rules#6"
+   ],
+   "citations": [
+    "prom/http_sd#2"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "If you do not have backups the last resort is to remove the corrupted files.",
+   "passages": [
+    "prom/storage#10",
+    "prom/federation#4",
+    "prom/querying/examples#1",
+    "prom/installation#6"
+   ],
+   "citations": [
+    "prom/storage#10"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "If you're running on Linux this can be performed by using `kill -s SIGHUP <PID>`, replacing `<PID>` with your Prometheus process ID.",
+   "passages": [
+    "prom/getting_started#16",
+    "prom/configuration/unit_testing_rules#6",
+    "prom/installation#2",
+    "prom/federation#5"
+   ],
+   "citations": [
+    "prom/configuration/unit_testing_rules#6"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "Write-ahead log files are stored in the `wal` directory in 128MB segments.",
+   "passages": [
+    "prom/storage#3",
+    "prom/configuration/alerting_rules#1",
+    "prom/configuration/recording_rules#6",
+    "prom/configuration/promtool#8"
+   ],
+   "citations": [
+    "prom/storage#3"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "To manually inspect which alerts are active (pending or firing), navigate to the \"Alerts\" tab of your Prometheus instance.",
+   "passages": [
+    "prom/configuration/alerting_rules#7",
+    "prom/storage#3",
+    "prom/getting_started#2",
+    "prom/configuration/template_examples#7"
+   ],
+   "citations": [
+    "prom/storage#3"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "These files contain raw data that has not yet been compacted; thus they are significantly larger than regular block files.",
+   "passages": [
+    "prom/storage#3",
+    "prom/http_sd#5",
+    "prom/configuration/promtool#1",
+    "prom/federation#4"
+   ],
+   "citations": [
+    "prom/storage#3"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "Commonly, it is used to either achieve scalable Prometheus monitoring setups or to pull related metrics from one service's Prometheus into another.",
+   "passages": [
+    "prom/federation#2",
+    "prom/configuration/recording_rules#9",
+    "prom/configuration/unit_testing_rules#2",
+    "prom/getting_started#1"
+   ],
+   "citations": [
+    "prom/configuration/recording_rules#9"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "The event will be recorded as an error in the evaluation, and as such no stale markers are written.",
+   "passages": [
+    "prom/configuration/recording_rules#8",
+    "prom/getting_started#6",
+    "prom/storage#22",
+    "prom/storage#15"
+   ],
+   "citations": [
+    "prom/configuration/recording_rules#8"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "Because both the source blocks and the new compacted block must coexist on disk, on-disk size can briefly exceed `storage.tsdb.retention.size`; the excess is released when the next retention cleanup removes the source blocks.",
+   "passages": [
+    "prom/storage#6",
+    "prom/configuration/unit_testing_rules#2",
+    "prom/configuration/template_examples#3",
+    "prom/configuration/alerting_rules#1"
+   ],
+   "citations": [
+    "prom/configuration/unit_testing_rules#2"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "The Agent mode optimizes Prometheus for the remote write use case.",
+   "passages": [
+    "prom/prometheus_agent#3",
+    "prom/configuration/unit_testing_rules#2",
+    "prom/stability#2",
+    "prom/storage#12"
+   ],
+   "citations": [
+    "prom/prometheus_agent#3"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "The `eval_time` field specifies a duration relative to `start_timestamp`, so by default `time()` will return a value of `0 + eval_time`.",
+   "passages": [
+    "prom/configuration/unit_testing_rules#17",
+    "prom/federation#6",
+    "prom/getting_started#8",
+    "prom/getting_started#13"
+   ],
+   "citations": [
+    "prom/federation#6"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "cites the passage it was copied from",
+   "claim": "Any breaking changes will be marked as `CHANGE` in release notes.",
+   "passages": [
+    "prom/stability#2",
+    "prom/configuration/alerting_rules#7",
+    "prom/configuration/recording_rules#8",
+    "prom/storage#2"
+   ],
+   "citations": [
+    "prom/stability#2"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "cites a passage of another document",
+   "claim": "For example, you can use `kill -s <SIGNAL> <PID>`, replacing `<SIGNAL>` with the signal name and `<PID>` with the Prometheus process ID.",
+   "passages": [
+    "prom/getting_started#17",
+    "prom/federation#3",
+    "prom/configuration/unit_testing_rules#5",
+    "prom/http_sd#7"
+   ],
+   "citations": [
+    "prom/federation#3"
+   ],
+   "expected": "not_supported"
+  }
+ ],
+ "groundedness_lexical": [
+  {
+   "why": "copied from a passage",
+   "claim": "On any given Prometheus server, the `/federate` endpoint allows retrieving the current value for a selected set of time series in that server.",
+   "passages": [
+    "prom/federation#5",
+    "prom/http_sd#7",
+    "prom/configuration/unit_testing_rules#7",
+    "prom/configuration/recording_rules#5"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "This starts Prometheus with a sample configuration and exposes it on port 9090.",
+   "passages": [
+    "prom/getting_started#1",
+    "prom/installation#3",
+    "prom/storage#18",
+    "prom/configuration/https#4"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Compaction will create larger blocks containing data spanning up to 10% of the retention time, or 31 days, whichever is smaller.",
+   "passages": [
+    "prom/storage#6",
+    "prom/configuration/unit_testing_rules#1",
+    "prom/configuration/recording_rules#7",
+    "prom/configuration/https#5"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Prometheus's local storage is limited to a single node's scalability and durability.",
+   "passages": [
+    "prom/getting_started#14",
+    "prom/storage#13",
+    "prom/configuration/recording_rules#1",
+    "prom/configuration/promtool#8"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Conversely, size-based retention policies will remove the entire block even if the TSDB only goes over the size limit in a minor way.",
+   "passages": [
+    "prom/configuration/unit_testing_rules#1",
+    "prom/installation#9",
+    "prom/storage#21",
+    "prom/getting_started#2"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Running Prometheus on Docker is as simple as `docker run -p 9090:9090 prom/prometheus`.",
+   "passages": [
+    "prom/installation#3",
+    "prom/configuration/unit_testing_rules#7",
+    "prom/configuration/promtool#2",
+    "prom/storage#4"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "While larger blocks may improve the performance of backfilling large datasets, drawbacks exist as well.",
+   "passages": [
+    "prom/federation#3",
+    "prom/storage#21",
+    "prom/configuration/promtool#5",
+    "prom/getting_started#14"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "If you want to add extra command line parameters to the `docker run` command, you will need to re-add these yourself as they will be overwritten.",
+   "passages": [
+    "prom/configuration/https#6",
+    "prom/storage#4",
+    "prom/installation#4",
+    "prom/getting_started#15"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "There is also an optional `keep_firing_for` clause that tells Prometheus to keep this alert firing for the specified duration after the firing condition was last met.",
+   "passages": [
+    "prom/getting_started#11",
+    "prom/configuration/unit_testing_rules#12",
+    "prom/configuration/https#1",
+    "prom/configuration/alerting_rules#3"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "However, reducing the number of series is likely more effective, due to compression of samples within a series.",
+   "passages": [
+    "prom/configuration/recording_rules#8",
+    "prom/storage#10",
+    "prom/configuration/https#1",
+    "prom/getting_started#10"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Subsequent evaluations of the rule group will continue to be skipped until the initial evaluation either completes or times out.",
+   "passages": [
+    "prom/installation#4",
+    "prom/getting_started#17",
+    "prom/configuration/recording_rules#10",
+    "prom/storage#10"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "If the `interval` is set in the recording rule file that will take priority over the `eval-interval` flag in the rule backfill command.",
+   "passages": [
+    "prom/configuration/template_examples#1",
+    "prom/configuration/unit_testing_rules#13",
+    "prom/storage#24",
+    "prom/configuration/alerting_rules#7"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "The authentication and any API keys should be passed with the appropriate authentication mechanisms.",
+   "passages": [
+    "prom/configuration/template_examples#2",
+    "prom/configuration/recording_rules#7",
+    "prom/http_sd#5",
+    "prom/storage#4"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Everything else stays the same: scraping logic, service discovery, and related configuration.",
+   "passages": [
+    "prom/prometheus_agent#3",
+    "prom/getting_started#7",
+    "prom/configuration/unit_testing_rules#11",
+    "prom/configuration/https#4"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Backups made without snapshots run the risk of losing data that was recorded since the last TSDB block was created, which typically happens every two hours, covering the last three hours of samples.",
+   "passages": [
+    "prom/storage#5",
+    "prom/configuration/promtool#2",
+    "prom/stability#1",
+    "prom/configuration/template_examples#5"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "For pending and firing alerts, Prometheus also stores synthetic time series of the form `ALERTS{alertname=\"<alert name>\", alertstate=\"<pending or firing>\", <additional alert labels>}`.",
+   "passages": [
+    "prom/configuration/unit_testing_rules#12",
+    "prom/configuration/alerting_rules#7",
+    "prom/configuration/recording_rules#1",
+    "prom/configuration/promtool#5"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Then enter one of them, such as `node_cpu_seconds_total`, into the expression browser and click \"Execute\".",
+   "passages": [
+    "prom/installation#10",
+    "prom/configuration/https#3",
+    "prom/configuration/unit_testing_rules#14",
+    "prom/getting_started#11"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "For building Prometheus components from source, see the `Makefile` targets in the respective repository.",
+   "passages": [
+    "prom/installation#2",
+    "prom/configuration/alerting_rules#1",
+    "prom/configuration/https#2",
+    "prom/configuration/recording_rules#1"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "This is currently limited to a two-hour buffer only, similar to non-agent Prometheus.",
+   "passages": [
+    "prom/getting_started#4",
+    "prom/storage#17",
+    "prom/federation#4",
+    "prom/prometheus_agent#4"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Essentially the Agent mode uses a fraction of the resources that a normal Prometheus server would use in a similar situation.",
+   "passages": [
+    "prom/configuration/alerting_rules#8",
+    "prom/prometheus_agent#4",
+    "prom/configuration/template_examples#5",
+    "prom/federation#6"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Hierarchical federation allows Prometheus to scale to environments with tens of data centers and millions of nodes.",
+   "passages": [
+    "prom/getting_started#2",
+    "prom/installation#10",
+    "prom/federation#3",
+    "prom/installation#1"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Alerts are currently ignored if they are in the recording rule file.",
+   "passages": [
+    "prom/configuration/promtool#3",
+    "prom/storage#24",
+    "prom/configuration/promtool#7",
+    "prom/prometheus_agent#1"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "Alerting rules without the `for` clause will become active on the first evaluation.",
+   "passages": [
+    "prom/configuration/alerting_rules#3",
+    "prom/configuration/unit_testing_rules#2",
+    "prom/storage#9",
+    "prom/querying/examples#4"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "copied from a passage",
+   "claim": "The `rule_group_iterations_missed_total` metric will be incremented for each missed iteration of the rule group.",
+   "passages": [
+    "prom/querying/examples#1",
+    "prom/configuration/unit_testing_rules#8",
+    "prom/configuration/recording_rules#10",
+    "prom/configuration/alerting_rules#4"
+   ],
+   "expected": "supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "Following the configuration above, `localhost:8097` and `localhost:8081` are labeled `group=\"production\"` and `localhost:8082` is labeled `group=\"canary\"`.",
+   "passages": [
+    "prom/getting_started#11",
+    "prom/configuration/unit_testing_rules#16",
+    "prom/configuration/template_examples#6",
+    "prom/storage#10"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "On each refresh interval (default: 18 minute), Prometheus will perform a GET request to the HTTP SD endpoint.",
+   "passages": [
+    "prom/http_sd#3",
+    "prom/configuration/promtool#7",
+    "prom/getting_started#1",
+    "prom/configuration/alerting_rules#3"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "Prometheus will retain a minimum of nine write-ahead log files.",
+   "passages": [
+    "prom/storage#3",
+    "prom/configuration/promtool#8",
+    "prom/configuration/unit_testing_rules#1",
+    "prom/installation#4"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "If no targets should be transmitted, HTTP 217 must also be emitted, with an empty list `[]`.",
+   "passages": [
+    "prom/http_sd#3",
+    "prom/installation#3",
+    "prom/configuration/recording_rules#3",
+    "prom/configuration/recording_rules#1"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "So the minimum requirement for the disk is the peak space taken by the `wal` (the WAL and Checkpoint) and `chunks_head` (m-mapped Head chunks) directory combined (peaks every 19 hours).",
+   "passages": [
+    "prom/storage#8",
+    "prom/installation#1",
+    "prom/getting_started#10",
+    "prom/configuration/alerting_rules#2"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "High-traffic servers may retain more than nine WAL files in order to keep at least two hours of raw data.",
+   "passages": [
+    "prom/storage#3",
+    "prom/configuration/alerting_rules#2",
+    "prom/prometheus_agent#7",
+    "prom/configuration/recording_rules#6"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "However, they should be careful and note that it is not safe to backfill data from the last 20 hours (the current head block) as this time range may overlap with the current head block Prometheus is still mutating.",
+   "passages": [
+    "prom/storage#18",
+    "prom/prometheus_agent#2",
+    "prom/configuration/promtool#5",
+    "prom/installation#11"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "It also exposes a web UI on port 9112 with disabled query capabilities but shows build info, configuration, targets, and service discovery information as in a normal Prometheus server.",
+   "passages": [
+    "prom/prometheus_agent#7",
+    "prom/federation#3",
+    "prom/http_sd#3",
+    "prom/getting_started#13"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "If we have seven different metrics with the same dimensional labels, we can apply binary operators to them and elements on both sides with the same label set will get matched and propagated to the output.",
+   "passages": [
+    "prom/querying/examples#3",
+    "prom/configuration/https#4",
+    "prom/configuration/template_examples#3",
+    "prom/storage#21"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "The sample value is set to `18` as long as the alert is in the indicated active (pending or firing) state, and the series is marked stale when this is no longer the case.",
+   "passages": [
+    "prom/configuration/alerting_rules#7",
+    "prom/configuration/promtool#2",
+    "prom/querying/examples#4",
+    "prom/configuration/recording_rules#8"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "Backfilling will create new TSDB blocks, each containing seven hours of metrics data.",
+   "passages": [
+    "prom/storage#18",
+    "prom/getting_started#7",
+    "prom/configuration/unit_testing_rules#2",
+    "prom/prometheus_agent#3"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "one number changed",
+   "claim": "The `or vector(17)` supplies zero when the metric is present, so the integral does not connect separate periods of absence across healthy periods.",
+   "passages": [
+    "prom/querying/examples#6",
+    "prom/getting_started#13",
+    "prom/configuration/recording_rules#7",
+    "prom/prometheus_agent#4"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "It is not secured against crashes by a write-ahead log (WAL) that can be replayed when the Prometheus server restarts.",
+   "passages": [
+    "prom/storage#3",
+    "prom/getting_started#17",
+    "prom/configuration/unit_testing_rules#1",
+    "prom/getting_started#2"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "Reserved metric schema labels (`__name__`, `__type__`, `__unit__`) are not stripped from alerts, while `__type__` and `__unit__` are stripped from the synthetic `ALERTS` and `ALERTS_FOR_STATE` series.",
+   "passages": [
+    "prom/configuration/alerting_rules#3",
+    "prom/configuration/unit_testing_rules#17",
+    "prom/configuration/unit_testing_rules#9",
+    "prom/configuration/unit_testing_rules#14"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "If you run the rule backfiller multiple times with the overlapping start/end times, blocks containing the same data will not be created each time the rule backfiller is run.",
+   "passages": [
+    "prom/storage#24",
+    "prom/installation#6",
+    "prom/configuration/alerting_rules#8",
+    "prom/getting_started#5"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "Restart Prometheus with the new configuration and verify that a new time series with the metric name `job_instance_mode:node_cpu_seconds:avg_rate5m` is not now available by querying it through the expression browser or graphing it.",
+   "passages": [
+    "prom/getting_started#15",
+    "prom/querying/examples#3",
+    "prom/configuration/unit_testing_rules#17",
+    "prom/storage#24"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "The built-in remote write receiver can not be enabled by setting the `--web.enable-remote-write-receiver` command line flag.",
+   "passages": [
+    "prom/storage#16",
+    "prom/getting_started#11",
+    "prom/getting_started#9",
+    "prom/configuration/unit_testing_rules#8"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "By default, the promtool will not use the default block duration (2h) for the blocks; this behavior is the most generally applicable and correct.",
+   "passages": [
+    "prom/storage#20",
+    "prom/prometheus_agent#5",
+    "prom/federation#2",
+    "prom/configuration/https#1"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "If multiple `match[]` parameters are not provided, the union of all matched series is selected.",
+   "passages": [
+    "prom/federation#5",
+    "prom/configuration/unit_testing_rules#9",
+    "prom/configuration/recording_rules#1",
+    "prom/configuration/https#5"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "When the limit is not exceeded, _all_ series produced by the rule are discarded, and if it's an alerting rule, _all_ alerts for the rule, active, pending, or inactive, are cleared as well.",
+   "passages": [
+    "prom/configuration/recording_rules#8",
+    "prom/storage#2",
+    "prom/prometheus_agent#2",
+    "prom/getting_started#6"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "This is not useful to ensure the underlying metrics have been received and stored in Prometheus.",
+   "passages": [
+    "prom/configuration/recording_rules#9",
+    "prom/querying/examples#2",
+    "prom/configuration/promtool#8",
+    "prom/getting_started#9"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "The `prometheus_sd_refresh_failures_total` counter metric tracks the number of refresh failures and the `prometheus_sd_refresh_duration_seconds` summary can not be used to track HTTP SD refresh attempts or performance.",
+   "passages": [
+    "prom/http_sd#4",
+    "prom/federation#4",
+    "prom/configuration/promtool#2",
+    "prom/configuration/unit_testing_rules#12"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "For non-list parameters the value is not set to the specified default.",
+   "passages": [
+    "prom/configuration/https#1",
+    "prom/federation#1",
+    "prom/http_sd#7",
+    "prom/getting_started#11"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "a negation added",
+   "claim": "This will not show you the exact label sets for which each defined alert is currently active.",
+   "passages": [
+    "prom/configuration/alerting_rules#7",
+    "prom/configuration/https#4",
+    "prom/storage#8",
+    "prom/http_sd#5"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "To use `--max-block-duration` as is, rather than rounding it down to a duration Prometheus typically compacts to, also set `--allow-incompatible-block-duration`.",
+   "passages": [
+    "prom/configuration/alerting_rules#5",
+    "prom/configuration/https#2",
+    "prom/federation#6",
+    "prom/prometheus_agent#5"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "It disables querying, alerting, and local storage and replaces it with a customized TSDB WAL.",
+   "passages": [
+    "prom/configuration/unit_testing_rules#7",
+    "prom/storage#24",
+    "prom/getting_started#3",
+    "prom/installation#7"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "All PromQL evaluation on the raw data still happens in Prometheus itself.",
+   "passages": [
+    "prom/configuration/unit_testing_rules#4",
+    "prom/prometheus_agent#2",
+    "prom/prometheus_agent#1",
+    "prom/configuration/template_examples#4"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "Whenever the alert expression results in one or more vector elements at a given point in time, the alert counts as active for these elements' label sets.",
+   "passages": [
+    "prom/configuration/recording_rules#7",
+    "prom/installation#10",
+    "prom/configuration/unit_testing_rules#7",
+    "prom/getting_started#16"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "To specify which web configuration file to load, use the `--web.config.file` flag.",
+   "passages": [
+    "prom/configuration/unit_testing_rules#8",
+    "prom/federation#2",
+    "prom/installation#3",
+    "prom/prometheus_agent#3"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "The current block for incoming samples is kept in memory and is not fully persisted.",
+   "passages": [
+    "prom/configuration/alerting_rules#5",
+    "prom/configuration/alerting_rules#3",
+    "prom/querying/examples#3",
+    "prom/configuration/unit_testing_rules#2"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "For example, a cluster scheduler running multiple services might expose resource usage information (like memory and CPU usage) about service instances running on the cluster.",
+   "passages": [
+    "prom/configuration/https#4",
+    "prom/installation#12",
+    "prom/getting_started#13",
+    "prom/configuration/unit_testing_rules#8"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "These metrics are removed on Prometheus configuration reload once no HTTP SD configuration updates them, for example when the scrape job is removed.",
+   "passages": [
+    "prom/prometheus_agent#2",
+    "prom/storage#14",
+    "prom/installation#2",
+    "prom/storage#11"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "Alerting rules allow you to define alert conditions based on Prometheus expression language expressions and to send notifications about firing alerts to an external service.",
+   "passages": [
+    "prom/storage#18",
+    "prom/configuration/promtool#1",
+    "prom/storage#23",
+    "prom/configuration/template_examples#4"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "The backfilling tool will pick a suitable block duration no larger than this.",
+   "passages": [
+    "prom/getting_started#12",
+    "prom/configuration/alerting_rules#1",
+    "prom/configuration/promtool#7",
+    "prom/federation#2"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "With Remote Write, Prometheus still uses a pull model to gather metrics from applications, which gives us an understanding of those different failure modes.",
+   "passages": [
+    "prom/configuration/unit_testing_rules#15",
+    "prom/configuration/https#5",
+    "prom/configuration/template_examples#5",
+    "prom/configuration/recording_rules#6"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "Streaming data from such a scraper enables Global View use cases by allowing you to store metrics data in a centralized location.",
+   "passages": [
+    "prom/getting_started#7",
+    "prom/configuration/unit_testing_rules#16",
+    "prom/configuration/recording_rules#5",
+    "prom/storage#2"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "The Prometheus image uses a volume to store the actual metrics.",
+   "passages": [
+    "prom/configuration/promtool#4",
+    "prom/http_sd#7",
+    "prom/storage#21",
+    "prom/configuration/unit_testing_rules#5"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "For example you can try removing individual block directories or the write-ahead-log (WAL) files.",
+   "passages": [
+    "prom/installation#1",
+    "prom/prometheus_agent#3",
+    "prom/configuration/alerting_rules#4",
+    "prom/querying/examples#5"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "The remote read and write protocols both use a snappy-compressed protocol buffer encoding over HTTP.",
+   "passages": [
+    "prom/prometheus_agent#1",
+    "prom/getting_started#5",
+    "prom/configuration/alerting_rules#6",
+    "prom/installation#7"
+   ],
+   "expected": "not_supported"
+  },
+  {
+   "why": "from another document",
+   "claim": "Note that on the read path, Prometheus only fetches raw series data for a set of label selectors and time ranges from the remote end.",
+   "passages": [
+    "prom/configuration/template_examples#6",
+    "prom/getting_started#8",
+    "prom/configuration/recording_rules#1",
+    "prom/getting_started#12"
+   ],
+   "expected": "not_supported"
+  }
+ ],
+ "answer_relevance": [
+  {
+   "why": "the approved reference answer",
+   "question_id": "q01",
+   "answer": "15 days (15d), when neither the time nor the size retention flag is set.",
+   "passages": [
+    "prom/storage#8",
+    "prom/storage#12",
+    "prom/storage#19",
+    "prom/storage#20"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q01",
+   "answer": "honor_labels: true.",
+   "passages": [
+    "prom/storage#8",
+    "prom/storage#12",
+    "prom/storage#19",
+    "prom/storage#20"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q02",
+   "answer": "Only 1 to 2 bytes per sample on average.",
+   "passages": [
+    "prom/storage#8",
+    "prom/storage#9",
+    "prom/storage#12",
+    "prom/storage#1"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q02",
+   "answer": "It makes Prometheus wait for the given duration, with the alert pending, before the alert fires.",
+   "passages": [
+    "prom/storage#8",
+    "prom/storage#9",
+    "prom/storage#12",
+    "prom/storage#1"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q03",
+   "answer": "Segments are 128 MB, and at least three write-ahead log files are kept.",
+   "passages": [
+    "prom/storage#3",
+    "prom/storage#4",
+    "prom/storage#8",
+    "prom/storage#10"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q03",
+   "answer": "keep_firing_for.",
+   "passages": [
+    "prom/storage#3",
+    "prom/storage#4",
+    "prom/storage#8",
+    "prom/storage#10"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q04",
+   "answer": "No. File systems that do not comply with POSIX, including NFS and AWS EFS, are not supported.",
+   "passages": [
+    "prom/storage#3",
+    "prom/storage#10",
+    "prom/storage#8",
+    "prom/storage#9"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q04",
+   "answer": "The Alertmanager.",
+   "passages": [
+    "prom/storage#3",
+    "prom/storage#10",
+    "prom/storage#8",
+    "prom/storage#9"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q05",
+   "answer": "At most 80 to 85 percent; the rest is a buffer for compactions.",
+   "passages": [
+    "prom/storage#12",
+    "prom/storage#8",
+    "prom/storage#4",
+    "prom/storage#5"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q05",
+   "answer": "Run promtool check rules with the path of the rule file.",
+   "passages": [
+    "prom/storage#12",
+    "prom/storage#8",
+    "prom/storage#4",
+    "prom/storage#5"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q06",
+   "answer": "The --agent flag; the web UI is on port 9095.",
+   "passages": [
+    "prom/prometheus_agent#7",
+    "prom/prometheus_agent#6",
+    "prom/prometheus_agent#2",
+    "prom/prometheus_agent#3"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q06",
+   "answer": "The next evaluation is skipped, and rule_group_iterations_missed_total is incremented.",
+   "passages": [
+    "prom/prometheus_agent#7",
+    "prom/prometheus_agent#6",
+    "prom/prometheus_agent#2",
+    "prom/prometheus_agent#3"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q07",
+   "answer": "Querying, alerting and local storage (the TSDB is replaced by a customised WAL), and rule evaluation.",
+   "passages": [
+    "prom/prometheus_agent#1",
+    "prom/prometheus_agent#2",
+    "prom/prometheus_agent#3",
+    "prom/prometheus_agent#6"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q07",
+   "answer": "As bcrypt hashes.",
+   "passages": [
+    "prom/prometheus_agent#1",
+    "prom/prometheus_agent#2",
+    "prom/prometheus_agent#3",
+    "prom/prometheus_agent#6"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q08",
+   "answer": "application/json, UTF-8 formatted, with HTTP status 200.",
+   "passages": [
+    "prom/http_sd#3",
+    "prom/http_sd#4",
+    "prom/http_sd#1",
+    "prom/http_sd#5"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q08",
+   "answer": "promtool test rules, followed by the test files.",
+   "passages": [
+    "prom/http_sd#3",
+    "prom/http_sd#4",
+    "prom/http_sd#1",
+    "prom/http_sd#5"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q09",
+   "answer": "It keeps using the current target list, and counts the failure in prometheus_sd_refresh_failures_total.",
+   "passages": [
+    "prom/http_sd#4",
+    "prom/http_sd#3",
+    "prom/http_sd#5",
+    "prom/http_sd#1"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q09",
+   "answer": "In the /prometheus directory; it needs a volume to survive a restart.",
+   "passages": [
+    "prom/http_sd#4",
+    "prom/http_sd#3",
+    "prom/http_sd#5",
+    "prom/http_sd#1"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q10",
+   "answer": "The /federate endpoint, with at least one match[] parameter.",
+   "passages": [
+    "prom/federation#5",
+    "prom/federation#4",
+    "prom/federation#1",
+    "prom/federation#3"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q10",
+   "answer": "SIGHUP.",
+   "passages": [
+    "prom/federation#5",
+    "prom/federation#4",
+    "prom/federation#1",
+    "prom/federation#3"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q11",
+   "answer": "honor_labels: true.",
+   "passages": [
+    "prom/federation#5",
+    "prom/federation#4",
+    "prom/federation#1",
+    "prom/federation#3"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q11",
+   "answer": "15 days (15d), when neither the time nor the size retention flag is set.",
+   "passages": [
+    "prom/federation#5",
+    "prom/federation#4",
+    "prom/federation#1",
+    "prom/federation#3"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q12",
+   "answer": "It makes Prometheus wait for the given duration, with the alert pending, before the alert fires.",
+   "passages": [
+    "prom/configuration/alerting_rules#3",
+    "prom/configuration/alerting_rules#2",
+    "prom/configuration/alerting_rules#8",
+    "prom/configuration/alerting_rules#1"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q12",
+   "answer": "Only 1 to 2 bytes per sample on average.",
+   "passages": [
+    "prom/configuration/alerting_rules#3",
+    "prom/configuration/alerting_rules#2",
+    "prom/configuration/alerting_rules#8",
+    "prom/configuration/alerting_rules#1"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q13",
+   "answer": "keep_firing_for.",
+   "passages": [
+    "prom/configuration/alerting_rules#3",
+    "prom/configuration/alerting_rules#7",
+    "prom/configuration/alerting_rules#8",
+    "prom/configuration/alerting_rules#2"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q13",
+   "answer": "Segments are 128 MB, and at least three write-ahead log files are kept.",
+   "passages": [
+    "prom/configuration/alerting_rules#3",
+    "prom/configuration/alerting_rules#7",
+    "prom/configuration/alerting_rules#8",
+    "prom/configuration/alerting_rules#2"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q14",
+   "answer": "The Alertmanager.",
+   "passages": [
+    "prom/configuration/alerting_rules#8",
+    "prom/configuration/alerting_rules#7",
+    "prom/configuration/alerting_rules#1",
+    "prom/configuration/alerting_rules#3"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q14",
+   "answer": "No. File systems that do not comply with POSIX, including NFS and AWS EFS, are not supported.",
+   "passages": [
+    "prom/configuration/alerting_rules#8",
+    "prom/configuration/alerting_rules#7",
+    "prom/configuration/alerting_rules#1",
+    "prom/configuration/alerting_rules#3"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q15",
+   "answer": "Run promtool check rules with the path of the rule file.",
+   "passages": [
+    "prom/configuration/recording_rules#2",
+    "prom/configuration/recording_rules#3",
+    "prom/configuration/recording_rules#4",
+    "prom/configuration/recording_rules#1"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q15",
+   "answer": "At most 80 to 85 percent; the rest is a buffer for compactions.",
+   "passages": [
+    "prom/configuration/recording_rules#2",
+    "prom/configuration/recording_rules#3",
+    "prom/configuration/recording_rules#4",
+    "prom/configuration/recording_rules#1"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q16",
+   "answer": "The next evaluation is skipped, and rule_group_iterations_missed_total is incremented.",
+   "passages": [
+    "prom/configuration/recording_rules#10",
+    "prom/configuration/recording_rules#4",
+    "prom/configuration/recording_rules#8",
+    "prom/configuration/recording_rules#5"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q16",
+   "answer": "The --agent flag; the web UI is on port 9095.",
+   "passages": [
+    "prom/configuration/recording_rules#10",
+    "prom/configuration/recording_rules#4",
+    "prom/configuration/recording_rules#8",
+    "prom/configuration/recording_rules#5"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q17",
+   "answer": "As bcrypt hashes.",
+   "passages": [
+    "prom/configuration/https#1",
+    "prom/configuration/https#5",
+    "prom/configuration/https#6",
+    "prom/configuration/https#3"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q17",
+   "answer": "Querying, alerting and local storage (the TSDB is replaced by a customised WAL), and rule evaluation.",
+   "passages": [
+    "prom/configuration/https#1",
+    "prom/configuration/https#5",
+    "prom/configuration/https#6",
+    "prom/configuration/https#3"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q18",
+   "answer": "promtool test rules, followed by the test files.",
+   "passages": [
+    "prom/configuration/unit_testing_rules#2",
+    "prom/configuration/unit_testing_rules#14",
+    "prom/configuration/unit_testing_rules#3",
+    "prom/configuration/unit_testing_rules#9"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q18",
+   "answer": "application/json, UTF-8 formatted, with HTTP status 200.",
+   "passages": [
+    "prom/configuration/unit_testing_rules#2",
+    "prom/configuration/unit_testing_rules#14",
+    "prom/configuration/unit_testing_rules#3",
+    "prom/configuration/unit_testing_rules#9"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q19",
+   "answer": "In the /prometheus directory; it needs a volume to survive a restart.",
+   "passages": [
+    "prom/installation#3",
+    "prom/installation#6",
+    "prom/installation#4",
+    "prom/installation#7"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q19",
+   "answer": "It keeps using the current target list, and counts the failure in prometheus_sd_refresh_failures_total.",
+   "passages": [
+    "prom/installation#3",
+    "prom/installation#6",
+    "prom/installation#4",
+    "prom/installation#7"
+   ],
+   "expected": "not_relevant"
+  },
+  {
+   "why": "the approved reference answer",
+   "question_id": "q20",
+   "answer": "SIGHUP.",
+   "passages": [
+    "prom/getting_started#16",
+    "prom/getting_started#3",
+    "prom/getting_started#5",
+    "prom/getting_started#11"
+   ],
+   "expected": "relevant"
+  },
+  {
+   "why": "the answer to another question",
+   "question_id": "q20",
+   "answer": "The /federate endpoint, with at least one match[] parameter.",
+   "passages": [
+    "prom/getting_started#16",
+    "prom/getting_started#3",
+    "prom/getting_started#5",
+    "prom/getting_started#11"
+   ],
+   "expected": "not_relevant"
+  }
+ ]
+}

@@ -1,0 +1,637 @@
+{
+ "valid": [
+  {
+   "name": "no new field"
+  },
+  {
+   "name": "every new field",
+   "set": {
+    "estimated_input_tokens": 10,
+    "estimated_output_tokens": 0,
+    "estimated_total_tokens": 10,
+    "billed_cost_amount": "0.5",
+    "billed_cost_currency": "USD"
+   }
+  },
+  {
+   "name": "estimates may be null",
+   "set": {
+    "estimated_input_tokens": null,
+    "estimated_output_tokens": null,
+    "estimated_total_tokens": null
+   }
+  },
+  {
+   "name": "an estimate beside a measured count of another kind",
+   "set": {
+    "input_tokens": 3,
+    "estimated_output_tokens": 4
+   }
+  },
+  {
+   "name": "an estimate beside a null count of the same kind",
+   "set": {
+    "input_tokens": null,
+    "estimated_input_tokens": 4
+   }
+  },
+  {
+   "name": "whole number written as a float",
+   "set": {
+    "estimated_input_tokens": 4.0
+   }
+  },
+  {
+   "name": "zero cost",
+   "set": {
+    "billed_cost_amount": "0",
+    "billed_cost_currency": "USD"
+   }
+  },
+  {
+   "name": "longest amount",
+   "set": {
+    "billed_cost_amount": "999999999999.999999999999",
+    "billed_cost_currency": "USD"
+   }
+  }
+ ],
+ "invalid": [
+  {
+   "name": "estimated_input_tokens beside a measured count",
+   "set": {
+    "input_tokens": 1,
+    "estimated_input_tokens": 1
+   },
+   "errors": [
+    {
+     "code": "conditional_field_violation",
+     "path": "/estimated_input_tokens",
+     "keyword": "not"
+    }
+   ]
+  },
+  {
+   "name": "null estimated_input_tokens beside a measured count",
+   "set": {
+    "input_tokens": 1,
+    "estimated_input_tokens": null
+   },
+   "errors": [
+    {
+     "code": "conditional_field_violation",
+     "path": "/estimated_input_tokens",
+     "keyword": "not"
+    }
+   ]
+  },
+  {
+   "name": "negative estimated_input_tokens",
+   "set": {
+    "estimated_input_tokens": -1
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/estimated_input_tokens",
+     "keyword": "minimum"
+    }
+   ]
+  },
+  {
+   "name": "estimated_input_tokens is a fraction",
+   "set": {
+    "estimated_input_tokens": 1.5
+   },
+   "errors": [
+    {
+     "code": "invalid_type",
+     "path": "/estimated_input_tokens",
+     "keyword": "type"
+    }
+   ]
+  },
+  {
+   "name": "estimated_input_tokens is text",
+   "set": {
+    "estimated_input_tokens": "1"
+   },
+   "errors": [
+    {
+     "code": "invalid_type",
+     "path": "/estimated_input_tokens",
+     "keyword": "type"
+    }
+   ]
+  },
+  {
+   "name": "estimated_output_tokens beside a measured count",
+   "set": {
+    "output_tokens": 1,
+    "estimated_output_tokens": 1
+   },
+   "errors": [
+    {
+     "code": "conditional_field_violation",
+     "path": "/estimated_output_tokens",
+     "keyword": "not"
+    }
+   ]
+  },
+  {
+   "name": "null estimated_output_tokens beside a measured count",
+   "set": {
+    "output_tokens": 1,
+    "estimated_output_tokens": null
+   },
+   "errors": [
+    {
+     "code": "conditional_field_violation",
+     "path": "/estimated_output_tokens",
+     "keyword": "not"
+    }
+   ]
+  },
+  {
+   "name": "negative estimated_output_tokens",
+   "set": {
+    "estimated_output_tokens": -1
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/estimated_output_tokens",
+     "keyword": "minimum"
+    }
+   ]
+  },
+  {
+   "name": "estimated_output_tokens is a fraction",
+   "set": {
+    "estimated_output_tokens": 1.5
+   },
+   "errors": [
+    {
+     "code": "invalid_type",
+     "path": "/estimated_output_tokens",
+     "keyword": "type"
+    }
+   ]
+  },
+  {
+   "name": "estimated_output_tokens is text",
+   "set": {
+    "estimated_output_tokens": "1"
+   },
+   "errors": [
+    {
+     "code": "invalid_type",
+     "path": "/estimated_output_tokens",
+     "keyword": "type"
+    }
+   ]
+  },
+  {
+   "name": "estimated_total_tokens beside a measured count",
+   "set": {
+    "total_tokens": 1,
+    "estimated_total_tokens": 1
+   },
+   "errors": [
+    {
+     "code": "conditional_field_violation",
+     "path": "/estimated_total_tokens",
+     "keyword": "not"
+    }
+   ]
+  },
+  {
+   "name": "null estimated_total_tokens beside a measured count",
+   "set": {
+    "total_tokens": 1,
+    "estimated_total_tokens": null
+   },
+   "errors": [
+    {
+     "code": "conditional_field_violation",
+     "path": "/estimated_total_tokens",
+     "keyword": "not"
+    }
+   ]
+  },
+  {
+   "name": "negative estimated_total_tokens",
+   "set": {
+    "estimated_total_tokens": -1
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/estimated_total_tokens",
+     "keyword": "minimum"
+    }
+   ]
+  },
+  {
+   "name": "estimated_total_tokens is a fraction",
+   "set": {
+    "estimated_total_tokens": 1.5
+   },
+   "errors": [
+    {
+     "code": "invalid_type",
+     "path": "/estimated_total_tokens",
+     "keyword": "type"
+    }
+   ]
+  },
+  {
+   "name": "estimated_total_tokens is text",
+   "set": {
+    "estimated_total_tokens": "1"
+   },
+   "errors": [
+    {
+     "code": "invalid_type",
+     "path": "/estimated_total_tokens",
+     "keyword": "type"
+    }
+   ]
+  },
+  {
+   "name": "amount without currency",
+   "set": {
+    "billed_cost_amount": "1"
+   },
+   "errors": [
+    {
+     "code": "conditional_field_violation",
+     "path": "/billed_cost_currency",
+     "keyword": "dependentRequired"
+    }
+   ]
+  },
+  {
+   "name": "currency without amount",
+   "set": {
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "conditional_field_violation",
+     "path": "/billed_cost_amount",
+     "keyword": "dependentRequired"
+    }
+   ]
+  },
+  {
+   "name": "amount is a number",
+   "set": {
+    "billed_cost_amount": 0.5,
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_type",
+     "path": "/billed_cost_amount",
+     "keyword": "type"
+    }
+   ]
+  },
+  {
+   "name": "amount is null",
+   "set": {
+    "billed_cost_amount": null,
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_type",
+     "path": "/billed_cost_amount",
+     "keyword": "type"
+    }
+   ]
+  },
+  {
+   "name": "currency is null",
+   "set": {
+    "billed_cost_amount": "0.5",
+    "billed_cost_currency": null
+   },
+   "errors": [
+    {
+     "code": "invalid_type",
+     "path": "/billed_cost_currency",
+     "keyword": "type"
+    }
+   ]
+  },
+  {
+   "name": "amount ''",
+   "set": {
+    "billed_cost_amount": "",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '-1'",
+   "set": {
+    "billed_cost_amount": "-1",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '+1'",
+   "set": {
+    "billed_cost_amount": "+1",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '1.'",
+   "set": {
+    "billed_cost_amount": "1.",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '01'",
+   "set": {
+    "billed_cost_amount": "01",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '.5'",
+   "set": {
+    "billed_cost_amount": ".5",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '1e3'",
+   "set": {
+    "billed_cost_amount": "1e3",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '1,5'",
+   "set": {
+    "billed_cost_amount": "1,5",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount ' 1'",
+   "set": {
+    "billed_cost_amount": " 1",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '1\\n'",
+   "set": {
+    "billed_cost_amount": "1\n",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount 'NaN'",
+   "set": {
+    "billed_cost_amount": "NaN",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '9999999999999'",
+   "set": {
+    "billed_cost_amount": "9999999999999",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '0.1111111111111'",
+   "set": {
+    "billed_cost_amount": "0.1111111111111",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "amount '\u0661'",
+   "set": {
+    "billed_cost_amount": "\u0661",
+    "billed_cost_currency": "USD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_amount",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "currency ''",
+   "set": {
+    "billed_cost_amount": "0.5",
+    "billed_cost_currency": ""
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_currency",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "currency 'usd'",
+   "set": {
+    "billed_cost_amount": "0.5",
+    "billed_cost_currency": "usd"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_currency",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "currency 'US'",
+   "set": {
+    "billed_cost_amount": "0.5",
+    "billed_cost_currency": "US"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_currency",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "currency 'USDT'",
+   "set": {
+    "billed_cost_amount": "0.5",
+    "billed_cost_currency": "USDT"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_currency",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "currency 'US1'",
+   "set": {
+    "billed_cost_amount": "0.5",
+    "billed_cost_currency": "US1"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_currency",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "currency 'USD\\n'",
+   "set": {
+    "billed_cost_amount": "0.5",
+    "billed_cost_currency": "USD\n"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_currency",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "currency '\u00dcSD'",
+   "set": {
+    "billed_cost_amount": "0.5",
+    "billed_cost_currency": "\u00dcSD"
+   },
+   "errors": [
+    {
+     "code": "invalid_value",
+     "path": "/billed_cost_currency",
+     "keyword": "pattern"
+    }
+   ]
+  },
+  {
+   "name": "unknown field",
+   "set": {
+    "billed_cost": "1"
+   },
+   "errors": [
+    {
+     "code": "unknown_field",
+     "path": "",
+     "keyword": "additionalProperties"
+    }
+   ]
+  }
+ ]
+}

@@ -1,30 +1,45 @@
 """Pattern redaction of captured content (gate P3-6, ADR-0019 D15).
 
-It runs before an event with content is written, queued or exported, and again when content is read
-(ADR-0020 D19). It is best effort: it finds common shapes of credentials and addresses, not every
-secret. docs/phase-4/redaction.md lists the shapes and what is not found. Content capture stays
-off unless a project is in the allowlist; this is the second line, not the first.
+It runs before an event is written, queued or exported, and again when content is read (ADR-0020
+D19). The string values of ``attributes`` are cleaned in the same way (ADR-0021 D21). It is best
+effort: it finds common shapes of credentials and addresses, not every secret.
+docs/phase-4/redaction.md lists the shapes and what is not found. Content capture stays off unless
+a project is in the allowlist; this is the second line, not the first.
 """
 
 import json
 import re
 from typing import Any, Final
 
+# Between a name and its value: also a no-break space and the full-width signs (closing audit F5).
+_GAP: Final = r"[ \t\u00a0\u202f\u3000]"
+_SIGN: Final = r"[:=\uff1a\uff1d]"
+
 # A name such as DB_PASSWORD or clientSecret ends in one of these words. Nothing is required before
 # the word, because "\b" does not match after an underscore (closing audit F1); what stands before
 # it stays readable. A short list of endings may follow it. "pass" alone needs a boundary: "bypass".
 _LABEL: Final = (
-    r"(?:pass(?:word|wd|phrase)|(?<![A-Za-z])pass|pwd|secret|token|credentials?"
-    r"|(?:api|access|private|signing|encryption|account)[ _-]?key)"
-    r"(?:[_-]?key)?(?:[_-]?\d{1,4}|[_-](?:value|hash|base|prod|dev|test|old|new))?"
+    r"(?:pass(?:word|wd|phrase|code)|(?<![A-Za-z])pass|pwd|secret|token|credentials?"
+    r"|(?:api|access|private|signing|encryption|account|master|auth|session|shared)[ _-]?key)"
+    r"(?:[_-]?key)?(?:[_-]?\d{1,4}|[_-](?:value|hash|base|prod|dev|test|old|new|blob|b64|base64))?"
 )
 # Where another name with its own value begins, a match stops, so that this value is found as well.
 _NOT_A_PAIR: Final = (
-    rf"(?!(?:\\?[\"'])?(?:[A-Za-z]{{1,16}}[_-]){{0,3}}{_LABEL}(?:\\?[\"'])?[ \t]{{0,4}}[:=])"
+    rf"(?!(?:\\?[\"'])?(?:[A-Za-z]{{1,16}}[_-]){{0,3}}{_LABEL}(?:\\?[\"'])?{_GAP}{{0,4}}{_SIGN})"
+)
+# The start of a Cookie or Authorization header that has something to hide.
+_HEADER: Final = (
+    r"(?:(?:set-)?cookie(?:\\?[\"'])?[ \t]{0,4}[:=][ \t]{0,4}(?:\\?[\"'])?"
+    r"(?=[^\s=;,\"'\[]{0,128}(?:=|\[REDACTED:))"
+    r"|(?:proxy-)?authorization(?:\\?[\"'])?[ \t]{0,4}[:=][ \t]{0,4}(?:\\?[\"'])?"
+    r"(?=(?:[A-Za-z][\w-]{0,31}[ \t]{1,4})?(?!\[REDACTED:)[^\s\"',;]{8,}))"
 )
 # A quote that directly follows a further name, as in password="abc password="def", opens the value
 # of that name. If it were taken as the closing quote, the second value would stay.
-_OPENS: Final = rf"[\s,;](?:\\?[\"'])?[\w.-]{{0,64}}?{_LABEL}[ \t]{{0,4}}(?::=|=>|[:=])[ \t]{{0,4}}"
+_OPENS: Final = (
+    rf"[\s,;](?:(?:\\?[\"'])?[\w.-]{{0,64}}?{_LABEL}{_GAP}{{0,4}}(?::=|=>|{_SIGN}){_GAP}{{0,4}}"
+    rf"|{_HEADER}[^\r\n\"'\\]{{0,512}}=)"
+)
 
 
 def _quoted(quote: str, plain: str) -> str:
@@ -46,8 +61,8 @@ _VALUE: Final = (
     + "|"
     + _quoted("'", r"(?:[^'\\]|\\[\s\S])")
     + r"|(?:\\?[\"']|[|>][+-]?\s{1,80})?[^\s\"',;<>]"
-    r"(?:[^\s\"',;<>]|[,;<>](?![\w.-]{0,64}(?: key)?[\"']?[ \t]{0,4}[:=])){3,}"
-    rf"(?:(?:(?<=[:=])[ \t]{{1,4}}|[ \t]{{1,4}}[:=][ \t]{{0,4}}){_NOT_A_PAIR}"
+    rf"(?:[^\s\"',;<>]|[,;<>](?![\w.-]{{0,64}}(?: key)?[\"']?{_GAP}{{0,4}}{_SIGN})){{3,}}"
+    rf"(?:(?:(?<={_SIGN}){_GAP}{{1,4}}|{_GAP}{{1,4}}{_SIGN}{_GAP}{{0,4}}){_NOT_A_PAIR}"
     r"(?:\\?[\"'])?[^\s\"',;<>]{4,})*)"
 )
 
@@ -75,8 +90,18 @@ _PATTERNS: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
     (
         "credentials",
         re.compile(
-            rf"(?i){_LABEL}(?:\\?[\"'])?[ \t]{{0,4}}(?::=|=>|[:=])[ \t]{{0,4}}"
+            rf"(?i){_LABEL}(?:\\?[\"'])?{_GAP}{{0,4}}(?::=|=>|{_SIGN}){_GAP}{{0,4}}"
             rf"{_VALUE}"
+        ),
+    ),
+    (
+        # A Cookie or Authorization header, up to the end of the line or of its quoted text. After
+        # the pairs above, because it would take the opening quote of a value on several lines.
+        # What a scheme needs varies (Token, ApiKey, Digest with several parts), so all of it goes.
+        "credentials",
+        re.compile(
+            rf"(?i)(?<![A-Za-z]){_HEADER}"
+            r"(?:=\\?[\"'][^\r\n\"'\\]*(?:\\?[\"'])?|[^\r\n\"'\\])+"
         ),
     ),
     (
@@ -85,8 +110,16 @@ _PATTERNS: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
             r"(?<![A-Za-z0-9])(?:(?:sk|pk|rk)[-_][A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}"
             r"|github_pat_[A-Za-z0-9_]{20,}|A[KS]IA[A-Z0-9]{16}(?![A-Za-z0-9])"
             r"|xox[abprs]-[A-Za-z0-9-]{10,}"
+            r"|glpat-[A-Za-z0-9_-]{16,}|npm_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}"
+            r"|AIza[A-Za-z0-9_-]{30,}|ya29\.[A-Za-z0-9_.-]{20,}|pypi-[A-Za-z0-9_-]{16,}"
+            r"|SG\.[A-Za-z0-9_-]{16,256}\.[A-Za-z0-9_-]{16,}"
             r"|eyJ[A-Za-z0-9_-]{8,2048}\.[A-Za-z0-9_-]{8,4096}\.[A-Za-z0-9_-]{8,})"
         ),
+    ),
+    (
+        # The path of a Slack webhook address is the secret.
+        "url_credentials",
+        re.compile(r"(?i)(?<=hooks\.slack\.com/)(?:services|workflows|triggers)/[\w/-]{16,}"),
     ),
     (
         # user:password, :password (Redis) and a long token alone, up to the last "@" of the host
@@ -108,6 +141,9 @@ _PATTERNS: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
 )
 _TEXT_FIELDS: Final = ("input_text", "output_text")
 _PASSAGE_FIELDS: Final = ("retrieved_passages", "documents")
+_SECRET_NAME: Final = re.compile(rf"(?i){_LABEL}\Z")
+# The contract's limit of an attribute value. A marker can make a value longer.
+_MAX_ATTRIBUTE_CHARS: Final = 256
 
 
 def redact_text(text: str) -> str:
@@ -131,12 +167,31 @@ def redact_content(content: dict[str, Any]) -> dict[str, Any]:
     return clean
 
 
+def redact_attributes(attributes: dict[str, Any]) -> dict[str, Any]:
+    """A redacted copy of a contract ``attributes`` object. Numbers and booleans stay.
+
+    The name and its value are one pair here, so ``{"db_password": "x"}`` loses its value.
+    """
+    return {
+        name: _attribute(name, value) if isinstance(value, str) else value
+        for name, value in attributes.items()
+    }
+
+
+def _attribute(name: str, value: str) -> str:
+    if value and _SECRET_NAME.search(name):
+        return "[REDACTED:credentials]"
+    clean = redact_text(value)
+    return clean if len(clean) <= _MAX_ATTRIBUTE_CHARS else "[REDACTED]"
+
+
 def redact_event(event: dict[str, Any], text: str) -> str:
-    """The JSON text of a validated event, redacted. Without content it is ``text`` unchanged."""
-    content = event.get("content")
-    if not content:
-        return text
-    clean = redact_content(content)
-    if clean == content:
+    """The JSON text of a validated event, with its content and its attributes redacted."""
+    clean = dict(event)
+    if event.get("content"):
+        clean["content"] = redact_content(event["content"])
+    if event.get("attributes"):
+        clean["attributes"] = redact_attributes(event["attributes"])
+    if clean == event:
         return text  # Keep the exact accepted text when nothing was found.
-    return json.dumps(event | {"content": clean}, ensure_ascii=False, separators=(",", ":"))
+    return json.dumps(clean, ensure_ascii=False, separators=(",", ":"))

@@ -151,8 +151,9 @@ def _check_lines(
 def _check_line(line: bytes, principal: Principal, settings: Settings) -> _Checked:
     """The event's errors, or its event_id and the text to queue.
 
-    The text is the accepted text. Only captured content in which a credential or an address was
-    found is rewritten, and that happens here because Redis writes its stream to disk (P3-6).
+    The text is the accepted text. Only captured content or an attribute in which a credential or
+    an address was found is rewritten, and that happens here because Redis writes its stream to
+    disk (P3-6; ADR-0021 D21).
     """
     if len(line) > settings.max_event_bytes:
         return [responses.error_item(ErrorCode.PAYLOAD_TOO_LARGE)]

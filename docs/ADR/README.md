@@ -26,6 +26,7 @@ Each ADR records: context, decision, alternatives rejected, consequences. Amendm
 | [0018](0018-phase-2-ingestion-decisions.md) | Phase 2 ingestion decisions | Accepted (2026-12-22) | Phase 2 planning |
 | [0019](0019-phase-3-decisions.md) | Phase 3 decisions | Accepted (2026-12-26) | Phase 3 planning |
 | [0020](0020-phase-4-decisions.md) | Phase 4 decisions | Accepted (2026-12-26) | Phase 4 planning |
+| [0021](0021-phase-5-decisions.md) | Phase 5 decisions | Accepted (2026-12-27) | Phase 5 planning |
 
 ## Conventions
 
@@ -33,4 +34,4 @@ Each ADR records: context, decision, alternatives rejected, consequences. Amendm
 - Statuses: Proposed, Accepted, Superseded (with a link to the replacing ADR), Rejected.
 - Numeric parameters that are not yet decided are written `TBD (Phase N)` and are never given placeholder values.
 - The roadmap file is `docs/ROADMAP.md` and the standing rules file is `CLAUDE.md`. Both were renamed from lowercase on 2026-12-18 (ADR-0012).
-- Accepted ADRs 0001-0016 were approved by the project owner (0001-0008 as amendments A1-A8 on 2026-12-14; 0009-0016 in conversation on 2026-12-18). ADR-0017 was approved in conversation on 2026-12-20. ADR-0019 was written under standing delegation on 2026-12-25 and accepted by the owner on 2026-12-26. ADR-0020 was written under standing delegation and accepted by the owner on 2026-12-26. No ADR is Proposed.
+- Accepted ADRs 0001-0016 were approved by the project owner (0001-0008 as amendments A1-A8 on 2026-12-14; 0009-0016 in conversation on 2026-12-18). ADR-0017 was approved in conversation on 2026-12-20. ADR-0019 was written under standing delegation on 2026-12-25 and accepted by the owner on 2026-12-26. ADR-0020 was written under standing delegation and accepted by the owner on 2026-12-26. ADR-0021 was written under standing delegation and accepted by the owner on 2026-12-27.

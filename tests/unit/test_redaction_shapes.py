@@ -61,6 +61,11 @@ def test_a_very_long_value_leaves_no_tail(length: int) -> None:
         "task-runner_configuration_name_x and ask-something-long-here-now",
         "كلمة المرور سرية ولا تُكتب هنا",
         "a line\r\nanother line\r\n",
+        "Accept the cookie: it is small. Cookies: two of them",
+        "authorization: none; see the authorization chapter",
+        "the npm_config and hf_hub names, SG.x and pypi-server",
+        "https://hooks.slack.com/docs",
+        "session: 12, author key: a, master: main",
     ],
 )
 def test_look_alikes_are_unchanged(text: str) -> None:
@@ -189,6 +194,15 @@ def test_random_texts_lose_nothing_that_the_old_patterns_removed() -> None:
         "x" * 63 + "@",
         "://" + "a" * 250 + ":",
         pytest.param("-----BEGIN PGP " + KEY + " BLOCK-----", id="pgp"),
+        *("cookie:", "cookie:a=", 'cookie:a="', "cookie: a='b ", "cookie: a=\\"),
+        *("authorization:", "authorization: a ", 'authorization: Digest a="'),
+        *(
+            "password\u00a0",
+            "password\uff1d",
+            "SG.aaaaaaaaaaaaaaaaaaaa",
+            "ya29.",
+            "hooks.slack.com/",
+        ),
     ],
 )
 def test_hostile_text_takes_linear_time(unit: str) -> None:

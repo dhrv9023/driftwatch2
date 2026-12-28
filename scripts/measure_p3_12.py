@@ -244,6 +244,8 @@ def _load(stack: Stack, events_n: int, abort: threading.Event) -> dict[str, Any]
         "accepted": senders.accepted,
         "events_per_s": round(events_n / (ended - began), 1),
         "batch_p95_ms": old.percentiles(senders.latencies_ms)["p95"],
+        # Raw samples, so that throughput and latency can be calculated again.
+        "batches": senders.batches,
         "http_statuses": senders.statuses,
         "drain_s": round(time.monotonic() - drain_began, 2),
     }

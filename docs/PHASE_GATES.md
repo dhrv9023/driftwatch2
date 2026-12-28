@@ -258,6 +258,26 @@ Decided by the project owner on 2026-12-26, not by the builder or the auditor. P
 | P5-12 | **CLI foundation (F-47):** a `driftwatch` command with `health` (API and dependency readiness) and `eval run` (runs a dataset through the runner); stable exit codes (values TBD, Phase 5) | CLI tests |
 | P5-13 | The annotation guide is written and committed before labelling starts | guide file, commit order |
 
+#### Owner decisions on the Phase 5 gates
+
+Decided by the project owner on 2026-12-27, not by the builder or the auditor. An independent audit of `40df43c` gave the verdict READY WITH LIMITATIONS: no S1, two S2 ([triage](evidence/phase-5/audit-triage.md)). The gate wording above is unchanged. The closures apply to the code after the fixes of F1 and F2. The requirements RD4, RD5, RG2 and G7 of the [RTM](phase-5/RTM.md) stay open until a person has labelled the claims.
+
+| Gate | Decision | Date | Evidence or reason |
+|---|---|---|---|
+| **P5-1** | CLOSED | 2026-12-27 | `test_one_changed_character_is_refused`, `test_a_split_reads_its_own_file_only` |
+| **P5-2** | CLOSED AS LIMITED | 2026-12-27 | It holds for the simulated model; with real models 2 of 15 cases varied in three evaluators. `test_two_runs_of_one_configuration_agree`; [live proof](evidence/phase-5/outputs/proof-evaluation-live-model.json) |
+| **P5-3** | CLOSED | 2026-12-27 | `test_each_evaluator_meets_its_pre_registered_bar`; the pass marks are accepted as set ([bars](phase-5/EVALUATOR-BARS.md)) |
+| **P5-4** | CLOSED | 2026-12-27 | `test_a_claim_keeps_its_evidence_and_not_its_text`, `test_a_failed_extraction_is_a_state_of_its_own` |
+| **P5-5** | CLOSED | 2026-12-27 | `test_repeats_are_recorded_one_by_one`, `test_the_number_of_repeats_is_bounded` |
+| **P5-6** | CLOSED | 2026-12-27 | Criterion `29ca025`, labels `1f3c417`, freeze `6e33e4e`, result `1bba7a5`; the minimums are accepted as set ([procedure](phase-5/JUDGE-VALIDATION.md)) |
+| **P5-7** | OPEN | 2026-12-27 | The annotator is an AI. The [report](evidence/phase-5/results.md) exists; labels by a person do not |
+| **P5-8** | CLOSED | 2026-12-27 | `test_the_advisory_flag_is_in_every_judge_result_and_in_the_summary` |
+| **P5-9** | CLOSED | 2026-12-27 | `test_without_its_model_the_judge_costs_only_its_own_figure` |
+| **P5-10** | OPEN | 2026-12-27 | The annotator is an AI. The limitation is stated in the [report](evidence/phase-5/results.md), section 4 |
+| **P5-11** | CLOSED | 2026-12-27 | `test_every_provider_failure_is_a_result`; 15 injected failures in the stub proof |
+| **P5-12** | CLOSED | 2026-12-27 | `test_the_codes_are_fixed`, `test_health_follows_the_readiness_of_the_api` |
+| **P5-13** | CLOSED | 2026-12-27 | Guide `d4acaf3`, labels `1f3c417` |
+
 **Do not build:** release blocking, benchmark leaderboard, live detectors.
 
 ### Phase 6: Prompt/model versioning, comparisons and CI release gate (v1)
@@ -495,6 +515,10 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 - **Audit F9, verified.** [MODEL-SELECTION.md](phase-3/MODEL-SELECTION.md) section 1 says "it gets no further runs if it fails" only for `qwen2.5:7b`. The script applied this to every candidate that failed filter F2, so `granite4:3b` (GPU share 0.849) and `phi4-mini` (0.635) were not asked the questions either, and the output cites "procedure section 1" for them. The choice is unaffected: section 4 requires every filter to pass.
 - **Audit F12, verified.** ADR-0011 decides the profile membership of the Collector and the sample application "with a measurement". The `sample` profile (D19) was built first (`1cca512`, `ad0cdb9`) and measured afterwards (`b002aa2`). The verdict is unaffected: condition R ran with all services of the built profile, and `docker-compose.yml` has not changed since the measurement.
 
+**Dated note, 2026-12-27 (builder, Phase 5).** The outcome of every row below whose target is Phase 5 is in section 9 of the [Phase 5 completion report](evidence/phase-5/completion-report.md) and in [PLAN section 6](phase-5/PLAN.md); the rows themselves are unchanged. New rows are at the end of the table.
+
+**Dated note, 2026-12-27 (after the independent audit of Phase 5).** The findings that are not fixed have rows `P5-F…` at the end of the table; `P5-HL` is the labelling by the owner. F20 (the double `verdict` and the class of a refused connection) keeps its two earlier rows. All findings and what became of them: [audit-triage.md](evidence/phase-5/audit-triage.md).
+
 | Parameter | Set in |
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
@@ -601,3 +625,19 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Load matrix, durations, worker counts | Phase 11A |
 | Repository visibility, default branch name | Phase 1: **decided 2026-12-20 by the owner**: public for now, `main` (ADR-0017, note of 2026-12-20) |
 | Decide history clean-up (rewrite, or a fresh public repository with squashed history) | **Deferred by owner decision 2026-12-20**: the exposure already exists and a rewrite would not recall copies. Target: decide before the repository is first linked from a resume or application, and no later than Phase 11A |
+| Phase 5 backlog, builder report (S2). The labels of the judge validation are made by an AI. The roadmap (Phase 5, D, items 4 and 5) and ADR-0006 ask for a person; until then the judge is ADVISORY | Owner: before any gate may rely on the judge (Phase 6) |
+| Phase 5 backlog, builder report (S3). pgvector 1.0.0 exists; a new major version of the image needs a decision record | Phase 11A |
+| Phase 5 backlog, builder report (S3). The judge accepted 2 of 15 held-out claims with an added negation, and it calls half of the contradictions `unsupported`. A better prompt or model needs new labelled held-out claims | Phase 6, if a judge is used there |
+| Phase 5 backlog, builder report (S4). A judge output that names `verdict` twice is read with the last one. The schema excludes it, and no recorded output has it. The change needs a new evaluator version | With the next version of the judge |
+| Phase 5 backlog, builder report (S4). With a time limit of 2 s or less, an Ollama that is not running is reported as `timeout` on Windows, not as `unavailable` | Phase 6A |
+| **P5-F5** (S3; independent audit of Phase 5, F5; builder). Pooled figures leave out the claims of a failed case, although evaluation.md says that they are counted | Phase 6 |
+| **P5-F6** (S3; independent audit of Phase 5, F6; builder). `eval run --output` overwrites any existing file outside the dataset folder, held-out evidence included. Since the fix of F1, `poe check-held-out` detects an overwritten raw output; nothing prevents it | Phase 6 |
+| **P5-F7** (S3; independent audit of Phase 5, F7; builder). Attributes named `authorization`, `cookie`, `secret_id`, `passwords`, `bearer` or `credit_card` are stored as sent if the value has no recognisable shape (D21; the owner decided on 2026-12-27 not to fix it now) | Phase 6 |
+| **P5-F10** (S3; independent audit of Phase 5, F10; builder). The threshold of lexical similarity can change from 0.7 to 0.6 without a failing test | Phase 6 |
+| **P5-F11** (S3; independent audit of Phase 5, F11; builder). The integration suite depends on test order: `test_s05` leaves an event in the queue, so `test_s03` (kill-after-commit) sees 99 instead of 100. A fault of the tests: no event is lost, all 100 are stored at the end | Phase 6 |
+| **P5-F12** (S4; independent audit of Phase 5, F12; builder). The length limit of the judge output can be off by one without a failing test | Phase 7 |
+| **P5-F13** (S4; independent audit of Phase 5, F13; builder). A question of stop words only gets answer relevance 1 for any answer | Phase 6 |
+| **P5-F14** (S4; independent audit of Phase 5, F14; builder). Some httpx errors are neither mapped nor listed. Detail in the auditor's report, not in the repository | Phase 6 |
+| **P5-F15** (S4; independent audit of Phase 5, F15; builder). The lexical evaluator needs about 12 s for one case at all limits together | Phase 7 |
+| **P5-F19** (S4; independent audit of Phase 5, F19; owner). Commit `c9501fb` has a co-author trailer (a no-reply address), and the message of `c0a0c66` names a wrong old digest. Both commits stay as they are, history is not rewritten (owner, 2026-12-27) | Phase 11A, with the history clean-up |
+| **P5-HL** (S2; independent audit of Phase 5, F18, and the owner's decision of 2026-12-27; owner). Human labels by the owner; re-run the judge once against them; then reconsider the ADVISORY status, the open gates P5-7 and P5-10 and the requirements RD4, RD5, RG2 and G7. Carries out the first Phase 5 row above | Owner-timed: after the whole project is built and before Phase 11A |

@@ -1,0 +1,43 @@
+{
+ "format": "driftwatch-dataset/1",
+ "dataset_id": "prometheus-rag",
+ "version": "2",
+ "chunking_id": "ck1-502a9c2e3d73a75c",
+ "provenance": {
+  "corpus": "Prometheus documentation (Apache-2.0), as pinned by the sample application",
+  "q01-q20": "Phase 3 question set, approved by the owner on 2026-12-26",
+  "q21-q40": "drafted by the builder on 2026-12-27, not reviewed by the owner",
+  "split": "by question, seed 20261227"
+ },
+ "files": [
+  {
+   "name": "cases-development.jsonl",
+   "kind": "cases",
+   "split": "development",
+   "count": 15,
+   "sha256": "285936d2226a0bbe287270fee8f0b07a0c00a21b6958d2d4fdbf739c90a27cbd"
+  },
+  {
+   "name": "cases-held-out.jsonl",
+   "kind": "cases",
+   "split": "held_out",
+   "count": 25,
+   "sha256": "782bdd04f212a010c245f716a6024b281ceab4c7a1e18a23fbf3e04868cd945b"
+  },
+  {
+   "name": "judge-items-development.jsonl",
+   "kind": "judge_items",
+   "split": "development",
+   "count": 60,
+   "sha256": "3ab0a285343f1fac82855b5491a24b0a2cbc44d8d79cfcf31ea1ff36e3b73eae"
+  },
+  {
+   "name": "judge-items-held-out.jsonl",
+   "kind": "judge_items",
+   "split": "held_out",
+   "count": 100,
+   "sha256": "91526e0ed66ae110227324d8c261733ec6ae50d85b8f00b6b9ba6ef7b7ee659e"
+  }
+ ],
+ "labelled_by": "ai"
+}

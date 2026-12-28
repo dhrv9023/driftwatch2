@@ -140,6 +140,8 @@ Thresholds are the builder's judgement; no source gives a number.
 
 `0003` turns JSON `null` in `content` into SQL NULL (B1). Its downgrade changes nothing: both forms mean "no content", and the old code reads both. **No index is added:** detail queries use the index on `request_id`, the others the one on project and time or the one on time only, whichever PostgreSQL finds cheaper for its statistics (found in stage F: with rows stored in the order of time both cost about the same). Neither reads the whole table. The query plans are part of the evidence.
 
+**Note, 2026-12-27 (Phase 5; closing audit F9):** the sentence "neither reads the whole table" is wrong for a wide window. A summary over 31 days that covers nearly all rows reads the whole table, and PostgreSQL is right to do so: the audit measured 0.12 s. What bounds a query is the window of 31 days, the statement timeout of 3 s and the rate limit, not the index.
+
 ### 3.5 Gaps of contract 1.0 (recorded, not changed)
 
 - No way to say that a producer estimated a token count: every count in an event is labelled `measured`.
@@ -210,6 +212,30 @@ All 17 are assigned. "Do now" names the stage.
 **Behaviour of audited code that changes (AR-10):** redaction finds more; an event enlarged beyond the limit is refused; dead letters lose content after the retention period, and at once if their project may not capture; `balanced` is stricter; `tracestate` is ignored; `content` is SQL NULL; seven names are no longer hidden in logs. Limits, retries, defaults, codes and the accept path's order do not change.
 
 **Details settled while building (stage E):** dead letters keep content for the retention time counted from the move; 50 entries per turn of the worker loop; a dead letter whose text is not a valid event even without content loses the whole text after that time; `reconcile` reads its counters and both stream lengths in one transaction; exception groups are described down to 20 levels.
+
+### 6.1 Rejected alternatives and reversal (added 2026-12-27, Phase 5)
+
+The table above gave the decisions B1 to B17 without these two points. **They were written afterwards**, from the plan, the code and the evidence, not at the time of the decision.
+
+| # | Rejected alternative, and why | Cost of reversal |
+|---|---|---|
+| B1 | Leaving both forms and testing for both in every query: one forgotten test counts empty content as captured | cheap: a new migration; the difference between the two old forms is gone |
+| B2 | A library for finding secrets: a new dependency with rules made for source code, and the audited misses were in names, which our own patterns can cover | cheap: one module |
+| B3 | Replacing the character and going on: the answer would no longer be what the model gave | cheap |
+| B4 | Saving summaries only: a figure could not be checked later | cheap; samples that were not taken cannot be added |
+| B5 | Relying on review: both protections had already been changeable without a failing test | cheap |
+| B6 | Keeping `tracestate`: it carries text of another vendor's choice into our records, and nothing reads it | cheap: read the header again |
+| B7 | Only documenting the misleading error | cheap |
+| B8 | Redacting in the worker: Redis would already have written the text to disk. Truncating an enlarged event: content is never cut in half | medium: moving the step changes where text can lie |
+| B9 | A tolerance for missing entries: would hide the one thing that the tool looks for | cheap |
+| B10 | Trimming the stream by age: would also lose the reason and the count. No limit: content would outlive its retention time | cheap for new entries; cleared text is gone |
+| B11 | Cutting the content to the limit: a half passage looks like a whole one. Dropping the event: the observation would be lost | cheap |
+| B12 | Leaving the values open until a user asks: dashboards and alerts need them now | cheap: values in files; a released price catalog stays |
+| B13 | Allowing every whole number under any name: an account number is a whole number too | cheap: one list |
+| B14 | Escaping the name: unknown text would still reach the log | cheap |
+| B15 | One shared depth limit: a deep group used up the limit of the message itself | cheap |
+| B16 | Renaming the field: it holds the whole record, which must not be logged under any name | cheap |
+| B17 | Asking the owner for the numbers before the run: the measurement would have waited; the criterion was committed before the first run instead | none: a criterion is not edited after the run |
 
 ## 7. Measurements
 

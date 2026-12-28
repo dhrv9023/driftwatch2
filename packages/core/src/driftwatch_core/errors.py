@@ -1,7 +1,7 @@
-"""The stable error-code registry (gate P1-6, ADR-0017 G2).
+"""The stable error-code registry (gate P1-6, ADR-0017 G2, ADR-0021 D1).
 
-``contracts/errors/v1.json`` is the source of truth. ``ErrorCode`` gives the codes static names;
-a test keeps the two identical.
+``contracts/errors/v2.json`` is the source of truth. ``ErrorCode`` gives the codes static names;
+a test keeps the two identical. Version 1 is released: it stays in the package, unchanged.
 """
 
 import json
@@ -32,6 +32,10 @@ class ErrorCode(StrEnum):
     BACKPRESSURE = "backpressure"
     PERSISTENCE_CONSTRAINT_VIOLATION = "persistence_constraint_violation"
     RETRIES_EXHAUSTED = "retries_exhausted"
+    NOT_FOUND = "not_found"
+    DATABASE_UNAVAILABLE = "database_unavailable"
+    QUERY_TIMEOUT = "query_timeout"
+    QUERY_BUSY = "query_busy"
 
 
 class ErrorDefinition(BaseModel):
@@ -55,7 +59,7 @@ class ErrorDefinition(BaseModel):
 @cache
 def error_registry() -> MappingProxyType[ErrorCode, ErrorDefinition]:
     """Return every error code with its definition."""
-    source = files("driftwatch_core").joinpath("contracts", "errors", "v1.json")
+    source = files("driftwatch_core").joinpath("contracts", "errors", "v2.json")
     definitions = [
         ErrorDefinition.model_validate(entry)
         for entry in json.loads(source.read_text(encoding="utf-8"))["codes"]

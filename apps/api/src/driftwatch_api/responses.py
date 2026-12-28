@@ -67,10 +67,10 @@ def request_rejection(code: ErrorCode) -> JSONResponse:
         "rejected": 0,
         "errors": [error_item(code)],
     }
-    return JSONResponse(content, status_code=status_of(code), headers=_retry_headers(code))
+    return JSONResponse(content, status_code=status_of(code), headers=retry_headers(code))
 
 
-def _retry_headers(code: ErrorCode) -> dict[str, str]:
+def retry_headers(code: ErrorCode) -> dict[str, str]:
     if error_registry()[code].retryable:
         return {"Retry-After": RETRY_AFTER_S}
     return {}

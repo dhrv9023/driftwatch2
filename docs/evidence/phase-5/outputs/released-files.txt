@@ -1,0 +1,3 @@
+kind: comparison with the tag (fixture) | stage B | SHA-256 of each released contract file at the tag phase-4-complete and in the working tree
+events/1.0/event.schema.json | tag f65822faf2dbb4abb9adf7c9895dcdf057701ca35851090c7e9b06c1bef5727a | tree f65822faf2dbb4abb9adf7c9895dcdf057701ca35851090c7e9b06c1bef5727a | same
+errors/v1.json | tag 43a4bb7fe4afe46ddf076c1ca669cc709dea1eb848e6e811d689996ceefe5d9a | tree 43a4bb7fe4afe46ddf076c1ca669cc709dea1eb848e6e811d689996ceefe5d9a | same

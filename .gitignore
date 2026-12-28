@@ -34,6 +34,12 @@ node_modules/
 appendonlydir/
 pgdata/
 
+# The example of the README, saved in the repository folder
+/try_it.py
+
+# The record of `driftwatch eval run`, when it is started in the repository folder
+/evaluation-run.json
+
 # Editor and OS
 .idea/
 .DS_Store

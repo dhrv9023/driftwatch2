@@ -72,7 +72,9 @@ def test_the_fixed_label_lists_have_the_planned_sizes() -> None:
     assert len(ENDPOINTS) == 8
     assert len(STATUS_CLASSES) == 3
     assert len(API_CODES) == 15
-    assert set(API_CODES) == {c.value for c, e in error_registry().items() if e.surface == "api"}
+    assert set(API_CODES) == {
+        c.value for c, e in error_registry().items() if e.surface == "api" and e.first_phase < 4
+    }
     assert len(DEAD_LETTER_REASONS) == 11
     assert set(DEAD_LETTER_REASONS) <= {c.value for c in ErrorCode}
     assert (len(WORKER_RESULTS), len(FAILURE_CLASSES)) == (4, 2)

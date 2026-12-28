@@ -69,9 +69,17 @@ proof = { cmd = "pytest -m integration tests/integration/test_scenarios.py", env
 # The Phase 3 proof: a whole sample stack; writes ids and counts to the evidence folder.
 proof-rag = "python scripts/proof_rag.py"
 proof-rag-live = "python scripts/proof_rag.py --live"
+# Offline evaluation (Phase 5): the dataset, the labelling kit and the owner's label file.
+dataset-build = "python scripts/build_dataset.py --labels docs/phase-5/labelling/labels-ai.csv --labelled-by ai"
+labels-generate = "python scripts/labelling_kit.py generate"
+labels-build = "python scripts/labelling_kit.py build"
+labels-check = "python scripts/labelling_kit.py check"
 # The Phase 4 proof: every gate end to end, with outages; writes ids, counts and checks.
 proof-observability = "python scripts/proof_observability.py"
 proof-observability-live = "python scripts/proof_observability.py --live"
+# The Phase 5 proof: evaluation runs, both contract versions, failures; ids, counts and checks.
+proof-evaluation = "python scripts/proof_evaluation.py"
+proof-evaluation-live = "python scripts/proof_evaluation.py --live"
 new-token = "python scripts/new_token.py"
 reconcile = "python scripts/reconcile.py"
 build = "uv build --all-packages"
@@ -79,4 +87,6 @@ build = "uv build --all-packages"
 verify-wheel = "python scripts/verify_wheel.py"
 # Numbers, names and links in the documents against the code.
 check-docs = "python scripts/check_docs.py"
-check = ["format-check", "lint", "types", "check-docs", "test"]
+# The held-out ledger, freeze, raw output and record against their Git history (P5-D25).
+check-held-out = "python scripts/check_held_out.py"
+check = ["format-check", "lint", "types", "check-docs", "check-held-out", "test"]

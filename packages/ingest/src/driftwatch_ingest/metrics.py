@@ -25,7 +25,6 @@ ENDPOINTS: Final = (
     "other",
 )
 STATUS_CLASSES: Final = ("2xx", "4xx", "5xx")
-API_CODES: Final = tuple(c.value for c, e in error_registry().items() if e.surface == "api")
 DEAD_LETTER_REASONS: Final = (
     "persistence_constraint_violation",
     "retries_exhausted",
@@ -43,6 +42,12 @@ WORKER_RESULTS: Final = ("persisted", "duplicate", "dead_lettered", "retried")
 FAILURE_CLASSES: Final = ("transient", "message_specific")
 DURATION_BUCKETS: Final = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0)
 QUERY_FAILURES: Final = ("database_unavailable", "query_timeout", "query_busy")
+# The codes that can refuse an event. The answers of a query are counted in QUERY_FAILURES.
+API_CODES: Final = tuple(
+    c.value
+    for c, e in error_registry().items()
+    if e.surface == "api" and c.value not in {*QUERY_FAILURES, "not_found"}
+)
 EVENT_TYPES: Final[tuple[str, ...]] = get_args(EventType)
 STATUSES: Final[tuple[str, ...]] = get_args(Status)
 ERROR_TYPES: Final[tuple[str, ...]] = get_args(ErrorType)

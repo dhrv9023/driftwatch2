@@ -2,14 +2,15 @@
 
 DriftWatch is intended to become a local-first platform that shows how an application built on language models behaves over time: whether requests fail or slow down, whether answer quality drops, and whether a new prompt or model is safe to release.
 
-**Status: Phase 4, operational observability.** Events are ingested, stored, measured and shown in dashboards. Answer quality is not judged yet.
+**Status: Phase 5 (offline evaluation) is built and audited, not yet merged.** Events are ingested, stored, measured and shown in dashboards. Answers can be evaluated offline; the optional local judge was measured against labels made by an AI and not by people, so its verdicts are advisory ([result](docs/evidence/phase-5/results.md)).
 
 | Exists today | Does not exist yet |
 |---|---|
-| A versioned event contract, a validator and a Python SDK | Evaluation of answer quality |
+| A versioned event contract, a validator and a Python SDK | Evaluation of live traffic, and a judge validated by people |
 | An ingestion API, a Redis queue, a worker and PostgreSQL | Detection of drift, and alerts about quality |
 | A sample question-answering application with traces, using a local model or a stub | Comparing prompts or models, and a release gate |
 | Metrics, alert rules, four Grafana dashboards and a read-only query API | DriftWatch's own user interface |
+| Offline evaluation of the sample application, with a small dataset | A comparison of two evaluation runs |
 | Optional capture of content, off by default, with redaction and a retention time | Sending alerts to anyone |
 
 ## Getting the code
@@ -87,9 +88,17 @@ This needs Docker with Linux containers, and about 3.8 GiB of memory for it. Eve
 
 `docker compose --profile sample --profile observe down` stops it; with `--volumes` the stored data is deleted as well. To use a real model, see [the sample application](docs/phase-3/sample-rag.md).
 
+## Evaluate offline
+
+```text
+uv run driftwatch eval run --dataset datasets/rag
+```
+
+Runs 15 questions through the sample application's own pipeline and scores retrieval, citations, groundedness, relevance and reference facts. It needs no container; with the default stub it needs no model either, and then the figures only show that the machinery works. What each figure means and what it cannot say: [docs/phase-5/evaluation.md](docs/phase-5/evaluation.md). `uv run driftwatch health` asks whether the API is ready.
+
 ## Try the validator
 
-Save this as `try_it.py` and start it with `uv run --locked python try_it.py`:
+Save this as `try_it.py` in the repository folder (Git and the checks ignore that name) and start it with `uv run --locked python try_it.py`:
 
 ```python
 from driftwatch_core.validation import validate_json_text
@@ -108,7 +117,7 @@ Settings come from environment variables or an optional `.env` file. [.env.examp
 
 - Prompts, responses and documents are rejected unless content capture is switched on for that project. It is off by default, and an event cannot switch it on.
 - Captured text is redacted before it is queued. Redaction [finds shapes, not secrets](docs/phase-4/redaction.md). The worker clears stored content after 30 days. Database backups, the PostgreSQL write-ahead log and, until Redis rewrites it, the append-only file of Redis are not covered.
-- **Never put a secret into an event's `attributes`.** They are meant for non-sensitive metadata. They are stored as sent, in PostgreSQL and in the Redis file, without redaction; only the answers of the query API hide known shapes.
+- **Never put a secret into an event's `attributes`.** They are meant for non-sensitive metadata and are stored for every project. Known shapes are redacted before the event is queued, but rows from before Phase 5 stay as they were sent.
 - Validation and configuration errors never contain the submitted value.
 - Logs replace the values of sensitive field names. This is a safety net: it cannot recognise a secret inside a message.
 - Secrets are never committed. The CI workflow scans for them.
@@ -117,8 +126,9 @@ Settings come from environment variables or an optional `.env` file. [.env.examp
 
 | Path | Contents |
 |---|---|
-| `packages/` | Contract and settings (`core`), storage and metrics (`ingest`), model providers (`providers`), the SDK (`python-sdk`) |
-| `apps/` | The API, the worker and the sample application |
+| `packages/` | Contract and settings (`core`), storage and metrics (`ingest`), model providers (`providers`), offline evaluation (`evaluations`), the SDK (`python-sdk`) |
+| `apps/` | The API, the worker, the sample application and the command `driftwatch` |
+| `datasets/` | The evaluation dataset |
 | `infra/` | Configuration of the Collector, Prometheus and Grafana |
 | `migrations/` | The database schema |
 | `examples/` | Using the SDK |
@@ -142,6 +152,7 @@ Anything that was not run is listed as NOT RUN.
 ## Documentation
 
 - [docs/CONTRACT.md](docs/CONTRACT.md): the event format and the error codes
+- [docs/phase-5/evaluation.md](docs/phase-5/evaluation.md): offline evaluation, its metrics, denominators and limits
 - [docs/phase-4/query-api.md](docs/phase-4/query-api.md) and [docs/phase-4/metrics.md](docs/phase-4/metrics.md): reading the figures, and what they mean
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to work on the project
 - [docs/ROADMAP.md](docs/ROADMAP.md): the plan, phase by phase

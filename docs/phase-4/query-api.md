@@ -1,6 +1,6 @@
 # Query API
 
-Three read-only endpoints (gates P4-7 and P4-9). Decisions: [ADR-0020](../ADR/0020-phase-4-decisions.md) and [PLAN.md](PLAN.md), D6 to D20. Code: `apps/api` (`query_routes.py`, `parameters.py`, `query.py`, `answers.py`) and `packages/ingest` (`queries.py`, `pricing.py`).
+Three read-only endpoints (gates P4-7 and P4-9). Phase 5 adds two for evaluation runs, with the same access and errors: [evaluation.md](../phase-5/evaluation.md). Decisions: [ADR-0020](../ADR/0020-phase-4-decisions.md) and [PLAN.md](PLAN.md), D6 to D20. Code: `apps/api` (`query_routes.py`, `parameters.py`, `query.py`, `answers.py`) and `packages/ingest` (`queries.py`, `pricing.py`).
 
 | Endpoint | Answers | Parameters |
 |---|---|---|
@@ -29,9 +29,10 @@ A request of another project gives the same 404 as one that does not exist.
 
 ## Figures
 
-- **Every token count and cost has a `state`**: `measured` (the events carried it), `estimated` (DriftWatch calculated it) or `unknown` (then the value is `null`).
+- **Every token count and cost has a `state`**: `measured` (the events carried it), `estimated` (DriftWatch calculated it, or the producer estimated it: contract 1.1) or `unknown` (then the value is `null`). One estimated part makes a sum `estimated`.
 - **A sum is known only if every event has the number.** Otherwise `value` is `null`, `known` is the sum of the numbers that exist, and `events_without_value` says how many are missing.
-- **`total_tokens`** is `estimated` when it had to be added from input and output.
+- **`total_tokens`** is `estimated` when it had to be added from input and output, or when only the producer's estimate exists.
+- **A billed cost** (contract 1.1) is `measured`, with the basis `provider_billed` and the currency of the event, and no catalog is asked. Costs of different currencies are never added: the total is then unknown, with the basis `mixed_currencies`. A total of billed and calculated parts is `estimated`, with the basis `provider_billed_and_catalog_price`.
 - **Percentiles** are exact and come from the stored durations. The dashboards show estimates from histogram buckets, so the two can differ.
 - **`cost.amount`** is text, so that no digit is lost. `basis` says why it has this value: `local_no_provider_charge`, `catalog_price`, or why it is unknown: `no_provider`, `no_price_entry`, `tokens_unknown`, `no_usage`, `too_many_groups`, `too_many_events`.
 - **Cost is calculated on reading** with the catalog that `pricing.catalog_version` names. A released catalog file is never changed, so the same version gives the same cost.
@@ -62,16 +63,16 @@ Redaction finds shapes, not secrets: [redaction.md](redaction.md).
 | Status | Body | When |
 |---|---|---|
 | 401 | `errors[].code` `unauthorized` | no valid token |
-| 404 | `error` `not_found` | no such request for this project |
+| 404 | `errors[].code` `not_found` | no such request for this project |
 | 405 | | another method than GET |
 | 422 | `errors[].code` `invalid_value`, `missing_field` or `unknown_field` | a parameter; `path` names it if its name is known |
 | 429 | `errors[].code` `rate_limited`, with `Retry-After` | more than 20 queries in one second (`DRIFTWATCH_QUERY_RATE_LIMIT_PER_SECOND`) |
 | 500 | `error` `internal` | a defect; the log has the type |
-| 503 | `error` `database_unavailable`, with `Retry-After` | PostgreSQL cannot be reached |
-| 503 | `error` `query_timeout`, with `Retry-After` | the statement ran longer than `DRIFTWATCH_QUERY_TIMEOUT_MS` (3,000) |
-| 503 | `error` `query_busy`, with `Retry-After` | four queries are running and none ended within a second |
+| 503 | `errors[].code` `database_unavailable`, with `Retry-After` | PostgreSQL cannot be reached |
+| 503 | `errors[].code` `query_timeout`, with `Retry-After` | the statement ran longer than `DRIFTWATCH_QUERY_TIMEOUT_MS` (3,000) |
+| 503 | `errors[].code` `query_busy`, with `Retry-After` | four queries are running and none ended within a second |
 
-`error` names are not codes of the released error registry; the owner approved them for its next version, the first task of Phase 5. No answer repeats a submitted value or an unknown name.
+Since Phase 5 these names are codes of error registry v2, and the answer has the same `errors` list as every other refusal ([ADR-0021](../ADR/0021-phase-5-decisions.md) D1, D2). The field `error` of Phase 4 stays, with the same name in it. `internal` is not a registry code: it says that DriftWatch has a defect. No answer repeats a submitted value or an unknown name.
 
 ### Which exception becomes which answer
 

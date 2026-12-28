@@ -1,0 +1,216 @@
+{
+ "evidence_kind": "live-model",
+ "machine": "home",
+ "started": "2026-12-27T13:23:48+00:00",
+ "commit": "f7ece86",
+ "models_resident_before": {},
+ "gpu_share": {
+  "qwen2.5:7b": 0.415,
+  "qwen2.5:1.5b": 1.0,
+  "nomic-embed-text:v1.5": 1.0
+ },
+ "run": {
+  "run_id": "55f47ed4-ba97-4d52-931e-7d302e82d53a",
+  "exit_code": 5,
+  "kind": "live-model",
+  "dataset": {
+   "id": "prometheus-rag",
+   "version": "2",
+   "sha256": "685f7bdf2d6e549da17c9a4fb573f8ad023c633169fc78c55cee106131964874",
+   "chunking_id": "ck1-502a9c2e3d73a75c",
+   "split": "development",
+   "file_sha256": "285936d2226a0bbe287270fee8f0b07a0c00a21b6958d2d4fdbf739c90a27cbd",
+   "cases": 15
+  },
+  "target": {
+   "application": "sample-rag",
+   "provider": "ollama",
+   "model": "qwen2.5:1.5b",
+   "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+   "prompt_id": "sample-rag-answer",
+   "prompt_version": "1",
+   "prompt_sha256": "0d29a07ff9335cce66e1400c17008e53ea70a9b11ad5b95de3f18f8bc37b74f1",
+   "retrieval_config_version": "rc1-9c080795fdb190ed",
+   "embedding_model": "nomic-embed-text:v1.5",
+   "embedding_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+   "top_k": 4,
+   "parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "context_tokens": 4096,
+    "max_output_tokens": 512
+   },
+   "determinism": "Temperature 0 and a fixed seed. Ollama does not guarantee identical output on a GPU."
+  },
+  "judge": {
+   "state": "on",
+   "provider": "ollama",
+   "model": "qwen2.5:7b",
+   "prompt_id": "groundedness-judge",
+   "prompt_version": "1",
+   "binding": {
+    "model": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "prompt_sha256": "1a2b17bc13e3b54484bbfac8b88c5d1f25f80a94d19fe3070a288b667a60a7be",
+    "evaluator_version": "1",
+    "parameters": {
+     "temperature": 0,
+     "seed": 42,
+     "context_tokens": 8192,
+     "max_output_tokens": 256
+    }
+   },
+   "status": "ADVISORY"
+  },
+  "repeats": 3,
+  "configuration_sha256": "067215012b5273b8adad27ee1e51c8aa265cf8bbca8af977bd631d252f64d918",
+  "results_sha256": "4fbe2c62c083a5daa32ecd22bc3b0f626e4f8901be35722bd2c83a1dd55925cb",
+  "expected_results": 270,
+  "summary": [
+   {
+    "name": "retrieval_relevance",
+    "version": "1",
+    "advisory": false,
+    "expected": 45,
+    "missing": 0,
+    "applicable": 45,
+    "ok": 45,
+    "incomplete": 0,
+    "extraction_failed": 0,
+    "not_applicable": 0,
+    "numerator": 135,
+    "denominator": 180,
+    "score": 0.75,
+    "score_of_complete": 0.75
+   },
+   {
+    "name": "citation_support",
+    "version": "1",
+    "advisory": false,
+    "expected": 45,
+    "missing": 0,
+    "applicable": 45,
+    "ok": 42,
+    "incomplete": 0,
+    "extraction_failed": 3,
+    "not_applicable": 0,
+    "numerator": 23,
+    "denominator": 51,
+    "score": 0.422222,
+    "score_of_complete": 0.452381
+   },
+   {
+    "name": "groundedness_lexical",
+    "version": "1",
+    "advisory": false,
+    "expected": 45,
+    "missing": 0,
+    "applicable": 45,
+    "ok": 42,
+    "incomplete": 0,
+    "extraction_failed": 3,
+    "not_applicable": 0,
+    "numerator": 32,
+    "denominator": 51,
+    "score": 0.577778,
+    "score_of_complete": 0.619048
+   },
+   {
+    "name": "answer_relevance",
+    "version": "1",
+    "advisory": false,
+    "expected": 45,
+    "missing": 0,
+    "applicable": 45,
+    "ok": 45,
+    "incomplete": 0,
+    "extraction_failed": 0,
+    "not_applicable": 0,
+    "numerator": 36,
+    "denominator": 45,
+    "score": 0.8,
+    "score_of_complete": 0.8
+   },
+   {
+    "name": "reference_correctness",
+    "version": "1",
+    "advisory": false,
+    "expected": 45,
+    "missing": 0,
+    "applicable": 45,
+    "ok": 45,
+    "incomplete": 0,
+    "extraction_failed": 0,
+    "not_applicable": 0,
+    "numerator": 36,
+    "denominator": 57,
+    "score": 0.6,
+    "score_of_complete": 0.6
+   },
+   {
+    "name": "groundedness_judge",
+    "version": "1",
+    "advisory": true,
+    "expected": 45,
+    "missing": 0,
+    "applicable": 45,
+    "ok": 42,
+    "incomplete": 0,
+    "extraction_failed": 3,
+    "not_applicable": 0,
+    "numerator": 44,
+    "denominator": 51,
+    "score": 0.788889,
+    "score_of_complete": 0.845238
+   }
+  ],
+  "judge_failures": {}
+ },
+ "repeats_that_differ": {
+  "answer_relevance": 0,
+  "citation_support": 2,
+  "groundedness_judge": 2,
+  "groundedness_lexical": 2,
+  "reference_correctness": 0,
+  "retrieval_relevance": 0
+ },
+ "scenarios": {
+  "live run": {
+   "reconciliation": {
+    "accepted": 0,
+    "persisted": 0,
+    "dead_lettered": 0,
+    "rows": 0,
+    "balanced": true,
+    "in_flight": 0
+   }
+  },
+  "no text is stored": {
+   "texts_searched": 166,
+   "seconds": 0.6,
+   "reconciliation": {
+    "accepted": 0,
+    "persisted": 0,
+    "dead_lettered": 0,
+    "rows": 0,
+    "balanced": true,
+    "in_flight": 0
+   }
+  }
+ },
+ "checks": {
+  "every result of the live run exists": true,
+  "the exit code follows the results": true,
+  "model, digest, prompt, seed and parameters are recorded": true,
+  "the API gives the same figures and results as the record": true,
+  "the advisory flag is in every judge result, the summary and the output": true,
+  "reconciled after: live run": true,
+  "no text of the dataset or the corpus in: database": true,
+  "no text of the dataset or the corpus in: records": true,
+  "no text of the dataset or the corpus in: logs": true,
+  "no text of the dataset or the corpus in: log of the command": true,
+  "reconciled after: no text is stored": true
+ },
+ "passed": true,
+ "seconds": 448
+}

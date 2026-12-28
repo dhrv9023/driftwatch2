@@ -1,6 +1,6 @@
 # Ingestion API (Phase 2)
 
-Decided in [ADR-0018](../ADR/0018-phase-2-ingestion-decisions.md) D3 to D7 and D17. The event format is the released contract 1.0 ([CONTRACT.md](../CONTRACT.md)); error codes are the registry v1. Code: `apps/api/src/driftwatch_api/`.
+Decided in [ADR-0018](../ADR/0018-phase-2-ingestion-decisions.md) D3 to D7 and D17. The event format is contract 1.0 or 1.1 ([CONTRACT.md](../CONTRACT.md)); error codes are the registry v2 (Phase 5; Phase 2 used 1.0 and v1). Code: `apps/api/src/driftwatch_api/`.
 
 ## Endpoints
 

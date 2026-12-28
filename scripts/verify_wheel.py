@@ -20,8 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CORE = "driftwatch_core"
 SAMPLE = "driftwatch_sample_rag"
-EVENT_SCHEMA = "contracts/events/1.0/event.schema.json"
-ERROR_REGISTRY = "contracts/errors/v1.json"
+EVENT_SCHEMAS = tuple(f"contracts/events/{v}/event.schema.json" for v in ("1.0", "1.1"))
+ERROR_REGISTRIES = ("contracts/errors/v1.json", "contracts/errors/v2.json")
 INSIDE = "--inside"
 
 
@@ -107,7 +107,7 @@ def check_installed_package(name: str) -> None:
 
 
 def _check_contract_files() -> None:
-    for name in (EVENT_SCHEMA, ERROR_REGISTRY):
+    for name in (*EVENT_SCHEMAS, *ERROR_REGISTRIES):
         source = files(CORE).joinpath(name)
         if not source.is_file():
             sys.exit(f"contract file missing from the wheel: {name}")
@@ -115,20 +115,25 @@ def _check_contract_files() -> None:
 
     from jsonschema import Draft202012Validator
 
-    schema = json.loads(files(CORE).joinpath(EVENT_SCHEMA).read_text(encoding="utf-8"))
-    Draft202012Validator.check_schema(schema)
+    for name in EVENT_SCHEMAS:
+        schema = json.loads(files(CORE).joinpath(name).read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
 
     from driftwatch_core.errors import error_registry
 
-    print(f"contract files: event schema valid, {len(error_registry())} error codes")
+    codes = len(error_registry())
+    print(f"contract files: {len(EVENT_SCHEMAS)} event schemas valid, {codes} error codes")
 
 
 def _check_sample_data() -> None:
+    from driftwatch_sample_rag.chunkset import frozen_chunks, recorded, text_hash
     from driftwatch_sample_rag.corpus import load_documents, load_questions
 
     documents, questions = load_documents(), load_questions()  # Checks every checksum.
     if not files(SAMPLE).joinpath("data/corpus/LICENSE").is_file():
         sys.exit("the licence of the documents is missing from the wheel")
+    if {c.source_id: text_hash(c.text) for c in frozen_chunks()} != recorded()["chunks"]:
+        sys.exit("the chunks of the wheel are not the frozen ones")
     print(f"sample data: {len(documents)} documents, {len(questions)} questions")
 
 

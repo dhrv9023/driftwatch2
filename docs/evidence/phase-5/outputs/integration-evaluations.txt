@@ -1,0 +1,22 @@
+kind: stub (integration tests, one file at a time) | image built from the stage E tree
+test_accept_stack.py rc=1 1 failed, 4 passed in 11.90s
+FAILED tests/integration/test_accept_stack.py::test_the_migration_created_the_tables
+test_dead_letter_retention.py rc=0 6 passed in 12.32s
+test_evaluation_store.py rc=0 8 passed in 22.84s
+test_faults.py rc=0 14 passed in 58.19s
+test_hostile_body_live.py rc=0 1 passed in 11.64s
+test_memory_cap.py rc=0 1 passed in 14.01s
+test_migrations.py rc=0 6 passed in 38.88s
+test_observability_stack.py rc=0 11 passed in 173.72s (0:02:53)
+test_privacy_matrix.py rc=0 2 passed in 65.94s (0:01:05)
+test_query_stack.py rc=0 36 passed in 49.97s
+test_sample_stack.py rc=0 11 passed in 105.07s (0:01:45)
+test_scenarios.py rc=0 15 passed in 229.36s (0:03:49)
+test_vm_sampler_live.py rc=0 3 passed in 25.89s
+test_worker_stack.py rc=1 1 failed, 7 passed in 52.64s
+FAILED tests/integration/test_worker_stack.py::test_compose_starts_all_five_services_from_clean
+left: containers 0 volumes 0
+The two failures: the tests listed the tables and the newest migration (0004) of stage B. Both were updated for migration 0005; again:
+test_accept_stack.py rc=0 5 passed in 10.98s
+test_worker_stack.py rc=0 8 passed in 56.16s
+left: containers 0 volumes 0

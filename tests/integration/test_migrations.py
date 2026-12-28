@@ -65,7 +65,7 @@ def test_down_then_up_on_the_database(stack: Stack) -> None:
     assert stack.psql("SELECT count(*) FROM pg_namespace WHERE nspname = 'sample_rag'") == "0"
     assert stack.psql("SELECT count(*) FROM pg_extension WHERE extname = 'vector'") == "0"
     _alembic(stack, "upgrade", "head")
-    assert stack.psql("SELECT version_num FROM alembic_version") == "0003"
+    assert stack.psql("SELECT version_num FROM alembic_version") == "0005"
 
 
 INSERT_THREE_FORMS = """
@@ -95,4 +95,42 @@ def test_0003_leaves_one_form_of_no_content(stack: Stack) -> None:
     for direction, target in (("upgrade", "head"), ("downgrade", "0002"), ("upgrade", "head")):
         _alembic(stack, direction, target)
         assert stack.psql(COUNT_FORMS) == "2|0|1"
+    stack.psql(REMOVE_THEM)
+
+
+ADDED_BY_0004 = """
+SELECT count(*) FROM information_schema.columns WHERE table_name = 'request_observations'
+    AND (column_name LIKE 'estimated\\_%' OR column_name LIKE 'billed\\_%')
+"""
+
+
+def test_0004_adds_columns_and_keeps_every_row(stack: Stack) -> None:
+    """Contract 1.1: up adds five empty columns; down removes them and keeps the events."""
+    _alembic(stack, "downgrade", "0003")
+    assert stack.psql(ADDED_BY_0004) == "0"
+    stack.psql(INSERT_THREE_FORMS)
+    _alembic(stack, "upgrade", "0004")
+    assert stack.psql(ADDED_BY_0004) == "5"
+    rows = "SELECT count(*) FROM request_observations WHERE project_id = 'migration-0003'"
+    assert stack.psql(f"{rows} AND billed_cost_amount IS NULL") == "3"
+    stack.psql(
+        "UPDATE request_observations SET billed_cost_amount = 999999999999.999999999999,"
+        " billed_cost_currency = 'USD' WHERE project_id = 'migration-0003'"
+    )
+    _alembic(stack, "downgrade", "0003")
+    assert (stack.psql(ADDED_BY_0004), stack.psql(rows)) == ("0", "3")
+    _alembic(stack, "upgrade", "head")
+    stack.psql(REMOVE_THEM)
+
+
+def test_0005_adds_the_evaluation_tables_and_keeps_every_event(stack: Stack) -> None:
+    """Down loses the stored runs, as the migration says, and nothing else."""
+    tables = "SELECT count(*) FROM information_schema.tables WHERE table_name LIKE 'evaluation\\_%'"
+    stack.psql(INSERT_THREE_FORMS)
+    assert stack.psql(tables) == "4"
+    _alembic(stack, "downgrade", "0004")
+    rows = "SELECT count(*) FROM request_observations WHERE project_id = 'migration-0003'"
+    assert (stack.psql(tables), stack.psql(rows)) == ("0", "3")
+    _alembic(stack, "upgrade", "head")
+    assert (stack.psql(tables), stack.psql(rows)) == ("4", "3")
     stack.psql(REMOVE_THEM)

@@ -1,0 +1,15 @@
+kind: kill proof (fixture) | stage B | each line: one change of the code, the first test that failed
+KILLED | released schema 1.0: a description is edited | FAILED tests/contract/test_contract_1_1.py::test_released_files_are_unchanged[events/1.0/event.schema.json]
+KILLED | released registry v1: a code is marked active | FAILED tests/contract/test_contract_1_1.py::test_released_files_are_unchanged[errors/v1.json]
+KILLED | registry v2: a released code is renamed | ERROR tests/contract/test_docs_check.py
+KILLED | registry v2: a released code gets another status | FAILED tests/contract/test_contract_docs.py::test_error_table_matches_the_registry
+KILLED | schema 1.1: a new field is required | FAILED tests/contract/test_contract_1_1.py::test_only_optional_fields_were_added
+KILLED | schema 1.1: unknown fields are let through | FAILED tests/contract/test_contract_1_1.py::test_only_optional_fields_were_added
+KILLED | server: 1.2 is accepted | FAILED tests/contract/test_contract_1_1.py::test_the_server_accepts_exactly_these_versions
+KILLED | server: 1.0 is no longer accepted | FAILED tests/contract/test_contract_1_1.py::test_the_server_accepts_exactly_these_versions
+KILLED | server: an event without a version is checked against 1.1 | FAILED tests/contract/test_contract_1_1.py::test_the_server_accepts_exactly_these_versions
+KILLED | schema 1.1: an estimate beside a measured count passes | FAILED tests/contract/test_contract_1_1.py::test_only_optional_fields_were_added
+KILLED | SDK: writes 1.1 for every event | FAILED tests/unit/test_sdk.py::test_build_event_fills_the_contract_fields
+KILLED | query API: an estimate is called measured | FAILED tests/unit/test_pricing.py::test_a_measured_count_wins_over_an_estimate
+KILLED | query API: currencies are added | FAILED tests/unit/test_pricing.py::test_adding_billed_and_calculated_costs
+after restoring every file: 885 passed in 6.83s

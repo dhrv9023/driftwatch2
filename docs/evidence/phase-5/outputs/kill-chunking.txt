@@ -1,0 +1,7 @@
+kind: kill proof (fixture) | stage D | each line: one change of the code, the first test that failed
+KILLED | one character more between heading and body | FAILED tests/contract/test_chunking_freeze.py::test_every_chunk_is_the_recorded_one
+KILLED | source ids start at 0 | FAILED tests/contract/test_chunking_freeze.py::test_every_chunk_is_the_recorded_one
+KILLED | no overlap | FAILED tests/contract/test_chunking_freeze.py::test_every_chunk_is_the_recorded_one
+KILLED | another algorithm number | FAILED tests/contract/test_chunking_freeze.py::test_the_id_is_the_one_that_the_labels_carry
+KILLED | another default size | FAILED tests/contract/test_chunking_freeze.py::test_the_defaults_of_the_application_are_the_frozen_settings
+after restoring every file: 9 passed in 0.19s

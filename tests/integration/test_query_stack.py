@@ -487,3 +487,114 @@ def test_without_postgres_the_answer_is_503_and_never_empty(api: Api, fault: str
     while api.get("/v1/summary").status_code != 200:  # Without a restart of the API.
         assert time.monotonic() < deadline
         time.sleep(0.5)
+
+
+# ----- contract 1.1 (ADR-0021 D2 to D5)
+
+
+def _sent(api: Api, *events: dict[str, Any]) -> httpx.Response:
+    return httpx.post(
+        api.stack.api + "/v1/events/batch",
+        content="\n".join(map(json.dumps, events)),
+        headers={
+            "Authorization": f"Bearer {api.stack.token}",
+            "Content-Type": "application/x-ndjson",
+        },
+        timeout=20,
+    )
+
+
+def test_both_versions_in_one_batch_are_queued(api: Api) -> None:
+    """And a version that nobody knows is refused without holding up the others."""
+    at = T0 + timedelta(days=40)
+    new = _made(at, schema_version="1.1", estimated_input_tokens=5)
+    answer = _sent(api, _made(at), new, _made(at, schema_version="1.2"), new | {"x": 1}).json()
+    assert [item["state"] for item in answer["results"]] == ["queued"] * 2 + ["rejected"] * 2
+    codes = [item["errors"][0]["code"] for item in answer["results"][2:]]
+    assert codes == ["unsupported_schema_version", "unknown_field"]
+
+
+FORMS: list[tuple[dict[str, Any], int | None, str]] = [
+    ({"total_tokens": 9, "input_tokens": 1, "output_tokens": 1}, 9, "measured"),
+    ({"input_tokens": 4, "output_tokens": 4, "estimated_total_tokens": 7}, 8, "estimated"),
+    ({"input_tokens": 4, "estimated_total_tokens": 7}, 7, "estimated"),
+    ({"input_tokens": 4, "estimated_output_tokens": 3}, 7, "estimated"),
+    ({"estimated_input_tokens": 4, "estimated_output_tokens": 3}, 7, "estimated"),
+    ({"input_tokens": 4}, None, "unknown"),
+    ({"estimated_output_tokens": 4}, None, "unknown"),
+]
+
+
+@pytest.mark.parametrize(("fields", "total", "state"), FORMS)
+def test_summary_and_detail_agree_on_estimated_counts(
+    api: Api, fields: dict[str, Any], total: int | None, state: str
+) -> None:
+    """The summary adds in SQL and the detail in Python, by one documented rule."""
+    request = f"r-{secrets.token_hex(6)}"
+    at = T0 + timedelta(days=50, hours=FORMS.index((fields, total, state)))
+    made = {"event_type": "model_invocation", "provider_name": "ollama", "model_id": "m"}
+    api.store(_made(at, schema_version="1.1", request_id=request, **made, **fields))
+    window = _window(at, at + timedelta(minutes=1))
+    (group,) = api.get("/v1/summary", **window).json()["groups"]
+    detail = api.get(f"/v1/requests/{request}").json()
+    for name in ("input_tokens", "output_tokens", "total_tokens"):
+        assert group[name] == detail["usage"][name], name
+    assert (group["total_tokens"]["value"], group["total_tokens"]["state"]) == (total, state)
+    (point,) = api.get("/v1/timeseries", event_type="model_invocation", **window).json()["points"]
+    assert point["input_tokens"] == group["input_tokens"]
+
+
+def test_the_billed_cost_in_summary_and_detail(api: Api) -> None:
+    at = T0 + timedelta(days=60)
+    paid = {"event_type": "model_invocation", "provider_name": "paid", "schema_version": "1.1"}
+
+    def cost(number: int, *amounts: tuple[str, str] | None) -> tuple[Any, Any]:
+        """The cost of the same calls, once from the summary and once from the detail."""
+        request, start = f"r-{secrets.token_hex(6)}", at + timedelta(hours=number)
+        api.store(
+            *(
+                _made(start, request_id=request, model_id="m", **paid)
+                | ({"billed_cost_amount": part[0], "billed_cost_currency": part[1]} if part else {})
+                for part in amounts
+            )
+        )
+        window = _window(start, start + timedelta(minutes=1))
+        found = api.get("/v1/summary", **window).json()["cost_by_event_type"]["model_invocation"]
+        return found, api.get(f"/v1/requests/{request}").json()["cost"]
+
+    largest = "9" * 12 + "." + "9" * 12
+    for number, amounts, amount, state, basis in (
+        (0, [("0.1", "USD"), ("0.2", "USD")], "0.3", "measured", "provider_billed"),
+        (
+            1,
+            [(largest, "EUR"), (largest, "EUR")],
+            "1999999999999.999999999998",
+            "measured",
+            "provider_billed",
+        ),
+        (2, [("0.1", "USD"), ("0.2", "EUR")], None, "unknown", "mixed_currencies"),
+        (3, [("0.1", "USD"), None], None, "unknown", "no_price_entry"),
+    ):
+        summary, detail = cost(number, *amounts)
+        assert summary == detail
+        assert (summary["amount"], summary["state"], summary["basis"]) == (amount, state, basis)
+
+
+def test_a_new_row_without_content_holds_sql_null(api: Api) -> None:
+    """Not the JSON value null (Phase 4 closing audit F6; ADR-0020 B1)."""
+    ids = []
+    forms: list[dict[str, Any]] = [{}, {"content": {}}, {"content": {"input_text": None}}]
+    for content in forms:
+        made = _made(T0 + timedelta(days=70), **content)
+        api.store(made)
+        ids.append(made["event_id"])
+    names = ",".join(f"'{name}'" for name in ids)
+    where = f"FROM request_observations WHERE event_id IN ({names})"
+    assert api.stack.psql(f"SELECT count(*) {where} AND content IS NULL") == "3"
+    kept = _made(T0 + timedelta(days=70), content={"input_text": ""})
+    api.store(kept)
+    found = api.stack.psql(
+        "SELECT content::text FROM request_observations"  # noqa: S608 - an id made here
+        f" WHERE event_id = '{kept['event_id']}'"
+    )
+    assert json.loads(found) == {"input_text": ""}

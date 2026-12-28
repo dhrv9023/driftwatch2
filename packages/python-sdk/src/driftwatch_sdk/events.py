@@ -4,9 +4,13 @@ API uses, so a mistake is found before anything is sent."""
 import json
 import uuid
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Final
 
-from driftwatch_core.validation import ValidationIssue, validate_json_text
+from driftwatch_core.validation import ValidationIssue, load_event_schema, validate_json_text
+
+_ADDED_IN_1_1: Final = frozenset(load_event_schema("1.1")["properties"]) - frozenset(
+    load_event_schema("1.0")["properties"]
+)
 
 
 class InvalidEvent(ValueError):
@@ -32,11 +36,15 @@ def build_event(
     capture_allowlist: frozenset[str] = frozenset(),
     **fields: Any,
 ) -> str:
-    """One event as JSON text, ready for ``Client.send``. Raises InvalidEvent."""
+    """One event as JSON text, ready for ``Client.send``. Raises InvalidEvent.
+
+    The event names contract 1.1 only if it uses one of the fields added there, so that a server
+    that knows 1.0 only still accepts every other event (ADR-0021 D5).
+    """
     moment = (occurred_at or datetime.now(UTC)).astimezone(UTC)
     event = {
         "event_id": event_id or str(uuid.uuid4()),
-        "schema_version": "1.0",
+        "schema_version": "1.1" if _ADDED_IN_1_1 & fields.keys() else "1.0",
         "event_type": event_type,
         "occurred_at": moment.isoformat(timespec="microseconds").replace("+00:00", "Z"),
         "project_id": project_id,

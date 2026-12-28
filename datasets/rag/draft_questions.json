@@ -1,0 +1,339 @@
+{
+ "note": "Questions 21 to 40, drafted by the builder on 2026-12-27: worded with few words of the documents, so that retrieval is harder. DRAFT: the owner has not reviewed them.",
+ "questions": [
+  {
+   "id": "q21",
+   "question": "How far back can data from another monitoring system safely be imported, and how close to the present must it stop?",
+   "expected_documents": [
+    "prom/storage"
+   ],
+   "reference_answer": "Data from the last 3 hours, the current head block, must not be backfilled; older data can be.",
+   "required_facts": [
+    [
+     "3 hours",
+     "three hours",
+     "3h"
+    ]
+   ]
+  },
+  {
+   "id": "q22",
+   "question": "My disk briefly uses more than the size limit that I configured. Is that a fault?",
+   "expected_documents": [
+    "prom/storage"
+   ],
+   "reference_answer": "No. During compaction the source blocks and the new block are on disk together, so the size can briefly exceed the retention size until the next clean-up.",
+   "required_facts": [
+    [
+     "compaction",
+     "compactions",
+     "compacted",
+     "compacting"
+    ],
+    [
+     "source blocks",
+     "both blocks",
+     "old blocks",
+     "coexist",
+     "same time"
+    ]
+   ]
+  },
+  {
+   "id": "q23",
+   "question": "If I limit storage by age and by bytes at once, which limit wins?",
+   "expected_documents": [
+    "prom/storage"
+   ],
+   "reference_answer": "Whichever triggers first.",
+   "required_facts": [
+    [
+     "first"
+    ]
+   ]
+  },
+  {
+   "id": "q24",
+   "question": "Where is the arithmetic of a remote read query done: at the remote system or locally?",
+   "expected_documents": [
+    "prom/storage"
+   ],
+   "reference_answer": "Locally: the remote end only returns raw series data, and all PromQL evaluation happens in Prometheus itself.",
+   "required_facts": [
+    [
+     "raw"
+    ],
+    [
+     "Prometheus itself",
+     "in Prometheus",
+     "locally",
+     "querying Prometheus"
+    ]
+   ]
+  },
+  {
+   "id": "q25",
+   "question": "Which kinds of data cannot be carried over when old metrics are imported as OpenMetrics files?",
+   "expected_documents": [
+    "prom/storage"
+   ],
+   "reference_answer": "Native histograms and staleness markers.",
+   "required_facts": [
+    [
+     "native histogram",
+     "native histograms"
+    ],
+    [
+     "staleness marker",
+     "staleness markers"
+    ]
+   ]
+  },
+  {
+   "id": "q26",
+   "question": "For how long does a forward-only instance buffer samples while its receiver is offline?",
+   "expected_documents": [
+    "prom/prometheus_agent"
+   ],
+   "reference_answer": "Up to two hours, on disk.",
+   "required_facts": [
+    [
+     "two-hour",
+     "two hour",
+     "two hours",
+     "2 hours",
+     "2-hour",
+     "2h"
+    ]
+   ]
+  },
+  {
+   "id": "q27",
+   "question": "In which directory does an instance without local queries keep its files by default?",
+   "expected_documents": [
+    "prom/prometheus_agent"
+   ],
+   "reference_answer": "In data-agent/, set by --storage.agent.path.",
+   "required_facts": [
+    [
+     "data-agent"
+    ]
+   ]
+  },
+  {
+   "id": "q28",
+   "question": "Does a discovery endpoint learn which server is asking, or whether that server was just restarted?",
+   "expected_documents": [
+    "prom/http_sd"
+   ],
+   "reference_answer": "No. Prometheus does not send its hostname, and the endpoint cannot know whether a request is the first after a restart.",
+   "required_facts": [
+    [
+     "does not send",
+     "doesn't send",
+     "not possible",
+     "cannot know",
+     "does not know",
+     "not known"
+    ],
+    [
+     "hostname",
+     "host name",
+     "restart"
+    ]
+   ]
+  },
+  {
+   "id": "q29",
+   "question": "What must a discovery endpoint answer when there is nothing to scrape?",
+   "expected_documents": [
+    "prom/http_sd"
+   ],
+   "reference_answer": "HTTP 200 with an empty list, [].",
+   "required_facts": [
+    [
+     "200"
+    ],
+    [
+     "empty list",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "q30",
+   "question": "What happens to integer or float samples when one server pulls them from another, compared with histograms?",
+   "expected_documents": [
+    "prom/federation"
+   ],
+   "reference_answer": "Float samples are always federated as untyped; histogram samples keep their full type information.",
+   "required_facts": [
+    [
+     "untyped"
+    ],
+    [
+     "full type",
+     "type information"
+    ]
+   ]
+  },
+  {
+   "id": "q31",
+   "question": "If several selectors are passed when pulling series from another server, is a series returned when it matches only one of them?",
+   "expected_documents": [
+    "prom/federation"
+   ],
+   "reference_answer": "Yes, it is returned: the union of all matched series is selected.",
+   "required_facts": [
+    [
+     "union",
+     "any of them",
+     "matches only one",
+     "at least one"
+    ]
+   ]
+  },
+  {
+   "id": "q32",
+   "question": "What becomes of my own label on a notification rule if it clashes with a label that is already there?",
+   "expected_documents": [
+    "prom/configuration/alerting_rules"
+   ],
+   "reference_answer": "The label of the rule wins: existing conflicting labels are overwritten.",
+   "required_facts": [
+    [
+     "overwritten",
+     "overwrites",
+     "overwrite",
+     "replaced"
+    ]
+   ]
+  },
+  {
+   "id": "q33",
+   "question": "Under which series name can I query which notifications are currently waiting or active?",
+   "expected_documents": [
+    "prom/configuration/alerting_rules"
+   ],
+   "reference_answer": "ALERTS, with the label alertstate set to pending or firing.",
+   "required_facts": [
+    [
+     "ALERTS"
+    ]
+   ]
+  },
+  {
+   "id": "q34",
+   "question": "What happens to the results of a rule that produces more series than its group allows?",
+   "expected_documents": [
+    "prom/configuration/recording_rules"
+   ],
+   "reference_answer": "All series of the rule are discarded, and for an alerting rule all its alerts are cleared; the evaluation is recorded as an error.",
+   "required_facts": [
+    [
+     "discarded",
+     "discard",
+     "dropped"
+    ]
+   ]
+  },
+  {
+   "id": "q35",
+   "question": "With which exit status does the checker end if a rule file has a mistake?",
+   "expected_documents": [
+    "prom/configuration/recording_rules"
+   ],
+   "reference_answer": "With status 1; the message goes to standard error.",
+   "required_facts": [
+    [
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "q36",
+   "question": "Do I have to restart the server after replacing its certificate?",
+   "expected_documents": [
+    "prom/configuration/https"
+   ],
+   "reference_answer": "No. The web configuration file is read on every HTTP request, so a changed certificate is picked up immediately.",
+   "required_facts": [
+    [
+     "every http request",
+     "each http request",
+     "every request",
+     "each request",
+     "immediately"
+    ]
+   ]
+  },
+  {
+   "id": "q37",
+   "question": "What does a client get when it sends more web requests than allowed, and does logging in help?",
+   "expected_documents": [
+    "prom/configuration/https"
+   ],
+   "reference_answer": "HTTP 429 Too Many Requests. Logging in does not help: one limit applies to all clients and is checked before authentication.",
+   "required_facts": [
+    [
+     "429"
+    ],
+    [
+     "before authentication",
+     "all clients",
+     "all requests"
+    ]
+   ]
+  },
+  {
+   "id": "q38",
+   "question": "What does the notation 1x4 stand for in a test file for rules?",
+   "expected_documents": [
+    "prom/configuration/unit_testing_rules"
+   ],
+   "reference_answer": "The value 1 five times: 1 1 1 1 1, short for 1+0x4.",
+   "required_facts": [
+    [
+     "1 1 1 1 1",
+     "five",
+     "1+0x4"
+    ]
+   ]
+  },
+  {
+   "id": "q39",
+   "question": "Which parts that find targets automatically are covered by the promise not to break within a major version?",
+   "expected_documents": [
+    "prom/stability"
+   ],
+   "reference_answer": "Only static_configs, file_sd_configs and http_sd_config.",
+   "required_facts": [
+    [
+     "static_configs"
+    ],
+    [
+     "file_sd_configs"
+    ],
+    [
+     "http_sd_config"
+    ]
+   ]
+  },
+  {
+   "id": "q40",
+   "question": "Why does my container ignore its usual start options after I add one of my own?",
+   "expected_documents": [
+    "prom/installation"
+   ],
+   "reference_answer": "Extra parameters replace the default ones of the image, so the defaults must be added again.",
+   "required_facts": [
+    [
+     "overwritten",
+     "replace",
+     "re-add",
+     "add them again"
+    ]
+   ]
+  }
+ ]
+}

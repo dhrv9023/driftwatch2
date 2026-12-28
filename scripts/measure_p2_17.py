@@ -732,12 +732,17 @@ class Senders:
         self.rejected = 0
         self.failed_batches = 0
         self.latencies_ms: list[float] = []
+        # Each accepted batch: seconds since the first one began, milliseconds, events queued.
+        self.batches: list[tuple[float, float, int]] = []
+        self.began: float | None = None
         self.statuses: dict[str, int] = {}
         self.retries = 0
         self.network_errors = 0
 
     def _batch(self, body: bytes) -> None:
         began = time.perf_counter()
+        with self.lock:
+            first = self.began = began if self.began is None else self.began
         for attempt in range(10):
             request = urllib.request.Request(  # noqa: S310
                 self.url,
@@ -767,7 +772,9 @@ class Senders:
                 with self.lock:
                     self.accepted += queued
                     self.rejected += len(reply.get("results", [])) - queued
-                    self.latencies_ms.append((time.perf_counter() - began) * 1000)
+                    took_ms = (time.perf_counter() - began) * 1000
+                    self.latencies_ms.append(took_ms)
+                    self.batches.append((round(began - first, 4), round(took_ms, 2), queued))
                 return
             if status not in (None, 429, 503) or attempt == 9 or self.abort.is_set():
                 break
@@ -1151,6 +1158,7 @@ def run_once(
             if record.get("accept_seconds")
             else None,
             "batch_latency_ms": percentiles(senders.latencies_ms),
+            "batches": senders.batches,
             "http_status_counts": senders.statuses,
             "retries": senders.retries,
             "status_5xx": sum(n for k, n in senders.statuses.items() if k.startswith("5")),

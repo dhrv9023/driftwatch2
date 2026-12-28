@@ -1,0 +1,15 @@
+kind: stub (integration tests, one file at a time) | redis 8.12.2 at sha256:1a83f850... | the 2 containers left belong to a separate trial that was running (Grafana short links)
+test_accept_stack.py rc=0 5 passed in 11.36s
+test_dead_letter_retention.py rc=0 6 passed in 12.11s
+test_faults.py rc=0 14 passed in 48.56s
+test_hostile_body_live.py rc=0 1 passed in 10.42s
+test_memory_cap.py rc=0 1 passed in 12.83s
+test_migrations.py rc=0 5 passed in 32.64s
+test_observability_stack.py rc=0 11 passed in 178.89s (0:02:58)
+test_privacy_matrix.py rc=0 2 passed in 69.45s (0:01:09)
+test_query_stack.py rc=0 36 passed in 48.95s
+test_sample_stack.py rc=0 11 passed in 100.24s (0:01:40)
+test_scenarios.py rc=0 15 passed in 232.75s (0:03:52)
+test_vm_sampler_live.py rc=0 3 passed in 25.23s
+test_worker_stack.py rc=0 8 passed in 53.26s
+left: containers 2 volumes 0

@@ -1,0 +1,15 @@
+{
+ "chunking_id": "ck1-502a9c2e3d73a75c",
+ "seed": 20261227,
+ "items": 160,
+ "questions": 40,
+ "answers_sha256": "3a3c0f90cb597e8e0bc565a2a916b9d5864d8bb904709bc6b7f1086e405665a9",
+ "files": {
+  "items-1.md": "dd6efadc403fa2f308ae532d69bca5258a8fa151384cd96756ca5a6eb9b48c39",
+  "items-2.md": "0b75d6d16138e6fb6a1eb33995c5de9a2acb6aa7755c9fc024b85ab929641e52",
+  "items-3.md": "47fd13b0c0e954d3ecf845240f76aa1fbb92f4cff95aaccbb440662d91a116ee",
+  "items-4.md": "da784a58b7724ff5976e248a56f9de990562375523f76c86a93e035b40457ad1",
+  "items.jsonl": "ee8d5cd2b4eae98b4ec43a89c25c11df266ae542878e2cd25633c472cf901935"
+ },
+ "origin_sha256": "811124dfaf6ffb752fbab540f2608291ac0fd3357f6d9c409fd5459a12c69624"
+}

@@ -1,0 +1,4 @@
+kind: fixture (two Grafana containers of the pinned image, anonymous access on; one with GF_SHORT_LINKS_EXPIRE_TIME=0, one without the setting)
+one short link made in each, not opened until the end
+with the setting after 21.5 min, never opened before: 302 /d/x/y
+without the setting after 21.5 min, never opened before: 302 /d/x/y

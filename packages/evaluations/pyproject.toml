@@ -1,0 +1,19 @@
+[project]
+name = "driftwatch-evaluations"
+version = "0.1.0"
+description = "DriftWatch evaluation engine: datasets, claims, evaluators, judge and runner."
+requires-python = ">=3.14,<3.15"
+# Exact pins (ADR-0017 D2, ADR-0018 D26).
+dependencies = [
+    "driftwatch-core",
+    "driftwatch-providers",
+    "pydantic==2.14.4",
+]
+
+[build-system]
+requires = ["uv_build==0.13.17"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+driftwatch-core = { workspace = true }
+driftwatch-providers = { workspace = true }

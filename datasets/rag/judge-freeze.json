@@ -1,0 +1,19 @@
+{
+ "pre_registration_sha256": "20a9802da6ed7a4574188d2338b37c421e1c946699abfcbf2fd3457ae80e697f",
+ "development_sha256": "3ab0a285343f1fac82855b5491a24b0a2cbc44d8d79cfcf31ea1ff36e3b73eae",
+ "held_out_sha256": "91526e0ed66ae110227324d8c261733ec6ae50d85b8f00b6b9ba6ef7b7ee659e",
+ "binding": {
+  "model": "qwen2.5:7b",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "prompt_sha256": "1a2b17bc13e3b54484bbfac8b88c5d1f25f80a94d19fe3070a288b667a60a7be",
+  "evaluator_version": "1",
+  "parameters": {
+   "temperature": 0,
+   "seed": 42,
+   "context_tokens": 8192,
+   "max_output_tokens": 256
+  }
+ },
+ "prompt_version": "1",
+ "frozen_at": "2026-12-27T12:51:51+00:00"
+}

@@ -1,0 +1,31 @@
+kind: fixture | the protections of F1 (P5-D25) taken out one by one; the file is restored after each
+
+CAUGHT  KF1 ledger and raw output deleted together: the two rules on the history are removed
+        2 failed, 24 deselected in 4.93s
+        failed: test_ledger_and_raw_output_deleted_together_are_noticed[False]
+        failed: test_ledger_and_raw_output_deleted_together_are_noticed[True]
+CAUGHT  KF2 ledger deleted alone: a missing ledger is accepted
+        2 failed, 24 deselected in 5.75s
+        failed: test_the_ledger_deleted_alone_is_noticed[False]
+        failed: test_the_ledger_deleted_alone_is_noticed[True]
+CAUGHT  KF3 a second freeze: the freeze does not look at earlier runs
+        1 failed, 25 deselected in 5.01s
+        failed: test_a_second_freeze_is_refused_or_logged_and_never_silent
+CAUGHT  KF3b a freeze by hand: its line is not looked for
+        1 failed, 25 deselected in 6.56s
+        failed: test_a_second_freeze_is_refused_or_logged_and_never_silent
+CAUGHT  KF4 the record edited to TRUSTED and human: the record is believed
+        12 failed, 1 passed, 13 deselected in 12.14s
+        failed: test_an_edited_validation_record_stops_the_engine[none-changes0]
+        failed: test_an_edited_validation_record_stops_the_engine[none-changes1]
+        failed: test_an_edited_validation_record_stops_the_engine[none-changes2]
+CAUGHT  KF4b the engine does not look at the record without a judge
+        6 failed, 7 passed, 13 deselected in 12.17s
+        failed: test_an_edited_validation_record_stops_the_engine[none-changes0]
+        failed: test_an_edited_validation_record_stops_the_engine[none-changes1]
+        failed: test_an_edited_validation_record_stops_the_engine[none-changes2]
+CAUGHT  KF5 an altered entry: only the length of the ledger is compared
+        1 failed, 2 passed, 23 deselected in 9.35s
+        failed: test_a_ledger_with_a_removed_or_changed_entry_is_noticed[_altered]
+
+after restoring: 26 passed in 34.00s

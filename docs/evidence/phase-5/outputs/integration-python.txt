@@ -1,0 +1,15 @@
+kind: stub (integration tests, one file at a time) | python 3.14.11-slim at sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0
+test_accept_stack.py rc=0 5 passed in 10.59s
+test_dead_letter_retention.py rc=0 6 passed in 12.06s
+test_faults.py rc=0 14 passed in 48.15s
+test_hostile_body_live.py rc=0 1 passed in 10.38s
+test_memory_cap.py rc=0 1 passed in 12.95s
+test_migrations.py rc=0 5 passed in 32.34s
+test_observability_stack.py rc=0 11 passed in 168.34s (0:02:48)
+test_privacy_matrix.py rc=0 2 passed in 67.12s (0:01:07)
+test_query_stack.py rc=0 36 passed in 49.33s
+test_sample_stack.py rc=0 11 passed in 101.03s (0:01:41)
+test_scenarios.py rc=0 15 passed in 224.20s (0:03:44)
+test_vm_sampler_live.py rc=0 3 passed in 25.08s
+test_worker_stack.py rc=0 8 passed in 52.09s
+left: containers 0 volumes 0

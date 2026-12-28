@@ -1,0 +1,70 @@
+{
+ "status": "ADVISORY",
+ "rule_outcome": "TRUSTED",
+ "labelled_by": "ai",
+ "binding": {
+  "model": "qwen2.5:7b",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "prompt_sha256": "1a2b17bc13e3b54484bbfac8b88c5d1f25f80a94d19fe3070a288b667a60a7be",
+  "evaluator_version": "1",
+  "parameters": {
+   "temperature": 0,
+   "seed": 42,
+   "context_tokens": 8192,
+   "max_output_tokens": 256
+  }
+ },
+ "held_out_sha256": "91526e0ed66ae110227324d8c261733ec6ae50d85b8f00b6b9ba6ef7b7ee659e",
+ "dataset_sha256": "685f7bdf2d6e549da17c9a4fb573f8ad023c633169fc78c55cee106131964874",
+ "run_id": "f7579b50-acbe-4c5d-a84e-8c79ff169cfc",
+ "metrics": {
+  "accuracy": {
+   "hits": 95,
+   "total": 98,
+   "value": 0.9693877551020408,
+   "wilson": [
+    0.9138297983152016,
+    0.9895351089175063
+   ],
+   "bootstrap_over_questions": [
+    0.9375,
+    1.0
+   ],
+   "lower": 0.9138297983152016,
+   "upper": 1.0
+  },
+  "specificity": {
+   "hits": 47,
+   "total": 49,
+   "value": 0.9591836734693877,
+   "wilson": [
+    0.8628696769391991,
+    0.9887343666338141
+   ],
+   "bootstrap_over_questions": [
+    0.9,
+    1.0
+   ],
+   "lower": 0.8628696769391991,
+   "upper": 1.0
+  },
+  "recall": {
+   "hits": 48,
+   "total": 49,
+   "value": 0.9795918367346939,
+   "wilson": [
+    0.8930647847660838,
+    0.9963883274101748
+   ],
+   "bootstrap_over_questions": [
+    0.9361355226641999,
+    1.0
+   ],
+   "lower": 0.8930647847660838,
+   "upper": 1.0
+  }
+ },
+ "labelled": 98,
+ "unsure": 2,
+ "annotators": 1
+}

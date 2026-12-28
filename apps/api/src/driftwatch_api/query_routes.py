@@ -1,4 +1,5 @@
-"""The three query endpoints (gates P4-7 and P4-9; docs/phase-4/query-api.md)."""
+"""The query endpoints (gates P4-7 and P4-9; docs/phase-4/query-api.md) and the two for
+evaluation runs (ADR-0021 D16; docs/phase-5/evaluation.md)."""
 
 import time
 from collections.abc import Callable
@@ -15,11 +16,11 @@ from driftwatch_ingest.queries import Reader
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
-from driftwatch_api import answers, parameters
+from driftwatch_api import answers, evaluation_answers, parameters
 from driftwatch_api.auth import Authenticator, Unauthorized
 from driftwatch_api.parameters import Parameters, Refused
 from driftwatch_api.query import Queries, QueryFailed, RateLimiter
-from driftwatch_api.responses import API_VERSION, RETRY_AFTER_S, error_item, status_of
+from driftwatch_api.responses import API_VERSION, error_item, retry_headers, status_of
 
 log = structlog.get_logger("driftwatch.api")
 
@@ -74,11 +75,11 @@ def query_router(
             detail = refusal.code.value
         except QueryFailed as failure:
             metrics.query_failures.labels(reason=failure.reason).inc()
-            response = _error(503, failure.reason, retry=True)
+            response = _error(ErrorCode(failure.reason))
             detail = failure.reason
         else:
             found = content is not None
-            response = JSONResponse(content) if found else _error(404, "not_found")
+            response = JSONResponse(content) if found else _error(ErrorCode.NOT_FOUND)
             detail = "answered" if found else "not_found"
         response.headers.update(_NO_STORE)
         log.info("query_handled", query=name, status=response.status_code, outcome=detail)
@@ -139,17 +140,42 @@ def query_router(
 
         return await answered("request", answer)
 
+    @router.get("/v1/evaluations")
+    async def get_evaluations(request: Request) -> JSONResponse:
+        async def answer() -> dict[str, Any]:
+            query = asked(request)
+
+            def work(reader: Reader) -> dict[str, Any]:
+                return evaluation_answers.runs(query.project, reader.evaluation_runs(query.project))
+
+            return await queries.run(work)
+
+        return await answered("evaluations", answer)
+
+    @router.get("/v1/evaluations/{run_id}")
+    async def get_evaluation(request: Request, run_id: str) -> JSONResponse:
+        async def answer() -> dict[str, Any] | None:
+            query = asked(request)
+            wanted = parameters.run_id(run_id)
+
+            def work(reader: Reader) -> dict[str, Any] | None:
+                row = reader.evaluation_run(query.project, wanted)
+                return None if row is None else evaluation_answers.one_run(query.project, row)
+
+            return await queries.run(work)
+
+        return await answered("evaluation", answer)
+
     return router
 
 
 def _refused(refusal: Refused) -> JSONResponse:
     content = {"api_version": API_VERSION, "errors": [error_item(refusal.code, refusal.path)]}
-    headers = {"Retry-After": RETRY_AFTER_S} if refusal.code is ErrorCode.RATE_LIMITED else {}
+    headers = retry_headers(refusal.code)
     return JSONResponse(content, status_code=status_of(refusal.code), headers=headers)
 
 
-def _error(status: int, name: str, *, retry: bool = False) -> JSONResponse:
-    """A condition that the released error registry has no code for (ADR-0020 D18)."""
-    headers = {"Retry-After": RETRY_AFTER_S} if retry else {}
-    content = {"api_version": API_VERSION, "error": name}
-    return JSONResponse(content, status_code=status, headers=headers)
+def _error(code: ErrorCode) -> JSONResponse:
+    """A query without an answer. ``error`` is the form of Phase 4 and stays (ADR-0021 D2)."""
+    content = {"api_version": API_VERSION, "error": code.value, "errors": [error_item(code)]}
+    return JSONResponse(content, status_code=status_of(code), headers=retry_headers(code))
