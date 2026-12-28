@@ -16,6 +16,7 @@ from driftwatch_evaluations.release.saved import BadRun, parse_run, run_hash
 from driftwatch_evaluations.release.verify import kind_of
 from driftwatch_ingest.evaluations import WriteFailed
 from driftwatch_ingest.registry import Corrupt
+from driftwatch_ingest.runs import RunRefused
 from release_support import as_format_1, decide, policy, saved_run, sealed
 from test_release_check import BOTH, World, _artifact, _check, _registered, policy_file, world
 
@@ -353,3 +354,17 @@ def test_a_run_whose_storing_failed_cannot_pass_later(
     assert not Path("release-check/decision.json").exists()
     assert _check(policy_file, "--saved-run", "release-check/saved-run.json") == 11
     assert _codes(_artifact())[0] == ("evidence_kind_mismatch", None)
+
+
+def test_a_run_that_the_store_refuses_is_not_decided(
+    world: World, policy_file: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _registered(world, "baseline", "reworded")
+
+    def refuse(*_: object) -> str:
+        raise RunRefused("run larger than the limit")
+
+    monkeypatch.setattr(world.runs, "add", refuse)
+    assert _check(policy_file, *BOTH) == 4
+    assert not Path("release-check/decision.json").exists()
+    assert world.decisions.kept == []
