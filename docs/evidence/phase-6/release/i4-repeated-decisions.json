@@ -1,0 +1,38 @@
+{
+ "i2-degraded": {
+  "decision.json": "2308c0e06e37e58bf55e0c8930bc35a7e71e4cb548c521fcaf23444af645c999",
+  "decision.md": "e333049996e6c871ed0e25f0fc9f663b17fb7810397b6a24a569ea92e15846d4",
+  "repeats": [
+   {
+    "pythonhashseed": "1",
+    "exit_code": 12,
+    "decision.json": "2308c0e06e37e58bf55e0c8930bc35a7e71e4cb548c521fcaf23444af645c999",
+    "decision.md": "e333049996e6c871ed0e25f0fc9f663b17fb7810397b6a24a569ea92e15846d4"
+   },
+   {
+    "pythonhashseed": "2",
+    "exit_code": 12,
+    "decision.json": "2308c0e06e37e58bf55e0c8930bc35a7e71e4cb548c521fcaf23444af645c999",
+    "decision.md": "e333049996e6c871ed0e25f0fc9f663b17fb7810397b6a24a569ea92e15846d4"
+   }
+  ]
+ },
+ "i3-within-policy": {
+  "decision.json": "77bf8b1a2f682617b3884208d36c5b7233f24ca117590b1e663f16758d3f704f",
+  "decision.md": "1ba24ddd49134862793f0471e3519d0e931260f6f0e8d13a5b1d43e0ab827043",
+  "repeats": [
+   {
+    "pythonhashseed": "1",
+    "exit_code": 0,
+    "decision.json": "77bf8b1a2f682617b3884208d36c5b7233f24ca117590b1e663f16758d3f704f",
+    "decision.md": "1ba24ddd49134862793f0471e3519d0e931260f6f0e8d13a5b1d43e0ab827043"
+   },
+   {
+    "pythonhashseed": "2",
+    "exit_code": 0,
+    "decision.json": "77bf8b1a2f682617b3884208d36c5b7233f24ca117590b1e663f16758d3f704f",
+    "decision.md": "1ba24ddd49134862793f0471e3519d0e931260f6f0e8d13a5b1d43e0ab827043"
+   }
+  ]
+ }
+}

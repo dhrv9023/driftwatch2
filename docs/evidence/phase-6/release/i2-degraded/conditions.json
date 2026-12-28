@@ -1,0 +1,39 @@
+{
+ "exit_code": 12,
+ "unexplained_s": 19.7,
+ "invalid": [],
+ "before": {
+  "at": "2026-12-28T05:01:48+00:00",
+  "available_mb": 2968,
+  "on_mains": true,
+  "models": [
+   {
+    "name": "qwen2.5:1.5b",
+    "gpu_share": 1.0
+   },
+   {
+    "name": "nomic-embed-text:v1.5",
+    "gpu_share": 1.0
+   }
+  ],
+  "containers": 1,
+  "seconds_since_input": 14793
+ },
+ "after": {
+  "at": "2026-12-28T05:06:28+00:00",
+  "available_mb": 2219,
+  "on_mains": true,
+  "models": [
+   {
+    "name": "qwen2.5:1.5b",
+    "gpu_share": 1.0
+   },
+   {
+    "name": "nomic-embed-text:v1.5",
+    "gpu_share": 1.0
+   }
+  ],
+  "containers": 1,
+  "seconds_since_input": 15073
+ }
+}

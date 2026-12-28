@@ -1,0 +1,1 @@
+{"commit": "d015841058c2b8e68103eff0ce6c003e1d9d3c6e", "machine": "home", "evidence_kind": "live-model", "policy": "sample-rag-1.json", "conditions": {"at": "2026-12-28T03:35:21+00:00", "available_mb": 3809, "on_mains": true, "models": [], "containers": 2, "seconds_since_input": 9606}}

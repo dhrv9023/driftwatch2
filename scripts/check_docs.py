@@ -40,6 +40,7 @@ NEW_TEST_FILES: Final = (  # the test files that Phases 4 to 6 added
     "contract/test_contract_1_1.py",
     "contract/test_docs_check.py",
     "contract/test_phase5_facts.py",
+    "contract/test_phase6_facts.py",
     "integration/test_dead_letter_retention.py",
     "integration/test_decision_store.py",
     "integration/test_evaluation_store.py",

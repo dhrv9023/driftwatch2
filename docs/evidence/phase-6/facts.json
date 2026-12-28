@@ -1,5 +1,271 @@
 {
- "derived": {},
+ "derived": {
+  "aa": {
+   "attempts": 30,
+   "invalid_runs": [],
+   "trials": 30,
+   "outcomes": {
+    "pass": 30,
+    "inconclusive": 0,
+    "false fail": 0,
+    "invalid": 0
+   },
+   "bounds": [
+    0.0,
+    0.095
+   ],
+   "tolerated": 0.1,
+   "result": "PASS",
+   "rules": {
+    "cost:per_request": {
+     "pass": 30
+    },
+    "latency:p95_ms": {
+     "pass": 30
+    },
+    "latency:p95_ratio": {
+     "pass": 30
+    },
+    "quality:answer_relevance:regression": {
+     "pass": 30
+    },
+    "quality:citation_support:regression": {
+     "pass": 30
+    },
+    "quality:groundedness_lexical:minimum": {
+     "pass": 30
+    },
+    "quality:groundedness_lexical:regression": {
+     "pass": 30
+    }
+   }
+  },
+  "checks": {
+   "i2-degraded": {
+    "invalid_run": [],
+    "outcome": "inconclusive",
+    "exit_code": 12,
+    "decided_again_the_same": true,
+    "reasons": [
+     [
+      "interval_too_wide",
+      "latency:p95_ratio"
+     ],
+     [
+      "interval_too_wide",
+      "quality:citation_support:regression"
+     ],
+     [
+      "interval_too_wide",
+      "quality:groundedness_lexical:regression"
+     ]
+    ],
+    "evidence_kind": "live-model",
+    "aa": "PASS",
+    "rules": [
+     {
+      "rule": "quality:groundedness_lexical:regression",
+      "threshold": 0.15,
+      "value": -0.029027778,
+      "interval": [
+       -0.158194444,
+       0.093194444
+      ],
+      "verdict": "inconclusive"
+     },
+     {
+      "rule": "quality:groundedness_lexical:minimum",
+      "threshold": 0.3,
+      "value": 0.645972222,
+      "interval": [
+       0.504166667,
+       0.776666667
+      ],
+      "verdict": "pass"
+     },
+     {
+      "rule": "quality:citation_support:regression",
+      "threshold": 0.15,
+      "value": -0.074861111,
+      "interval": [
+       -0.222083333,
+       0.068635417
+      ],
+      "verdict": "inconclusive"
+     },
+     {
+      "rule": "quality:answer_relevance:regression",
+      "threshold": 0.15,
+      "value": 0.066666667,
+      "interval": [
+       0.0,
+       0.15
+      ],
+      "verdict": "pass"
+     },
+     {
+      "rule": "cost:per_request",
+      "threshold": 0.01,
+      "value": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "verdict": "pass"
+     },
+     {
+      "rule": "latency:p95_ratio",
+      "threshold": 1.5,
+      "value": 1.378780549,
+      "interval": [
+       0.80987765,
+       2.271806271
+      ],
+      "verdict": "inconclusive"
+     },
+     {
+      "rule": "latency:p95_ms",
+      "threshold": 5000.0,
+      "value": 1306.4329,
+      "interval": [
+       1022.33535,
+       2095.6759
+      ],
+      "verdict": "pass"
+     }
+    ],
+    "failed": {
+     "baseline": 0,
+     "candidate": 0,
+     "repeat": 0
+    },
+    "answers": {
+     "baseline": 120,
+     "candidate": 120,
+     "repeat": 120
+    },
+    "p95_ms": {
+     "baseline": 947.5278,
+     "candidate": 1306.4329,
+     "repeat": 951.23615
+    },
+    "drafts": [
+     20,
+     40
+    ]
+   },
+   "i3-within-policy": {
+    "invalid_run": [],
+    "outcome": "pass",
+    "exit_code": 0,
+    "decided_again_the_same": true,
+    "reasons": [
+     [
+      "within_policy",
+      null
+     ]
+    ],
+    "evidence_kind": "live-model",
+    "aa": "PASS",
+    "rules": [
+     {
+      "rule": "quality:groundedness_lexical:regression",
+      "threshold": 0.15,
+      "value": -0.029166667,
+      "interval": [
+       -0.091770833,
+       0.016666667
+      ],
+      "verdict": "pass"
+     },
+     {
+      "rule": "quality:groundedness_lexical:minimum",
+      "threshold": 0.3,
+      "value": 0.645833333,
+      "interval": [
+       0.5,
+       0.783333333
+      ],
+      "verdict": "pass"
+     },
+     {
+      "rule": "quality:citation_support:regression",
+      "threshold": 0.15,
+      "value": -0.033333333,
+      "interval": [
+       -0.116666667,
+       0.033333333
+      ],
+      "verdict": "pass"
+     },
+     {
+      "rule": "quality:answer_relevance:regression",
+      "threshold": 0.15,
+      "value": 0.0,
+      "interval": [
+       -0.075,
+       0.075
+      ],
+      "verdict": "pass"
+     },
+     {
+      "rule": "cost:per_request",
+      "threshold": 0.01,
+      "value": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "verdict": "pass"
+     },
+     {
+      "rule": "latency:p95_ratio",
+      "threshold": 1.5,
+      "value": 1.145866684,
+      "interval": [
+       1.010426999,
+       1.187490664
+      ],
+      "verdict": "pass"
+     },
+     {
+      "rule": "latency:p95_ms",
+      "threshold": 5000.0,
+      "value": 1131.9428,
+      "interval": [
+       927.713,
+       1758.047
+      ],
+      "verdict": "pass"
+     }
+    ],
+    "failed": {
+     "baseline": 0,
+     "candidate": 3,
+     "repeat": 0
+    },
+    "answers": {
+     "baseline": 120,
+     "candidate": 120,
+     "repeat": 120
+    },
+    "p95_ms": {
+     "baseline": 935.30615,
+     "candidate": 1131.9428,
+     "repeat": 949.6936
+    },
+    "drafts": [
+     20,
+     40
+    ]
+   }
+  },
+  "again": {
+   "decisions": 2,
+   "repeats": 4,
+   "identical": 4
+  }
+ },
  "recorded": {
   "tests": [
    {
@@ -22,6 +288,15 @@
      "passed": 165
     },
     "source": "docs/evidence/phase-6/outputs/integration-orders.txt"
+   },
+   {
+    "what": "unit and contract, with the records of this phase",
+    "counts": {
+     "passed": 3807,
+     "failed": 0,
+     "skipped": 0
+    },
+    "source": "docs/evidence/phase-6/completion-report.md"
    }
   ],
   "ci_runs": {
@@ -43,6 +318,10 @@
    },
    "52209006942": {
     "commit": "c22279c",
+    "result": "green"
+   },
+   "52217308700": {
+    "commit": "d015841",
     "result": "green"
    }
   },

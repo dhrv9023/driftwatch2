@@ -12,7 +12,7 @@ Work only on branch `phase-6/implementation`. Read this file, [PLAN.md](PLAN.md)
 |---|---|
 | Base commit | `e73291e` (end of `phase-5/implementation`) |
 | Delegated decisions so far | P6-D1 to P6-D25 (PLAN section 3), owner review pending |
-| Next action | Push of stage E with green CI; then the rest of stage F (three random orders, each test alone, proofs of Phases 2 to 5), G, H and last the measurement I |
+| Next action | Final check of a fresh clone and green CI, then stop. The owner: audit, decisions on the gates |
 
 **The first check of the prompt was not met, and the owner changed it.** Phase 5 was not merged and not tagged when this phase began. The owner's words, 2026-12-27: "we will merge phase 5 and tag it in moerning , u can sart with phase 6 as soon as the phase 5 session is compelted". So this branch starts from the last commit of Phase 5 and not from `main`, and contract 1.1 and registry v2 are compared with that commit as long as the tag does not exist. The owner also asked to continue at stop conditions by the builder's own decision; each such case is recorded here.
 
@@ -26,8 +26,10 @@ Work only on branch `phase-6/implementation`. Read this file, [PLAN.md](PLAN.md)
 | C Version registry | done: database tests pass, 8 of 8 kill proofs caught (with stage D's store) | `0304f6c` | with stage D |
 | D Decision engine | done with the decision store and `poe check-decisions` | `7a95595`, `69ff9e3` | run 52204102959 on `69ff9e3` was **red**, see below |
 | E Command, API, CI step | done | `4eb1e78`, `982a6be`, `7d56e84`, `c22279c` | run 52209006942, green, with the fix below |
-| F Integration proof | done: 165 tests in three random orders and each alone, the proofs of Phases 2 to 5 again, privacy search without a hit | `93f11ec` | with the next push |
-| I Measurement | started before the reports of G and H, because they need its figures | | |
+| F Integration proof | done: 165 tests in three random orders and each alone, the proofs of Phases 2 to 5 again, privacy search without a hit | `93f11ec`, `d015841` | run 52217308700, green |
+| G Self-review | done: 48 of 49 changes caught, one changes nothing | `c22279c`, `93f11ec` | with F |
+| I Measurement | done before the reports, because they need its figures: A/A passes, the degraded prompt is inconclusive (expected: regression), the reworded one passes | on `d015841` | |
+| H Records | done | the commit of this line | with the next push |
 
 **Red CI on `69ff9e3`:** one of the integration tests, `test_the_migration_created_the_tables`, lists every table and did not know the two new ones. The product was right and the list was old. It was pushed because only the new integration files had been run on the computer, not the whole suite. Since then the whole suite runs from a clean clone before a push.
 
