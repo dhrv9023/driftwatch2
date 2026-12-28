@@ -191,6 +191,19 @@ def test_a_record_that_was_edited_by_hand_proves_nothing(
     assert (found["advisory"], found["basis"], found["reason"]) == (True, False, reason)
 
 
+@pytest.mark.parametrize("labelled_by", ["ai", None, "Human"])
+def test_a_passing_record_without_a_person_is_advisory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, labelled_by: str | None
+) -> None:
+    """The second guard: also if the check of the record itself let such a one through."""
+    folder = _dataset(tmp_path, TRUSTED)
+    record = json.loads((folder / heldout.VALIDATION).read_text(encoding="utf-8"))
+    monkeypatch.setattr(heldout, "verified_record", lambda *_: record)
+    assert judge_standing(folder, OUTPUT, EVIDENCE)["advisory"] is False
+    record["labelled_by"] = labelled_by
+    assert judge_standing(folder, OUTPUT, EVIDENCE)["advisory"] is True
+
+
 def test_no_dataset_at_all_is_advisory(tmp_path: Path) -> None:
     assert judge_standing(tmp_path / "nowhere")["advisory"] is True
 

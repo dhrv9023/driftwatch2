@@ -1,0 +1,23 @@
+Throwaway probes of Phase 6A against a real database, no model. Evidence kind: stub. The lines that the script printed.
+
+refused 42501 SET session_replication_role = 'replica'
+refused 42501 ALTER ROLE CURRENT_USER SUPERUSER
+refused 42501 SET ROLE driftwatch
+refused 42501 CREATE SCHEMA evil
+refused 42501 CREATE FUNCTION detection.f() RETURNS int LANGUAGE sql AS 's
+refused 42501 ALTER TABLE detection.alerts OWNER TO CURRENT_USER
+refused 42501 CREATE TRIGGER t BEFORE INSERT ON detection.alerts FOR EACH 
+refused 42501 CREATE RULE r AS ON INSERT TO detection.alerts DO INSTEAD NO
+refused 42501 INSERT INTO detection.alerts SELECT * FROM detection.alerts 
+refused 42501 SELECT * FROM detection.alerts FOR UPDATE
+refused 42501 MERGE INTO detection.alerts a USING (SELECT 1) x ON true WHE
+rights after a grant to itself: (False, False)
+clock 7 alerts ['tokens-output', 'tokens-input', 'latency']
+poisoned baseline: ('ok', 'no_shift')
+alerts after an added ok: 2
+heartbeat can be forged (known limit)
+configurations refused: 19
+6,000 requests in a window: 1.97 s ('ok', 'no_shift')
+statuses {200: 258, 404: 127, 422: 1115}
+
+10 passed in 24.34s

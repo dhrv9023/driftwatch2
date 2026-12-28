@@ -1,0 +1,410 @@
+Own mutations of Phase 6A. One change at a time in a throwaway clone of dc542f5, then pytest -x on the
+tests named here. 'caught': a test failed. Evidence kind: fixture (group 1) and stub (group 2, a real database).
+
+GROUP 1: tests/unit/test_detection.py, test_detection_quality.py, test_detector_runner.py, test_alert_api.py
+
+ 1 caught: no events is ok
+     packages/detection/src/driftwatch_detection/detectors.py
+     - "no_events": "insufficient_data"
+     + "no_events": "ok"
+     by tests/unit/test_detection.py::test_there_are_four_states_and_each_reason_has_one
+ 2 caught: nothing measured is ok
+     packages/detection/src/driftwatch_detection/detectors.py
+     - "nothing_measured": "not_evaluable"
+     + "nothing_measured": "ok"
+     by tests/unit/test_detection.py::test_there_are_four_states_and_each_reason_has_one
+ 3 caught: no baseline is ok
+     packages/detection/src/driftwatch_detection/detectors.py
+     - "no_baseline": "insufficient_data"
+     + "no_baseline": "ok"
+     by tests/unit/test_detection.py::test_there_are_four_states_and_each_reason_has_one
+ 4 caught: uneven window is ok
+     packages/detection/src/driftwatch_detection/detectors.py
+     - "uneven_window": "insufficient_data"
+     + "uneven_window": "ok"
+     by tests/unit/test_detection.py::test_there_are_four_states_and_each_reason_has_one
+ 5 caught: capture guard removed
+     packages/detection/src/driftwatch_detection/detectors.py
+     - if config.signal.kind == "quality" and not capture:
+     + if False:
+     by tests/unit/test_detection.py::test_without_capture_nothing_is_read
+ 6 caught: overlap comparator
+     packages/detection/src/driftwatch_detection/detectors.py
+     - if baseline.end > start:
+     + if baseline.end >= start:
+     by tests/unit/test_detection.py::test_a_baseline_must_end_before_the_window
+ 7 caught: overlap check removed
+     packages/detection/src/driftwatch_detection/detectors.py
+     - if baseline.end > start:
+     + if False:
+     by tests/unit/test_detection.py::test_a_baseline_must_end_before_the_window
+ 8 caught: window minimum comparator
+     packages/detection/src/driftwatch_detection/detectors.py
+     - len(seen.points) < config.minimum_sample.window
+     + len(seen.points) <= config.minimum_sample.window
+     by tests/unit/test_detection.py::test_missing_data_is_never_ok[latency]
+ 9 caught: window minimum off by one
+     packages/detection/src/driftwatch_detection/detectors.py
+     - len(seen.points) < config.minimum_sample.window
+     + len(seen.points) < config.minimum_sample.window - 1
+     by tests/unit/test_detection.py::test_the_minimum_samples_at_their_limits[latency]
+10 caught: baseline minimum comparator
+     packages/detection/src/driftwatch_detection/detectors.py
+     - len(normal.points) < config.minimum_sample.baseline
+     + len(normal.points) <= config.minimum_sample.baseline
+     by tests/unit/test_detection.py::test_missing_data_is_never_ok[latency]
+11 caught: parts comparator
+     packages/detection/src/driftwatch_detection/detectors.py
+     - < config.window.least_parts
+     + <= config.window.least_parts
+     by tests/unit/test_detection.py::test_a_window_that_stopped_in_the_middle_is_not_ok[4-no_shift]
+12 caught: least change comparator
+     packages/detection/src/driftwatch_detection/detectors.py
+     - change < method.least_change or
+     + change <= method.least_change or
+     by tests/unit/test_detection.py::test_the_ratio_at_its_limits
+13 caught: alpha comparator
+     packages/detection/src/driftwatch_detection/detectors.py
+     - not p_value < method.alpha
+     + not p_value <= method.alpha
+     by tests/unit/test_detection.py::test_the_level_is_a_strict_limit
+14 caught: one condition is enough
+     packages/detection/src/driftwatch_detection/detectors.py
+     - method.least_change or not p_value
+     + method.least_change and not p_value
+     by tests/unit/test_detection.py::test_the_ratio_at_its_limits
+15 caught: severity comparator
+     packages/detection/src/driftwatch_detection/detectors.py
+     - change >= method.critical_change
+     + change > method.critical_change
+     by tests/unit/test_detection.py::test_the_ratio_at_its_limits
+16 caught: severity swapped
+     packages/detection/src/driftwatch_detection/detectors.py
+     - "critical" if change
+     + "warning" if change
+     by tests/unit/test_detection.py::test_an_increase_is_detected_and_a_replay_is_quiet[latency]
+17 caught: side of the test, latency
+     packages/detection/src/driftwatch_detection/detectors.py
+     - rank_test(now, before, "higher")
+     + rank_test(now, before, "lower")
+     by tests/unit/test_detection.py::test_an_increase_is_detected_and_a_replay_is_quiet[latency]
+18 caught: side of the test, quality
+     packages/detection/src/driftwatch_detection/detectors.py
+     - rank_test(now, before, "lower")
+     + rank_test(now, before, "higher")
+     by tests/unit/test_detection.py::test_the_drop_at_its_limits
+19 caught: settling time ignored
+     packages/detection/src/driftwatch_detection/detectors.py
+     - now - timedelta(seconds=config.window.settle_s)
+     + now
+     by tests/unit/test_detection.py::test_the_windows_are_aligned_settled_and_bounded
+20 caught: extremes from the wrong end
+     packages/detection/src/driftwatch_detection/detectors.py
+     - sign = -1 if
+     + sign = 1 if
+     by tests/unit/test_detection.py::test_the_most_extreme_requests_are_the_evidence
+21 caught: sampling not by seed
+     packages/detection/src/driftwatch_detection/sampling.py
+     - f"{seed}:{event_id}"
+     + f"{event_id}"
+     by tests/unit/test_detection.py::test_a_sample_can_be_repeated_and_has_its_rate
+22 caught: sampling by hash seed
+     packages/detection/src/driftwatch_detection/sampling.py
+     - return hashlib.sha256(f"{seed}:{event_id}".encode()).hexdigest()
+     + return f"{abs(hash(seed + event_id)):064x}"
+     by tests/unit/test_detection.py::test_a_sample_can_be_repeated_and_has_its_rate
+23 caught: tie correction dropped
+     packages/detection/src/driftwatch_detection/statistics.py
+     - ties += size**3 - size
+     + ties += 0
+     by tests/unit/test_detection.py::test_extreme_values_do_not_break_a_detector
+24 caught: continuity dropped
+     packages/detection/src/driftwatch_detection/statistics.py
+     - (distance - 0.5)
+     + (distance)
+     by tests/unit/test_detection.py::test_the_statistics_against_known_values
+25 caught: failed extraction left out
+     packages/detection/src/driftwatch_detection/quality.py
+     - None if result.state == "not_applicable" else result.value or 0.0
+     + None if result.state != "ok" else result.value or 0.0
+     by tests/unit/test_detection_quality.py::test_a_failed_extraction_counts_as_zero_and_is_counted
+26 caught: judge is a basis
+     packages/detection/src/driftwatch_detection/quality.py
+     - "basis": False
+     + "basis": True
+     by tests/unit/test_detection_quality.py::test_the_judge_of_the_repository_is_advisory
+27 caught: judge trusted without a person [NOT caught at first; a test was added]
+     packages/detection/src/driftwatch_detection/quality.py
+     - if status == "TRUSTED" and not by_person:
+     + if False:
+     by tests/unit/test_detection_quality.py::test_a_passing_record_without_a_person_is_advisory[ai]
+28 caught: config value changed
+     packages/detection/src/driftwatch_detection/configs/latency-1.json
+     - "least_change": 1.25
+     + "least_change": 1.2
+     by tests/unit/test_detection.py::test_the_configurations_have_the_pre_registered_values
+29 caught: config minimum changed
+     packages/detection/src/driftwatch_detection/configs/quality-1.json
+     - "window": 60
+     + "window": 59
+     by tests/unit/test_detection.py::test_the_configurations_have_the_pre_registered_values
+30 caught: outage swallowed by a detector
+     apps/detector/src/driftwatch_detector/runner.py
+     - if classify(error) is Kind.OUTAGE: raise
+     + if False: raise
+     by tests/unit/test_detector_runner.py::test_without_the_database_there_is_no_heartbeat
+31 caught: outage ends the runner
+     apps/detector/src/driftwatch_detector/runner.py
+     - if classify(error) is not Kind.OUTAGE:
+     + if True:
+     by tests/unit/test_detector_runner.py::test_the_loop_outlives_an_outage_and_stops_when_told
+32 caught: failure not counted
+     apps/detector/src/driftwatch_detector/runner.py
+     - failures += 1
+     + failures += 0
+     by tests/unit/test_detector_runner.py::test_one_failure_stops_neither_the_others_nor_the_heartbeat
+33 caught: unchanged window written again
+     apps/detector/src/driftwatch_detector/runner.py
+     - if known.input_sha256 == digest or
+     + if
+     by tests/unit/test_detector_runner.py::test_an_unchanged_window_is_not_written_again
+34 caught: baseline chosen: the oldest
+     apps/detector/src/driftwatch_detector/runner.py
+     - [*before, *baselines]
+     + [*reversed(before), *baselines]
+     by tests/unit/test_detector_runner.py::test_the_baseline_of_a_window
+35 caught: baseline may touch the window
+     apps/detector/src/driftwatch_detector/runner.py
+     - if b.end <= start]
+     + if b.end < start]
+     by tests/unit/test_detector_runner.py::test_the_baseline_of_a_window
+36 caught: stale heartbeat comparator
+     apps/api/src/driftwatch_api/alert_routes.py
+     - beat["age_s"] > HEARTBEAT_STALE_S
+     + beat["age_s"] >= HEARTBEAT_STALE_S
+     by tests/unit/test_alert_api.py::test_a_silent_runner_is_stale[120.0-False]
+37 caught: no heartbeat is fresh
+     apps/api/src/driftwatch_api/alert_routes.py
+     - {"stale": True, "last_heartbeat": None
+     + {"stale": False, "last_heartbeat": None
+     by tests/unit/test_alert_api.py::test_a_silent_runner_is_stale[None-True]
+38 caught: detector stale constant
+     apps/api/src/driftwatch_api/alert_routes.py
+     - 2 * window["step_s"]
+     + 3 * window["step_s"]
+     by tests/unit/test_alert_api.py::test_a_detector_is_stale_after_two_steps[latency]
+39 caught: list limit
+     apps/api/src/driftwatch_api/alert_routes.py
+     - 1 <= int(limit) <= MAX_ALERTS
+     + 1 <= int(limit) <= MAX_ALERTS + 1
+     by tests/unit/test_alert_api.py::test_a_bad_alert_parameter_is_refused[/v1/alerts-limit=101-/limit]
+40 caught: changed alert shown
+     apps/api/src/driftwatch_api/alert_routes.py
+     - if record is None: return {"alert_id"
+     + if False: return {"alert_id"
+     by tests/unit/test_alert_api.py::test_a_changed_alert_is_named_and_not_shown[change0]
+41 caught: token does not decide
+     apps/api/src/driftwatch_api/alert_routes.py
+     - return principal.project, given.only(*names)
+     + return given.only(*names, _PROJECT).get(_PROJECT, principal.project), {}
+     by tests/unit/test_alert_api.py::test_alerts_are_those_of_the_project_of_the_token[/v1/alerts]
+42 caught: not found is an empty 200
+     apps/api/src/driftwatch_api/alert_routes.py
+     - else _failed(ErrorCode.NOT_FOUND)
+     + else JSONResponse({})
+     by tests/unit/test_alert_api.py::test_one_alert_or_not_found
+43 caught: old heartbeat kept on failure
+     apps/api/src/driftwatch_api/heartbeat.py
+     - except Exception as error: self.age.set(_NAN)
+     + except Exception as error:
+     by tests/unit/test_alert_api.py::test_a_heartbeat_that_cannot_be_read_is_nan_and_not_the_last_value
+44 caught: exit status of a refusal
+     apps/detector/src/driftwatch_detector/declare.py
+     - print(f"refused: {error}", file=sys.stderr)
+     + return 0
+     by tests/unit/test_detector_runner.py::test_the_exit_status_of_the_command[error0-2]
+45 caught: hash not compared
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - if sha256(row["content"]) != row["content_sha256"]:
+     + if False:
+     by tests/unit/test_alert_api.py::test_a_changed_alert_is_named_and_not_shown[change2]
+46 caught: columns not compared
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - if name not in record or record[name] != shown:
+     + if False:
+     by tests/unit/test_alert_api.py::test_a_changed_alert_is_named_and_not_shown[change0]
+47 caught: references not compared
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - if record is None or record.get("references") != row["stored_references"]:
+     + if record is None:
+     by tests/unit/test_alert_api.py::test_a_changed_alert_is_named_and_not_shown[change6]
+48 caught: API imports the runner
+     apps/api/src/driftwatch_api/alert_routes.py
+     - import json
+     + import json import driftwatch_detector.runner
+     by tests/unit/test_detector_runner.py::test_the_runner_and_the_ingestion_path_do_not_know_each_other
+49 caught: worker imports a detector [added later]
+     apps/worker/src/driftwatch_worker/health.py
+     - import threading
+     + import threading import driftwatch_detection.detectors
+     by tests/unit/test_detector_runner.py::test_the_runner_and_the_ingestion_path_do_not_know_each_other
+50 caught: runner reads the queue [added later]
+     apps/detector/src/driftwatch_detector/runner.py
+     - import threading
+     + import redis import threading
+     by tests/unit/test_detector_runner.py::test_the_runner_and_the_ingestion_path_do_not_know_each_other
+
+GROUP 2: tests/integration/test_detection_store.py
+
+ 1 caught: fingerprint without project
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - "project_id": self.project, "detector_id": self.detector_id, "detector_version": self.detector_version, "configuration_sha256"
+     + "detector_id": self.detector_id, "detector_version": self.detector_version, "configuration_sha256"
+     by tests/integration/test_detection_store.py::test_the_fingerprint_names_the_condition_and_nothing_else
+ 2 caught: fingerprint without baseline
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - "baseline_id": str(self.baseline.baseline_id), "direction"
+     + "direction"
+     by tests/integration/test_detection_store.py::test_another_condition_gives_another_alert
+ 3 caught: fingerprint with the time
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - "direction": self.direction, }
+     + "direction": self.direction + stamp(self.window_start), }
+     by tests/integration/test_detection_store.py::test_an_increase_gives_alerts_and_a_replay_none
+ 4 caught: no suppression
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - alert_id = _open_alert(connection, f, series)
+     + alert_id = None
+     by tests/integration/test_detection_store.py::test_an_increase_gives_alerts_and_a_replay_none
+ 5 caught: ok does not end an alert
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - AND d.state = 'ok'
+     + AND d.state = 'never'
+     by tests/integration/test_detection_store.py::test_one_alert_while_the_condition_lasts
+ 6 caught: a gap ends an alert
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - AND d.state = 'ok'
+     + AND d.state <> 'detected'
+     by tests/integration/test_detection_store.py::test_one_alert_while_the_condition_lasts
+ 7 caught: suppression ignores order
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - d.window_start > least(a.window_start, :start)
+     + d.window_start > a.window_start
+     by tests/integration/test_detection_store.py::test_the_order_of_evaluation_does_not_matter
+ 8 caught: no lock [NOT caught at first; a test was added]
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - SELECT pg_advisory_xact_lock(hashtextextended(:key, 6))
+     + SELECT hashtextextended(:key, 6)
+     by tests/integration/test_detection_store.py::test_two_windows_stored_at_once_make_one_alert
+ 9 caught: revision not checked
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - if newest != f.revision - 1:
+     + if False:
+     by tests/integration/test_detection_store.py::test_a_revision_is_stored_once
+10 caught: get without project
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - WHERE a.project_id = :project AND a.alert_id = :alert
+     + WHERE (a.project_id = :project OR true) AND a.alert_id = :alert
+     by tests/integration/test_detection_store.py::test_alerts_of_another_project_do_not_exist
+11 caught: list without project
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - WHERE a.project_id = :project AND a.created_at >= :start
+     + WHERE (a.project_id = :project OR true) AND a.created_at >= :start
+     by tests/integration/test_detection_store.py::test_alerts_of_another_project_do_not_exist
+12 caught: cursor of another project
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - WHERE b.alert_id = :after AND b.project_id = :project
+     + WHERE b.alert_id = :after
+     by tests/integration/test_detection_store.py::test_alerts_of_another_project_do_not_exist
+13 caught: status without project
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - WHERE x.project_id = :project AND x.detector_id = n.detector_id
+     + WHERE (x.project_id = :project OR true) AND x.detector_id = n.detector_id
+     by tests/integration/test_detection_store.py::test_unknown_and_estimated_tokens_are_left_out_and_counted
+14 caught: observations of all projects
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - WHERE o.project_id = :project AND o.event_type = :event_type AND
+     + WHERE (o.project_id = :project OR true) AND o.event_type = :event_type AND
+     by tests/integration/test_detection_store.py::test_unknown_and_estimated_tokens_are_left_out_and_counted
+15 caught: window end included
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - AND o.occurred_at >= :start AND o.occurred_at < :end"""
+     + AND o.occurred_at >= :start AND o.occurred_at <= :end"""
+     by tests/integration/test_detection_store.py::test_the_edges_of_a_window
+16 caught: unknown not counted
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - missing: sum(row["events"] - row["measured"] - row["estimated"] for row in taken)
+     + missing: 0
+     by tests/integration/test_detection_store.py::test_unknown_and_estimated_tokens_are_left_out_and_counted
+17 caught: estimated taken as measured
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - ("o.input_tokens", "o.estimated_input_tokens")
+     + ("coalesce(o.input_tokens, o.estimated_input_tokens)", "NULL::bigint")
+     by tests/integration/test_detection_store.py::test_unknown_and_estimated_tokens_are_left_out_and_counted
+18 caught: unknown taken as zero
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - ("o.input_tokens", "o.estimated_input_tokens")
+     + ("coalesce(o.input_tokens, 0)", "NULL::bigint")
+     by tests/integration/test_detection_store.py::test_unknown_and_estimated_tokens_are_left_out_and_counted
+19 caught: content counted without need
+     apps/detector/src/driftwatch_detector/runner.py
+     - capture = project in self._settings.capture_allowlist
+     + capture = True
+     by tests/integration/test_detection_store.py::test_without_capture_no_statement_touches_content
+20 caught: role that can change is taken
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - if row is None or row[0] is not False:
+     + if False:
+     by tests/integration/test_detection_store.py::test_a_role_that_could_change_a_record_gets_no_connection
+21 caught: role may update alerts
+     migrations/versions/0008_live_detection.py
+     - f"GRANT SELECT, INSERT ON detection.{table} TO {role}"
+     + f"GRANT SELECT, INSERT, UPDATE ON detection.{table} TO {role}"
+     by tests/integration/test_detection_store.py::test_the_migration_works_for_a_new_role_and_for_a_known_one
+22 caught: role may delete
+     migrations/versions/0008_live_detection.py
+     - f"GRANT SELECT, INSERT ON detection.{table} TO {role}"
+     + f"GRANT SELECT, INSERT, DELETE ON detection.{table} TO {role}"
+     by tests/integration/test_detection_store.py::test_the_migration_works_for_a_new_role_and_for_a_known_one
+23 caught: trigger does not always fire
+     migrations/versions/0008_live_detection.py
+     - ENABLE ALWAYS TRIGGER
+     + ENABLE TRIGGER
+     by tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[configurations]
+24 caught: no baseline needed by the database
+     migrations/versions/0008_live_detection.py
+     - CHECK (state NOT IN ('ok', 'detected') OR baseline_id IS NOT NULL)
+     + CHECK (true)
+     by tests/integration/test_detection_store.py::test_the_database_refuses_a_state_without_its_reasons
+25 caught: no hash check by the database
+     migrations/versions/0008_live_detection.py
+     - CONSTRAINT ck_detections_hash CHECK ({_HASH})
+     + CONSTRAINT ck_detections_hash CHECK (true)
+     by tests/integration/test_detection_store.py::test_the_database_refuses_a_state_without_its_reasons
+26 caught: configuration may change
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - if known != content:
+     + if False:
+     by tests/integration/test_detection_store.py::test_a_version_keeps_its_configuration
+27 caught: baseline may be too short
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - if not least <= end - start <= most:
+     + if not end - start <= most:
+     by tests/integration/test_detection_store.py::test_the_limits_of_a_declared_baseline
+28 caught: baseline may lie ahead
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - if end > now:
+     + if False:
+     by tests/integration/test_detection_store.py::test_the_limits_of_a_declared_baseline
+29 caught: changed baseline used
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - if verified(row, BASELINE_COLUMNS) is not None
+     + if True
+     by tests/integration/test_detection_store.py::test_a_changed_baseline_counts_as_none
+30 caught: alert written alone
+     packages/ingest/src/driftwatch_ingest/detection_store.py
+     - _add_detection(connection, f, now, alert_id)
+     + connection.commit() if False else None _add_detection(connection, f, now, None if new else alert_id)
+     by tests/integration/test_detection_store.py::test_an_increase_gives_alerts_and_a_replay_none
+
+Group 1: 49 of 50 caught at first, 50 of 50 after a test was added. Group 2: 29 of 30 at first, 30 of 30 after a test was added.

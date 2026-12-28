@@ -10,6 +10,8 @@ import json
 import secrets
 import subprocess
 import sys
+import threading
+import time
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -638,6 +640,34 @@ def test_two_runners_at_once_make_one_alert(db: Database, project: str) -> None:
             {"p": project},
         ).scalar_one()
     assert most == 1
+
+
+def test_two_windows_stored_at_once_make_one_alert(
+    db: Database, project: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """No unique key stops this one: the second runner has to wait for the first (A6-D19)."""
+    first, second = (_finding(db, project, number, "detected") for number in (0, 1))
+    entered, release = threading.Event(), threading.Event()
+    add = detection_store._add_detection
+
+    def slowly(connection: Any, finding: Finding, *rest: Any) -> None:
+        if finding.window_start == first.window_start:
+            entered.set()
+            release.wait(10)
+        add(connection, finding, *rest)
+
+    monkeypatch.setattr(detection_store, "_add_detection", slowly)
+    with ThreadPoolExecutor(2) as pool:
+        one = pool.submit(db.store.record, first)
+        assert entered.wait(10)
+        other = pool.submit(db.store.record, second)
+        time.sleep(1)  # Without the lock the second one is stored now.
+        waited = not other.done()
+        release.set()
+        stored = [one.result(), other.result()]
+    assert waited
+    assert [s is not None and s.new_alert for s in stored] == [True, False]
+    assert count(db.engine, "alerts", project) == 1
 
 
 def test_a_revision_is_stored_once(db: Database, project: str) -> None:

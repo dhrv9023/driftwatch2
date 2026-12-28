@@ -52,6 +52,28 @@ Every level:
 
 **What this does not show.** One model, one collection of documents, 40 questions of which 20 are AI drafts that nobody reviewed, and one laptop. The increase was multiplied in, evenly for every request; a real fault often hits some requests much and others not at all, and a change of the slowest few percent alone is not found by design. Drawing answers singly ignores that three of them belong to the same question. The bound of the false-alert rate holds for the difference between two sessions on the same evening, not for changes over days.
 
-## 2. Compose profile of the runner (I1), quiet run (I2), staleness (I3)
+## 2. Compose profile of the runner (I1), kinds `fixture` (A, D) and `live-model` (M)
 
+Procedure: pre-registration, section 5. A: core without the runner. D: with it. M: with it, while a model generates.
+
+<!-- 6a:profile_runs -->
 Not measured yet.
+<!-- /6a -->
+
+<!-- 6a:profile_result -->
+Not measured yet.
+<!-- /6a -->
+
+## 3. Quiet on real traffic (I2), kind `live-model`
+
+Procedure: pre-registration, section 6.
+
+<!-- 6a:quiet -->
+Not measured yet.
+<!-- /6a -->
+
+## 4. A stopped runner, live (I3), kind `live-model`
+
+<!-- 6a:staleness -->
+Not measured yet.
+<!-- /6a -->

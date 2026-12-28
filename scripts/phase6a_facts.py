@@ -25,12 +25,14 @@ from driftwatch_core.settings import Settings
 from driftwatch_detection.config import RATIO, DetectorConfig, load_current
 from driftwatch_detection.detectors import STATE_OF, Reason
 from driftwatch_detector.metrics import RunnerMetrics
+from p6a_verdict import profile_verdict
 
 ROOT: Final = Path(__file__).resolve().parents[1]
 EVIDENCE: Final = "docs/evidence/phase-6a"
 FACTS: Final = f"{EVIDENCE}/facts.json"
 MANIFEST: Final = f"{EVIDENCE}/MANIFEST.md"
 GUIDE: Final = "docs/phase-6a/live-detection.md"
+PLAN: Final = "docs/phase-6a/PLAN.md"
 PREREGISTRATION: Final = "docs/phase-6a/PREREGISTRATION.md"
 RESULTS: Final = f"{EVIDENCE}/results.md"
 REPORT: Final = f"{EVIDENCE}/completion-report.md"
@@ -40,7 +42,7 @@ DOCUMENTS: Final = (
     "CONTRIBUTING.md",
     STATUS,
     "docs/ADR/0023-phase-6a-decisions.md",
-    "docs/phase-6a/PLAN.md",
+    PLAN,
     "docs/phase-6a/PROGRESS.md",
     "docs/phase-6a/RTM.md",
     GUIDE,
@@ -48,6 +50,7 @@ DOCUMENTS: Final = (
     REPORT,
     f"{EVIDENCE}/self-review.md",
 )
+NOT_MEASURED: Final = "Not measured yet.\n"
 Read = Callable[[str], str]
 _BLOCK: Final = re.compile(r"<!-- 6a:([\w-]+) -->\n(.*?)<!-- /6a -->", re.S)
 
@@ -180,15 +183,102 @@ def tests() -> str:
     return _table(["Group", "Result", "Tree"], [[k, *v] for k, v in found.items()])
 
 
+def decisions() -> str:
+    """Section 3 of the plan, so that the report cannot tell another story."""
+    text = (ROOT / PLAN).read_text("utf-8")
+    section = text[text.index("\n## 3. ") : text.index("\n## 4. ")]
+    return "".join(f"{line}\n" for line in section.splitlines() if line.startswith("|"))
+
+
+# The tables of the measurements. A verdict is made again from the kept runs, not copied.
+
+
+def profile_runs() -> str:
+    if not (ROOT / EVIDENCE / "outputs/i1/sequence.json").exists():
+        return NOT_MEASURED
+    rows: list[list[object]] = []
+    for run in _raw("i1/sequence.json")["runs"]:
+        note = "warm-up, not judged" if run["run"] == 0 else ""
+        rows.append(
+            [
+                run["run"],
+                run["condition"],
+                "yes" if run["valid"] else "no: " + "; ".join(run["invalid_reasons"]),
+                (run.get("vm") or {}).get("available_min_mib", ""),
+                run.get("host_available_min_mb", ""),
+                run.get("events_per_s", ""),
+                run.get("batch_p95_ms", ""),
+                run.get("detections_after_load_start", ""),
+                run.get("heartbeat_age_s", ""),
+                note,
+            ]
+        )
+    head = ["Run", "Condition", "Valid", "Lowest free memory of the VM, MiB"]
+    head += ["Lowest free memory of Windows, MB", "Events per s", "Batch P95, ms"]
+    return _table(
+        [*head, "Detections during the load", "Heartbeat age at the end, s", "Note"], rows
+    )
+
+
+def profile_result() -> str:
+    if not (ROOT / EVIDENCE / "outputs/i1/sequence.json").exists():
+        return NOT_MEASURED
+    found = profile_verdict(_raw("i1/sequence.json")["runs"][1:])
+    items = {name: None for one in found["items"].values() for name in one}
+    rows: list[list[object]] = [
+        [name, *(found["items"][k].get(name, "") for k in "ADM")] for name in items
+    ]
+    ratios, noise = found["ratios_to_a"], found["noise_a"]
+    for name in ("throughput", "latency_p95"):
+        told = f"noise {noise[name]}"
+        rows.append([f"{name}, ratio to A", told, ratios["D"][name], ratios["M"][name]])
+    rows.append(["**Verdict**", f"**{found['overall']}**", f"profile `{found['profile']}`", ""])
+    return _table(["Item", "A", "D", "M"], rows)
+
+
+def _quiet_runs() -> list[Any]:
+    names = (f"i2/run-{n}.json" for n in (1, 2))
+    return [_raw(name) for name in names if (ROOT / EVIDENCE / "outputs" / name).exists()]
+
+
+def quiet() -> str:
+    rows: list[list[object]] = []
+    for run in _quiet_runs():
+        valid = "yes" if run["valid"] else "no: " + "; ".join(run["invalid_reasons"])
+        for name, one in run.get("verdict_i2", {}).items():
+            states = ", ".join(f"{k} {v}" for k, v in sorted(one["states"].items()))
+            upper = f"{one['share_detected_upper_95']:.1%}"
+            cells = [run["attempt"], valid, f"`{name}`", one["windows"], states]
+            rows.append([*cells, one["missing"], one["alerts"], upper, one["result"]])
+    head = ["Run", "Valid", "Detector", "Windows", "States", "Missing", "Alerts"]
+    head += ["Upper bound of the share detected", "Criterion"]
+    return _table(head, rows) if rows else NOT_MEASURED
+
+
+def staleness() -> str:
+    rows: list[list[object]] = []
+    for run in _quiet_runs():
+        if one := run.get("i3"):
+            doubled = one["windows_with_two_detections"]
+            cells = [run["attempt"], one["stale_after_s"], one["metric_then"], one["fresh_after_s"]]
+            rows.append([*cells, doubled, one["second_alerts"], one["result"]])
+    head = ["Run", "Stale after, s", "Metric then, s", "Fresh again after, s"]
+    head += ["Windows with two detections", "Second alerts", "Criterion"]
+    return _table(head, rows) if rows else NOT_MEASURED
+
+
 BLOCKS: Final[dict[str, Callable[[], str]]] = {
     function.__name__: function
-    for function in (detectors, states, metrics, sweep, levels, proof, channels, gates, tests)
+    for function in (
+        *(detectors, states, metrics, sweep, levels, proof, channels, gates, tests, decisions),
+        *(profile_runs, profile_result, quiet, staleness),
+    )
 }
 # Which document must have which tables. One that is not written yet is not asked.
 WHERE: Final = {
     GUIDE: ("detectors", "states", "metrics"),
-    RESULTS: ("sweep", "levels"),
-    REPORT: ("gates", "tests", "sweep", "proof", "channels"),
+    RESULTS: ("sweep", "levels", "profile_runs", "profile_result", "quiet", "staleness"),
+    REPORT: ("gates", "tests", "detectors", "sweep", "proof", "channels", "decisions"),
 }
 
 

@@ -616,7 +616,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 4 backlog, builder report (S4). The error registry has no names for the failures of the query API: `not_found`, `database_unavailable`, `query_timeout`, `query_busy`. They are in a separate `error` field (ADR-0020 D18) | **FIRST Phase 5 task, before Phase 10A** (approved by the owner 2026-12-26): a new registry version with the four names (D18). Released 1.0 files are never edited |
 | Phase 4 backlog, builder report (S4). Contract 1.0 cannot say that a producer estimated a token count, nor carry a cost that the provider billed (ADR-0020 D6) | **FIRST Phase 5 task, before Phase 10A** (approved by the owner 2026-12-26): contract 1.1, together with the registry version. Released 1.0 files are never edited |
 | Phase 4 backlog, builder report (S4). The sample application answered one question with status 503 in a test run with several stacks at once; the reason was not recorded, and six further runs did not repeat it. The test now shows the answer | Phase 5: investigate if it recurs |
-| Phase 4 backlog, builder report (S4). Operational alerts are shown in Prometheus and Grafana and sent to nobody; no source names a receiver (ADR-0020 D22) | Phase 6A, with the alert model; owner decides |
+| Phase 4 backlog, builder report (S4). Operational alerts are shown in Prometheus and Grafana and sent to nobody; no source names a receiver (ADR-0020 D22) | **Moved 2026-12-28 to Phase 11A**; owner decides (Phase 6A PLAN, J3): the alerts of Phase 6A wait in the API too |
 | Phase 4 backlog, builder report (S4). The limit of 20 queries per second is kept per API process, so several processes multiply it (ADR-0020 D17) | Phase 11A |
 | Phase 4 closing audit F3 (S3). Secrets inside event `attributes` are stored as sent, in PostgreSQL and in the Redis file on disk, also for projects without content capture (28 of 28 test texts). The query API hides them in its answers. The contract calls attributes non-sensitive. Documented 2026-12-26 in redaction.md and the README | Phase 5: the owner decides between redacting on intake and stating it in the contract |
 | Phase 4 closing audit F4 (S3). One project with 24 parallel 31-day queries made another project get `query_busy` for 9 of 18 cheap queries. Add a limit on running queries per project | Phase 11A |
@@ -642,7 +642,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Benchmark CLI exit-code values (P7-12) | Phase 7 |
 | Accessibility check tool; owner confirmation of WCAG 2.2 AA (10A-7) | Phase 10A |
 | A/A tolerance and repeats; N repeats; uncertainty method and level; minimum sample; policy thresholds; exit codes | Phase 6 |
-| Detector windows, baselines, methods, parameters, sample rate, severity levels; runner placement; alert fingerprint fields | Phase 6A |
+| Detector windows, baselines, methods, parameters, sample rate, severity levels; runner placement; alert fingerprint fields | **Set 2026-12-28 under delegation, owner review pending** ([pre-registration](phase-6a/PREREGISTRATION.md) section 1; ADR-0023) |
 | Compose profile membership of the detector runner (ADR-0011 amendment, decided with a measurement) | Phase 6A |
 | Benchmark repeats, seeds, calibration/held-out split sizes, unit of analysis, severity grid; LLM-side benign-control decision | Phase 7 |
 | ML dataset design, drift thresholds, binning, correction method | Phase 8 |
@@ -654,7 +654,7 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | Phase 5 backlog, builder report (S3). pgvector 1.0.0 exists; a new major version of the image needs a decision record | Phase 11A |
 | Phase 5 backlog, builder report (S3). The judge accepted 2 of 15 held-out claims with an added negation, and it calls half of the contradictions `unsupported`. A better prompt or model needs new labelled held-out claims | Phase 6, if a judge is used there |
 | Phase 5 backlog, builder report (S4). A judge output that names `verdict` twice is read with the last one. The schema excludes it, and no recorded output has it. The change needs a new evaluator version | With the next version of the judge |
-| Phase 5 backlog, builder report (S4). With a time limit of 2 s or less, an Ollama that is not running is reported as `timeout` on Windows, not as `unavailable` | Phase 6A |
+| Phase 5 backlog, builder report (S4). With a time limit of 2 s or less, an Ollama that is not running is reported as `timeout` on Windows, not as `unavailable` | **Done 2026-12-28, Phase 6A stage B** (J4) |
 | **P5-F5** (S3; independent audit of Phase 5, F5; builder). Pooled figures leave out the claims of a failed case, although evaluation.md says that they are counted | Phase 6 |
 | **P5-F6** (S3; independent audit of Phase 5, F6; builder). `eval run --output` overwrites any existing file outside the dataset folder, held-out evidence included. Since the fix of F1, `poe check-held-out` detects an overwritten raw output; nothing prevents it | Phase 6 |
 | **P5-F7** (S3; independent audit of Phase 5, F7; builder). Attributes named `authorization`, `cookie`, `secret_id`, `passwords`, `bearer` or `credit_card` are stored as sent if the value has no recognisable shape (D21; the owner decided on 2026-12-27 not to fix it now) | Phase 6 |
