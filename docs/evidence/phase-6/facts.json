@@ -323,6 +323,18 @@
    "52217308700": {
     "commit": "d015841",
     "result": "green"
+   },
+   "52232726236": {
+    "commit": "1df3e98",
+    "result": "green"
+   },
+   "52240222003": {
+    "commit": "efc34fa",
+    "result": "green"
+   },
+   "52149304993": {
+    "commit": "0932f5c",
+    "result": "cancelled"
    }
   },
   "gates": {

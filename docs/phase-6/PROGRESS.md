@@ -51,3 +51,19 @@ Not committed: the first modules of the release package (`packages/evaluations/s
 **06:23, 2026-12-28:** 13 GB free again, work goes on. The whole integration suite runs in three random orders from a separate clone of `16aafcb`. Free memory was 2.7 to 3.3 GB meanwhile, below the 4 GB for starting more containers, so the database tests of stage C wait for it, and stage D, which needs no container, was written first.
 
 **07:10, 2026-12-28:** with nothing of the builder's running, 3.2 GB were free, because Docker's virtual machine keeps 2.9 GB. The rule for less than 4 GB (start fewer things) was applied: one small test stack at a time. The game launcher used 135 MB, so it was not closed.
+
+## Fix-close, 2026-12-28
+
+Work after the independent audit, by the owner's prompt "P6-FIX-CLOSE". Read [audit-triage.md](audit-triage.md), [PLAN.md](PLAN.md) section 9 and [PREREGISTRATION-v2.md](PREREGISTRATION-v2.md) (never edit it). The rules above still hold: only this branch, no merge, no tag, no gate closed, no judge.
+
+| Item | Value |
+|---|---|
+| Audited head, start of this work | `1df3e98` |
+| `main` | `efc34fa`, green (run 52240222003), tagged `phase-5-complete` |
+| Delegated decisions | P6-D26 to P6-D37, owner review pending |
+| Next action | stage B |
+
+| Stage | Result | Commit | CI |
+|---|---|---|---|
+| 0 Recon | first check passed: branch at the audited head, tag there, `main` green. 3,807 unit and contract tests passed. Start: 4.6 GB of memory and 12.9 GB of disk free, mains power, no container, no model loaded | none | |
+| A Plan, pre-registration version 2 | done | the commits of this line | with the next push |

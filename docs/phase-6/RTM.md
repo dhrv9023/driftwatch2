@@ -118,6 +118,46 @@ One row for each requirement. Status: `planned`, `built` (test or proof exists a
 | AR-19 | owner's prompt for Phase 6, part 4 | Tests are independent of order and of each other. | rule | tests | `test_s03_worker_killed` | outputs/integration-orders.txt | stub | built | none |
 | AR-20 | owner's prompt for Phase 6, part 4 | AI-written data, mechanical items, overlaps and shared passages are disclosed with every result. | rule | tests | none: a rule for documents and procedure | results.md; completion report section 12 | live-model | built | none |
 
+## Fix-close
+
+Requirements of the owner's prompt for the fixes after the audit, 2026-12-28. Decisions: [PLAN.md](PLAN.md) section 9.
+
+| Id | Source | Verbatim text | Type | Design element | Test ids | Proof or measurement | Evidence kind | Status | Owner action |
+|---|---|---|---|---|---|---|---|---|---|
+| FC1 | fix prompt, F1 | The application connects as a role that is no superuser, owns nothing and has only the rights that each table needs. | fix | D26, D27 | planned: `test_the_application_role_has_no_power`, `test_the_rights_are_exactly_the_listed_ones` | none yet | fixture | planned | none |
+| FC2 | fix prompt, F1 | The application role cannot rewrite a released version, a stored run or a decision by any statement. | fix | D26 | planned: `test_the_application_role_cannot_rewrite_anything` | none yet | fixture | planned | none |
+| FC3 | fix prompt, F1 | The bootstrap of the roles is idempotent and works for a database that existed before the roles. | fix | D27 | planned: `test_the_roles_can_be_set_up_twice`, `test_a_database_from_before_the_roles_gets_them` | none yet | fixture | planned | none |
+| FC4 | fix prompt, F1 | The new settings have safe defaults, fail closed and never echo a value. | fix | D26 | planned: `test_the_owner_is_not_the_application`, `test_a_migration_needs_the_password_of_the_owner` | none yet | fixture | planned | none |
+| FC5 | fix prompt, F1 | A privileged role is refused at run time. | fix | D28 | planned: `test_the_owner_role_is_refused_at_run_time` | none yet | fixture | planned | none |
+| FC6 | fix prompt, F1 | Immutability in the database stays as a second layer, also against session_replication_role. | fix | D29 | planned: `test_the_triggers_hold_for_a_superuser_in_replica_mode` | none yet | fixture | planned | none |
+| FC7 | fix prompt, F1 | A command finds every partial rewrite and every broken reference, and prints a digest. | fix | D30 | planned: `test_the_check_finds_a_rewritten_version`, `test_the_check_finds_a_broken_reference` | none yet | fixture | planned | none |
+| FC8 | fix prompt, F1 | The digest is in the evidence, and a mismatch is found by the document check. | fix | D30 | planned: `test_the_committed_registry_listing_has_its_digest` | none yet | fixture | planned | none |
+| FC9 | fix prompt, F1 | release-gate.md says exactly what can and cannot be prevented. | fix | D30 | planned: `test_the_document_says_who_can_rewrite_a_version` | none yet | fixture | planned | none |
+| FC10 | fix prompt, F2 | The hash of a saved run covers the whole run. | fix | D31 | planned: `test_every_field_of_a_run_is_covered_by_its_hash` | none yet | fixture | planned | none |
+| FC11 | fix prompt, F2 | Every release that a run names is registered in its project with the same content. | fix | D33 | planned: `test_a_run_of_unregistered_releases_is_invalid`, `test_a_release_of_another_project_is_not_registered_here`, `test_another_content_than_the_registered_one_is_invalid` | none yet | fixture | planned | none |
+| FC12 | fix prompt, F2 | Dataset hash and evaluator versions match. | fix | D33 | planned: `test_another_dataset_or_evaluator_is_invalid` | none yet | fixture | planned | none |
+| FC13 | fix prompt, F2 | The evidence kind is derived from the verified record. | fix | D33 | planned: `test_the_kind_follows_from_the_registered_model` | none yet | fixture | planned | none |
+| FC14 | fix prompt, F2 | A run from a file that the store does not know is imported: evidence kind fixture. | fix | D29, D32 | planned: `test_an_imported_run_is_a_fixture`, `test_a_run_of_the_store_keeps_its_kind` | none yet | fixture | planned | none |
+| FC15 | fix prompt, F2 | Format 1 stays readable, is labelled, and is never live-model again. | fix | D31 | planned: `test_format_1_says_what_its_hash_covers`, `test_the_decisions_of_test_1_are_reproduced` | none yet | fixture | planned | none |
+| FC16 | fix prompt, F2 | The attack of the audit ends as invalid. | fix | D32, D33 | planned: `test_the_attack_of_the_audit_is_invalid` | none yet | fixture | planned | none |
+| FC17 | fix prompt, F5, M21 | An A/A status of PASS needs data and a valid decision. | fix | D34 | planned: `test_the_status_of_the_repeat_needs_data` | none yet | fixture | planned | none |
+| FC18 | fix prompt, F5, M23 | A changed retrieval configuration is noticed before a run and at the decision. | fix | D35 | planned: `test_a_changed_part_is_noticed_before_the_run`, `test_what_was_in_use_must_be_the_registered_version` | none yet | fixture | planned | none |
+| FC19 | fix prompt, F5, M24 | A changed form of the user message is noticed before a run and at the decision. | fix | D35 | planned: `test_a_changed_part_is_noticed_before_the_run`, `test_what_was_in_use_must_be_the_registered_version` | none yet | fixture | planned | none |
+| FC20 | fix prompt, F5, M28 | The cost of a failed answer stays unknown. | fix | D17 | planned: `test_the_cost_of_a_failed_answer_stays_unknown` | none yet | fixture | planned | none |
+| FC21 | fix prompt, F5, M31 | Every option of every command that writes a file uses the output guard. | fix | D24 | planned: `test_no_option_writes_where_it_must_not` | none yet | fixture | planned | none |
+| FC22 | fix prompt, O2 | A question that always fails in the candidate and never in the baseline blocks. | fix | D36, D37; PREREGISTRATION-v2 3 | planned: `test_a_question_that_always_fails_blocks`, `test_the_edges_of_the_always_failing_rule` | none yet | fixture | planned | none |
+| FC23 | fix prompt, O3 | Tolerance 0.10 as a new policy version, which is the default. | fix | D36; PREREGISTRATION-v2 2 | planned: `test_the_second_policy_has_the_pre_registered_values`, `test_the_tolerance_of_the_second_policy` | none yet | fixture | planned | none |
+| FC24 | fix prompt, O3 | The first policy, its pre-registration and its decisions stay as they are. | fix | D36 | planned: `test_the_first_version_is_unchanged` | none yet | fixture | planned | none |
+| FC25 | fix prompt, F3 | The document check notices every false statement of a list of at least 45 in 9 categories. | fix | stage E | planned: `test_every_false_statement_is_noticed` | none yet | fixture | planned | none |
+| FC26 | fix prompt, F6 | The manifest names the commit that the file itself names. | fix | stage E | planned: `test_the_manifest_agrees_with_the_files` | none yet | fixture | planned | none |
+| FC27 | fix prompt, F7 | PROJECT_STATUS.md says that Phase 5 is merged and tagged. | fix | stage E | planned: `test_every_false_statement_is_noticed` | none yet | fixture | planned | none |
+| FC28 | fix prompt, F8 | Audit S3/S4 findings not itemised in the fix prompt: owner to supply audit-report.md. | fix | register | none: the text of the findings is not known here | none yet | fixture | open | supply the audit report |
+| FC29 | fix prompt, O1 | A second, stronger, planned degradation, pre-registered, run once. | measurement | PREREGISTRATION-v2 4, 6 | none: a live measurement | none yet | live-model | open | decide P6-10 |
+| FC30 | fix prompt, O3 | The A/A test is run again with the values of version 2. | measurement | PREREGISTRATION-v2 6 | none: a live measurement | none yet | live-model | open | none |
+| FC31 | fix prompt, O3 | The benign candidate is run again with the values of version 2. | measurement | PREREGISTRATION-v2 6 | none: a live measurement | none yet | live-model | open | none |
+| FC32 | fix prompt, P6-9 | The live runs of version 2 are decided again with the same bytes. | measurement | PREREGISTRATION-v2 6 | none: a live measurement | none yet | live-model | open | none |
+| FC33 | fix prompt, section 1.2 | Contract 1.1 and registry v2 are byte-identical with phase-5-complete, contract 1.0 and registry v1 with phase-4-complete. | fix | stage E | `test_released_files_are_unchanged`, `test_the_released_files_are_those_of_the_tag` | none yet | fixture | built | none |
+
 ## Not in scope
 
 | Item | Source |

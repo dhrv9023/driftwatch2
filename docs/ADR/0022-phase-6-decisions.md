@@ -1,6 +1,6 @@
 # ADR-0022: Phase 6 decisions (version registry, paired comparison, release gate)
 
-- **Status:** **Proposed.** Accepted under standing delegation, owner review pending
+- **Status:** **Accepted by the owner** (2026-12-28; see the addendum of that date). Written on 2026-12-27 under standing delegation
 - **Date:** 2026-12-27
 - **Deciders:** the builder, under the owner's delegation for Phase 6
 - **Affected gates:** P6-1 to P6-14
@@ -37,3 +37,24 @@ The decisions P6-D1 to P6-D25, each with the rejected alternative, the reason, t
 ## Migration path
 
 Migration 0006 adds two tables and one trigger function and changes nothing that exists.
+
+## Addendum, 2026-12-28: accepted by the owner
+
+The owner decided on 2026-12-28, after the independent audit of `1df3e98` (verdict READY WITH LIMITATIONS):
+
+- **O4:** P6-D1 to P6-D25 and this ADR are accepted, and with them the values 3 repeats, at least 30 cases, a 95 % interval from 10,000 resamples, P95 at most 1.5 times the baseline and 5,000 ms, at most 0.01 USD per question, at most 5 % failed answers, groundedness at least 0.30.
+- **O1:** P6-10: "Run a second test". A second, stronger, planned degradation is pre-registered before it runs. The first result, inconclusive, stays as test 1.
+- **O2:** a question that fails in every repeat of the candidate but never in the baseline blocks a release, as a policy regression with its own reason code. One that also fails in every repeat of the baseline is listed and does not block. The rule needs at least 2 repeats.
+- **O3:** the quality tolerance is 0.10 instead of 0.15, as a new pre-registration ([version 2](../phase-6/PREREGISTRATION-v2.md)). Old results keep the 0.15.
+
+**No gate is closed by these decisions.**
+
+### Decisions of the builder for the fixes, owner review pending
+
+P6-D26 to P6-D37 are in [PLAN.md](../phase-6/PLAN.md) section 9.2. They change three statements above:
+
+- "Versions are append only, by triggers in PostgreSQL and by the code": the application now also has a database role of its own without the right to change them (D26 to D29). **The owner role of the database can still rewrite a version; that is found only by comparing the registry with the digest in Git** (D30).
+- "A decision is a pure function of a saved run, a policy and the judge record": a fourth input is the result of the verification against the registry and the store (D33).
+- "The registry needs PostgreSQL; deciding on a saved run does not": every decision now needs it (D32). A committed decision can still be repeated without a database, from the verification that it holds.
+
+Migration 0007 adds the table of the runs and makes the triggers fire always.
