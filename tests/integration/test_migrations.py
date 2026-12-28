@@ -65,7 +65,7 @@ def test_down_then_up_on_the_database(stack: Stack) -> None:
     assert stack.psql("SELECT count(*) FROM pg_namespace WHERE nspname = 'sample_rag'") == "0"
     assert stack.psql("SELECT count(*) FROM pg_extension WHERE extname = 'vector'") == "0"
     _alembic(stack, "upgrade", "head")
-    assert stack.psql("SELECT version_num FROM alembic_version") == "0007"
+    assert stack.psql("SELECT version_num FROM alembic_version") == "0008"
 
 
 INSERT_THREE_FORMS = """

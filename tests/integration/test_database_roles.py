@@ -231,6 +231,7 @@ def test_the_role_has_exactly_the_listed_rights(app: Engine) -> None:
             text(
                 "SELECT table_schema || '.' || table_name AS name, privilege_type AS what"
                 " FROM information_schema.role_table_grants WHERE grantee = current_user"
+                " AND table_schema <> 'detection'"  # test_detection_store.py looks after it.
             )
         ).all()
         columns = connection.execute(
@@ -238,6 +239,7 @@ def test_the_role_has_exactly_the_listed_rights(app: Engine) -> None:
                 "SELECT table_schema || '.' || table_name AS name, column_name AS what"
                 " FROM information_schema.role_column_grants"
                 " WHERE grantee = current_user AND privilege_type = 'UPDATE'"
+                " AND table_schema <> 'detection'"
             )
         ).all()
     found: dict[str, set[str]] = {}

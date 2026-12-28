@@ -176,6 +176,11 @@ class Settings(BaseModel):
     api_port: _Whole = _number(1, 65535, 8000)
     worker_metrics_port: _Whole = _number(1, 65535, 9101)
 
+    # The detector runner (A6-D25): how often it looks for finished windows, and its metrics port.
+    # A heartbeat counts as stale after 120 s, so the pause between two looks is at most 60 s.
+    detector_interval_s: _Whole = _number(1, 60, 30)
+    detector_metrics_port: _Whole = _number(1, 65535, 9102)
+
     # Captured content older than this is cleared by the worker (ADR-0019 D17).
     content_retention_days: _Whole = _number(1, 3650, 30)
 
