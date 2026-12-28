@@ -111,6 +111,10 @@ jobs:
       # Phase 5 end to end with the stub and a stand-in for Ollama; no model runs here.
       - name: Evaluation proof
         run: uv run --locked poe proof-evaluation
+      # The release gate with the stub and a stand-in for Ollama. The report in the summary of
+      # this job says "stub": a hosted runner never decides about a real model (gate P6-12).
+      - name: Release gate proof (evidence kind stub, no model)
+        run: uv run --locked poe proof-release
 
   secret-scan:
     name: secret-scan (${{ matrix.name }})

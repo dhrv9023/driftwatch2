@@ -40,6 +40,8 @@ def test_the_migration_created_the_tables(stack: Stack) -> None:
         "model_versions",
         "projects",
         "prompt_versions",
+        "registry_versions",
+        "release_decisions",
         "request_observations",
     ]
     assert stack.psql("SELECT version_num FROM alembic_version") == "0006"

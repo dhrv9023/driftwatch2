@@ -280,6 +280,7 @@ def commands() -> Iterator[str]:
         ROOT / "CONTRIBUTING.md",
         *PHASE4.glob("*.md"),
         *PHASE5.glob("*.md"),
+        *PHASE6.glob("*.md"),
     ]
     for path in paths:
         text = path.read_text(encoding="utf-8")

@@ -1,0 +1,138 @@
+{
+ "evidence_kind": "stub",
+ "machine": "home",
+ "started": "2026-12-28T02:00:26+00:00",
+ "commit": "4eb1e78+changes",
+ "scenarios": {
+  "the gate with the stub": {
+   "exit_code": 0,
+   "evidence_kind": "stub"
+  },
+  "the outcomes, by command and API": {
+   "exit_codes": [
+    0,
+    10,
+    11
+   ],
+   "reasons": [
+    "quality_regression",
+    "quality_regression",
+    "quality_below_minimum"
+   ]
+  },
+  "deciding again": {
+   "different_decisions": 2
+  },
+  "the runtime fails": {
+   "stopped": 11,
+   "busy": 0,
+   "failed_answers_when_busy": 3
+  },
+  "the model is pulled again": {
+   "exit_code": 11
+  },
+  "the command is killed": {
+   "answers_kept": 80
+  },
+  "PostgreSQL and Redis restart": {
+   "exit_code": 0
+  },
+  "hostile questions": {
+   "wrong id": 422,
+   "unknown parameter": 422,
+   "other project": 422,
+   "no token": 401
+  },
+  "privacy, capture off and on": {
+   "hits": {
+    "database dump": {
+     "off": 0,
+     "on": 0
+    },
+    "registry records": {
+     "off": 0,
+     "on": 0
+    },
+    "saved run": {
+     "off": 0,
+     "on": 0
+    },
+    "decision (JSON)": {
+     "off": 0,
+     "on": 0
+    },
+    "decision (Markdown)": {
+     "off": 0,
+     "on": 0
+    },
+    "output and log of the command": {
+     "off": 0,
+     "on": 0
+    },
+    "answer of the API": {
+     "off": 0,
+     "on": 0
+    },
+    "logs of the services": {
+     "off": 0,
+     "on": 0
+    },
+    "metrics of the API": {
+     "off": 0,
+     "on": 0
+    },
+    "this record": {
+     "off": 0,
+     "on": 0
+    }
+   }
+  },
+  "the chain of decisions": {
+   "decisions": 10
+  }
+ },
+ "checks": {
+  "a release is registered": true,
+  "the stub's decision passes with exit code 0": true,
+  "the decision says that no model ran": true,
+  "the command says that no model ran": true,
+  "a candidate within the policy passes: exit code 0": true,
+  "a degraded prompt is a regression: exit code 10": true,
+  "an unknown candidate is invalid: exit code 11": true,
+  "the reason is named": true,
+  "API and command give the same decision": true,
+  "another project's decision is not found, exactly like one that does not exist": true,
+  "a decision made again is the same byte for byte": true,
+  "a decision made again has the same exit code": true,
+  "a runtime that stops makes the run invalid": true,
+  "failed answers are named": true,
+  "three busy moments are counted and do not stop the check": true,
+  "three busy moments are no regression": true,
+  "a model that was pulled again is invalid": true,
+  "the mismatch is named": true,
+  "no question was asked": true,
+  "a killed check leaves a run that says running": true,
+  "a killed check stores no decision": true,
+  "a killed run cannot pass": true,
+  "the restart happened during the check": true,
+  "a restart of the services does not disturb a check": true,
+  "a hostile question is refused": true,
+  "no refusal repeats what was sent": true,
+  "the canaries were in the answers": true,
+  "there is something to search in: database dump": true,
+  "there is something to search in: registry records": true,
+  "there is something to search in: saved run": true,
+  "there is something to search in: decision (JSON)": true,
+  "there is something to search in: decision (Markdown)": true,
+  "there is something to search in: output and log of the command": true,
+  "there is something to search in: answer of the API": true,
+  "there is something to search in: logs of the services": true,
+  "there is something to search in: metrics of the API": true,
+  "there is something to search in: this record": true,
+  "no answer, question or secret in any channel, with capture off and on": true,
+  "a prompt is in the registry only, not in a saved run or a report": true,
+  "the chain of all decisions holds": true
+ },
+ "passed": true,
+ "seconds": 166
+}

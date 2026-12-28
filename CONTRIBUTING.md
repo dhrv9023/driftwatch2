@@ -14,7 +14,7 @@ gitleaks git --redact .
 gitleaks dir --redact .
 ```
 
-The parts of `uv run --locked poe check` can be run alone: `uv run --locked poe format-check`, `uv run --locked poe lint`, `uv run --locked poe types`, `uv run --locked poe check-docs` (names, links and many of the figures in the documents against the code and the recorded facts; row AR-8 of [the Phase 5 matrix](docs/phase-5/RTM.md) lists what is covered and what is not), `uv run --locked poe check-held-out` (the records of the held-out set against their Git history; it needs a full clone and committed files) and `uv run --locked poe test`. To format the code, run `uv run --locked ruff format .`.
+The parts of `uv run --locked poe check` can be run alone: `uv run --locked poe format-check`, `uv run --locked poe lint`, `uv run --locked poe types`, `uv run --locked poe check-docs` (names, links and many of the figures in the documents against the code and the recorded facts; row AR-8 of [the Phase 5 matrix](docs/phase-5/RTM.md) lists what is covered and what is not), `uv run --locked poe check-held-out` (the records of the held-out set against their Git history; it needs a full clone and committed files), `uv run --locked poe check-decisions` (the committed release decisions against their saved runs) and `uv run --locked poe test`. To format the code, run `uv run --locked ruff format .`.
 
 gitleaks is a separate program, version 8.30.1. Download it from its [release page](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) and compare the SHA-256 with the vendor's checksum file. Always use `--redact`, so that a secret it finds is not printed. With an installed `.venv`, `gitleaks dir` ends with exit status 1 and two false findings in the package `sqlalchemy` (`orm/mapped_collection.py`, `orm/unitofwork.py`); any other finding is a real question. CI scans a checkout without `.venv`.
 
@@ -56,6 +56,14 @@ uv run --locked poe proof-evaluation-live
 ```
 
 The live one also needs the frozen judge, `ollama pull qwen2.5:7b`. The held-out set is used up: do not run `scripts/judge_validation.py held-out` again.
+
+Phase 6 has one for the release gate: every outcome by command and API, deciding again, a runtime that fails, a command that is killed, restarts, and a search for text in every channel. CI runs it and puts the report of the stub's decision into the summary of the job. It writes to `docs/evidence/phase-6/outputs/`:
+
+```text
+uv run --locked poe proof-release
+```
+
+`uv run --locked poe release-register --prompt FILE` registers a release and `uv run --locked poe check-decisions --database` checks the chain of the stored decisions: see [docs/phase-6/release-gate.md](docs/phase-6/release-gate.md).
 
 To find tests that depend on their order, set the environment variable `DW_TEST_SEED` to a number: the test files, and the tests inside each file, then run in an order that this number decides.
 

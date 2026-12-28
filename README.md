@@ -8,9 +8,9 @@ DriftWatch is intended to become a local-first platform that shows how an applic
 |---|---|
 | A versioned event contract, a validator and a Python SDK | Evaluation of live traffic, and a judge validated by people |
 | An ingestion API, a Redis queue, a worker and PostgreSQL | Detection of drift, and alerts about quality |
-| A sample question-answering application with traces, using a local model or a stub | Comparing prompts or models, and a release gate |
+| A sample question-answering application with traces, using a local model or a stub | Deployment or rollback of a release |
 | Metrics, alert rules, four Grafana dashboards and a read-only query API | DriftWatch's own user interface |
-| Offline evaluation of the sample application, with a small dataset | A comparison of two evaluation runs |
+| Offline evaluation of the sample application with a small dataset, and a release gate that compares two versions | A gate decision that rests on a judge's verdict |
 | Optional capture of content, off by default, with redaction and a retention time | Sending alerts to anyone |
 
 ## Getting the code
@@ -95,6 +95,14 @@ uv run driftwatch eval run --dataset datasets/rag
 ```
 
 Runs 15 questions through the sample application's own pipeline and scores retrieval, citations, groundedness, relevance and reference facts. It needs no container; with the default stub it needs no model either, and then the figures only show that the machinery works. What each figure means and what it cannot say: [docs/phase-5/evaluation.md](docs/phase-5/evaluation.md). `uv run driftwatch health` asks whether the API is ready.
+
+## Compare two releases
+
+```text
+uv run driftwatch release check --baseline sample-rag@1 --candidate sample-rag@2 --dataset datasets/rag --policy release/policies/sample-rag-1.json
+```
+
+Asks both releases the same questions several times, compares quality, cost and latency under a policy, and ends with exit code 0 (pass), 10 (regression), 11 (invalid) or 12 (inconclusive). It needs PostgreSQL and two registered releases. How to set that up, what the figures mean and what they cannot say: [docs/phase-6/release-gate.md](docs/phase-6/release-gate.md).
 
 ## Try the validator
 

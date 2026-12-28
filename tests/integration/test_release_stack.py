@@ -23,7 +23,7 @@ pytestmark = pytest.mark.integration
 OTHER = "other-project"
 OTHER_TOKEN = secrets.token_urlsafe(32)
 DATASET = str(ROOT / "datasets" / "rag")
-POLICY = str(ROOT / "release" / "policies" / "sample-rag-1.json")
+POLICY = str(ROOT / "release" / "policies" / "stub-1.json")
 BASELINE, CANDIDATE = "--baseline", "--candidate"
 
 

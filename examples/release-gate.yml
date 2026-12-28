@@ -1,0 +1,62 @@
+# An example, not a workflow of this repository: GitHub reads only .github/workflows.
+#
+# It runs the release gate with real models, so it needs a runner of your own with Ollama, the two
+# models pulled, and a PostgreSQL that has the migrations and the registered releases. Do not put
+# a runner of your own behind a public repository: a pull request could run code on it.
+#
+# Exit codes of the check: 0 pass, 10 regression, 11 invalid, 12 inconclusive. Every other code
+# than 0 fails the job, which is the safe reading of all of them.
+name: release gate (example)
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: A registered release, as name@version
+        required: true
+      candidate:
+        description: A registered release, as name@version
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-gate # One check at a time: two would disturb each other's latency.
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: release gate (live-model)
+    runs-on: [self-hosted, ollama]
+    timeout-minutes: 60
+    env:
+      DRIFTWATCH_MODEL_PROVIDER: ollama
+      DRIFTWATCH_DATABASE_PASSWORD: ${{ secrets.DRIFTWATCH_DATABASE_PASSWORD }}
+      # By environment and not inside the script: an input is text from outside.
+      BASELINE: ${{ inputs.baseline }}
+      CANDIDATE: ${{ inputs.candidate }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.17"
+          enable-cache: false
+      - run: uv sync --locked --all-packages
+      - name: Compare the candidate with the baseline
+        run: >-
+          uv run --locked driftwatch release check
+          --baseline "$BASELINE" --candidate "$CANDIDATE"
+          --dataset datasets/rag --policy release/policies/sample-rag-1.json
+          --output release-check
+      - name: Show the decision
+        if: always()
+        run: test ! -f release-check/decision.md || cat release-check/decision.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the saved run and the decision
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-check
+          path: release-check/

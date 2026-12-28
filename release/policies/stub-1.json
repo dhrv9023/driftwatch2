@@ -1,0 +1,29 @@
+{
+ "format": "driftwatch-policy/1",
+ "policy_id": "stub",
+ "version": "1",
+ "min_repeats": 3,
+ "min_cases": 30,
+ "max_failure_rate": 0.05,
+ "interval_level": 0.95,
+ "resamples": 1000,
+ "seed": 20261228,
+ "missing_cost": "fail",
+ "quality": [
+  {
+   "metric": "groundedness_lexical",
+   "max_regression": 0.15,
+   "min_value": 0.3
+  },
+  {
+   "metric": "citation_support",
+   "max_regression": 0.15
+  }
+ ],
+ "cost": {
+  "max_per_request": "0.01"
+ },
+ "latency": {
+  "max_p95_ms": 60000
+ }
+}

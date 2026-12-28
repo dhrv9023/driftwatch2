@@ -74,6 +74,8 @@ dataset-build = "python scripts/build_dataset.py --labels docs/phase-5/labelling
 labels-generate = "python scripts/labelling_kit.py generate"
 labels-build = "python scripts/labelling_kit.py build"
 labels-check = "python scripts/labelling_kit.py check"
+# The Phase 6 proof: the release gate end to end, with outages and kills.
+proof-release = "python scripts/proof_release.py"
 # Release gate (Phase 6): register a version of the sample application.
 release-register = "python scripts/register_release.py"
 # Committed release decisions against their saved runs; --database also checks the chain.
