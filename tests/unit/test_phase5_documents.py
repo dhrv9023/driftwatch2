@@ -58,7 +58,8 @@ def test_the_limit_of_one_annotator_is_stated() -> None:
 
 def test_the_exit_codes_are_the_documented_ones() -> None:
     rows = _table(_read("evaluation.md"), "Exit code")
-    assert [int(row[0]) for row in rows] == [int(code) for code in Exit]
+    assert [int(row[0]) for row in rows] == [int(code) for code in Exit if code < 10]
+    # The codes of the release gate, from 10 upwards: test_phase6_documents.py.
 
 
 def test_the_numbers_of_the_evaluation_document() -> None:

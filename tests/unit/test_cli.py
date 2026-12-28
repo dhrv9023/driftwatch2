@@ -260,6 +260,9 @@ def test_the_codes_are_fixed() -> None:
         ("REFUSED", 4),
         ("INCOMPLETE", 5),
         ("DEGRADED", 6),
+        ("REGRESSION", 10),  # Later phases add theirs from 10 upwards (Phase 5, D17).
+        ("INVALID", 11),
+        ("INCONCLUSIVE", 12),
     ]
 
 

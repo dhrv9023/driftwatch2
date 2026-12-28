@@ -93,10 +93,12 @@ def identifier(value: str, name: str) -> str:
 
 
 def run_id(value: str) -> UUID:
+    """The id of an evaluation run."""
     return _uuid(value, "run_id")
 
 
 def decision_id(value: str) -> UUID:
+    """The id of a release decision."""
     return _uuid(value, "decision_id")
 
 
