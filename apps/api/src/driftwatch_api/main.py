@@ -5,6 +5,7 @@ from driftwatch_core.log_config import configure_logging, install_exception_hook
 from driftwatch_core.settings import load_settings, require_secrets
 from driftwatch_ingest.backlog import read_backlog
 from driftwatch_ingest.connections import make_async_redis, make_engine
+from driftwatch_ingest.detection_store import DetectionReader
 from driftwatch_ingest.keys import StreamKeys
 from driftwatch_ingest.queries import Reader, make_query_engine
 from driftwatch_ingest.queue import RedisAcceptQueue
@@ -31,8 +32,9 @@ def create() -> FastAPI:
         settings=settings,
         queue=queue,
         postgres_probe=engine_probe(engine),
-        reader=Reader(make_query_engine(settings)),
+        reader=DetectionReader(make_query_engine(settings)),
         monitored=(lambda: read_backlog(client, keys), Reader(engine).database_figures),
+        heartbeat=DetectionReader(engine).heartbeat,
     )
 
 

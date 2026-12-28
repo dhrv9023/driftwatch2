@@ -11,6 +11,7 @@ import structlog
 from driftwatch_core.errors import ErrorCode
 from driftwatch_core.log_config import asyncio_exception_handler
 from driftwatch_core.settings import Settings
+from driftwatch_ingest.detection_store import DetectionReader
 from driftwatch_ingest.metrics import ApiMetrics
 from driftwatch_ingest.queries import Reader
 from driftwatch_ingest.queue import AcceptQueue
@@ -19,7 +20,9 @@ from fastapi.responses import JSONResponse
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from driftwatch_api import intake
+from driftwatch_api.alert_routes import alert_router
 from driftwatch_api.auth import Authenticator, Unauthorized
+from driftwatch_api.heartbeat import HeartbeatMonitor, ReadHeartbeat
 from driftwatch_api.middleware import BodyLimitMiddleware, MetricsMiddleware
 from driftwatch_api.monitor import Monitor, ReadBacklog, ReadDatabase
 from driftwatch_api.query import Queries
@@ -38,12 +41,14 @@ def create_app(
     probe_interval: float = PROBE_INTERVAL_S,
     reader: Reader | None = None,
     monitored: tuple[ReadBacklog, ReadDatabase] | None = None,
+    heartbeat: ReadHeartbeat | None = None,
 ) -> FastAPI:
     """Without ``reader`` there are no query endpoints, without ``monitored`` no queue figures."""
     authenticator = Authenticator(settings)
     metrics = ApiMetrics()
     readiness = Readiness(queue, postgres_probe, metrics)
     monitor = Monitor(metrics, *monitored) if monitored is not None else None
+    beats = HeartbeatMonitor(metrics.registry, heartbeat) if heartbeat is not None else None
     queries = None
     if reader is not None:
         queries = Queries(
@@ -59,6 +64,8 @@ def create_app(
         await readiness.start(probe_interval)
         if monitor is not None:
             monitor.start()
+        if beats is not None:
+            beats.start()
         try:
             yield
         finally:
@@ -66,6 +73,8 @@ def create_app(
                 queries.close()
             if monitor is not None:
                 await monitor.stop()
+            if beats is not None:
+                await beats.stop()
             await readiness.stop()
 
     # No interactive documentation: this is a local service and the contract is docs/CONTRACT.md.
@@ -119,6 +128,12 @@ def create_app(
     if queries is not None:
         app.include_router(
             query_router(
+                settings=settings, authenticator=authenticator, queries=queries, metrics=metrics
+            )
+        )
+    if queries is not None and isinstance(reader, DetectionReader):
+        app.include_router(
+            alert_router(
                 settings=settings, authenticator=authenticator, queries=queries, metrics=metrics
             )
         )

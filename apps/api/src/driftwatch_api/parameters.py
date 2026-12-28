@@ -102,6 +102,11 @@ def decision_id(value: str) -> UUID:
     return _uuid(value, "decision_id")
 
 
+def uuid_of(value: str, name: str) -> UUID:
+    """The id of an alert, given as the parameter ``name``."""
+    return _uuid(value, name)
+
+
 def _uuid(value: str, name: str) -> UUID:
     """The usual form of a UUID only: ``UUID()`` would also take braces and a URN."""
     return UUID(value) if _UUID.match(value) else _invalid(name)

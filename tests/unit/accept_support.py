@@ -88,6 +88,7 @@ class Client:
         postgres_up: bool = True,
         reader: Any = None,
         monitored: Any = None,
+        heartbeat: Any = None,
     ) -> None:
         async def probe() -> bool:
             return self.postgres_up
@@ -100,6 +101,7 @@ class Client:
             probe_interval=0.05,
             reader=reader,
             monitored=monitored,
+            heartbeat=heartbeat,
         )
 
     async def __aenter__(self) -> Self:
