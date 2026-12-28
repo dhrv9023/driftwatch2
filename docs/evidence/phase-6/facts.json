@@ -335,6 +335,10 @@
    "52149304993": {
     "commit": "0932f5c",
     "result": "cancelled"
+   },
+   "52253574073": {
+    "commit": "5d9f2d9",
+    "result": "green"
    }
   },
   "gates": {
@@ -357,6 +361,296 @@
    "with (\\d+) resamples": 10000,
    "(\\d+) of the 40 (?:questions|cases) (?:were|are) (?:drafted|AI)": 20
   },
-  "quotations": {}
+  "quotations": {
+   "docs/phase-6/audit-triage.md": [
+    "q15 failed 3 of 3 times with the benign candidate"
+   ]
+  },
+  "commits": {
+   "0304f6c": "feat: Phase 6 C, immutable registry of prompt, model, retrieval and release versions",
+   "03efd7d": "Merge Phase 3 instrumented sample system",
+   "083f904": "docs: Phase 1 step F remove the temporary branch switch from the setup instructions",
+   "0932f5c": "docs: Phase 6 B, document check covers Phase 6, released files of Phase 5 pinned, kill proofs",
+   "16aafcb": "docs: Phase 6 progress, CI of stage B and state of the pause",
+   "1df3e98": "docs: Phase 6 H and I, live measurements, results, self-review, completion report and their check ag",
+   "1f762e4": "fix: redaction finds prefixed, quoted and multi-line credentials; checks run beside the event loop; ",
+   "262e158": "docs: Phase 6 stage A, requirements, plan and proposed ADR-0022",
+   "40df43c": "docs: the final check of Phase 5; integration tests in other orders",
+   "4e00a36": "docs: Phase 6 pre-registration, values, prompts and policy before any code",
+   "4eb1e78": "feat: Phase 6 E, driftwatch release check and GET /v1/comparisons/{decision_id}",
+   "50eae5e": "docs: Phase 0 baseline before remediation",
+   "52cae2f": "fix: Phase 6 B, attributes are redacted by more names (P5-F7)",
+   "54c7cdf": "Merge P2-17 re-measurement and closeout",
+   "5d9f2d9": "docs: Phase 6 audit triage, plan of the fixes, the owner's decisions O1 to O4 and ADR-0022 accepted",
+   "6276f84": "docs: Phase 6 progress, paused while the working drive has less than 10 GB free",
+   "69ff9e3": "feat: Phase 6 D, append-only decision store with a hash chain and its check; evidence of stages B to",
+   "6ae3b87": "docs: Phase 1 completion report regenerated with fresh evidence",
+   "77b1975": "fix: audit F2 and F5 and owner decisions O2 and O3, saved runs are verified before a decision",
+   "7a95595": "feat: Phase 6 D, release policy, paired comparison, A/A status and decision with its report",
+   "7c03b3a": "Merge Phase 2 ingestion",
+   "7d56e84": "fix: Phase 6 E, exit codes 10 to 12 pinned and checked against the release gate document",
+   "8f6a9e5": "Merge Phase 4 observability and query side",
+   "93f11ec": "test: Phase 6 G, self-review mutations, 48 of 49 caught and one equivalent, with two tests for survi",
+   "982a6be": "feat: Phase 6 E, release gate proof, its CI step, example pipeline and documentation",
+   "b080b3d": "feat: Phase 4 backlog items, dead-letter retention, redaction of neighbouring secrets, docs check an",
+   "b1e4a74": "docs: P4-11 measured with raw samples, results, baseline section 8.5, final Phase 4 records",
+   "c22279c": "fix: Phase 6 G, a saved run with more hits than there was to hit is refused; progress",
+   "ca6046a": "docs: Phase 0 remediation (D1-D21, re-audit fixes N1-N6, office re-probe)",
+   "d015841": "docs: Phase 6 F, evidence of random orders, single tests and earlier proofs; two findings of the fre",
+   "e0217c5": "Merge Phase 1 foundation",
+   "e38cfa6": "fix: audit F1, the application has a database role of its own that cannot change a released version",
+   "e73291e": "docs: Phase 5 audited and partly closed; status, owner decisions and completion report",
+   "efc34fa": "Merge Phase 5 evaluation and judge validation"
+  },
+  "counts": {
+   "48 of 49": "outputs/kill-self-review.txt",
+   "13 of 13": "outputs/kill-housekeeping.txt",
+   "8 of 8": "outputs/kill-registry.txt",
+   "4 of 28": "audit of 1df3e98",
+   "82 of 82": "tests/contract/test_phase6_statements.py",
+   "14 of 82": "the same list without scripts/phase6_statements.py, 2026-12-28"
+  },
+  "locked": {
+   "docs/phase-6/PREREGISTRATION.md": "3a47ea67014376205d4413abadee403c4abb90c2b900cf4edf0d8f49f0daa919",
+   "docs/phase-6/PREREGISTRATION-v2.md": "22c783d25bac5bd00984baca78207550eb799aa4daab655f304b05022532a94d",
+   "release/policies/sample-rag-1.json": "8539e02151df8f708c0d44343eddd4b545e5dbac6df8400a819172505a5bbbdc",
+   "release/policies/sample-rag-2.json": "8c18abf7029da034056defab28e0595a07293f8de863c43359080c8e6e5dcf45"
+  },
+  "adr": {
+   "status": "Accepted by the owner (2026-12-28",
+   "index": "| [0022](0022-phase-6-decisions.md) | Phase 6 decisions | Accepted (2026-12-28) |"
+  },
+  "matrices": {
+   "4. Gate matrix": {
+    "P6-1": "ready",
+    "P6-2": "ready",
+    "P6-3": "ready",
+    "P6-4": "ready",
+    "P6-5": "limited",
+    "P6-6": "ready; limited in use",
+    "P6-7": "ready",
+    "P6-8": "ready",
+    "P6-9": "ready",
+    "P6-10": "not met for the first half; second half ready",
+    "P6-11": "ready, for the owner to look at",
+    "P6-12": "ready",
+    "P6-13": "ready",
+    "P6-14": "ready"
+   }
+  },
+  "gate_states": {
+   "P6-1": "ready",
+   "P6-2": "ready",
+   "P6-3": "ready",
+   "P6-4": "ready",
+   "P6-5": "limited",
+   "P6-6": "ready",
+   "P6-7": "ready",
+   "P6-8": "ready",
+   "P6-9": "ready",
+   "P6-10": "not met",
+   "P6-11": "ready",
+   "P6-12": "ready",
+   "P6-13": "ready",
+   "P6-14": "ready"
+  },
+  "said": {},
+  "must_say": [
+   [
+    "docs/PROJECT_STATUS.md",
+    "An independent audit of `1df3e98` gave the verdict READY WITH LIMITATIONS: one S1, two S2"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "the fixes were not audited again. Gates P6-1 to P6-14 are open: the owner has closed none of them. One is not met: the deliberately degraded prompt: inconclusive"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "The owner decided O1 to O4 on 2026-12-28"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "a second, stronger, pre-registered test for P6-10; a question that always fails only in the candidate blocks; tolerance 0.10 instead of 0.15; P6-D1 to P6-D25 and ADR-0022 accepted"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "Phase 5 is merged into `main` (`efc34fa`) and tagged `phase-5-complete`"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "Contract 1.1 and registry v2 are released by that tag"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "Merged (`efc34fa`) and tagged `phase-5-complete` |"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "no gate decided; P6-10 not met with a live model in test 1. Not merged, not tagged |"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "it is not merged and not tagged"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "The judge is ADVISORY and gates nothing"
+   ],
+   [
+    "docs/PROJECT_STATUS.md",
+    "the 160 labels are made by an AI, at the owner's instruction, and not by a person"
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "The judge is ADVISORY: its labels are made by an AI."
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "P6-10 asks for a failure. The gate did not let the candidate through"
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "Gates: none has been decided"
+   ],
+   [
+    "docs/evidence/phase-6/completion-report.md",
+    "No dependency, image or model was added. The event contract is unchanged."
+   ],
+   [
+    "docs/evidence/phase-6/results.md",
+    "P6-10 is not met for a live model."
+   ],
+   [
+    "docs/evidence/phase-6/results.md",
+    "40, of which q21 to q40 (20) were drafted by an AI and reviewed by nobody"
+   ],
+   [
+    "docs/ADR/0022-phase-6-decisions.md",
+    "No gate is closed by these decisions."
+   ],
+   [
+    "docs/ADR/0022-phase-6-decisions.md",
+    "P6-D1 to P6-D25 and this ADR are accepted"
+   ],
+   [
+    "docs/ADR/0022-phase-6-decisions.md",
+    "The owner decided on 2026-12-28"
+   ],
+   [
+    "docs/phase-6/PLAN.md",
+    "### 9.1 The owner's decisions, 2026-12-28"
+   ],
+   [
+    "docs/phase-6/PLAN.md",
+    "### 9.2 Delegated decisions, owner review pending"
+   ],
+   [
+    "docs/phase-6/release-gate.md",
+    "a question always fails that never failed before"
+   ],
+   [
+    "docs/phase-6/release-gate.md",
+    "Whoever has the password of the owner can do everything"
+   ],
+   [
+    "docs/phase-6/release-gate.md",
+    "The application cannot change or remove a version, a stored run or a decision"
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "READY WITH LIMITATIONS"
+   ],
+   [
+    "docs/phase-6/PLAN.md",
+    "| O1 | P6-10: \"Run a second test\". A second, stronger, planned degradation is pre-registered before it runs. The first result (inconclusive, exit code 12) stays in the report as test 1, with the values it used. Whatever the second test returns is reported exactly |"
+   ],
+   [
+    "docs/phase-6/PLAN.md",
+    "| O2 | A question that fails in every repeat of the candidate but never in the baseline must block a release: a policy regression with its own reason code. A question that also fails in every repeat of the baseline does not block and is listed as \"pre-existing always-failing\". The rule needs at least 2 repeats |"
+   ],
+   [
+    "docs/phase-6/PLAN.md",
+    "| O3 | The quality tolerance changes from 0.15 to 0.10, as a new pre-registration (version 2). The old policy version and the old results keep their 0.15. The A/A test and the test of the benign candidate are run again |"
+   ],
+   [
+    "docs/phase-6/PLAN.md",
+    "| O4 | Accepted: P6-D1 to P6-D25, ADR-0022, and the other pre-registered values: 3 repeats; at least 30 cases; 95 % interval from 10,000 resamples; P95 at most 1.5 times the baseline and 5,000 ms; at most 0.01 USD per question; at most 5 % failed answers; groundedness at least 0.30 |"
+   ],
+   [
+    "docs/ADR/0022-phase-6-decisions.md",
+    "- O4: P6-D1 to P6-D25 and this ADR are accepted, and with them the values 3 repeats, at least 30 cases, a 95 % interval from 10,000 resamples, P95 at most 1.5 times the baseline and 5,000 ms, at most 0.01 USD per question, at most 5 % failed answers, groundedness at least 0.30."
+   ],
+   [
+    "docs/ADR/0022-phase-6-decisions.md",
+    "- O1: P6-10: \"Run a second test\". A second, stronger, planned degradation is pre-registered before it runs. The first result, inconclusive, stays as test 1."
+   ],
+   [
+    "docs/ADR/0022-phase-6-decisions.md",
+    "- O2: a question that fails in every repeat of the candidate but never in the baseline blocks a release, as a policy regression with its own reason code. One that also fails in every repeat of the baseline is listed and does not block. The rule needs at least 2 repeats."
+   ],
+   [
+    "docs/ADR/0022-phase-6-decisions.md",
+    "- O3: the quality tolerance is 0.10 instead of 0.15, as a new pre-registration ([version 2](../phase-6/PREREGISTRATION-v2.md)). Old results keep the 0.15."
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F1 | S1 | The application's own database role is a superuser, so it can rewrite a released version and its hash without detection. The document says that nobody can "
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F2 | S2 | The hash of a saved run covers only its answers. A run that names releases which were never registered, relabelled `live-model`, was stored as a pass with exit code 0 "
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F3 | S2 | The document check misses most wrong gate states and figures: it noticed 4 of 28 false statements "
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F5, M21 | S3 | An A/A test without data can be labelled PASS and no test notices "
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F5, M23 | S3 | A changed retrieval setup goes unnoticed before a run "
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F5, M24 | S3 | A changed form of the user message goes unnoticed before a run "
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F5, M28 | S3 | The unknown cost of a failed answer disappears "
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F5, M31 | S3 | The output folder of `--saved-run` is not guarded "
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F6 | S3 | The manifest names `93f11ec` for `proof-release.json`; the file says `4eb1e78+changes` "
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F7 | S3 | PROJECT_STATUS.md still lists the merge of Phase 5 as open "
+   ],
+   [
+    "docs/phase-6/audit-triage.md",
+    "| F8 | S3, S4 | Audit S3/S4 findings not itemised in the fix prompt: owner to supply audit-report.md "
+   ]
+  ],
+  "rtm": {
+   "rows": 119,
+   "rows_first_report": 86,
+   "open": [
+    "G10",
+    "H2",
+    "FC28",
+    "FC29",
+    "FC30",
+    "FC31",
+    "FC32"
+   ],
+   "planned": [],
+   "built": 111
+  }
  }
 }

@@ -10,15 +10,15 @@
 |---|---|---|---|---|---|
 | F1 | S1 | The application's own database role is a superuser, so it can rewrite a released version and its hash without detection. The document says that nobody can | fix now, stage B | FC1 to FC9 | fixed, tests built; not audited again |
 | F2 | S2 | The hash of a saved run covers only its answers. A run that names releases which were never registered, relabelled `live-model`, was stored as a pass with exit code 0 | fix now, stage C | FC10 to FC16 | fixed, tests built; not audited again |
-| F3 | S2 | The document check misses most wrong gate states and figures: it noticed 4 of 28 false statements | fix now, stage E | FC25 | pending |
+| F3 | S2 | The document check misses most wrong gate states and figures: it noticed 4 of 28 false statements | fix now, stage E | FC25 | fixed, tests built; not audited again |
 | F5, M21 | S3 | An A/A test without data can be labelled PASS and no test notices | fix now, stage D | FC17 | fixed, tests built; not audited again |
 | F5, M23 | S3 | A changed retrieval setup goes unnoticed before a run | fix now, stage D | FC18 | fixed, tests built; not audited again |
 | F5, M24 | S3 | A changed form of the user message goes unnoticed before a run | fix now, stage D | FC19 | fixed, tests built; not audited again |
 | F5, M28 | S3 | The unknown cost of a failed answer disappears | fix now, stage D | FC20 | fixed, tests built; not audited again |
 | F5, M31 | S3 | The output folder of `--saved-run` is not guarded | fix now, stage D | FC21 | fixed, tests built; not audited again |
-| F6 | S3 | The manifest names `93f11ec` for `proof-release.json`; the file says `4eb1e78+changes` | fix now, stage E | FC26 | pending |
-| F7 | S3 | PROJECT_STATUS.md still lists the merge of Phase 5 as open | fix now, stage E | FC27 | pending |
-| F8 | S3, S4 | Audit S3/S4 findings not itemised in the fix prompt: owner to supply audit-report.md | register, target: immediately after this fix run | FC28 | pending |
+| F6 | S3 | The manifest names `93f11ec` for `proof-release.json`; the file says `4eb1e78+changes` | fix now, stage E | FC26 | fixed, tests built; not audited again |
+| F7 | S3 | PROJECT_STATUS.md still lists the merge of Phase 5 as open | fix now, stage E | FC27 | fixed, tests built; not audited again |
+| F8 | S3, S4 | Audit S3/S4 findings not itemised in the fix prompt: owner to supply audit-report.md | register, target: immediately after this fix run | FC28 | open: waits for the owner |
 
 **On M21, M23, M24, M28 and M31.** Each was a change that the auditor made to the code and that no test noticed. For M23, M24, M28 and M31 the code already did the right thing; what was missing was a test. Stage D adds the tests, and for M21, M23 and M24 it also makes the code stricter (PLAN section 9, P6-D34 and P6-D35).
 

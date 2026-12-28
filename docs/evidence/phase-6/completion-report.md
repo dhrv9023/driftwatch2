@@ -76,7 +76,7 @@ Ten channels, capture off and on: no hit ([self-review](self-review.md) section 
 
 ## 8. DECISIONS FOR OWNER REVIEW
 
-All of P6-D1 to P6-D25, with the rejected alternative and the way back, are in [PLAN section 3](../../phase-6/PLAN.md); [ADR-0022](../../ADR/0022-phase-6-decisions.md) is **Proposed**. First:
+All of P6-D1 to P6-D25, with the rejected alternative and the way back, are in [PLAN section 3](../../phase-6/PLAN.md); [ADR-0022](../../ADR/0022-phase-6-decisions.md) is **accepted** since 2026-12-28; it was a proposal when this section was written. First:
 
 | Topic | What was decided | Question for you |
 |---|---|---|

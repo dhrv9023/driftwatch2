@@ -29,7 +29,7 @@ Kind: `live-model`. 2026-12-28, 03:35 to about 05:12 UTC, machine `home`, mains 
 | `quality:groundedness_lexical:minimum` | 30 | 0 | 0 |
 | `quality:groundedness_lexical:regression` | 30 | 0 | 0 |
 
-**What this does not show.** At temperature 0 the model nearly always gives the same answer: 35 of the 40 cases had one single result in all 180 answers, and in every trial the measured change of each quality metric was exactly 0. So for quality the test had almost no noise to resist, and the 30 trials are far from 30 independent ones. The real noise was in the latency: the ratio of the P95 went from 0.88 to 1.04, against a limit of 1.5. With a warmer model, another runtime or a busy computer the rate can be higher.
+**What this does not show.** At temperature 0 the model nearly always gives the same answer: 35 of the 40 cases had the same scores and the same length in all 180 answers, and in every trial the measured change of each quality metric was exactly 0. So for quality the test had almost no noise to resist, and the 30 trials are far from 30 independent ones. The real noise was in the latency: the ratio of the P95 went from 0.88 to 1.04, against a limit of 1.5. With a warmer model, another runtime or a busy computer the rate can be higher.
 
 ## 2. Degraded and reworded prompt (I2 and I3, gate P6-10)
 

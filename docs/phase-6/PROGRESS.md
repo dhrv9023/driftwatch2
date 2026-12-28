@@ -68,8 +68,9 @@ Work after the independent audit, by the owner's prompt "P6-FIX-CLOSE". Read [au
 | 0 Recon | first check passed: branch at the audited head, tag there, `main` green. 3,807 unit and contract tests passed. Start: 4.6 GB of memory and 12.9 GB of disk free, mains power, no container, no model loaded | none | |
 | A Plan, pre-registration version 2 | done | the commits of this line | with the next push |
 | B Two database roles (F1) | done: the application connects as `driftwatch_app`, which owns nothing and can change no version, run or decision; migration 0007; `poe check-registry` | `e38cfa6` | with stage D |
-| C Saved runs (F2) | done: format 2, `release_runs`, the run is verified against the registry and the store before a decision | the commit of this line | with stage D |
-| D Five mutants, O2, O3 | done: each of the five changes is noticed by a test; the rule for questions that always fail; policy version 2 is the default | the commit of this line | with the next push |
+| C Saved runs (F2) | done: format 2, `release_runs`, the run is verified against the registry and the store before a decision | `77b1975` | with stage D |
+| D Five mutants, O2, O3 | done: each of the five changes is noticed by a test; the rule for questions that always fail; policy version 2 is the default | `77b1975` | with the next push |
+| E Documents (F3, F6, F7, F8) | done: 82 of 82 false statements in 12 categories are noticed (without the new part of the check 14 of 82); manifest and status corrected | the commit of this line | with the next push |
 
 **Deviation:** stages B, C and D were developed one after the other but share one push, because they change the same functions and the same tests. The whole suites ran on the combined tree and not after each stage.
 

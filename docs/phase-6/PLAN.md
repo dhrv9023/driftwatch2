@@ -1,6 +1,6 @@
 # Phase 6 plan: version registry, paired comparison and release gate
 
-- **Status:** written 2026-12-27 on `phase-6/implementation`, before any code. Decisions were made by the builder under the owner's standing delegation: **accepted under standing delegation, owner review pending**. Also in [ADR-0022](../ADR/0022-phase-6-decisions.md) (Proposed).
+- **Status:** written 2026-12-27 on `phase-6/implementation`, before any code. Decisions were made by the builder under the owner's standing delegation: **accepted under standing delegation, owner review pending**. Also in [ADR-0022](../ADR/0022-phase-6-decisions.md), a proposal then, accepted by the owner on 2026-12-28.
 - **Authority:** CLAUDE.md, accepted ADRs, docs/PHASE_GATES.md, docs/ROADMAP.md. Where a source is silent, the narrowest reading is taken and recorded here.
 - **Evidence kinds:** `stub`, `fixture`, `live-model` (Ollama, home laptop only).
 - **Requirements and their tests:** [RTM.md](RTM.md). **Every value fixed before any run:** [PREREGISTRATION.md](PREREGISTRATION.md).
@@ -164,7 +164,11 @@ After the independent audit of `1df3e98` ([triage](audit-triage.md)) and the own
 | P6-D36 | **Policy format 2** adds one required field, `block_always_failing`. A policy of format 1 cannot say it, and its hash is unchanged. `--policy` defaults to `release/policies/sample-rag-2.json` | A new optional field in format 1: every hash of a version 1 policy would change | The API has no policy of its own: it shows the one of the stored decision | FC22 to FC24 |
 | P6-D37 | **The reason codes stay in the engine** (`decision.REASONS`), where all others are; new ones are added there | A third file of error codes: those registries hold codes of the API and of event validation, not reasons of a decision | No released file changes | FC22 |
 
-The design of the document check (F3) is decided in stage E and added here with its number.
+Added in stage E:
+
+| Id | Decision | Alternative rejected, and why | Consequence; reversal | RTM |
+|---|---|---|---|---|
+| P6-D38 | **The document check compares in three ways** (`scripts/phase6_statements.py`): sentences with figures are made from the raw results, the policies and the code and must be in the document word for word; known forms (gate states, exit codes, counts, CI runs, commits, judge, ADR status) are compared wherever they are written; tables are compared row by row. What no source can give is recorded in `facts.json` and quoted | More patterns only: that is what missed 24 of the auditor's 28 statements. All documents generated: nobody would read or correct them. A model that reads the documents: not repeatable, and it would judge its own maker | A rewording of a listed sentence needs a change in the source as well. **A wrong sentence of another form is still not noticed.** Reversal: remove the module | FC25 to FC27 |
 
 ### 9.3 Stages
 
