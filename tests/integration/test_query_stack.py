@@ -20,7 +20,7 @@ import sqlalchemy.exc
 from driftwatch_api.query import _MARGIN_S
 from driftwatch_core.settings import Settings, load_settings
 from driftwatch_ingest import queries
-from driftwatch_ingest.connections import make_engine
+from driftwatch_ingest.connections import make_engine, make_owner_engine
 from driftwatch_ingest.persist import store_event
 from driftwatch_ingest.queries import Reader, make_query_engine
 from proof import event
@@ -39,6 +39,7 @@ class Api:
         self.stack = stack
         self.settings = settings
         self.engine: Engine = make_engine(settings)
+        self.owner: Engine = make_owner_engine(settings)
 
     def get(self, path: str, *, token: str | None = None, **params: str) -> httpx.Response:
         headers = {"Authorization": f"Bearer {token or self.stack.token}"}
@@ -60,11 +61,12 @@ def api() -> Iterator[Api]:
     }
     stack.extra["DRIFTWATCH_PROJECT_TOKEN_HASHES"] = json.dumps(hashes)
     with stack, pytest.MonkeyPatch.context() as patch:
-        for name, value in stack.settings_env().items():
+        for name, value in stack.owner_env().items():
             patch.setenv(name, value)
         served = Api(stack, load_settings(env_file=None))
         yield served
         served.engine.dispose()
+        served.owner.dispose()
 
 
 def _made(at: datetime, **changes: Any) -> dict[str, Any]:
@@ -431,7 +433,7 @@ def _wait_for_queries(api: Api, expected: int, seconds: float) -> int:
     return found
 
 
-def test_a_locked_table_ends_in_a_time_out(api: Api, owner: Engine) -> None:
+def test_a_locked_table_ends_in_a_time_out(api: Api) -> None:
     """The statement timeout ends the query; ingestion does not notice (S4, S5).
 
     The API gives up by itself ``_MARGIN_S`` (2 s) after the statement timeout, with the same
@@ -440,7 +442,7 @@ def test_a_locked_table_ends_in_a_time_out(api: Api, owner: Engine) -> None:
     ended the statements, while the table is still locked. Only the owner may take such a lock.
     """
     limit = api.settings.query_timeout_ms / 1000 + 0.75 * _MARGIN_S
-    with owner.connect() as connection, connection.begin():
+    with api.owner.connect() as connection, connection.begin():
         connection.execute(text("LOCK TABLE request_observations IN ACCESS EXCLUSIVE MODE"))
         found: list[httpx.Response] = []
         askers = [
