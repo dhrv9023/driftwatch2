@@ -1,0 +1,60 @@
+{
+ "derived": {},
+ "recorded": {
+  "tests": [
+   {
+    "what": "unit and contract, e73291e",
+    "counts": {
+     "passed": 3364
+    },
+    "source": "docs/phase-6/PROGRESS.md"
+   },
+   {
+    "what": "integration, e73291e, and each of three random orders on 16aafcb",
+    "counts": {
+     "passed": 127
+    },
+    "source": "docs/evidence/phase-6/outputs/integration-stage-b.txt"
+   }
+  ],
+  "ci_runs": {
+   "52148518984": {
+    "commit": "4e00a36",
+    "result": "cancelled"
+   },
+   "52149766803": {
+    "commit": "6276f84",
+    "result": "green"
+   },
+   "52157221609": {
+    "commit": "16aafcb",
+    "result": "green"
+   },
+   "52204102959": {
+    "commit": "69ff9e3",
+    "result": "red"
+   }
+  },
+  "gates": {
+   "P6-1": "open",
+   "P6-2": "open",
+   "P6-3": "open",
+   "P6-4": "open",
+   "P6-5": "open",
+   "P6-6": "open",
+   "P6-7": "open",
+   "P6-8": "open",
+   "P6-9": "open",
+   "P6-10": "open",
+   "P6-11": "open",
+   "P6-12": "open",
+   "P6-13": "open",
+   "P6-14": "open"
+  },
+  "figures": {
+   "with (\\d+) resamples": 10000,
+   "(\\d+) of the 40 (?:questions|cases) (?:were|are) (?:drafted|AI)": 20
+  },
+  "quotations": {}
+ }
+}

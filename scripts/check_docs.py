@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Final
 
 import phase5_facts
+import phase6_facts
 from driftwatch_api import parameters
 from driftwatch_core.settings import Settings
 from driftwatch_ingest import metrics, pricing, queries
@@ -40,12 +41,17 @@ NEW_TEST_FILES: Final = (  # the test files that Phases 4 to 6 added
     "contract/test_docs_check.py",
     "contract/test_phase5_facts.py",
     "integration/test_dead_letter_retention.py",
+    "integration/test_decision_store.py",
     "integration/test_evaluation_store.py",
     "integration/test_observability_stack.py",
     "integration/test_privacy_matrix.py",
     "integration/test_query_stack.py",
+    "integration/test_registry.py",
+    "integration/test_release_stack.py",
+    "unit/test_check_decisions.py",
     "unit/test_claims.py",
     "unit/test_cli.py",
+    "unit/test_comparison_api.py",
     "unit/test_dataset.py",
     "unit/test_evaluation_api.py",
     "unit/test_evaluators.py",
@@ -60,10 +66,16 @@ NEW_TEST_FILES: Final = (  # the test files that Phases 4 to 6 added
     "unit/test_observability_files.py",
     "unit/test_p4_11_verdict.py",
     "unit/test_phase5_documents.py",
+    "unit/test_phase6_documents.py",
     "unit/test_pricing.py",
     "unit/test_query_api.py",
     "unit/test_questions.py",
     "unit/test_redaction_shapes.py",
+    "unit/test_release_check.py",
+    "unit/test_release_decision.py",
+    "unit/test_release_errors.py",
+    "unit/test_release_policy.py",
+    "unit/test_release_versions.py",
     "unit/test_runner.py",
     "unit/test_statistics.py",
 )
@@ -385,8 +397,14 @@ def facts() -> Iterator[str]:
     yield from phase5_facts.mistakes(_read)
 
 
+def facts_of_phase_6() -> Iterator[str]:
+    """The figures and gate states of Phase 6 and what its documents say of the judge."""
+    yield from phase6_facts.mistakes(_read)
+
+
 CHECKS: Final = (
     facts,
+    facts_of_phase_6,
     alert_thresholds,
     measured,
     matrix,
