@@ -48,6 +48,7 @@ class Stack:
     redis_port: int = field(default_factory=free_port)
     postgres_port: int = field(default_factory=free_port)
     worker_metrics_port: int = field(default_factory=free_port)
+    detector_metrics_port: int = field(default_factory=free_port)
     sample_port: int = field(default_factory=free_port)
     jaeger_port: int = field(default_factory=free_port)
     otlp_port: int = field(default_factory=free_port)
@@ -75,6 +76,7 @@ class Stack:
             "DW_REDIS_PORT": str(self.redis_port),
             "DW_POSTGRES_PORT": str(self.postgres_port),
             "DW_WORKER_METRICS_PORT": str(self.worker_metrics_port),
+            "DW_DETECTOR_METRICS_PORT": str(self.detector_metrics_port),
             "DRIFTWATCH_SAMPLE_API_TOKEN": self.token,
             "DW_CAPTURE_ALLOWLIST": json.dumps(list(self.capture)),
             "DW_SAMPLE_PORT": str(self.sample_port),

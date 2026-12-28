@@ -1,4 +1,5 @@
-# Local stack (ADR-0008, ADR-0018 D22): Redis, PostgreSQL, a one-shot migration, the API, the worker.
+# Local stack (ADR-0008, ADR-0018 D22): Redis, PostgreSQL, a one-shot migration, the API, the worker,
+# the detector runner (ADR-0023).
 # The optional profile "sample" adds the sample application, a trace collector and Jaeger
 # (ADR-0019 D19); it also needs DRIFTWATCH_SAMPLE_API_TOKEN, the token of project sample-rag:
 #   docker compose --profile sample up --wait
@@ -123,6 +124,36 @@ services:
         condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:9101/livez', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # The detectors (ADR-0023): beside the ingestion path. It reads PostgreSQL and never Redis, so it
+  # gets no password for it.
+  detector:
+    <<: *app
+    command: ["python", "-m", "driftwatch_detector"]
+    environment:
+      DRIFTWATCH_ENVIRONMENT: ${DW_ENVIRONMENT:-development}
+      DRIFTWATCH_DATABASE_HOST: postgres
+      DRIFTWATCH_DATABASE_PASSWORD: ${DRIFTWATCH_DATABASE_PASSWORD:?set DRIFTWATCH_DATABASE_PASSWORD}
+      # Only the names of the projects are used here.
+      DRIFTWATCH_PROJECT_TOKEN_HASHES: ${DRIFTWATCH_PROJECT_TOKEN_HASHES:?set DRIFTWATCH_PROJECT_TOKEN_HASHES}
+      DRIFTWATCH_CAPTURE_ALLOWLIST: ${DW_CAPTURE_ALLOWLIST:-[]}
+      DRIFTWATCH_DETECTOR_INTERVAL_S: ${DW_DETECTOR_INTERVAL_S:-30}
+      DRIFTWATCH_API_HOST: 0.0.0.0
+    volumes:
+      # The record of the judge's validation, read again at every evaluation (ADR-0006).
+      - ./datasets/rag:/app/datasets/rag:ro
+      - ./docs/evidence/phase-5/judge:/app/docs/evidence/phase-5/judge:ro
+    mem_limit: 256m
+    ports:
+      - "127.0.0.1:${DW_DETECTOR_METRICS_PORT:-9102}:9102"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:9102/livez', timeout=2)"]
       interval: 2s
       timeout: 3s
       retries: 30

@@ -45,7 +45,7 @@ def test_the_migration_created_the_tables(stack: Stack) -> None:
         "release_runs",
         "request_observations",
     ]
-    assert stack.psql("SELECT version_num FROM alembic_version") == "0007"
+    assert stack.psql("SELECT version_num FROM alembic_version") == "0008"
 
 
 def test_an_accepted_event_is_in_the_stream_before_the_202(stack: Stack) -> None:

@@ -8,6 +8,7 @@ members = [
     "driftwatch-cli",
     "driftwatch-core",
     "driftwatch-detection",
+    "driftwatch-detector",
     "driftwatch-evaluations",
     "driftwatch-ingest",
     "driftwatch-providers",
@@ -247,6 +248,27 @@ requires-dist = [
     { name = "driftwatch-core", editable = "packages/core" },
     { name = "driftwatch-evaluations", editable = "packages/evaluations" },
     { name = "pydantic", specifier = "==2.14.4" },
+]
+
+[[package]]
+name = "driftwatch-detector"
+version = "0.1.0"
+source = { editable = "apps/detector" }
+dependencies = [
+    { name = "driftwatch-core" },
+    { name = "driftwatch-detection" },
+    { name = "driftwatch-ingest" },
+    { name = "prometheus-client" },
+    { name = "structlog" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "driftwatch-core", editable = "packages/core" },
+    { name = "driftwatch-detection", editable = "packages/detection" },
+    { name = "driftwatch-ingest", editable = "packages/ingest" },
+    { name = "prometheus-client", specifier = "==0.27.0" },
+    { name = "structlog", specifier = "==26.1.0" },
 ]
 
 [[package]]

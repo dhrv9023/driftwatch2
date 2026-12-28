@@ -88,6 +88,8 @@ proof-observability-live = "python scripts/proof_observability.py --live"
 # The Phase 5 proof: evaluation runs, both contract versions, failures; ids, counts and checks.
 proof-evaluation = "python scripts/proof_evaluation.py"
 proof-evaluation-live = "python scripts/proof_evaluation.py --live"
+# Declare a period in which a project worked as it should (Phase 6A).
+detector-baseline = "python -m driftwatch_detector.declare"
 # The sensitivity sweep of the detectors (Phase 6A): recorded noise, no service.
 detector-sweep = "python scripts/detector_sweep.py"
 new-token = "python scripts/new_token.py"
