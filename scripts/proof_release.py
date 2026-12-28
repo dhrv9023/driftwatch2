@@ -431,12 +431,16 @@ class Proof(phase3.Proof):
         folder = self.folder / output
         decision = self.artifact(output)["decision_id"]
         registry = "SELECT string_agg(content, ' ') FROM registry_versions"
+        listing = folder / "registry.json"
+        script = [sys.executable, str(ROOT / "scripts" / "check_registry.py"), "--write"]
+        self.check("the registry is as it was written", self.run([*script, str(listing)], {}) == 0)
         return {
             "database dump": self.stack.compose(*dump),
             "registry records": self.stack.psql(registry),
             "saved run": (folder / "saved-run.json").read_text("utf-8"),
             "decision (JSON)": (folder / "decision.json").read_text("utf-8"),
             "decision (Markdown)": (folder / "decision.md").read_text("utf-8"),
+            "listing of the registry": listing.read_text("utf-8"),
             "output and log of the command": self.said,
             "answer of the API": self.get(decision).text,
             "logs of the services": self.stack.compose("logs", "--no-color"),
