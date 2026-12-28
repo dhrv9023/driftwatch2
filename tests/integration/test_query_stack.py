@@ -431,16 +431,16 @@ def _wait_for_queries(api: Api, expected: int, seconds: float) -> int:
     return found
 
 
-def test_a_locked_table_ends_in_a_time_out(api: Api) -> None:
+def test_a_locked_table_ends_in_a_time_out(api: Api, owner: Engine) -> None:
     """The statement timeout ends the query; ingestion does not notice (S4, S5).
 
     The API gives up by itself ``_MARGIN_S`` (2 s) after the statement timeout, with the same
     answer. So the answer must come before that: three quarters of the margin are left for a slow
     machine, and 0.5 s separate the limit from the API's own deadline. PostgreSQL must also have
-    ended the statements, while the table is still locked.
+    ended the statements, while the table is still locked. Only the owner may take such a lock.
     """
     limit = api.settings.query_timeout_ms / 1000 + 0.75 * _MARGIN_S
-    with api.engine.connect() as connection, connection.begin():
+    with owner.connect() as connection, connection.begin():
         connection.execute(text("LOCK TABLE request_observations IN ACCESS EXCLUSIVE MODE"))
         found: list[httpx.Response] = []
         askers = [

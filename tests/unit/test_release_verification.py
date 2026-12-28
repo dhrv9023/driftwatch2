@@ -243,7 +243,9 @@ def test_an_imported_run_that_does_not_fit_is_invalid(
 
 def test_even_a_stored_run_is_verified(made: Run, world: World, policy_file: Path) -> None:
     """Somebody with the password of the application can add a run. Its label is not believed."""
-    for change in ({"kind": "live-model"}, {"provider": "ollama"}):
+    live = {"kind": "live-model"}
+    # The last one fits itself; only the registered model says that the stub answers.
+    for change in (live, {"provider": "ollama"}, live | {"provider": "ollama"}):
         run = sealed(copy.deepcopy(made) | change)
         world.runs.add("sample-rag", run["run_id"], canonical(run))
         code, artifact = _decided(policy_file, run)
