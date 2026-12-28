@@ -1,0 +1,56 @@
+evidence kind: fixture (kill proof). One change at a time in a throwaway copy of the tree, then pytest -x on the named tests.
+
+G01 | regression: < becomes <= at the tolerance | caught | tests/unit/test_release_decision.py::test_the_tolerance_of_a_regression[0.65-pass]
+G02 | regression: the interval need not exclude no change | caught | tests/unit/test_release_decision.py::test_the_three_way_answers_at_their_edges[fail-inconclusive]
+G03 | regression: >= becomes > for a pass | caught | tests/unit/test_release_decision.py::test_the_tolerance_of_a_regression[0.65-pass]
+G04 | minimum: < becomes <= | caught | tests/unit/test_release_decision.py::test_the_minimum_of_a_metric[0.8-pass]
+G05 | minimum: >= becomes > | caught | tests/unit/test_release_decision.py::test_the_minimum_of_a_metric[0.8-pass]
+G06 | limit: > becomes >= | caught | tests/unit/test_release_decision.py::test_the_cost_limits[limits1-0.01-pass]
+G07 | ratio: the interval need not exclude 1 | caught | tests/unit/test_release_decision.py::test_the_three_way_answers_at_their_edges[fail-inconclusive]
+G08 | ratio: > becomes >= | caught | tests/unit/test_release_decision.py::test_the_latency_ratio[150.0-pass]
+G09 | ratio: > 1 becomes >= 1 | caught | tests/unit/test_release_decision.py::test_the_three_way_answers_at_their_edges[fail-inconclusive]
+G10 | an inconclusive minimum passes | caught | tests/unit/test_release_decision.py::test_the_three_way_answers_at_their_edges[pass-inconclusive]
+G11 | quality sample: < becomes <= | caught | tests/unit/test_release_decision.py::test_the_minimum_sample[30-pass]
+G12 | latency sample is not checked | caught | tests/unit/test_release_decision.py::test_it_fails_closed[all
+G13 | an unknown cost counts as zero | caught | tests/unit/test_release_decision.py::test_it_fails_closed[cost
+G14 | another currency is taken as USD | caught | tests/unit/test_release_decision.py::test_it_fails_closed[other
+G15 | P95 becomes P90 | caught | tests/unit/test_release_decision.py::test_the_latency_is_the_95th_percentile
+G16 | a failed answer is dropped from quality | caught | tests/unit/test_release_decision.py::test_a_change_that_chance_could_explain_is_inconclusive
+G17 | failure rate: > becomes >= | caught | tests/unit/test_release_decision.py::test_the_share_of_failed_answers[6-pass]
+G18 | repeats: < becomes <= | caught | tests/unit/test_release_decision.py::test_a_candidate_like_the_baseline_passes
+G19 | a changed saved run is accepted | caught | tests/unit/test_release_decision.py::test_a_run_with_other_answers_than_its_hash_is_corrupt
+G20 | an unfinished run is accepted | caught | tests/unit/test_release_decision.py::test_it_fails_closed[still
+G21 | broken pairing is accepted | caught | tests/unit/test_release_decision.py::test_it_fails_closed[answer
+G22 | an unverified digest is accepted | caught | tests/unit/test_release_decision.py::test_it_fails_closed[no
+G23 | a repeat arm of another release is accepted | caught | tests/unit/test_release_decision.py::test_it_fails_closed[A/A
+G24 | A/A: a failing rule still says PASS | caught | tests/unit/test_release_decision.py::test_a_gate_that_tells_the_baseline_from_itself_blames_nobody
+G25 | A/A: a missing repeat arm does not matter | caught | tests/unit/test_release_decision.py::test_without_the_repeated_baseline_nothing_passes
+G26 | A/A: a failure does not stop the candidate | caught | tests/unit/test_release_decision.py::test_a_gate_that_tells_the_baseline_from_itself_blames_nobody
+G27 | judge: any labeller will do | caught | tests/unit/test_release_decision.py::test_the_judge_gates_only_with_a_passing_record_for_itself[record3-binding3-False]
+G28 | judge: any status will do | caught | tests/unit/test_release_decision.py::test_the_judge_gates_only_with_a_passing_record_for_itself[record1-binding1-False]
+G29 | judge: another judge's record will do | caught | tests/unit/test_release_decision.py::test_the_judge_gates_only_with_a_passing_record_for_itself[record5-binding5-False]
+G30 | judge: an advisory metric gates | caught | tests/unit/test_release_decision.py::test_the_judge_gates_only_with_a_passing_record_for_itself[None-binding0-False]
+G31 | exit codes: inconclusive is 0 | caught | tests/unit/test_release_decision.py::test_a_change_that_chance_could_explain_is_inconclusive
+G32 | exit codes: invalid and regression change places | caught | tests/unit/test_release_decision.py::test_a_worse_candidate_is_a_regression
+G33 | an interval that is too wide passes | caught | tests/unit/test_release_decision.py::test_a_change_that_chance_could_explain_is_inconclusive
+G34 | the id ignores the project | NOT CAUGHT (exit 0) | 139 passed in 8.49s
+G35 | the seed is ignored | caught | tests/unit/test_release_decision.py::test_another_seed_changes_the_interval_and_not_the_measured_change
+G36 | all rules share one stream | caught | tests/unit/test_release_decision.py::test_every_rule_draws_from_a_stream_of_its_own
+G37 | the level is one-sided | caught | tests/unit/test_release_decision.py::test_the_interval_of_a_mean_is_near_the_known_one
+G38 | policy: unknown fields are ignored | caught | tests/unit/test_release_policy.py::test_a_policy_that_is_unclear_is_refused[changes0]
+G39 | policy: a policy without rules is taken | caught | tests/unit/test_release_policy.py::test_a_policy_that_is_unclear_is_refused[changes4]
+G40 | policy: a metric may have two rules | caught | tests/unit/test_release_policy.py::test_a_policy_that_is_unclear_is_refused[changes6]
+G41 | an unknown baseline is skipped | caught | tests/unit/test_release_check.py::test_what_is_known_before_the_run_costs_no_run[registered0-arguments0-reasons0]
+G42 | a model pulled again is not noticed | caught | tests/unit/test_release_check.py::test_a_model_that_moves_during_the_run_makes_it_invalid
+G43 | the second look after the run is gone | caught | tests/unit/test_release_check.py::test_a_model_that_moves_during_the_run_makes_it_invalid
+G44 | the files are written before the decision is stored | caught | tests/unit/test_release_check.py::test_a_database_that_goes_away_loses_nothing
+G45 | the output may replace a file of somebody else | caught | tests/unit/test_release_check.py::test_bad_arguments_are_refused[more4---output]
+G46 | a used policy version may change | caught | tests/unit/test_release_check.py::test_a_used_policy_version_with_other_content_is_refused_before_the_run
+G47 | a stub calls itself live | caught | tests/unit/test_release_check.py::test_a_reworded_prompt_passes_and_a_degraded_one_does_not
+G48 | a database error shows its message | caught | tests/unit/test_release_errors.py::test_every_error_of_the_database_becomes_its_name[AmbiguousColumnError]
+G49 | more hits than there was to hit | caught | tests/unit/test_release_decision.py::test_what_is_no_saved_run_is_refused_with_the_place_only[<lambda>-quality]
+
+48 of 49 caught
+
+G34 changes nothing: the hash of the saved run covers its project_id already, so the id still differs between projects.
+First run of the same list: 46 of 49 caught. G15 and G36 survived; test_the_latency_is_the_95th_percentile and test_every_rule_draws_from_a_stream_of_its_own were added for them.

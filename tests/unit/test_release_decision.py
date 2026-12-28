@@ -358,6 +358,14 @@ def test_the_latency_limit(latency: float, verdict: str) -> None:
     assert ("latency_above_limit" in _codes(decision)) == (verdict == "fail")
 
 
+def test_the_latency_is_the_95th_percentile() -> None:
+    """120 answers of 10 to 400 ms, each three times: between the 114th and the 115th."""
+    run = saved_run(more=lambda arm, case, repeat: {"latency_ms": 10.0 * (case + 1)})
+    decision = decide(run, policy(quality=[], latency={"max_p95_ms": 500}), None)
+    assert _rule(decision, "latency:p95_ms")["value"] == pytest.approx(380.5)
+    assert decision.artifact["arms"]["candidate"]["p95_ms"] == pytest.approx(380.5)
+
+
 @pytest.mark.parametrize(
     ("verdict", "expected"),
     [
@@ -662,6 +670,17 @@ def test_the_interval_of_a_mean_is_near_the_known_one() -> None:
     spread = math.sqrt(math.fsum((v - middle) ** 2 for v in values) / 200 / 200)
     assert low == pytest.approx(middle - 1.96 * spread, abs=0.02)
     assert high == pytest.approx(middle + 1.96 * spread, abs=0.02)
+
+
+def test_every_rule_draws_from_a_stream_of_its_own() -> None:
+    values = [float(n % 7) for n in range(40)]
+
+    def drawn(seed: int, name: str) -> tuple[float, float]:
+        return mean_interval(values, level=0.95, resamples=1000, seed=seed, name=name)
+
+    assert drawn(1, "one") == drawn(1, "one")
+    assert len({drawn(1, name) for name in ("one", "two", "three")}) > 1
+    assert len({drawn(seed, "one") for seed in (1, 2, 3)}) > 1
 
 
 def test_paired_intervals_keep_the_arms_of_a_case_together() -> None:
