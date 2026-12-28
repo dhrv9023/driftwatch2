@@ -24,6 +24,7 @@ NAMES = [f"{ENV_PREFIX}{field}".upper() for field in Settings.model_fields]
 # example file (which holds no secret) leave these out. Their own tests are at the end.
 SECRET_NAMES = [
     "DRIFTWATCH_REDIS_PASSWORD",
+    "DRIFTWATCH_DATABASE_OWNER_PASSWORD",
     "DRIFTWATCH_DATABASE_PASSWORD",
     "DRIFTWATCH_SAMPLE_API_TOKEN",
 ]
@@ -35,6 +36,7 @@ WORD_NAMES = {
         "redis_host",
         "database_host",
         "database_name",
+        "database_owner_user",
         "database_user",
         "stream_prefix",
         "judge_model",
@@ -79,7 +81,9 @@ def test_defaults_are_safe() -> None:
         "database_host": "127.0.0.1",
         "database_port": 5432,
         "database_name": "driftwatch",
-        "database_user": "driftwatch",
+        "database_owner_user": "driftwatch",
+        "database_owner_password": None,
+        "database_user": "driftwatch_app",
         "database_password": None,
         "redis_fsync_wait": "off",
         "auth_mode": "token",
@@ -715,6 +719,25 @@ def test_required_secrets_are_checked_by_name_only(monkeypatch: pytest.MonkeyPat
 def test_an_empty_secret_stops_startup(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(name, "")
     assert name in _problems()
+
+
+def test_the_application_is_not_the_owner_of_the_database(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Audit finding F1: the services had the role that owns the tables (P6-D26)."""
+    assert Settings().database_user != Settings().database_owner_user
+    _set(monkeypatch, database_user="same_name", database_owner_user="same_name")
+    problems = _problems()
+    assert list(problems) == ["DRIFTWATCH_DATABASE_USER"]
+    assert "same_name" not in str(problems)
+
+
+def test_the_two_database_passwords_differ(monkeypatch: pytest.MonkeyPatch) -> None:
+    secret = "p" + secrets.token_hex(12)
+    _set(monkeypatch, database_password=secret, database_owner_password=secret)
+    problems = _problems()
+    assert list(problems) == ["DRIFTWATCH_DATABASE_PASSWORD"]
+    assert secret not in str(problems)
+    _set(monkeypatch, database_owner_password="s" * 15)
+    assert list(_problems()) == ["DRIFTWATCH_DATABASE_OWNER_PASSWORD"]
 
 
 def test_the_example_file_never_holds_a_secret() -> None:

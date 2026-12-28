@@ -42,6 +42,7 @@ class Stack:
     name: str = field(default_factory=lambda: f"dwtest{secrets.token_hex(4)}")
     redis_password: str = field(default_factory=lambda: secrets.token_urlsafe(24))
     database_password: str = field(default_factory=lambda: secrets.token_urlsafe(24))
+    owner_password: str = field(default_factory=lambda: secrets.token_urlsafe(24))
     token: str = field(default_factory=lambda: secrets.token_urlsafe(32))
     api_port: int = field(default_factory=free_port)
     redis_port: int = field(default_factory=free_port)
@@ -65,6 +66,7 @@ class Stack:
         return base | {
             "DRIFTWATCH_REDIS_PASSWORD": self.redis_password,
             "DRIFTWATCH_DATABASE_PASSWORD": self.database_password,
+            "DRIFTWATCH_DATABASE_OWNER_PASSWORD": self.owner_password,
             "DRIFTWATCH_PROJECT_TOKEN_HASHES": json.dumps(hashes),
             "DW_REDIS_APPENDFSYNC": self.appendfsync,
             "DW_REDIS_FSYNC_WAIT": self.fsync_wait,
@@ -94,6 +96,10 @@ class Stack:
             "DRIFTWATCH_DATABASE_PORT": str(self.postgres_port),
             "DRIFTWATCH_DATABASE_PASSWORD": self.database_password,
         }
+
+    def owner_env(self) -> dict[str, str]:
+        """The same with the password of the role that owns the tables, as a migration has it."""
+        return self.settings_env() | {"DRIFTWATCH_DATABASE_OWNER_PASSWORD": self.owner_password}
 
     def compose(self, *args: str, check: bool = True, timeout: float = 300) -> str:
         docker = shutil.which("docker")
@@ -162,6 +168,7 @@ class Stack:
         return self.compose("exec", "-T", "redis", "sh", "-c", script, "redis-cli", *args).strip()
 
     def psql(self, sql: str) -> str:
+        """As the owner of the tables, a superuser: an operator, not the application."""
         return self.compose(
             "exec",
             "-T",

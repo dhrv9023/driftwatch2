@@ -7,10 +7,12 @@ error. A vector is passed as text and cast, which needs no extra package.
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Final, Protocol
+from typing import Any, Final, Protocol
 
+import psycopg
+from driftwatch_core.database_role import is_powerful
 from driftwatch_core.settings import Settings, require_secrets
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import Engine, create_engine, event, text
 from sqlalchemy.engine import URL
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -56,7 +58,7 @@ def make_engine(settings: Settings) -> Engine:
         port=settings.database_port,
         database=settings.database_name,
     )
-    return create_engine(
+    engine = create_engine(
         url,
         pool_pre_ping=True,
         connect_args={
@@ -64,6 +66,18 @@ def make_engine(settings: Settings) -> Engine:
             "options": "-c timezone=UTC -c statement_timeout=10000",
         },
     )
+
+    @event.listens_for(engine, "connect")
+    def _refuse(connection: Any, _record: Any) -> None:
+        """As in driftwatch_ingest.connections, which this application does not depend on."""
+        try:
+            powerful = is_powerful(connection)
+        finally:
+            connection.rollback()
+        if powerful:
+            raise psycopg.OperationalError("the role of the application has too much power")
+
+    return engine
 
 
 class PgStore:

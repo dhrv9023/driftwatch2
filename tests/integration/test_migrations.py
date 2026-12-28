@@ -148,11 +148,11 @@ def test_0006_adds_the_release_tables_and_keeps_everything_else(stack: Stack) ->
     rows = "SELECT count(*) FROM request_observations WHERE project_id = 'migration-0003'"
     stack.psql(INSERT_THREE_FORMS)
     all_tables = int(stack.psql(others))
-    assert [stack.psql(sql) for sql in (tables, function, triggers)] == ["2", "1", "2"]
+    assert [stack.psql(sql) for sql in (tables, function, triggers)] == ["2", "1", "3"]
     _alembic(stack, "downgrade", "0005")
     assert [stack.psql(sql) for sql in (tables, function, triggers)] == ["0", "0", "0"]
-    assert int(stack.psql(others)) == all_tables - 2
+    assert int(stack.psql(others)) == all_tables - 3  # Also release_runs of 0007.
     _alembic(stack, "upgrade", "head")
-    assert [stack.psql(sql) for sql in (tables, function, triggers)] == ["2", "1", "2"]
+    assert [stack.psql(sql) for sql in (tables, function, triggers)] == ["2", "1", "3"]
     assert stack.psql(rows) == "3"
     stack.psql(REMOVE_THEM)

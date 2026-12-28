@@ -40,6 +40,7 @@ REGISTRY_KINDS = ("prompt", "model", "retrieval", "release")
 OUTCOMES = ("pass", "regression", "invalid", "inconclusive")
 MAX_CONTENT_BYTES = 65_536
 MAX_ARTIFACT_BYTES = 1_048_576
+MAX_RUN_BYTES = 16_777_216
 
 
 def _in(column: str, values: tuple[str, ...]) -> str:
@@ -244,6 +245,19 @@ registry_versions = Table(
     CheckConstraint(_in("kind", REGISTRY_KINDS), name="kind"),
     CheckConstraint("version BETWEEN 1 AND 999999999", name="version"),
     CheckConstraint(f"octet_length(content) <= {MAX_CONTENT_BYTES}", name="size"),
+    CheckConstraint(_hash_of("content"), name="hash"),
+)
+
+release_runs = Table(
+    "release_runs",
+    metadata,
+    Column("project_id", Text, ForeignKey("projects.project_id"), primary_key=True),
+    Column("content_sha256", Text, primary_key=True),
+    Column("run_id", UUID(as_uuid=True), nullable=False),
+    Column("content", Text, nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False, server_default=func.now()),
+    UniqueConstraint("run_id", name="uq_release_runs_run_id"),
+    CheckConstraint(f"octet_length(content) <= {MAX_RUN_BYTES}", name="size"),
     CheckConstraint(_hash_of("content"), name="hash"),
 )
 

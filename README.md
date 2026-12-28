@@ -57,11 +57,11 @@ This needs Docker with Linux containers, and about 3.8 GiB of memory for it. Eve
    uv run --locked poe new-token sample-rag
    ```
 
-2. Set four variables in your shell, never in a tracked file:
+2. Set five variables in your shell, never in a tracked file:
 
    | Variable | Value |
    |---|---|
-   | `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD` | two different random texts, 16 characters or more |
+   | `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD`, `DRIFTWATCH_DATABASE_OWNER_PASSWORD` | three different random texts, 16 characters or more. Only PostgreSQL and the migration get the last one; coming from an older version, see [the release gate](docs/phase-6/release-gate.md#the-two-database-roles) |
    | `DRIFTWATCH_PROJECT_TOKEN_HASHES` | the printed entry, `{"sample-rag": "..."}` |
    | `DRIFTWATCH_SAMPLE_API_TOKEN` | the printed token |
 

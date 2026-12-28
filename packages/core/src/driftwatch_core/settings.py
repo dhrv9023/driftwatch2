@@ -139,7 +139,11 @@ class Settings(BaseModel):
     database_host: Annotated[str, _HOST] = "127.0.0.1"
     database_port: _Whole = _number(1, 65535, 5432)
     database_name: Annotated[str, _SQL_NAME] = "driftwatch"
-    database_user: Annotated[str, _SQL_NAME] = "driftwatch"
+    # The role that owns the tables (P6-D26). Only a migration uses it; no service has its password.
+    database_owner_user: Annotated[str, _SQL_NAME] = "driftwatch"
+    database_owner_password: _Secret | None = None
+    # The role of every service and command. It cannot change a released version.
+    database_user: Annotated[str, _SQL_NAME] = "driftwatch_app"
     database_password: _Secret | None = None
     # local: wait for the write to reach the disk before saying queued (WAITAOF, ADR-0018 D9).
     redis_fsync_wait: FsyncWait = "off"
@@ -215,6 +219,23 @@ class Settings(BaseModel):
     def _no_open_door_in_production(cls, value: str, info: ValidationInfo) -> str:
         if value == "disabled" and info.data.get("environment") == "production":
             raise ValueError("must not be disabled when the environment is production")
+        return value
+
+    @field_validator("database_user")
+    @classmethod
+    def _the_application_is_not_the_owner(cls, value: str, info: ValidationInfo) -> str:
+        if value == info.data.get("database_owner_user"):
+            raise ValueError("must not be the role that owns the database")
+        return value
+
+    @field_validator("database_password")
+    @classmethod
+    def _two_different_passwords(
+        cls, value: SecretStr | None, info: ValidationInfo
+    ) -> SecretStr | None:
+        owner = info.data.get("database_owner_password")
+        if value is not None and value == owner:
+            raise ValueError("must not be the password of the owner of the database")
         return value
 
     @field_validator("max_event_bytes")

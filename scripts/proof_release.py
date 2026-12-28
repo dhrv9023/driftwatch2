@@ -361,7 +361,12 @@ class Proof(phase3.Proof):
                 for path in DATASET.glob("cases-*.jsonl")
                 for line in path.read_text("utf-8").splitlines()
             ]
-            own = [self.stack.token, self.stack.database_password, self.stack.redis_password]
+            own = [
+                self.stack.token,
+                self.stack.database_password,
+                self.stack.owner_password,
+                self.stack.redis_password,
+            ]
             for channel, text in self.channels(f"privacy-{capture}").items():
                 self.check(f"there is something to search in: {channel}", len(text) > 0)
                 hits.setdefault(channel, {})[capture] = sum(

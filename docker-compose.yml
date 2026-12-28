@@ -5,7 +5,9 @@
 # The optional profile "observe" adds Prometheus and Grafana (ADR-0020 D21 to D23). Both read only:
 #   docker compose --profile observe up --wait
 # Every port binds to 127.0.0.1 only. Passwords come from the environment and are required:
-#   DRIFTWATCH_REDIS_PASSWORD, DRIFTWATCH_DATABASE_PASSWORD (16 characters or more)
+#   DRIFTWATCH_REDIS_PASSWORD, DRIFTWATCH_DATABASE_PASSWORD, DRIFTWATCH_DATABASE_OWNER_PASSWORD
+#   (three different ones, 16 characters or more). The last one belongs to the role that owns the
+#   tables; only PostgreSQL itself and the migration get it (ADR-0022, P6-D26).
 # Names that only Compose reads start with DW_, because the services refuse unknown DRIFTWATCH_ names.
 name: driftwatch
 
@@ -60,7 +62,7 @@ services:
     environment:
       POSTGRES_USER: driftwatch
       POSTGRES_DB: driftwatch
-      POSTGRES_PASSWORD: ${DRIFTWATCH_DATABASE_PASSWORD:?set DRIFTWATCH_DATABASE_PASSWORD}
+      POSTGRES_PASSWORD: ${DRIFTWATCH_DATABASE_OWNER_PASSWORD:?set DRIFTWATCH_DATABASE_OWNER_PASSWORD}
     ports:
       - "127.0.0.1:${DW_POSTGRES_PORT:-5432}:5432"
     volumes:
@@ -75,6 +77,9 @@ services:
     <<: *app
     restart: "no"
     command: ["alembic", "upgrade", "head"]
+    environment:
+      <<: *app-env
+      DRIFTWATCH_DATABASE_OWNER_PASSWORD: ${DRIFTWATCH_DATABASE_OWNER_PASSWORD:?set DRIFTWATCH_DATABASE_OWNER_PASSWORD}
     depends_on:
       postgres:
         condition: service_healthy

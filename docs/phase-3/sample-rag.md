@@ -11,7 +11,7 @@ question -> sample-app -> embed -> pgvector (top 4) -> prompt -> chat model -> a
 
 ## Run it
 
-Set these in your shell, never in a tracked file: `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD`, and the token of project `sample-rag` in two forms. `uv run --locked poe new-token sample-rag` prints both: the hash goes into `DRIFTWATCH_PROJECT_TOKEN_HASHES`, the token into `DRIFTWATCH_SAMPLE_API_TOKEN`.
+Set these in your shell, never in a tracked file: `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD`, `DRIFTWATCH_DATABASE_OWNER_PASSWORD`, and the token of project `sample-rag` in two forms. `uv run --locked poe new-token sample-rag` prints both: the hash goes into `DRIFTWATCH_PROJECT_TOKEN_HASHES`, the token into `DRIFTWATCH_SAMPLE_API_TOKEN`.
 
 ```text
 docker compose --profile sample up --build --wait

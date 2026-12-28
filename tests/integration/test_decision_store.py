@@ -17,7 +17,7 @@ from driftwatch_ingest.registry import Corrupt
 from driftwatch_ingest.store import MAX_ARTIFACT_BYTES
 from release_support import policy, saved_run
 from sqlalchemy import Connection, Engine, text
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, ProgrammingError
 from stack import Stack
 
 pytestmark = pytest.mark.integration
@@ -83,10 +83,14 @@ def test_a_policy_version_keeps_its_content_once_it_was_used(engine: Engine, pro
         "TRUNCATE release_decisions",
     ],
 )
-def test_sql_cannot_change_a_decision(engine: Engine, project: str, statement: str) -> None:
+def test_sql_cannot_change_a_decision(
+    engine: Engine, owner: Engine, project: str, statement: str
+) -> None:
     DecisionStore(engine).add(_artifact(project))
     values = {"p": project} if ":p" in statement else {}
-    with pytest.raises(IntegrityError, match="append only"), engine.begin() as connection:
+    with pytest.raises(ProgrammingError, match="permission denied"), engine.begin() as connection:
+        connection.execute(text(statement), values)
+    with pytest.raises(IntegrityError, match="append only"), owner.begin() as connection:
         connection.execute(text(statement), values)
 
 
@@ -123,12 +127,12 @@ def _unlocked(connection: Connection) -> None:
     ],
 )
 def test_a_change_behind_the_triggers_breaks_the_chain(
-    engine: Engine, project: str, statement: str, expected: str
+    engine: Engine, owner: Engine, project: str, statement: str, expected: str
 ) -> None:
     store = DecisionStore(engine)
     for value in (0.1, 0.2, 0.3):
         store.add(_artifact(project, value))
-    with engine.connect() as connection:
+    with owner.connect() as connection:
         outer = connection.begin()
         try:
             _unlocked(connection)
@@ -141,26 +145,31 @@ def test_a_change_behind_the_triggers_breaks_the_chain(
     assert store.check()[1] == []
 
 
-def test_a_changed_artifact_is_not_given_out(engine: Engine, project: str) -> None:
+def test_a_changed_artifact_is_not_given_out(engine: Engine, owner: Engine, project: str) -> None:
     """The change is committed for the read, then put right again."""
     store, artifact = DecisionStore(engine), _artifact(project)
     store.add(artifact)
     rule = "ck_release_decisions_hash"
     condition = "artifact_sha256 = encode(sha256(convert_to(artifact, 'UTF8')), 'hex')"
     change = text("UPDATE release_decisions SET artifact = :a WHERE project_id = :p")
-    with engine.begin() as connection:
+    with owner.begin() as connection:
         _unlocked(connection)
         connection.execute(change, {"a": artifact + " ", "p": project})
     try:
         with pytest.raises(Corrupt):
             store.get(project, _id(artifact))
     finally:
-        with engine.begin() as connection:
+        with owner.begin() as connection:
             connection.execute(change, {"a": artifact, "p": project})
             connection.execute(
                 text(f"ALTER TABLE release_decisions ADD CONSTRAINT {rule} CHECK ({condition})")
             )
-            connection.execute(text("ALTER TABLE release_decisions ENABLE TRIGGER USER"))
+            connection.execute(
+                text(
+                    "ALTER TABLE release_decisions"
+                    " ENABLE ALWAYS TRIGGER release_decisions_append_only"
+                )
+            )
     assert store.get(project, _id(artifact)) is not None
 
 

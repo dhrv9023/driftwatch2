@@ -23,9 +23,26 @@ The folder then holds `saved-run.json` (every observation, no text), `decision.j
 
 ## Releases and versions
 
-A release is a prompt, a model with its digest, runtime and parameters, and a retrieval configuration. The registry gives the numbers: the same content keeps its number, other content gets the next one. Nobody can change or remove a version, in the code or by SQL. A model that is pulled again under the same tag has another digest and so another version; the old release then ends as `metadata_mismatch` until it is registered again. What the runtime does not report is stored as unknown, and such a release cannot pass.
+A release is a prompt, a model with its digest, runtime and parameters, and a retrieval configuration. The registry gives the numbers: the same content keeps its number, other content gets the next one. No code changes or removes a version, and the database role of the application has no right to; what the owner of the database can still do is under [the two database roles](#the-two-database-roles). A model that is pulled again under the same tag has another digest and so another version; the old release then ends as `metadata_mismatch` until it is registered again. What the runtime does not report is stored as unknown, and such a release cannot pass.
 
 A prompt that holds something like a credential or an address is refused.
+
+## The two database roles
+
+| Role | Settings | Who has its password | What it may do |
+|---|---|---|---|
+| Application, `driftwatch_app` | `DRIFTWATCH_DATABASE_USER`, `DRIFTWATCH_DATABASE_PASSWORD` | API, worker, sample application, every command | read and add rows; change captured content (retention) and the end of an evaluation run; nothing else. It is no superuser and owns nothing |
+| Owner, `driftwatch` | `DRIFTWATCH_DATABASE_OWNER_USER`, `DRIFTWATCH_DATABASE_OWNER_PASSWORD` | PostgreSQL itself and the migration | everything |
+
+Every migration makes the application role, or corrects it, and gives it exactly the listed rights; doing it again changes nothing. A service that is given a role with more power refuses to connect. It then behaves as if PostgreSQL were away: the API still accepts events, the worker waits, and nothing is lost.
+
+Coming from a version before these roles: the password that the database already has belongs to the owner now. Set `DRIFTWATCH_DATABASE_OWNER_PASSWORD` to it, choose a new `DRIFTWATCH_DATABASE_PASSWORD`, and start with `docker compose up --build --wait`; the migration makes the role and all rows stay.
+
+What this gives and what it does not:
+
+- The application cannot change or remove a version, a stored run or a decision, whatever a bug or a stolen application password makes it try. The attempts are in `tests/integration/test_database_roles.py`.
+- Whoever has the password of the owner can do everything, also write a version and its hash anew. Triggers stop only a mistake there. This cannot be prevented inside the database, only noticed from outside.
+- `uv run --locked poe check-registry` computes every hash again, checks the chain of the decisions and the releases that they name, and prints the digest of the registry. With `--write FILE` it keeps a listing for Git, and with `--expect FILE` it compares: a version that was written anew then shows. Somebody who changes the database and the listing in Git together is not found by it; the history of Git is then the only witness.
 
 ## Exit codes
 

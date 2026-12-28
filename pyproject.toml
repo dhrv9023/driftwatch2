@@ -80,6 +80,8 @@ proof-release = "python scripts/proof_release.py"
 release-register = "python scripts/register_release.py"
 # Committed release decisions against their saved runs; --database also checks the chain.
 check-decisions = "python scripts/check_decisions.py"
+# Every registered version, stored run and decision against its hash; prints the registry digest.
+check-registry = "python scripts/check_registry.py"
 # The Phase 4 proof: every gate end to end, with outages; writes ids, counts and checks.
 proof-observability = "python scripts/proof_observability.py"
 proof-observability-live = "python scripts/proof_observability.py --live"

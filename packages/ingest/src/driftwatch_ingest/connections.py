@@ -1,14 +1,16 @@
 """Clients for Redis and PostgreSQL, built from settings. A secret is never put in a URL string."""
 
-from typing import Final
+from typing import Any, Final
 
+import psycopg
 import redis
 import redis.asyncio
 import redis.asyncio.retry
 import redis.retry
+from driftwatch_core.database_role import is_powerful
 from driftwatch_core.settings import Settings, require_secrets
 from redis.backoff import NoBackoff
-from sqlalchemy import Engine, create_engine
+from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.engine import URL
 
 SOCKET_TIMEOUT_S: Final = 2.0
@@ -51,7 +53,7 @@ def make_redis(settings: Settings) -> redis.Redis:
 
 
 def database_url(settings: Settings) -> URL:
-    """A URL object: its password is hidden when it is printed."""
+    """The application's own role. A URL object: its password is hidden when it is printed."""
     require_secrets(settings, "database_password")
     assert settings.database_password is not None  # noqa: S101 - narrowed for the type checker
     return URL.create(
@@ -64,13 +66,47 @@ def database_url(settings: Settings) -> URL:
     )
 
 
-def make_engine(settings: Settings) -> Engine:
-    """A pooled engine. Times are UTC for every connection (ADR-0018 D15)."""
+def _engine(url: URL) -> Engine:
     return create_engine(
-        database_url(settings),
+        url,
         pool_pre_ping=True,
         connect_args={
             "connect_timeout": int(CONNECT_TIMEOUT_S),
             "options": "-c timezone=UTC",
         },
     )
+
+
+def make_engine(settings: Settings) -> Engine:
+    """A pooled engine. Times are UTC for every connection (ADR-0018 D15)."""
+    return without_power(_engine(database_url(settings)))
+
+
+def make_owner_engine(settings: Settings) -> Engine:
+    """For migrations only: the role that owns the tables (P6-D26)."""
+    require_secrets(settings, "database_owner_password", "database_password")
+    assert settings.database_owner_password is not None  # noqa: S101 - narrowed for the type checker
+    return _engine(
+        database_url(settings).set(
+            username=settings.database_owner_user,
+            password=settings.database_owner_password.get_secret_value(),
+        )
+    )
+
+
+def without_power(engine: Engine) -> Engine:
+    """Every new connection fails if its role could change a released version (P6-D28).
+
+    The error is that of a database that is not there, so the API answers 503 and the worker
+    waits: nothing is accepted for storage under such a role, and nothing is lost."""
+
+    @event.listens_for(engine, "connect")
+    def _refuse(connection: Any, _record: Any) -> None:
+        try:
+            powerful = is_powerful(connection)
+        finally:
+            connection.rollback()  # The question must not leave a transaction open.
+        if powerful:
+            raise psycopg.OperationalError("the role of the application has too much power")
+
+    return engine

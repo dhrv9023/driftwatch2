@@ -436,6 +436,7 @@ class Stack:
     name: str = field(default_factory=lambda: f"dwp217{secrets.token_hex(4)}")
     redis_password: str = field(default_factory=lambda: secrets.token_urlsafe(24))
     database_password: str = field(default_factory=lambda: secrets.token_urlsafe(24))
+    owner_password: str = field(default_factory=lambda: secrets.token_urlsafe(24))
     token: str = field(default_factory=lambda: secrets.token_urlsafe(32))
     api_port: int = field(default_factory=free_port)
     redis_port: int = field(default_factory=free_port)
@@ -448,6 +449,7 @@ class Stack:
         return base | {
             "DRIFTWATCH_REDIS_PASSWORD": self.redis_password,
             "DRIFTWATCH_DATABASE_PASSWORD": self.database_password,
+            "DRIFTWATCH_DATABASE_OWNER_PASSWORD": self.owner_password,
             "DRIFTWATCH_PROJECT_TOKEN_HASHES": json.dumps(hashes),
             "DW_RATE_LIMIT_EVENTS_PER_SECOND": "1000000",
             "DW_API_PORT": str(self.api_port),

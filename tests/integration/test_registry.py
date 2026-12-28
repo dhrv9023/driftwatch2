@@ -12,7 +12,7 @@ from driftwatch_ingest.evaluations import WriteFailed
 from driftwatch_ingest.registry import Corrupt, NotRegistrable, Registry, read_version
 from driftwatch_ingest.store import MAX_CONTENT_BYTES
 from sqlalchemy import Engine, text
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, ProgrammingError
 from stack import Stack
 
 pytestmark = pytest.mark.integration
@@ -78,11 +78,16 @@ def test_an_unknown_version_and_one_of_another_project_look_the_same(
         " ON CONFLICT (project_id, kind, name, version) DO UPDATE SET content = 'x'",
     ],
 )
-def test_sql_cannot_change_a_version(engine: Engine, project: str, statement: str) -> None:
+def test_sql_cannot_change_a_version(
+    engine: Engine, owner: Engine, project: str, statement: str
+) -> None:
+    """The application has no right to it; for the owner of the table the trigger says no."""
     registry = Registry(engine)
     kept = registry.register(project, "prompt", "answer", '{"a":1}')[0]
     values = {"p": project} if ":p" in statement else {}
-    with pytest.raises(IntegrityError, match="append only"), engine.begin() as connection:
+    with pytest.raises(ProgrammingError, match="permission denied"), engine.begin() as connection:
+        connection.execute(text(statement), values)
+    with pytest.raises(IntegrityError, match="append only"), owner.begin() as connection:
         connection.execute(text(statement), values)
     assert registry.get(project, "prompt", "answer", 1) == kept
 
@@ -157,12 +162,14 @@ def test_registrations_at_the_same_time_take_turns(engine: Engine, project: str)
     assert len({(version.content, version.version) for version, _ in made}) == 4
 
 
-def test_a_row_changed_behind_the_triggers_is_found(engine: Engine, project: str) -> None:
+def test_a_row_changed_behind_the_triggers_is_found(
+    engine: Engine, owner: Engine, project: str
+) -> None:
     """The owner of the database can switch a trigger off and drop a rule. The hash tells.
 
     All in one transaction that is taken back."""
     Registry(engine).register(project, "prompt", "n", '{"a":1}')
-    with engine.connect() as connection:
+    with owner.connect() as connection:
         outer = connection.begin()
         connection.execute(text("ALTER TABLE registry_versions DISABLE TRIGGER USER"))
         connection.execute(

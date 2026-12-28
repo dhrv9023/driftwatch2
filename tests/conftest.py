@@ -14,6 +14,9 @@ for helpers in (HERE / "unit", HERE / "integration", HERE.parent / "scripts"):
     sys.path.insert(0, str(helpers))
 
 from ci_annotation import annotation  # noqa: E402
+from driftwatch_core.settings import load_settings  # noqa: E402
+from driftwatch_ingest.connections import make_owner_engine  # noqa: E402
+from sqlalchemy import Engine  # noqa: E402
 from stack import Stack, WorkerProcess  # noqa: E402
 
 
@@ -22,6 +25,17 @@ def stack() -> Iterator[Stack]:
     """One Compose stack for the whole integration session."""
     with Stack() as running:
         yield running
+
+
+@pytest.fixture
+def owner(stack: Stack) -> Iterator[Engine]:
+    """The role that owns the tables, for what only an operator could do. No service has it."""
+    with pytest.MonkeyPatch.context() as patch:
+        for name, value in stack.owner_env().items():
+            patch.setenv(name, value)
+        built = make_owner_engine(load_settings(env_file=None))
+    yield built
+    built.dispose()
 
 
 @pytest.fixture

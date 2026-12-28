@@ -12,7 +12,7 @@ from uuid import UUID
 from driftwatch_core.settings import Settings
 from sqlalchemy import Engine, create_engine, text
 
-from driftwatch_ingest.connections import CONNECT_TIMEOUT_S, database_url
+from driftwatch_ingest.connections import CONNECT_TIMEOUT_S, database_url, without_power
 from driftwatch_ingest.decisions import read_decision
 
 QUERY_CONNECTIONS: Final = 4
@@ -132,7 +132,7 @@ def make_query_engine(settings: Settings) -> Engine:
         "-c timezone=UTC -c default_transaction_read_only=on"
         f" -c statement_timeout={settings.query_timeout_ms}"
     )
-    return create_engine(
+    engine = create_engine(
         database_url(settings),
         pool_size=QUERY_CONNECTIONS,
         max_overflow=0,
@@ -147,6 +147,7 @@ def make_query_engine(settings: Settings) -> Engine:
             "keepalives_count": 3,
         },
     )
+    return without_power(engine)
 
 
 # ----- evaluation runs (ADR-0021 D16)

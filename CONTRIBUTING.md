@@ -71,7 +71,7 @@ The evaluation dataset and the labelling kit (Phase 5) have tasks of their own: 
 
 Other tasks: `uv run --locked poe new-token <project_id>` prints a project token and the hash for `DRIFTWATCH_PROJECT_TOKEN_HASHES`; `uv run --locked poe reconcile` prints the reconciliation counts of a running stack (see [docs/phase-2/durability.md](docs/phase-2/durability.md)).
 
-To run the stack yourself, set `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD` (16 characters or more each) and `DRIFTWATCH_PROJECT_TOKEN_HASHES` in your environment, never in a tracked file, then `docker compose up --build --wait`. The API listens on `127.0.0.1:8000`. README.md, "Run it", has the commands for the whole system with dashboards.
+To run the stack yourself, set `DRIFTWATCH_REDIS_PASSWORD`, `DRIFTWATCH_DATABASE_PASSWORD`, `DRIFTWATCH_DATABASE_OWNER_PASSWORD` (three different texts, 16 characters or more each) and `DRIFTWATCH_PROJECT_TOKEN_HASHES` in your environment, never in a tracked file, then `docker compose up --build --wait`. The API listens on `127.0.0.1:8000`. README.md, "Run it", has the commands for the whole system with dashboards.
 
 ## Branches and commits
 
