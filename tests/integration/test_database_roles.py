@@ -356,6 +356,8 @@ def test_a_new_password_is_taken_over_and_never_sent_as_text(scratch: Scratch) -
     scratch.upgrade()
     old = scratch.settings()
     scratch.password = secrets.token_urlsafe(24)
+    # Without this the server logs no statement, and nothing could be found in its log.
+    scratch.stack.psql(f"ALTER DATABASE {scratch.name} SET log_statement = 'all'")
     scratch.upgrade()
     _registers(scratch.settings())
     engine = make_engine(old)
@@ -363,6 +365,7 @@ def test_a_new_password_is_taken_over_and_never_sent_as_text(scratch: Scratch) -
         engine.connect()
     engine.dispose()
     logs = scratch.stack.compose("logs", "postgres")
+    assert f'ALTER ROLE "{scratch.role}" WITH LOGIN' in logs
     assert scratch.password not in logs
     stored = scratch.stack.psql(
         f"SELECT left(rolpassword, 14) FROM pg_authid WHERE rolname = '{scratch.role}'"
