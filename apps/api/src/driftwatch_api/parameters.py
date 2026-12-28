@@ -93,8 +93,16 @@ def identifier(value: str, name: str) -> str:
 
 
 def run_id(value: str) -> UUID:
+    return _uuid(value, "run_id")
+
+
+def decision_id(value: str) -> UUID:
+    return _uuid(value, "decision_id")
+
+
+def _uuid(value: str, name: str) -> UUID:
     """The usual form of a UUID only: ``UUID()`` would also take braces and a URN."""
-    return UUID(value) if _UUID.match(value) else _invalid("run_id")
+    return UUID(value) if _UUID.match(value) else _invalid(name)
 
 
 def window(values: dict[str, str], now: datetime) -> Window:

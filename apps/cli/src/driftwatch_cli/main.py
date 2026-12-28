@@ -1,8 +1,10 @@
-"""``driftwatch health`` and ``driftwatch eval run`` (gate P5-12, ADR-0021 D17).
+"""``driftwatch health``, ``eval run`` and ``release check`` (ADR-0021 D17, ADR-0022 D18).
 
 The exit codes are fixed: 0 good, 1 unexpected error, 2 wrong usage, 3 a needed service is not
 ready, 4 the dataset or a setting is refused, 5 the run finished with incomplete cases,
-6 degraded. Results go to the standard output, everything else to the standard error.
+6 degraded. ``release check`` has 0 pass, 10 policy regression, 11 invalid or incomplete and
+12 inconclusive; 1 to 4 mean the same as above. Results go to the standard output, everything
+else to the standard error.
 """
 
 import argparse
@@ -17,11 +19,15 @@ import httpx
 from driftwatch_core.log_config import configure_logging
 from driftwatch_core.settings import ConfigurationError, load_settings
 from driftwatch_evaluations.files import Refused
+from driftwatch_evaluations.release import policy as release_policy
+from driftwatch_evaluations.release.decision import Decision
+from driftwatch_evaluations.release.report import KINDS
+from driftwatch_evaluations.release.saved import BadRun
 from driftwatch_evaluations.runner import MAX_REPEATS
 from driftwatch_ingest.evaluations import WriteFailed
 from driftwatch_providers import ProviderError
 
-from driftwatch_cli import evaluation
+from driftwatch_cli import evaluation, release
 
 DEFAULT_API: Final = "http://127.0.0.1:8000"
 
@@ -34,6 +40,9 @@ class Exit(IntEnum):
     REFUSED = 4
     INCOMPLETE = 5
     DEGRADED = 6
+    REGRESSION = 10
+    INVALID = 11
+    INCONCLUSIVE = 12
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -63,21 +72,57 @@ def _parser() -> argparse.ArgumentParser:
     run_one.add_argument("--project", default=None, help="default: DRIFTWATCH_SAMPLE_PROJECT_ID")
     run_one.add_argument("--output", type=Path, default=Path("evaluation-run.json"))
     run_one.add_argument("--store", action="store_true", help="also keep the run in PostgreSQL")
+
+    gate = commands.add_parser("release", help="the release gate", allow_abbrev=False)
+    checks = gate.add_subparsers(dest="action", required=True)
+    check = checks.add_parser(
+        "check", help="compare two registered releases under a policy", allow_abbrev=False
+    )
+    check.add_argument("--baseline", help="a registered release, as name@version")
+    check.add_argument("--candidate", help="a registered release, as name@version")
+    check.add_argument("--saved-run", type=Path, help="decide on this run instead of a new one")
+    check.add_argument("--store", action="store_true", help="with --saved-run: keep the decision")
+    check.add_argument("--dataset", type=Path, required=True, help="folder with dataset.json")
+    check.add_argument("--policy", type=Path, required=True, help="a file of release/policies")
+    check.add_argument(
+        "--repeats",
+        type=_release_repeats,
+        default=None,
+        help=f"1 to {release_policy.MAX_REPEATS}; default: the minimum of the policy",
+    )
+    check.add_argument("--project", default=None, help="default: DRIFTWATCH_SAMPLE_PROJECT_ID")
+    check.add_argument("--output", type=Path, default=Path("release-check"), help="a folder")
     return parser
 
 
-def _repeats(text: str) -> int:
-    if not (text.isascii() and text.isdigit() and 1 <= int(text[:9]) <= MAX_REPEATS):
-        raise argparse.ArgumentTypeError(f"must be a whole number from 1 to {MAX_REPEATS}")
+def _whole(text: str, largest: int) -> int:
+    if not (text.isascii() and text.isdigit() and 1 <= int(text[:9]) <= largest):
+        raise argparse.ArgumentTypeError(f"must be a whole number from 1 to {largest}")
     return int(text)
 
 
+def _repeats(text: str) -> int:
+    return _whole(text, MAX_REPEATS)
+
+
+def _release_repeats(text: str) -> int:
+    return _whole(text, release_policy.MAX_REPEATS)
+
+
 def main(arguments: Sequence[str] | None = None) -> int:
-    given = _parser().parse_args(arguments)
+    parser = _parser()
+    given = parser.parse_args(arguments)
+    if given.command == "release":
+        _check_usage(parser, given)
     try:
         if given.command == "health":
             return _health(given.api_url, as_json=given.json)
+        if given.command == "release":
+            return _release_check(given)
         return _eval_run(given)
+    except BadRun as error:
+        _say(f"invalid: no decision, the saved run cannot be read: {error}")
+        return Exit.INVALID
     except (ConfigurationError, Refused) as error:
         _say(f"refused: {error}")
         return Exit.REFUSED
@@ -139,6 +184,55 @@ def _eval_run(given: argparse.Namespace) -> int:
         )
     _print(f"written to {given.output.name}")
     return Exit.INCOMPLETE if run.incomplete else Exit.GOOD
+
+
+def _check_usage(parser: argparse.ArgumentParser, given: argparse.Namespace) -> None:
+    new = (given.baseline, given.candidate, given.repeats, given.project)
+    if given.saved_run is None:
+        if given.baseline is None or given.candidate is None:
+            parser.error("--baseline and --candidate are needed, or --saved-run")
+        if given.store:
+            parser.error("--store belongs to --saved-run; a new run is always stored")
+    elif any(value is not None for value in new):
+        parser.error("--saved-run has its releases, repeats and project already")
+
+
+def _release_check(given: argparse.Namespace) -> int:
+    settings = load_settings()
+    configure_logging(settings, sys.stderr)
+    options = release.Options(
+        dataset=given.dataset,
+        policy=given.policy,
+        output=given.output,
+        project=given.project,
+        repeats=given.repeats,
+    )
+    if given.saved_run is None:
+        made = release.check(settings, options, given.baseline, given.candidate)
+    else:
+        made = release.again(settings, options, given.saved_run, store=given.store)
+    _show(made)
+    _print(f"written to {given.output.name}")
+    return Exit(made.exit_code)
+
+
+def _show(made: Decision) -> None:
+    artifact = made.artifact
+    _print(f"decision {artifact['decision_id']}: {made.outcome} (exit code {made.exit_code})")
+    _print(f"evidence kind: {KINDS[artifact['evidence_kind']]}")
+    data, policy = artifact["dataset"], artifact["policy"]
+    _print(
+        f"{data['cases']} cases ({data['unreviewed_draft_cases']} unreviewed drafts), "
+        f"{artifact['run']['repeats']} repeats, policy {policy['policy_id']} {policy['version']}, "
+        f"A/A {artifact['aa']['status']}"
+    )
+    for reason in artifact["reasons"]:
+        _print(f"reason: {reason['code']}" + (f" at {reason['where']}" if reason["where"] else ""))
+    for rule in artifact["rules"]:
+        interval = rule["interval"]
+        shown = f"{interval[0]:.4g} to {interval[1]:.4g}" if interval else "no figures"
+        value = "" if rule["value"] is None else f"{rule['value']:.4g} in "
+        _print(f"{rule['rule']}: {rule['verdict']}  {value}{shown}, limit {rule['threshold']}")
 
 
 def _print(text: str) -> None:

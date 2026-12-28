@@ -13,6 +13,7 @@ from driftwatch_core.settings import Settings
 from sqlalchemy import Engine, create_engine, text
 
 from driftwatch_ingest.connections import CONNECT_TIMEOUT_S, database_url
+from driftwatch_ingest.decisions import read_decision
 
 QUERY_CONNECTIONS: Final = 4
 POOL_WAIT_S: Final = 1.0
@@ -248,6 +249,12 @@ class Reader:
         values = {"project": project, "run": run, "limit": MAX_RESULTS + 1}
         rows = self._rows(_EVALUATION_RUN, values)
         return rows[0] if rows else None
+
+    def release_decision(self, project: str, decision: UUID) -> str | None:
+        """The stored artifact as it was written. None: unknown, or another project's."""
+        with self._engine.connect() as connection:
+            found = read_decision(connection, project, decision)
+        return None if found is None else found.artifact
 
     def database_figures(self) -> tuple[int, int]:
         """The size of the database in bytes, and the connections to it."""

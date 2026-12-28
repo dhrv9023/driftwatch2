@@ -1,6 +1,8 @@
 """The query endpoints (gates P4-7 and P4-9; docs/phase-4/query-api.md) and the two for
-evaluation runs (ADR-0021 D16; docs/phase-5/evaluation.md)."""
+evaluation runs (ADR-0021 D16; docs/phase-5/evaluation.md), and the one for a comparison of two
+releases (F-46, gate P6-14; docs/phase-6/release-gate.md)."""
 
+import json
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -165,6 +167,26 @@ def query_router(
             return await queries.run(work)
 
         return await answered("evaluation", answer)
+
+    @router.get("/v1/comparisons/{decision_id}")
+    async def get_comparison(request: Request, decision_id: str) -> JSONResponse:
+        async def answer() -> dict[str, Any] | None:
+            query = asked(request)
+            wanted = parameters.decision_id(decision_id)
+
+            def work(reader: Reader) -> dict[str, Any] | None:
+                artifact = reader.release_decision(query.project, wanted)
+                if artifact is None:  # Unknown, or another project's: the same answer.
+                    return None
+                return {
+                    "api_version": API_VERSION,
+                    "project_id": query.project,
+                    "comparison": json.loads(artifact),
+                }
+
+            return await queries.run(work)
+
+        return await answered("comparison", answer)
 
     return router
 

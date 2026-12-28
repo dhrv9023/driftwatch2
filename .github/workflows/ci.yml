@@ -64,7 +64,7 @@ jobs:
           fi
       # uv also downloads the Python version named in .python-version.
       - run: uv sync --locked --all-packages
-      # Together these six run what `poe check` runs. Separate steps show which one failed.
+      # Together these seven run what `poe check` runs. Separate steps show which one failed.
       - name: Format check
         run: uv run --locked poe format-check
       - name: Lint

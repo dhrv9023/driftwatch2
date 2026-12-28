@@ -58,18 +58,9 @@ class DecisionStore:
                 if known != sha256:
                     raise DecisionRefused("this decision is stored with other content")
                 return False
-            other = connection.scalar(
-                select(func.count()).where(
-                    table.project_id == project_id,
-                    table.policy_id == policy["policy_id"],
-                    table.policy_version == policy["version"],
-                    table.policy_sha256 != policy["sha256"],
-                )
+            _refuse_policy(
+                connection, project_id, policy["policy_id"], policy["version"], policy["sha256"]
             )
-            if other:
-                raise DecisionRefused(
-                    "this policy version was used with other content; give it a new version"
-                )
             last = connection.execute(
                 select(table.sequence, table.chain_sha256)
                 .where(table.project_id == project_id)
@@ -93,25 +84,54 @@ class DecisionStore:
             )
         return True
 
+    def refuse_policy(self, project_id: str, policy_id: str, version: str, sha256: str) -> None:
+        """Asked before a long run, and again when its decision is stored."""
+        with transaction(self._engine) as connection:
+            _refuse_policy(connection, project_id, policy_id, version, sha256)
+
     def get(self, project_id: str, decision_id: uuid.UUID) -> StoredDecision | None:
         """None: unknown in this project, whatever other projects have."""
-        table = release_decisions.c
         with transaction(self._engine) as connection:
-            row = connection.execute(
-                select(table.artifact, table.artifact_sha256).where(
-                    table.project_id == project_id, table.decision_id == decision_id
-                )
-            ).one_or_none()
-        if row is None:
-            return None
-        if hashlib.sha256(row.artifact.encode("utf-8")).hexdigest() != row.artifact_sha256:
-            raise Corrupt("a stored decision does not match its hash")
-        return StoredDecision(str(decision_id), row.artifact)
+            return read_decision(connection, project_id, decision_id)
 
     def check(self) -> tuple[int, list[str]]:
         """How many decisions there are, and what is wrong with them."""
         with transaction(self._engine) as connection:
             return check_chain(connection)
+
+
+def read_decision(
+    connection: Connection, project_id: str, decision_id: uuid.UUID
+) -> StoredDecision | None:
+    table = release_decisions.c
+    row = connection.execute(
+        select(table.artifact, table.artifact_sha256).where(
+            table.project_id == project_id, table.decision_id == decision_id
+        )
+    ).one_or_none()
+    if row is None:
+        return None
+    if hashlib.sha256(row.artifact.encode("utf-8")).hexdigest() != row.artifact_sha256:
+        raise Corrupt("a stored decision does not match its hash")
+    return StoredDecision(str(decision_id), row.artifact)
+
+
+def _refuse_policy(
+    connection: Connection, project_id: str, policy_id: str, version: str, sha256: str
+) -> None:
+    table = release_decisions.c
+    other = connection.scalar(
+        select(func.count()).where(
+            table.project_id == project_id,
+            table.policy_id == policy_id,
+            table.policy_version == version,
+            table.policy_sha256 != sha256,
+        )
+    )
+    if other:
+        raise DecisionRefused(
+            "this policy version was used with other content; give it a new version"
+        )
 
 
 def check_chain(connection: Connection) -> tuple[int, list[str]]:

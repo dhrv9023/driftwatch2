@@ -35,6 +35,7 @@ PATHS = (
     "/v1/requests/r-1",
     "/v1/evaluations",
     f"/v1/evaluations/{RUN_ID}",
+    f"/v1/comparisons/{RUN_ID}",
 )
 
 
@@ -143,6 +144,10 @@ class FakeReader:
 
     def evaluation_runs(self, project: str) -> Any:
         return self._answer(project)
+
+    def release_decision(self, project: str, decision: UUID) -> Any:
+        rows = self._answer(project, decision)
+        return rows[0]["artifact"] if rows else None
 
     def evaluation_run(self, project: str, run: UUID) -> Any:
         rows = self._answer(project, run)
