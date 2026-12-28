@@ -1,0 +1,781 @@
+{
+ "header": "evidence kind: fixture; recorded answers drawn again, no model was called",
+ "commit": "e59ed8b",
+ "seed": "driftwatch-6a-sweep-1",
+ "runs_per_level": 1000,
+ "noise": {
+  "baseline": "docs/evidence/phase-6/release-v2/m2-degraded-2/saved-run.json",
+  "window": "docs/evidence/phase-6/release-v2/m3-reworded/saved-run.json",
+  "questions": "40, of which q21 to q40 are AI drafts that nobody reviewed"
+ },
+ "detectors": {
+  "latency": {
+   "configuration_sha256": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+   "recorded_values": {
+    "baseline": 240,
+    "window": 240
+   },
+   "deciding": {
+    "window": 40,
+    "baseline": 120,
+    "levels": [
+     {
+      "level": 1.0,
+      "detected": 0,
+      "ok": 1000,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.1,
+      "detected": 14,
+      "ok": 986,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.25,
+      "detected": 466,
+      "ok": 534,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.35,
+      "detected": 853,
+      "ok": 147,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.5,
+      "detected": 981,
+      "ok": 19,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.75,
+      "detected": 1000,
+      "ok": 0,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 2.0,
+      "detected": 1000,
+      "ok": 0,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     }
+    ],
+    "smallest_level_detected_in_80_percent": 1.35,
+    "target": 1.5,
+    "target_detected": 0.981,
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "meets_criterion": true
+   },
+   "shown_only": {
+    "larger_samples": {
+     "window": 60,
+     "baseline": 360,
+     "levels": [
+      {
+       "level": 1.0,
+       "detected": 0,
+       "ok": 1000,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.1,
+       "detected": 2,
+       "ok": 998,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.25,
+       "detected": 482,
+       "ok": 518,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.35,
+       "detected": 897,
+       "ok": 103,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.5,
+       "detected": 994,
+       "ok": 6,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.75,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 2.0,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      }
+     ],
+     "smallest_level_detected_in_80_percent": 1.35,
+     "target": 1.5,
+     "target_detected": 0.994,
+     "false_alerts": 0,
+     "false_alert_rate_upper_95": 0.002991,
+     "meets_criterion": true
+    },
+    "same_session": {
+     "window": 40,
+     "baseline": 120,
+     "levels": [
+      {
+       "level": 1.0,
+       "detected": 0,
+       "ok": 1000,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.1,
+       "detected": 12,
+       "ok": 988,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.25,
+       "detected": 468,
+       "ok": 532,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.35,
+       "detected": 854,
+       "ok": 146,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.5,
+       "detected": 981,
+       "ok": 19,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.75,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 2.0,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      }
+     ],
+     "smallest_level_detected_in_80_percent": 1.35,
+     "target": 1.5,
+     "target_detected": 0.981,
+     "false_alerts": 0,
+     "false_alert_rate_upper_95": 0.002991,
+     "meets_criterion": true
+    }
+   }
+  },
+  "tokens-input": {
+   "configuration_sha256": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+   "recorded_values": {
+    "baseline": 240,
+    "window": 240
+   },
+   "deciding": {
+    "window": 40,
+    "baseline": 120,
+    "levels": [
+     {
+      "level": 1.0,
+      "detected": 0,
+      "ok": 1000,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.1,
+      "detected": 3,
+      "ok": 997,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.25,
+      "detected": 528,
+      "ok": 472,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.35,
+      "detected": 939,
+      "ok": 61,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.5,
+      "detected": 999,
+      "ok": 1,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.75,
+      "detected": 1000,
+      "ok": 0,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 2.0,
+      "detected": 1000,
+      "ok": 0,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     }
+    ],
+    "smallest_level_detected_in_80_percent": 1.35,
+    "target": 1.5,
+    "target_detected": 0.999,
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "meets_criterion": true
+   },
+   "shown_only": {
+    "larger_samples": {
+     "window": 60,
+     "baseline": 360,
+     "levels": [
+      {
+       "level": 1.0,
+       "detected": 0,
+       "ok": 1000,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.1,
+       "detected": 1,
+       "ok": 999,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.25,
+       "detected": 534,
+       "ok": 466,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.35,
+       "detected": 977,
+       "ok": 23,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.5,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.75,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 2.0,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      }
+     ],
+     "smallest_level_detected_in_80_percent": 1.35,
+     "target": 1.5,
+     "target_detected": 1.0,
+     "false_alerts": 0,
+     "false_alert_rate_upper_95": 0.002991,
+     "meets_criterion": true
+    },
+    "same_session": {
+     "window": 40,
+     "baseline": 120,
+     "levels": [
+      {
+       "level": 1.0,
+       "detected": 0,
+       "ok": 1000,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.1,
+       "detected": 5,
+       "ok": 995,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.25,
+       "detected": 508,
+       "ok": 492,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.35,
+       "detected": 947,
+       "ok": 53,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.5,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.75,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 2.0,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      }
+     ],
+     "smallest_level_detected_in_80_percent": 1.35,
+     "target": 1.5,
+     "target_detected": 1.0,
+     "false_alerts": 0,
+     "false_alert_rate_upper_95": 0.002991,
+     "meets_criterion": true
+    }
+   }
+  },
+  "tokens-output": {
+   "configuration_sha256": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+   "recorded_values": {
+    "baseline": 240,
+    "window": 240
+   },
+   "deciding": {
+    "window": 40,
+    "baseline": 120,
+    "levels": [
+     {
+      "level": 1.0,
+      "detected": 0,
+      "ok": 1000,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.1,
+      "detected": 25,
+      "ok": 975,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.25,
+      "detected": 433,
+      "ok": 567,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.35,
+      "detected": 792,
+      "ok": 208,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.5,
+      "detected": 970,
+      "ok": 30,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 1.75,
+      "detected": 1000,
+      "ok": 0,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 2.0,
+      "detected": 1000,
+      "ok": 0,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     }
+    ],
+    "smallest_level_detected_in_80_percent": 1.5,
+    "target": 1.5,
+    "target_detected": 0.97,
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "meets_criterion": true
+   },
+   "shown_only": {
+    "larger_samples": {
+     "window": 60,
+     "baseline": 360,
+     "levels": [
+      {
+       "level": 1.0,
+       "detected": 0,
+       "ok": 1000,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.1,
+       "detected": 34,
+       "ok": 966,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.25,
+       "detected": 569,
+       "ok": 431,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.35,
+       "detected": 903,
+       "ok": 97,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.5,
+       "detected": 987,
+       "ok": 13,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.75,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 2.0,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      }
+     ],
+     "smallest_level_detected_in_80_percent": 1.35,
+     "target": 1.5,
+     "target_detected": 0.987,
+     "false_alerts": 0,
+     "false_alert_rate_upper_95": 0.002991,
+     "meets_criterion": true
+    },
+    "same_session": {
+     "window": 40,
+     "baseline": 120,
+     "levels": [
+      {
+       "level": 1.0,
+       "detected": 1,
+       "ok": 999,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.1,
+       "detected": 31,
+       "ok": 969,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.25,
+       "detected": 429,
+       "ok": 571,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.35,
+       "detected": 790,
+       "ok": 210,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.5,
+       "detected": 973,
+       "ok": 27,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 1.75,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 2.0,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      }
+     ],
+     "smallest_level_detected_in_80_percent": 1.5,
+     "target": 1.5,
+     "target_detected": 0.973,
+     "false_alerts": 1,
+     "false_alert_rate_upper_95": 0.004735,
+     "meets_criterion": true
+    }
+   }
+  },
+  "quality": {
+   "configuration_sha256": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb",
+   "recorded_values": {
+    "baseline": 240,
+    "window": 240
+   },
+   "deciding": {
+    "window": 60,
+    "baseline": 180,
+    "levels": [
+     {
+      "level": 0.0,
+      "detected": 0,
+      "ok": 1000,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 0.1,
+      "detected": 19,
+      "ok": 981,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 0.2,
+      "detected": 99,
+      "ok": 901,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 0.3,
+      "detected": 391,
+      "ok": 609,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 0.4,
+      "detected": 784,
+      "ok": 216,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 0.5,
+      "detected": 975,
+      "ok": 25,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     },
+     {
+      "level": 0.6,
+      "detected": 999,
+      "ok": 1,
+      "insufficient_data": 0,
+      "not_evaluable": 0
+     }
+    ],
+    "smallest_level_detected_in_80_percent": 0.5,
+    "target": 0.5,
+    "target_detected": 0.975,
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "meets_criterion": true
+   },
+   "shown_only": {
+    "larger_samples": {
+     "window": 90,
+     "baseline": 270,
+     "levels": [
+      {
+       "level": 0.0,
+       "detected": 0,
+       "ok": 1000,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.1,
+       "detected": 6,
+       "ok": 994,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.2,
+       "detected": 114,
+       "ok": 886,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.3,
+       "detected": 501,
+       "ok": 499,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.4,
+       "detected": 941,
+       "ok": 59,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.5,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.6,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      }
+     ],
+     "smallest_level_detected_in_80_percent": 0.4,
+     "target": 0.5,
+     "target_detected": 1.0,
+     "false_alerts": 0,
+     "false_alert_rate_upper_95": 0.002991,
+     "meets_criterion": true
+    },
+    "same_session": {
+     "window": 60,
+     "baseline": 180,
+     "levels": [
+      {
+       "level": 0.0,
+       "detected": 1,
+       "ok": 999,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.1,
+       "detected": 18,
+       "ok": 982,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.2,
+       "detected": 76,
+       "ok": 924,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.3,
+       "detected": 368,
+       "ok": 632,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.4,
+       "detected": 804,
+       "ok": 196,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.5,
+       "detected": 985,
+       "ok": 15,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      },
+      {
+       "level": 0.6,
+       "detected": 1000,
+       "ok": 0,
+       "insufficient_data": 0,
+       "not_evaluable": 0
+      }
+     ],
+     "smallest_level_detected_in_80_percent": 0.4,
+     "target": 0.5,
+     "target_detected": 0.985,
+     "false_alerts": 1,
+     "false_alert_rate_upper_95": 0.004735,
+     "meets_criterion": true
+    }
+   }
+  }
+ }
+}
