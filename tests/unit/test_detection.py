@@ -533,3 +533,14 @@ def test_a_small_sweep_finds_a_large_change_and_can_be_repeated() -> None:
     assert all(row["insufficient_data"] == 5 for row in few["levels"])
     assert few["meets_criterion"] is False
     assert few["smallest_level_detected_in_80_percent"] is None
+
+
+def test_the_sweep_never_replaces_its_result(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before = detector_sweep.OUTPUT.read_bytes()
+    monkeypatch.setattr("sys.argv", ["detector_sweep.py"])
+    monkeypatch.setattr(detector_sweep, "report", lambda: pytest.fail("it must not even start"))
+    assert detector_sweep.main() == 2
+    assert detector_sweep.OUTPUT.read_bytes() == before
+    assert "never replaced" in capsys.readouterr().err

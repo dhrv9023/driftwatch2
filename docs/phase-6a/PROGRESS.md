@@ -12,7 +12,7 @@ Work only on branch `phase-6a/implementation`. Read this file, [PLAN.md](PLAN.md
 |---|---|
 | Base commit | `2f28df1`, the end of `phase-6/implementation` |
 | Delegated decisions so far | A6-D1 to A6-D28 (PLAN section 3), owner review pending |
-| Next action | Stage B |
+| Next action | Stage G: mutations, probes, random orders, records; then stage I |
 
 ## Base decision
 
@@ -23,11 +23,20 @@ Phase 6 is not merged and `phase-6-complete` does not exist, so this branch star
 | Stage | Result | Commit | CI |
 |---|---|---|---|
 | 0 Recon | done, see below | with stage A | with stage A |
-| A Plan and pre-registration | done | this commit and the next | pending |
+| A Plan and pre-registration | done | `0725e66`, `5943b45` | 52355203674 green |
+| B Register rows, facts, document check | done: J1, J2 (rule) and J4; J3 is deferred | `8245be6` | with the next push |
+| C Schema, store, APIs | done | `dfeafe1`, `cc0ef2d` | with the next push |
+| D Detectors, sweep | done; the criterion was met by all four; run once | `e59ed8b`, `fd867a8` | with the next push |
+| E Runner, Compose, CI | done | `27ada25` | with the next push |
+| F Proof | done: 36 of 36 checks | `dc542f5` | with the next push |
+
+Order of work: detectors and the sweep came before the schema, because the schema stores what they give. Stages B to F were not pushed one by one but together, after the whole suites had run: a deviation from "push at every stage".
 
 ## Stage 0
 
 - **Versions:** git 2.56.1, uv 0.13.17, Python 3.14.11, Docker 29.10.2, Compose 5.8.1, Ollama 0.40.26. Models present: `all-minilm`, `nomic-embed-text:v1.5`, `qwen2.5:1.5b`, `phi4-mini`, `granite4:3b`, `qwen2.5:3b`, `qwen2.5:7b`; none loaded.
 - **Resources:** 3.7 GB of memory free at the start, 4.7 GB later, 15 GB of disk, mains power. The suites ran one group at a time.
 - **Read, at `2f28df1`:** CLAUDE.md; ROADMAP; PHASE_GATES (Phase 6A, sections 1 and 6); ARCHITECTURE; PRODUCT_REQUIREMENTS; RISK_REGISTER; the ADRs that name detectors, alerts, capture, the judge or the machine; the plans, matrices and records of Phases 2 to 6 as far as they touch this phase; CONTRIBUTING; Compose files, tasks, CI workflow and test helpers; the code of storage, query API, roles, evaluators and judge record.
-- **Baseline counts at `2f28df1`:** the first run of the integration suite and the proofs is not valid: the application image on this laptop was older than the base (the suites do not build it). It was built from the base and the groups ran again; the counts follow with stage B.
+- **Baseline counts at `2f28df1`:** 3,026 unit tests passed and 1 skipped (a path case that Windows does not have), 976 contract tests, 262 integration tests in 898 s; the proofs of the retrieval, observability, evaluation and release phases passed; the ledger and the decision store have no mistakes.
+- **A first run was not valid.** The application image on this laptop was older than the base, and the suites do not build it: 1 failed, 258 errors, four proofs failed. It was built from the base and all of it ran again; the counts above are of the second run. Since then the image is built from the tested tree before every run.
+- In the clone of the base the document check found 3 mistakes after the proofs had run there, and none before: a proof writes its recorded output anew.

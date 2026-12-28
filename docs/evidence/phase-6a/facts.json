@@ -2,7 +2,9 @@
  "about": "What no file can give again, for Phase 6A. Gates are closed by the owner only.",
  "gates": {},
  "tests": {},
- "counts": [],
+ "counts": [
+  "45 of 45"
+ ],
  "ci_runs": {
   "52355203674": "green"
  },
