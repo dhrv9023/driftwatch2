@@ -76,6 +76,8 @@ labels-build = "python scripts/labelling_kit.py build"
 labels-check = "python scripts/labelling_kit.py check"
 # Release gate (Phase 6): register a version of the sample application.
 release-register = "python scripts/register_release.py"
+# Committed release decisions against their saved runs; --database also checks the chain.
+check-decisions = "python scripts/check_decisions.py"
 # The Phase 4 proof: every gate end to end, with outages; writes ids, counts and checks.
 proof-observability = "python scripts/proof_observability.py"
 proof-observability-live = "python scripts/proof_observability.py --live"
@@ -91,4 +93,4 @@ verify-wheel = "python scripts/verify_wheel.py"
 check-docs = "python scripts/check_docs.py"
 # The held-out ledger, freeze, raw output and record against their Git history (P5-D25).
 check-held-out = "python scripts/check_held_out.py"
-check = ["format-check", "lint", "types", "check-docs", "check-held-out", "test"]
+check = ["format-check", "lint", "types", "check-docs", "check-held-out", "check-decisions", "test"]

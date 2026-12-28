@@ -76,6 +76,8 @@ jobs:
       # Needs the whole history, which the checkout above fetches.
       - name: Held-out records are intact
         run: uv run --locked poe check-held-out
+      - name: Committed release decisions follow from their saved runs
+        run: uv run --locked poe check-decisions
       - name: Unit and contract tests
         run: uv run --locked poe test
       - name: Build wheel

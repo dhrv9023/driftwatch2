@@ -55,7 +55,7 @@ class Registry:
         sha256 = hashlib.sha256(raw).hexdigest()
         table = registry_versions.c
         same_name = (table.project_id == project_id) & (table.kind == kind) & (table.name == name)
-        with _transaction(self._engine) as connection:
+        with transaction(self._engine) as connection:
             connection.execute(
                 insert(projects).values(project_id=project_id).on_conflict_do_nothing()
             )
@@ -82,7 +82,7 @@ class Registry:
 
     def get(self, project_id: str, kind: str, name: str, version: int) -> Version | None:
         """None: unknown in this project, whatever other projects have."""
-        with _transaction(self._engine) as connection:
+        with transaction(self._engine) as connection:
             return read_version(connection, project_id, kind, name, version)
 
 
@@ -106,7 +106,7 @@ def read_version(
 
 
 @contextmanager
-def _transaction(engine: Engine) -> Iterator[Connection]:
+def transaction(engine: Engine) -> Iterator[Connection]:
     try:
         with engine.begin() as connection:
             yield connection

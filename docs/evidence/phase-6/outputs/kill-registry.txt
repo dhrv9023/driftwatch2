@@ -1,0 +1,11 @@
+kind: fixture (deliberate faults in a throwaway copy, tests against a real PostgreSQL)
+tests: tests/integration/test_registry.py tests/integration/test_decision_store.py; without a fault: 32 passed
+KC1 CAUGHT isolation: a registered version of any project | 7 failed, 25 passed
+KC2 CAUGHT isolation: a decision of any project | 1 failed, 31 passed
+KC3 CAUGHT same content gets a new number | 2 failed, 30 passed
+KC4 CAUGHT a changed row is given out | 1 failed, 31 passed
+KC5 CAUGHT a policy version may change | 1 failed, 31 passed
+KC6 CAUGHT immutability: no trigger on UPDATE | 4 failed, 28 passed
+KC7 CAUGHT immutability: no trigger on DELETE | 2 failed, 30 passed
+KC8 CAUGHT immutability: no trigger on TRUNCATE | 2 failed, 30 passed
+8 of 8 caught

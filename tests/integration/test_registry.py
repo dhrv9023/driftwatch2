@@ -169,8 +169,8 @@ def test_a_row_changed_behind_the_triggers_is_found(engine: Engine, project: str
             text("ALTER TABLE registry_versions DROP CONSTRAINT ck_registry_versions_hash")
         )
         connection.execute(
-            text("UPDATE registry_versions SET content = '{\"a\":2}' WHERE project_id = :p"),
-            {"p": project},
+            text("UPDATE registry_versions SET content = :c WHERE project_id = :p"),
+            {"p": project, "c": '{"a":2}'},
         )
         try:
             with pytest.raises(Corrupt):

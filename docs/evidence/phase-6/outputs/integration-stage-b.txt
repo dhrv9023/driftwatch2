@@ -1,0 +1,6 @@
+kind: stub (whole integration suite, Docker, no model)
+code: 16aafcb, separate clone; order of files and tests from DW_TEST_SEED
+seed 601: 127 passed in 808.63s
+seed 602: 127 passed in 807.58s
+seed 603: 127 passed in 779.74s
+containers left: 0, volumes left: 0
