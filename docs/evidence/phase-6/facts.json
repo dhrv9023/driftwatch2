@@ -15,6 +15,13 @@
      "passed": 127
     },
     "source": "docs/evidence/phase-6/outputs/integration-stage-b.txt"
+   },
+   {
+    "what": "integration, seeds 611 to 613 and alone",
+    "counts": {
+     "passed": 165
+    },
+    "source": "docs/evidence/phase-6/outputs/integration-orders.txt"
    }
   ],
   "ci_runs": {
@@ -33,6 +40,10 @@
    "52204102959": {
     "commit": "69ff9e3",
     "result": "red"
+   },
+   "52209006942": {
+    "commit": "c22279c",
+    "result": "green"
    }
   },
   "gates": {

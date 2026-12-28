@@ -39,6 +39,7 @@ pgdata/
 
 # The record of `driftwatch eval run`, when it is started in the repository folder
 /evaluation-run.json
+/release-check/
 
 # Editor and OS
 .idea/

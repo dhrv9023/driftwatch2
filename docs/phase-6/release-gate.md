@@ -77,7 +77,7 @@ Needs no model, and PostgreSQL only with `--store`. The same saved run, policy a
 
 ## Reading a decision
 
-`GET /v1/comparisons/{decision_id}` with a token of the project gives the stored decision under `comparison`. An unknown id and one of another project give the same 404. There is no list. Codes and limits are those of the [query API](../phase-4/query-api.md).
+`GET /v1/comparisons/{decision_id}` with a token of the project (`sample-rag`, unless `--project` said something else) gives the stored decision under `comparison`. An unknown id and one of another project give the same 404. There is no list. Codes and limits are those of the [query API](../phase-4/query-api.md).
 
 `uv run --locked poe check-decisions --database` checks that no stored decision was changed, removed from the middle or added later. It cannot see that the newest ones were removed, or a history that the owner of the database wrote anew.
 

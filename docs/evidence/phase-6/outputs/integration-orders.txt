@@ -1,0 +1,5 @@
+kind: stub | home | the whole integration suite in three random orders from a clean clone
+7d56e84 DW_TEST_SEED=611: 165 passed in 858.07s (0:14:18)
+93f11ec DW_TEST_SEED=612: 165 passed in 832.55s (0:13:52)
+93f11ec DW_TEST_SEED=613: 165 passed in 807.74s (0:13:27)
+after them: 0 containers, 0 volumes

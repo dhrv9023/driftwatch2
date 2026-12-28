@@ -1,0 +1,5 @@
+kind: stub | home | the proofs of Phases 2 to 5 again, from a clean clone of 93f11ec; the outputs stayed in the clone
+poe proof:  15 passed in 222.23s (0:03:42) 
+poe proof-rag: stub: PASSED
+poe proof-observability: stub: PASSED in 90 s
+poe proof-evaluation: stub: PASSED in 73 s

@@ -25,8 +25,9 @@ Work only on branch `phase-6/implementation`. Read this file, [PLAN.md](PLAN.md)
 | B Register fixes | done; the whole integration suite passed in three random orders (127 each, `outputs/integration-stage-b.txt`) | `0932f5c`, proof on `16aafcb` | run 52149766803 on `6276f84` and run 52157221609 on `16aafcb`, green |
 | C Version registry | done: database tests pass, 8 of 8 kill proofs caught (with stage D's store) | `0304f6c` | with stage D |
 | D Decision engine | done with the decision store and `poe check-decisions` | `7a95595`, `69ff9e3` | run 52204102959 on `69ff9e3` was **red**, see below |
-| E Command, API, CI step | done | `4eb1e78`, `982a6be`, `7d56e84` | with the next push |
-| F Integration proof | running | | |
+| E Command, API, CI step | done | `4eb1e78`, `982a6be`, `7d56e84`, `c22279c` | run 52209006942, green, with the fix below |
+| F Integration proof | done: 165 tests in three random orders and each alone, the proofs of Phases 2 to 5 again, privacy search without a hit | `93f11ec` | with the next push |
+| I Measurement | started before the reports of G and H, because they need its figures | | |
 
 **Red CI on `69ff9e3`:** one of the integration tests, `test_the_migration_created_the_tables`, lists every table and did not know the two new ones. The product was right and the list was old. It was pushed because only the new integration files had been run on the computer, not the whole suite. Since then the whole suite runs from a clean clone before a push.
 
