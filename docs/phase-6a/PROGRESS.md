@@ -42,3 +42,19 @@ Order of work: detectors and the sweep came before the schema, because the schem
 - **Baseline counts at `2f28df1`:** 3,026 unit tests passed and 1 skipped (a path case that Windows does not have), 976 contract tests, 262 integration tests in 898 s; the proofs of the retrieval, observability, evaluation and release phases passed; the ledger and the decision store have no mistakes.
 - **A first run was not valid.** The application image on this laptop was older than the base, and the suites do not build it: 1 failed, 258 errors, four proofs failed. It was built from the base and all of it ran again; the counts above are of the second run. Since then the image is built from the tested tree before every run.
 - In the clone of the base the document check found 3 mistakes after the proofs had run there, and none before: a proof writes its recorded output anew.
+
+## Stage I, second start (2026-12-29, evening)
+
+The attempt of the night before is **"not started: start rule unmet"**. It was not a run, and it does not use up the one repeat. The owner has ended the browser processes and asked for the measurements.
+
+- **First check:** head `35cab60`, CI run 52411938678 green; the pre-registration has no commit after `5943b45`; the configurations equal its values (test); runner and Compose service as built.
+- **Resources before the start:** 4.5 GB of memory and 16 GB of disk free, mains power, Docker 29.10.2 and Ollama answer, no model loaded, no container.
+- **Start rule** (pre-registration section 8, which refers to P4-11 section 4): mains power, no browser, no other container, no loaded model, no Windows Update worker, no keyboard or mouse input for 120 s. The script checks it before every run.
+
+| Run | Command | Files | Invalid when |
+|---|---|---|---|
+| I1 Compose profile: A A A D M A M D D M A, the first not judged | `python scripts/measure_p6a.py i1` | `outputs/i1/sequence.json`, two CSV files of memory samples for each run | P4-11 section 4: sampler stopped, input, Windows Update worker, mains lost, another model, script failure |
+| I2 quiet on real traffic, 30 minutes of baseline and 2 hours of watch | `python scripts/measure_p6a.py i2` | `outputs/i2/run-1.json`: every question with its time, every detection with its window statistics, every alert | pre-registration section 8: sleep or a gap over 120 s, mains lost, Ollama stopped or another model, early end |
+| I3 staleness, on the same stack after I2 | the same command | in the same file, every look | the same |
+
+An invalid run is repeated once. Everything else counts as it comes out.
