@@ -1,0 +1,437 @@
+Own mutations of Phase 7. One change at a time in a throwaway clone of 9273608, then pytest -x on the
+tests named here. 'caught': a test failed. 'caught after a test was added': no test failed at first; the
+code was right, and the added test is named. Evidence kind: fixture (group 1), synthetic (group 2, a real
+database). No model.
+
+GROUP 1: tests/unit/test_benchmark_*.py, tests/contract/test_phase7_statements.py
+66 of 75 caught at first, 75 of 75 after the added tests
+
+ 1 caught: label: fault start counted as negative side
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - if fault is None or end <= fault[0] or start >= fault[1]:
+     + if fault is None or end < fault[0] or start >= fault[1]:
+     by tests/unit/test_benchmark_metrics.py::test_label_at_the_edges_of_the_fault[10-22-negative]
+ 2 caught: label: window at the fault's end is not negative
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - start >= fault[1]:
+     + start > fault[1]:
+     by tests/unit/test_benchmark_metrics.py::test_label_at_the_edges_of_the_fault[40-45-negative]
+ 3 caught: label: straddling counted as positive
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - else "straddling"
+     + else "positive"
+     by tests/unit/test_benchmark_metrics.py::test_label_at_the_edges_of_the_fault[10-22.01-straddling]
+ 4 caught: label: a benign change gets a fault window
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - if not run.harmful or run.fault_start is None
+     + if run.fault_start is None
+     by tests/unit/test_benchmark_metrics.py::test_benign_change_makes_every_alert_false
+ 5 caught: attribution: any detector
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - and alert.detector in detectors
+     + (removed)
+     by tests/unit/test_benchmark_metrics.py::test_alert_of_another_detector_is_never_counted_for_this_one
+ 6 caught: attribution: alert before the fault counts
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - and alert.created_at >= fault[0]
+     + (removed)
+     by tests/unit/test_benchmark_metrics.py::test_alert_created_before_the_declared_start_is_not_attributed
+ 7 caught: attribution: after, not at, the start
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - alert.created_at >= fault[0]
+     + alert.created_at > fault[0]
+     by tests/unit/test_benchmark_metrics.py::test_alert_created_before_the_declared_start_is_not_attributed
+ 8 caught: attribution: window need not overlap the fault
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - and label(alert.window_start, alert.window_end, fault) != "negative"
+     + (removed)
+     by tests/unit/test_benchmark_metrics.py::test_alert_for_an_early_window_created_late_is_not_attributed
+ 9 caught: time-to-detect: last alert in place of first
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - (min(found) - fault[0])
+     + (max(found) - fault[0])
+     by tests/unit/test_benchmark_metrics.py::test_first_attributable_alert_counts
+10 caught: time-to-detect: from the window's begin
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - found = [a.created_at for a
+     + found = [a.window_end for a
+     by tests/unit/test_benchmark_metrics.py::test_time_runs_from_the_declared_start
+11 caught: evaluable: a window that was not judged is enough
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - any(state in ("ok", "detected") for
+     + any(state != "" for
+     by tests/unit/test_benchmark_metrics.py::test_run_that_could_not_be_judged_is_neither_miss_nor_hit
+12 caught after a test was added: windows: one that begins before the watch counts
+     packages/benchmark/src/driftwatch_benchmark/labels.py
+     - if start >= run.watch_start and end <= run.watch_end
+     + if end <= run.watch_end
+     by tests/unit/test_benchmark_metrics.py::test_window_that_is_partly_outside_the_watch_is_left_out
+13 caught: rate: empty denominator is 0
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - return self.n / self.d if self.d else None
+     + return self.n / self.d if self.d else 0.0
+     by tests/unit/test_benchmark_metrics.py::test_empty_denominators_are_undefined_and_not_zero
+14 caught: rate: no exact interval when all runs are alike
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - if len(usable) >= 2 and n in (0, d):
+     + if False:
+     by tests/unit/test_benchmark_metrics.py::test_runs_that_all_agree_get_the_exact_interval_over_runs
+15 caught: rate: exact interval over windows, not runs
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - exact(0 if n == 0 else len(usable), len(usable))
+     + exact(n, d)
+     by tests/unit/test_benchmark_metrics.py::test_runs_that_all_agree_get_the_exact_interval_over_runs
+16 caught after a test was added: windows: not evaluable counted as negative
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - elif state in ("insufficient_data", "not_evaluable"):
+     + elif state in ("insufficient_data",):
+     by tests/unit/test_benchmark_metrics.py::test_window_that_could_not_be_judged_is_in_no_rate
+17 caught: windows: missed positive counted as true negative
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - "tp" if state == "detected" else "fn"
+     + "tp" if state == "detected" else "tn"
+     by tests/unit/test_benchmark_metrics.py::test_window_figures_by_hand
+18 caught: precision: over the wrong total
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - precision=rate([(c["tp"], c["tp"] + c["fp"])
+     + precision=rate([(c["tp"], c["tp"] + c["fn"])
+     by tests/unit/test_benchmark_metrics.py::test_empty_denominators_are_undefined_and_not_zero
+19 caught: false share: true negatives left out
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - false_share=rate([(c["fp"], c["tn"] + c["fp"])
+     + false_share=rate([(c["fp"], c["tn"])
+     by tests/unit/test_benchmark_metrics.py::test_controls_are_weak_by_construction_and_the_same_each_time
+20 caught: F1: missed ones left out
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - 2 * c["tp"] + c["fp"] + c["fn"]
+     + 2 * c["tp"] + c["fp"]
+     by tests/unit/test_benchmark_metrics.py::test_window_figures_by_hand
+21 caught: runs: not evaluable run counted as judged
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - judged = [run for run in runs if evaluable(run, detector)]
+     + judged = list(runs)
+     by tests/unit/test_benchmark_metrics.py::test_benign_change_makes_every_alert_false
+22 caught: runs: false alerts of invalid attribution dropped
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - if not attributable(alert, run, {detector})]
+     + if False]
+     by tests/unit/test_benchmark_metrics.py::test_alert_before_the_fault_is_false_and_gives_no_time
+23 caught: verdict: upper bound asked in place of lower
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - if found[0] >= LEAST_DETECTED and
+     + if found[1] >= LEAST_DETECTED and
+     by tests/unit/test_benchmark_metrics.py::test_verdict_follows_the_fixed_rule
+24 caught: verdict: false windows not asked
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - and false[1] <= MOST_FALSE:
+     + and True:
+     by tests/unit/test_benchmark_metrics.py::test_verdict_follows_the_fixed_rule
+25 caught: verdict: weak never said
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - if found[1] < LEAST_DETECTED or false[0] > MOST_FALSE:
+     + if False:
+     by tests/unit/test_benchmark_metrics.py::test_verdict_follows_the_fixed_rule
+26 caught: bar for detection lowered
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - LEAST_DETECTED, MOST_FALSE = 0.80, 0.05
+     + LEAST_DETECTED, MOST_FALSE = 0.70, 0.05
+     by tests/contract/test_phase7_statements.py::test_every_false_statement_of_phase_7_is_noticed[exit codes-docs/phase-7/benchmark.md-| 20 | `SCENARIO_REFUSED` |-| 21 | `SCENARIO_REFUSED` |]
+27 caught: control: always is never
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - if name == "control-always": return "detected"
+     + if name == "control-always": return "ok"
+     by tests/unit/test_benchmark_metrics.py::test_controls_are_weak_by_construction_and_the_same_each_time
+28 caught: invalid runs are counted
+     packages/benchmark/src/driftwatch_benchmark/metrics.py
+     - return [run for run in result.runs if run.valid]
+     + return list(result.runs)
+     by tests/unit/test_benchmark_records.py::test_invalid_run_is_listed_and_not_counted
+29 caught: interval: one-sided
+     packages/benchmark/src/driftwatch_benchmark/intervals.py
+     - tail = (1 - LEVEL) / 2 low = 0.0
+     + tail = 1 - LEVEL low = 0.0
+     by tests/unit/test_benchmark_metrics.py::test_exact_interval_against_known_values[0-20-0.0-0.16843347098308536]
+30 caught after a test was added: interval: other seed
+     packages/benchmark/src/driftwatch_benchmark/intervals.py
+     - SEED: Final = 20270101
+     + SEED: Final = 20270102
+     by tests/unit/test_benchmark_metrics.py::test_values_of_the_pre_registration_are_in_use
+31 caught: interval: median interval from five values
+     packages/benchmark/src/driftwatch_benchmark/intervals.py
+     - if n < 6:
+     + if n < 5:
+     by tests/unit/test_benchmark_metrics.py::test_median_interval_uses_the_right_ranks[5-None-None]
+32 caught after a test was added: bootstrap: windows without a denominator crash
+     packages/benchmark/src/driftwatch_benchmark/intervals.py
+     - if below: values
+     + if True: values
+     by tests/unit/test_benchmark_metrics.py::test_bootstrap_draws_runs_and_not_windows
+33 caught after a test was added: record: times out of order accepted
+     packages/benchmark/src/driftwatch_benchmark/records.py
+     - if times != sorted(times) or
+     + if
+     by tests/unit/test_benchmark_records.py::test_run_with_times_out_of_order_is_refused[changes0]
+34 caught: record: hash of a run not compared
+     packages/benchmark/src/driftwatch_benchmark/records.py
+     - if value_hash(plain) != run.get("record_sha256"):
+     + if False:
+     by tests/unit/test_benchmark_records.py::test_edit_with_only_the_outer_hash_made_again_is_found
+35 caught: record: hash of the file not compared
+     packages/benchmark/src/driftwatch_benchmark/records.py
+     - or value_hash(body) != value["result_sha256"]:
+     + or False:
+     by tests/unit/test_benchmark_records.py::test_any_edit_by_hand_is_found[path5-live-model]
+36 caught: record: a run twice accepted
+     packages/benchmark/src/driftwatch_benchmark/records.py
+     - if len(set(keys)) != len(keys):
+     + if False:
+     by tests/unit/test_benchmark_records.py::test_result_refuses_what_does_not_belong_together
+37 caught after a test was added: record: an invalid run is not missing
+     packages/benchmark/src/driftwatch_benchmark/records.py
+     - for r in self.runs if r.valid}
+     + for r in self.runs}
+     by tests/unit/test_benchmark_records.py::test_run_without_a_valid_record_is_missing
+38 caught: record: a run of another split accepted
+     packages/benchmark/src/driftwatch_benchmark/records.py
+     - if (run.kind, run.split) != (self.header.kind, self.header.split):
+     + if run.kind != self.header.kind:
+     by tests/unit/test_benchmark_records.py::test_result_refuses_what_does_not_belong_together
+39 caught: seed: both splits share one
+     packages/benchmark/src/driftwatch_benchmark/records.py
+     - return value_hash([prefix, split, s.scenario_id
+     + return value_hash([prefix, s.scenario_id
+     by tests/unit/test_benchmark_live.py::test_live_calibration_has_ten_healthy_and_ten_faulty_minutes
+40 caught: ledger: second use needs no reason
+     packages/benchmark/src/driftwatch_benchmark/ledger.py
+     - if again and text is None:
+     + if False:
+     by tests/unit/test_benchmark_guards.py::test_second_held_out_run_is_refused_and_logged
+41 caught: ledger: refused attempt leaves no line
+     packages/benchmark/src/driftwatch_benchmark/ledger.py
+     - _write(folder, "refused", run_id, again, sha256, None)
+     + (removed)
+     by tests/unit/test_benchmark_guards.py::test_second_held_out_run_is_refused_and_logged
+42 caught: ledger: changed scenario accepted
+     packages/benchmark/src/driftwatch_benchmark/ledger.py
+     - if any(known.get(n) != s for n, s in value.items()):
+     + if False:
+     by tests/unit/test_benchmark_guards.py::test_scenario_edited_after_calibration_is_refused
+43 caught: ledger: changed engine or split accepted
+     packages/benchmark/src/driftwatch_benchmark/ledger.py
+     - elif frozen[name] != value:
+     + elif False:
+     by tests/unit/test_benchmark_guards.py::test_held_out_refuses_anything_changed_after_the_freeze[pre_registration_sha256]
+44 caught: ledger: run without a freeze
+     packages/benchmark/src/driftwatch_benchmark/ledger.py
+     - if not path.exists(): raise HeldOutRefused(f"{path.name} is missing: calibrate and freeze first")
+     + if not path.exists(): return ''
+     by tests/unit/test_benchmark_guards.py::test_held_out_needs_a_freeze
+45 caught: ledger: no lock
+     packages/benchmark/src/driftwatch_benchmark/ledger.py
+     - lock.touch(exist_ok=False)
+     + lock.touch(exist_ok=True)
+     by tests/unit/test_benchmark_guards.py::test_two_benchmarks_at_once_cannot_both_be_first
+46 caught: schema: fault may end after the watch
+     packages/benchmark/src/driftwatch_benchmark/schema.py
+     - last + length > time.watch_s
+     + False
+     by tests/unit/test_benchmark_schema.py::test_wrong_value_is_refused_without_repeating_it[timeline.fault_latest_s-1800-timeline: the fault ends after the watch]
+47 caught: schema: kind of the workload not asked
+     packages/benchmark/src/driftwatch_benchmark/schema.py
+     - right is not None and s.kind != right
+     + False
+     by tests/unit/test_benchmark_guards.py::test_two_benchmarks_at_once_cannot_both_be_first
+48 caught: schema: hash of a scenario not compared
+     packages/benchmark/src/driftwatch_benchmark/schema.py
+     - if scenario.sha256 != member.sha256:
+     + if False:
+     by tests/unit/test_benchmark_schema.py::test_set_loads_and_notices_an_edited_scenario
+49 caught: schema: a path may leave the folder
+     packages/benchmark/src/driftwatch_benchmark/schema.py
+     - if ".." in PurePosixPath(member.file).parts:
+     + if False:
+     by tests/unit/test_benchmark_schema.py::test_set_refuses_what_does_not_belong_together
+50 caught: schema: a declaration can be run
+     packages/benchmark/src/driftwatch_benchmark/schema.py
+     - if not scenario.runnable:
+     + if False:
+     by tests/unit/test_benchmark_schema.py::test_declaration_cannot_be_run
+51 caught: schema: deep nesting accepted
+     packages/benchmark/src/driftwatch_benchmark/schema.py
+     - if _depth(value) > MAX_DEPTH:
+     + if False:
+     by tests/unit/test_benchmark_schema.py::test_size_and_depth_are_limited
+52 caught: live: a sleep does not matter
+     packages/benchmark/src/driftwatch_benchmark/live.py
+     - longest_gap_s > MAX_GAP_S
+     + False
+     by tests/unit/test_benchmark_live.py::test_live_session_is_invalid_only_for_a_listed_reason[change0-computer_slept]
+53 caught: live: a loaded model does not matter
+     packages/benchmark/src/driftwatch_benchmark/live.py
+     - ("a model is loaded", models > 0)
+     + ("a model is loaded", False)
+     by tests/unit/test_benchmark_live.py::test_live_part_starts_only_when_the_rule_is_met[models-1]
+54 caught: live: fault begins with the block
+     packages/benchmark/src/driftwatch_benchmark/live.py
+     - length, start = BLOCK[split], at + CLEAN
+     + length, start = BLOCK[split], at
+     by tests/unit/test_benchmark_live.py::test_live_course_is_the_pre_registered_one
+55 caught: live: battery accepted
+     packages/benchmark/src/driftwatch_benchmark/live.py
+     - ("mains_lost", not on_mains)
+     + ("mains_lost", False)
+     by tests/unit/test_benchmark_live.py::test_live_session_is_invalid_only_for_a_listed_reason[change1-mains_lost]
+56 caught: output: a folder with files is accepted
+     apps/cli/src/driftwatch_cli/benchmark.py
+     - if any(target.iterdir()): raise OutputRefused(f"{option}: the folder is not empty")
+     + (removed)
+     by tests/unit/test_benchmark_guards.py::test_output_is_refused_where_something_could_be_harmed[evidence-run]
+57 caught: output: inside the scenarios accepted
+     apps/cli/src/driftwatch_cli/benchmark.py
+     - if any((folder / SPLITS).exists() for folder in around):
+     + if False:
+     by tests/unit/test_benchmark_guards.py::test_output_is_refused_where_something_could_be_harmed[benchmarks/new-run]
+58 caught: output: inside a dataset accepted
+     apps/cli/src/driftwatch_cli/benchmark.py
+     - if any((folder / "dataset.json").exists() for folder in around):
+     + if False:
+     by tests/unit/test_benchmark_guards.py::test_two_benchmarks_at_once_cannot_both_be_first
+59 caught: splits: a shared question accepted
+     apps/cli/src/driftwatch_cli/benchmark.py
+     - if len(set(both)) != len(both):
+     + if False:
+     by tests/unit/test_benchmark_guards.py::test_question_in_both_splits_is_refused
+60 caught: freeze: scoring files not in the hash
+     apps/cli/src/driftwatch_cli/benchmark.py
+     - return text_hash("".join(file_hash(path) for path in ENGINE_FILES))
+     + return text_hash("".join(file_hash(path) for path in ENGINE_FILES[:3]))
+     by tests/unit/test_benchmark_guards.py::test_freeze_covers_the_runner_and_the_scoring
+61 caught after a test was added: live set run as a virtual one
+     apps/cli/src/driftwatch_cli/benchmark.py
+     - if chosen.kind == "live-model":
+     + if False:
+     by tests/unit/test_benchmark_guards.py::test_live_set_is_never_run_with_made_up_requests
+62 caught: traffic: fault begins a second late
+     apps/cli/src/driftwatch_cli/benchmark_traffic.py
+     - and course.fault_start <= at < course.fault_end
+     + and course.fault_start + _s(20) <= at < course.fault_end
+     by tests/unit/test_benchmark_traffic.py::test_numeric_fault_changes_its_field_inside_the_window_only[latency_increase-5000.0-duration_ms]
+63 caught: traffic: fault before its start
+     apps/cli/src/driftwatch_cli/benchmark_traffic.py
+     - and course.fault_start <= at < course.fault_end
+     + and at < course.fault_end
+     by tests/unit/test_benchmark_traffic.py::test_numeric_fault_changes_its_field_inside_the_window_only[latency_increase-5000.0-duration_ms]
+64 caught: traffic: level ignored for latency
+     apps/cli/src/driftwatch_cli/benchmark_traffic.py
+     - duration_ms=answer.duration_ms + level
+     + duration_ms=answer.duration_ms
+     by tests/unit/test_benchmark_traffic.py::test_numeric_fault_changes_its_field_inside_the_window_only[latency_increase-5000.0-duration_ms]
+65 caught: traffic: input fault changes the output
+     apps/cli/src/driftwatch_cli/benchmark_traffic.py
+     - replace(answer, input_tokens=_times(answer.input_tokens, level))
+     + replace(answer, output_tokens=_times(answer.output_tokens, level))
+     by tests/unit/test_benchmark_traffic.py::test_numeric_fault_changes_its_field_inside_the_window_only[token_increase_input-1000.0-input_tokens]
+66 caught: traffic: file of the answers not compared
+     apps/cli/src/driftwatch_cli/benchmark_traffic.py
+     - if file_hash(path) != source.sha256:
+     + if False:
+     by tests/unit/test_benchmark_traffic.py::test_changed_recording_is_refused
+67 caught after a test was added: traffic: the row tells the fault
+     apps/cli/src/driftwatch_cli/benchmark_traffic.py
+     - "trace_id": f"{chance.getrandbits(128):032x}"
+     + "trace_id": f"{seed[:32]}"
+     by tests/unit/test_benchmark_traffic.py::test_rows_do_not_say_that_there_is_a_fault
+68 caught: faults: delay does nothing
+     apps/cli/src/driftwatch_cli/benchmark_faults.py
+     - if self._switch.delay_ms:
+     + if False:
+     by tests/unit/test_benchmark_live.py::test_faulty_provider_does_nothing_until_it_is_switched_on
+69 caught: faults: always the other passages
+     apps/cli/src/driftwatch_cli/benchmark_faults.py
+     - vector if self._switch.other_vector is None else self._switch.other_vector
+     + self._switch.other_vector or [0.0]
+     by tests/unit/test_benchmark_live.py::test_faulty_store_gives_the_passages_of_the_other_question
+70 caught: check: a deleted ledger is fine
+     scripts/check_benchmark.py
+     - found.append(f"{path.name}: was committed and is missing") break
+     + break
+     by tests/unit/test_benchmark_check.py::test_deleted_ledger_is_found[True]
+71 caught: check: a changed line is fine
+     scripts/check_benchmark.py
+     - if not now.startswith(text):
+     + if False:
+     by tests/unit/test_benchmark_check.py::test_changed_ledger_line_is_found[False]
+72 caught: check: a result not in the ledger is fine
+     scripts/check_benchmark.py
+     - if any((run_id, s.name, s.sha256) not in logged for s in result.scenarios):
+     + if False:
+     by tests/unit/test_benchmark_check.py::test_result_without_a_ledger_line_is_found
+73 caught: check: an uncommitted ledger is fine
+     scripts/check_benchmark.py
+     - for p in present if not in_git([p])]
+     + for p in present if False]
+     by tests/unit/test_benchmark_check.py::test_untracked_ledger_in_place_of_the_committed_one_is_found
+74 caught: report: undefined shown as 0
+     packages/benchmark/src/driftwatch_benchmark/report.py
+     - "undefined"
+     + "0"
+     by tests/unit/test_benchmark_records.py::test_csv_files_have_one_unit_and_one_kind_each
+75 caught after a test was added: report: exports of a result with missing runs look complete
+     apps/cli/src/driftwatch_cli/benchmark.py
+     - return not self.result.missing()
+     + return True
+     by tests/unit/test_benchmark_records.py::test_run_without_a_valid_record_is_missing
+
+GROUP 2: tests/integration/test_benchmark_stack.py
+8 of 10 caught at first, 10 of 10 after the added tests
+
+ 1 caught: baseline not declared from the run's own time
+     apps/cli/src/driftwatch_cli/benchmark_engine.py
+     - time.move_to(course.watch_start) rule
+     + rule
+     by tests/integration/test_benchmark_stack.py::test_benchmark_finds_the_fault_and_touches_no_other_data
+ 2 caught: clock: time of the server used
+     apps/cli/src/driftwatch_cli/benchmark_store.py
+     - connection.exec_driver_sql(f"SET LOCAL search_path TO {CLOCK}, pg_catalog, public")
+     + connection.exec_driver_sql("SET LOCAL search_path TO pg_catalog, public")
+     by tests/integration/test_benchmark_stack.py::test_time_of_an_alert_is_that_of_the_store_and_no_truth_is_stored
+ 3 caught: store: another benchmark's databases removed
+     apps/cli/src/driftwatch_cli/benchmark_store.py
+     - if mark != self.mark and held.scalar(_TRY_LOCK, {"mark": mark}):
+     + if mark != self.mark:
+     by tests/integration/test_benchmark_stack.py::test_running_benchmark_is_not_taken_for_a_dead_one
+ 4 caught: store: databases stay behind
+     apps/cli/src/driftwatch_cli/benchmark_store.py
+     - _remove(self._connection(), self.mark)
+     + pass
+     by tests/integration/test_benchmark_stack.py::test_clock_of_one_transaction_is_the_clock_of_the_run
+ 5 caught: run: an invalid run is not repeated
+     apps/cli/src/driftwatch_cli/benchmark.py
+     - if not record.valid ]
+     + if False ]
+     by tests/integration/test_benchmark_stack.py::test_lost_database_makes_a_run_invalid_and_it_is_repeated_once
+ 6 caught: run: a lost database ends the benchmark
+     apps/cli/src/driftwatch_cli/benchmark.py
+     - except SQLAlchemyError: found.append(_invalid(task, "database_failed")) except BrokenProcessPool:
+     + except BrokenProcessPool:
+     by tests/integration/test_benchmark_stack.py::test_lost_database_makes_a_run_invalid_and_it_is_repeated_once
+ 7 caught: ledger line only after the runs
+     apps/cli/src/driftwatch_cli/benchmark.py
+     - freeze = ledger.begin(root / FOLDER, run_id, chosen.kind, now, scenarios, options.reason)
+     + freeze = "0" * 64
+     by tests/integration/test_benchmark_stack.py::test_held_out_split_is_run_once
+ 8 caught after a test was added: engine: a missing window is called ok
+     apps/cli/src/driftwatch_cli/benchmark_engine.py
+     - raise Incomplete("a window of the watch has no state")
+     + state = "ok"
+     by tests/integration/test_benchmark_stack.py::test_window_without_a_state_is_no_quiet_window
+ 9 caught after a test was added: engine: the project says the scenario
+     apps/cli/src/driftwatch_cli/benchmark_engine.py
+     - PROJECT: Final = "app-one"
+     + PROJECT: Final = "latency-fault"
+     by tests/integration/test_benchmark_stack.py::test_time_of_an_alert_is_that_of_the_store_and_no_truth_is_stored
+10 caught: engine: own store in place of the production one
+     apps/cli/src/driftwatch_cli/benchmark_engine.py
+     - runner.cycle() look += LOOK
+     + runner.cycle() if look.minute % 2 else None look += LOOK
+     by tests/integration/test_benchmark_stack.py::test_production_runner_and_store_do_the_work

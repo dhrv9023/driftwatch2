@@ -40,6 +40,10 @@ Run on the laptop: unit 3,574 passed and 5 skipped (four guards of links and rea
 
 **A defect of the proof, found on its first run and repaired:** `docker compose up --wait` does not wait for the end of the one-off migration when no other service depends on it. The first query found no table. The proof and the live script now run the migration as a command of its own.
 
+**First push of stages B to E, `9273608`, CI run 53052308698: red.** Integration, proofs and secret scan passed on Linux; the type check failed on both systems. `scripts/benchmark_freeze.py` had a branch for Windows that the check for Linux calls unreachable. It had been run before that branch was written, and not again: the builder's mistake. Repaired in the next push, first repair of this problem.
+
+**Mutation check of the harness, before any calibration run:** 74 of 85 mutations caught at first, 85 of 85 mutations after tests were added. No defect of the code was found; the missing tests were.
+
 ## Stage 0
 
 - **Versions:** Git 2.56.1, uv 0.13.17, Python 3.14.11, Docker 29.10.2, Compose 5.8.1, Ollama 0.40.26.
