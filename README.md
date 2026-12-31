@@ -6,6 +6,8 @@ DriftWatch is intended to become a local-first platform that shows how an applic
 
 **Phase 6A (live detectors and a basic alert model) is built on its own branch and was not audited.** Its detection power was measured with recorded answers and made-up increases, not with a real fault ([the detectors](docs/phase-6a/live-detection.md)).
 
+**Phase 7 (failure injection and a benchmark of the detectors) is being built on its own branch.**
+
 | Exists today | Does not exist yet |
 |---|---|
 | A versioned event contract, a validator and a Python SDK | Evaluation of live traffic, and a judge validated by people |
@@ -108,6 +110,14 @@ uv run driftwatch release check --baseline sample-rag@1 --candidate sample-rag@2
 
 Asks both releases the same questions several times, compares quality, cost and latency under a policy, and ends with exit code 0 (pass), 10 (regression), 11 (invalid) or 12 (inconclusive). It needs PostgreSQL and two registered releases. How to set that up, what the figures mean and what they cannot say: [docs/phase-6/release-gate.md](docs/phase-6/release-gate.md).
 
+## Measure the detectors
+
+```text
+uv run --locked poe benchmark-fixture --output benchmark-1
+```
+
+Injects known faults (slower answers, more tokens, answers without support) into recorded traffic, runs the live detectors over it on a simulated clock, and writes what they found, missed and reported wrongly, with intervals. It needs the PostgreSQL of the stack and the passwords from `.env` in the environment; it works in throwaway databases and never opens yours. No model is needed. **It shows how these detectors do on these injected faults, not on faults of real operation**, and it compares DriftWatch with no other product. How to read it: [docs/phase-7/benchmark.md](docs/phase-7/benchmark.md).
+
 ## Try the validator
 
 Save this as `try_it.py` in the repository folder (Git and the checks ignore that name) and start it with `uv run --locked python try_it.py`:
@@ -138,9 +148,10 @@ Settings come from environment variables or an optional `.env` file. [.env.examp
 
 | Path | Contents |
 |---|---|
-| `packages/` | Contract and settings (`core`), storage and metrics (`ingest`), model providers (`providers`), offline evaluation (`evaluations`), detectors (`detection`), the SDK (`python-sdk`) |
+| `packages/` | Contract and settings (`core`), storage and metrics (`ingest`), model providers (`providers`), offline evaluation (`evaluations`), detectors (`detection`), the detector benchmark (`benchmark`), the SDK (`python-sdk`) |
 | `apps/` | The API, the worker, the detector runner, the sample application and the command `driftwatch` |
 | `datasets/` | The evaluation dataset |
+| `benchmarks/` | Failure scenarios, splits, and the ledger of the held-out split |
 | `infra/` | Configuration of the Collector, Prometheus and Grafana |
 | `migrations/` | The database schema |
 | `examples/` | Using the SDK |

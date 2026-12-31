@@ -73,6 +73,14 @@ uv run --locked poe proof-detection
 
 `uv run --locked poe detector-sweep` refuses to run: its result was recorded once and is never replaced. `uv run --locked python scripts/detector_sweep.py --check` computes it again and compares. The detectors themselves are described in [docs/phase-6a/live-detection.md](docs/phase-6a/live-detection.md).
 
+Phase 7 has one for the benchmark: a small set of recorded faults with the real command, a fault that is found and one that is missed, false alarms, the exports made twice, a result that was edited by hand, the guard of the held-out split, and a search for texts, secrets and names. CI runs it. It takes about three minutes and needs no model. It shows its checks; `--output` also writes them to a new file, never over one that exists:
+
+```text
+uv run --locked poe proof-benchmark
+```
+
+`uv run --locked poe check-benchmark`, a part of `poe check`, compares the held-out records of the benchmark with their Git history. **Do not run the held-out split again:** it was made to be used once, and every use is a line in `benchmarks/held-out-ledger.jsonl`. How to run the benchmark on the calibration split: [docs/phase-7/benchmark.md](docs/phase-7/benchmark.md).
+
 To find tests that depend on their order, set the environment variable `DW_TEST_SEED` to a number: the test files, and the tests inside each file, then run in an order that this number decides.
 
 The evaluation dataset and the labelling kit (Phase 5) have tasks of their own: `uv run --locked poe dataset-build` makes `datasets/rag` again, `uv run --locked poe labels-check` checks `labels.csv` (it reports missing labels as long as nobody has filled it). No script writes a label. The committed labels were made by an AI (`labels-ai.csv`), and `labels.csv` stays empty for a person: see [docs/phase-5/JUDGE-VALIDATION.md](docs/phase-5/JUDGE-VALIDATION.md).
