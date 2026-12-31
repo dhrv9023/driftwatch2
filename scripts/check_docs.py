@@ -1,7 +1,7 @@
 """Compare what the documents say with what the code does: uv run --locked poe check-docs
 
 Part of ``poe check`` and of CI (docs/phase-4/PLAN.md section 8). It covers the numbers, names and
-links that the documents of Phases 4 to 6A and the two entry documents state. One line per mistake;
+links that the documents of Phases 4 to 7 and the two entry documents state. One line per mistake;
 exit status 0 only if there is none. It reads files and code, and needs no service.
 """
 
@@ -27,12 +27,14 @@ PHASE4: Final = ROOT / "docs" / "phase-4"
 PHASE5: Final = ROOT / "docs" / "phase-5"
 PHASE6: Final = ROOT / "docs" / "phase-6"
 PHASE6A: Final = ROOT / "docs" / "phase-6a"
+PHASE7: Final = ROOT / "docs" / "phase-7"
 # Each matrix, with the least number of rows that a correct reading finds.
 MATRICES: Final = {
     "docs/phase-4/RTM.md": 60,
     "docs/phase-5/RTM.md": 116,
     "docs/phase-6/RTM.md": 86,
     "docs/phase-6a/RTM.md": 75,
+    "docs/phase-7/RTM.md": 114,
 }
 STATUSES: Final = frozenset({"planned", "built", "verified", "open", "accepted", "watched"})
 DEFERRED: Final = re.compile(r"deferred: Phase \d+[AB]?")  # A deferred row names its target.
@@ -42,6 +44,7 @@ REGISTERS: Final = {
     "docs/phase-5/PLAN.md": ("E", 24),
     "docs/phase-6/PLAN.md": ("H", 10),
     "docs/phase-6a/PLAN.md": ("J", 4),
+    "docs/phase-7/PLAN.md": ("K", 7),
 }
 NEW_TEST_FILES: Final = (  # the test files that Phases 4 to 6A added
     "contract/test_chunking_freeze.py",
@@ -315,6 +318,8 @@ def commands() -> Iterator[str]:
         *PHASE5.glob("*.md"),
         *PHASE6.glob("*.md"),
         *PHASE6A.glob("*.md"),
+        *PHASE7.glob("*.md"),
+        ROOT / "docs" / "benchmark-methodology.md",
     ]
     for path in paths:
         text = path.read_text(encoding="utf-8")
@@ -331,11 +336,14 @@ def links() -> Iterator[str]:
         *PHASE5.glob("*.md"),
         *PHASE6.glob("*.md"),
         *PHASE6A.glob("*.md"),
+        *PHASE7.glob("*.md"),
+        ROOT / "docs" / "benchmark-methodology.md",
     ]
     paths += (ROOT / "docs" / "evidence" / "phase-4").glob("*.md")
     paths += (ROOT / "docs" / "evidence" / "phase-5").glob("*.md")
     paths += (ROOT / "docs" / "evidence" / "phase-6").glob("*.md")
     paths += (ROOT / "docs" / "evidence" / "phase-6a").glob("*.md")
+    paths += (ROOT / "docs" / "evidence" / "phase-7").glob("*.md")
     for path in paths:
         for target in _LINK.findall(path.read_text(encoding="utf-8")):
             if not (path.parent / target).exists():
