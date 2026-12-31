@@ -104,6 +104,7 @@ class Proof:
         return found
 
     def measure(self) -> None:
+        self.stack.psql("INSERT INTO projects (project_id) VALUES ('sample-rag')")
         self.stack.psql(ADDED.format(canary=self.canary))
         before = self.stack.psql(ROWS)
         code = self.run("one", "--jobs", "2")
@@ -221,9 +222,11 @@ def main() -> int:
         return 23
     began = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="dw-proof-") as one:
-        proof = Proof(Stack(services=("postgres", "migrate")), Path(one).resolve() / "repository")
+        proof = Proof(Stack(services=("postgres",)), Path(one).resolve() / "repository")
         proof.small_repository()
         with proof.stack:
+            # Run, not started: "up --wait" does not wait for the end of a one-off service.
+            proof.stack.compose("run", "--rm", "--no-deps", "-T", "migrate")
             for step in (proof.measure, proof.exports, proof.held_out, proof.nothing_left):
                 print(f"  {step.__name__.replace('_', ' ')}", flush=True)
                 step()

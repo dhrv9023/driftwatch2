@@ -515,11 +515,13 @@ def _check(env: dict[str, str], out: Path, name: str, candidate: str, attempt: i
 def release_part(output: Path) -> int:
     out = benchmark.guard_folder(output)
     start = wait_ready("release gate")
-    stack = Stack(services=("postgres", "migrate"))
+    stack = Stack(services=("postgres",))
     for name in [n for n in os.environ if n.startswith(("DRIFTWATCH_", "DW_"))]:
         del os.environ[name]
     try:
         with stack:
+            # Run, not started: "up --wait" does not wait for the end of a one-off service.
+            stack.compose("run", "--rm", "--no-deps", "-T", "migrate")
             env = dict(os.environ) | stack.settings_env() | {"DRIFTWATCH_MODEL_PROVIDER": "ollama"}
             with tempfile.TemporaryDirectory(prefix="dw-live-") as empty:
                 place = Path(empty)

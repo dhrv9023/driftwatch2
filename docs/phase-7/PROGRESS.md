@@ -34,6 +34,12 @@ Working notes, enough to resume from. **Nothing here closes a gate: only the own
 - Tests of Phases 5 and 6 fix the command's list of exit codes and of options with a path. The benchmark therefore has a module of its own for both, with its own tests (P7-D20).
 - The live results of the held-out split are stored as `outputs/held-out-live-1`, so that `poe check-benchmark` watches them like the others.
 
+## Before the push of stages B to E
+
+Run on the laptop: unit 3,574 passed and 5 skipped (four guards of links and read-only folders, and one path case, that Windows cannot run; CI on Linux runs them), contract 1,046 passed, integration 320 passed, `poe proof-benchmark` passed, secret scan of the new commits without a finding.
+
+**A defect of the proof, found on its first run and repaired:** `docker compose up --wait` does not wait for the end of the one-off migration when no other service depends on it. The first query found no table. The proof and the live script now run the migration as a command of its own.
+
 ## Stage 0
 
 - **Versions:** Git 2.56.1, uv 0.13.17, Python 3.14.11, Docker 29.10.2, Compose 5.8.1, Ollama 0.40.26.
