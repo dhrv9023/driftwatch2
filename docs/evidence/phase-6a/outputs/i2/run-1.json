@@ -1,0 +1,17 @@
+{
+ "header": "evidence kind: live-model; machine: home; written after the stop, because the measuring script had not saved anything yet",
+ "commit": "532d24d",
+ "attempt": 1,
+ "chat": "qwen2.5:1.5b",
+ "embedding": "nomic-embed-text:v1.5",
+ "course": {
+  "baseline": "2026-12-29T15:00:00+00:00",
+  "watch": "2026-12-29T15:30:00+00:00",
+  "end": "2026-12-29T17:30:00+00:00"
+ },
+ "stopped": "2026-12-29T15:13:51Z",
+ "valid": false,
+ "invalid_reasons": [
+  "ended early: stopped at the owner's request, who needed the laptop"
+ ]
+}

@@ -2,48 +2,48 @@
  "about": "What no file can give again, for Phase 6A. Gates are closed by the owner only.",
  "gates": {
   "6A-1": {
-   "state": "ready",
+   "state": "evidence ready",
    "evidence": "configuration files, tests; values set before the code"
   },
   "6A-2": {
-   "state": "open",
-   "evidence": "tests, proof, sweep (criterion met). Missing: the live quiet run I2, not done"
+   "state": "evidence ready",
+   "evidence": "increase: tests, proof, sweep. Quiet: replay, and 24 of 24 live windows ok without an alert (I2)"
   },
   "6A-3": {
-   "state": "ready",
-   "evidence": "tests, proof, sweep (criterion met); `unknown` and `estimated` left out and counted"
+   "state": "evidence ready",
+   "evidence": "increase: tests, proof, sweep; `unknown` and `estimated` left out and counted. Live: 24 of 24 windows ok for each detector, but only 2 different patterns among them"
   },
   "6A-4": {
    "state": "limited",
-   "evidence": "tests, proof, sweep. Lexical groundedness only, 40 questions of which 20 were reviewed by nobody; the judge is off and ADVISORY"
+   "evidence": "tests, proof, sweep; live 12 of 12 windows ok. It compares words, finds a large drop only, and rests on 40 questions of which q21 to q40 are drafts that nobody reviewed; the judge is off and ADVISORY"
   },
   "6A-5": {
-   "state": "ready",
+   "state": "evidence ready",
    "evidence": "tests of every state, proof with every service down, and the database refuses an `ok` without a baseline"
   },
   "6A-6": {
-   "state": "ready",
+   "state": "evidence ready",
    "evidence": "statements recorded: none names the content; a database role that cannot read content is enough"
   },
   "6A-7": {
-   "state": "ready",
+   "state": "evidence ready",
    "evidence": "migration, store, suppression, references, kill of the runner at each step"
   },
   "6A-8": {
-   "state": "ready",
+   "state": "evidence ready",
    "evidence": "tests, proof, random queries"
   },
   "6A-9": {
-   "state": "ready",
+   "state": "evidence ready",
    "evidence": "ADR-0023, still Proposed; test of the imports"
   },
   "6A-10": {
-   "state": "open",
-   "evidence": "tests and proof (stale after 124 s). Missing: the live check I3, not done"
+   "state": "evidence ready",
+   "evidence": "tests, proof, and live: stale 101.2 s after the stop, fresh 5.1 s after the start (I3)"
   },
   "6A-11": {
-   "state": "limited",
-   "evidence": "starts with the stack without an error (proof). Its profile is not measured (I1 not done)"
+   "state": "evidence ready",
+   "evidence": "starts with the stack without an error (proof, README steps). Profile measured: PASS, core (I1)"
   }
  },
  "tests": {
@@ -91,7 +91,8 @@
   "29 of 30",
   "30 of 30",
   "78 of 80",
-  "80 of 80"
+  "80 of 80",
+  "27 of 27"
  ],
  "ci_runs": {
   "52355203674": "green",
@@ -101,5 +102,50 @@
  "locked": {
   "docs/phase-6a/PREREGISTRATION.md": "5833b042635563e4171c89c41ee4f0fc46ac64b1f8891f92e40d05d574e106e7"
  },
- "must_say": []
+ "must_say": [
+  [
+   "docs/evidence/phase-6a/results.md",
+   "Run 1 of I2 is invalid"
+  ],
+  [
+   "docs/evidence/phase-6a/results.md",
+   "2 different patterns"
+  ],
+  [
+   "docs/evidence/phase-6a/results.md",
+   "1,440 questions in the two hours, 12 a minute"
+  ],
+  [
+   "docs/evidence/phase-6a/results.md",
+   "between 0.935 and 1.033 times"
+  ],
+  [
+   "docs/evidence/phase-6a/results.md",
+   "between 0.633 and 0.750"
+  ],
+  [
+   "docs/evidence/phase-6a/results.md",
+   "5,643 events"
+  ],
+  [
+   "docs/evidence/phase-6a/results.md",
+   "never above 0.029"
+  ],
+  [
+   "docs/evidence/phase-6a/results.md",
+   "stale 101.2 s after the stop"
+  ],
+  [
+   "docs/evidence/phase-6a/results.md",
+   "Run 1 of I1 is invalid"
+  ],
+  [
+   "docs/evidence/phase-6a/completion-report.md",
+   "One Phase 6 test was edited: `tests/integration/test_database_roles.py`"
+  ],
+  [
+   "docs/evidence/phase-6a/completion-report.md",
+   "every criterion of the live measurements was met"
+  ]
+ ]
 }

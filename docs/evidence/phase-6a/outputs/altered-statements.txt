@@ -1,0 +1,31 @@
+Altered statements about the live results of Phase 6A, one at a time, against scripts/phase6a_facts.py. Evidence kind: fixture. Throwaway script; the 53 statements of tests/contract/test_phase6a_statements.py come on top.
+
+true text: 0 mistakes
+noticed I1 result flipped
+noticed I1 ratio changed
+noticed I1 invalid run called valid
+noticed I1 detections changed
+noticed I2 result flipped
+noticed I2 alerts changed, still called quiet
+noticed I2 window detected, still PASS
+noticed I2 windows changed
+noticed I2 bound changed
+noticed I2 invalid attempt called valid
+noticed I2 traffic changed
+noticed I2 patterns changed
+noticed I2 latency range changed
+noticed I2 largest drop changed
+noticed I3 result flipped
+noticed I3 time changed
+noticed I3 second alerts changed
+noticed a gate called closed
+noticed a gate called closed in the status
+noticed state of a gate raised
+noticed state of a gate lowered
+noticed the judge called trusted
+noticed the drafts called reviewed
+noticed edited Phase 6 test left out
+noticed criteria claimed otherwise
+noticed kind of a live file changed
+noticed live file not listed
+27 of 27 altered statements noticed

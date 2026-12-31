@@ -12,7 +12,7 @@ Work only on branch `phase-6a/implementation`. Read this file, [PLAN.md](PLAN.md
 |---|---|
 | Base commit | `2f28df1`, the end of `phase-6/implementation` |
 | Delegated decisions so far | A6-D1 to A6-D28 (PLAN section 3), owner review pending |
-| Next action | Stage I: `python scripts/measure_p6a.py i1`, then `i2`, on the quiet laptop with no browser running; then the results into results.md, facts.json and the reports |
+| Next action | Independent audit in a new session, then the owner. Phase 7 is not part of this branch |
 
 ## Base decision
 
@@ -30,7 +30,7 @@ Phase 6 is not merged and `phase-6-complete` does not exist, so this branch star
 | E Runner, Compose, CI | done | `27ada25` | 52365791648 green |
 | F Proof | done: 36 of 36 checks | `dc542f5` | 52365791648 green |
 | G, H Self-review, records | done: 80 mutations, probes, three random orders, fresh clone | `c9b9483` | 52392603872 green |
-| I Measurements | **not done**: a browser was running for the two hours of waiting on 2026-12-29 | | |
+| I Measurements | done: I1, I2 and I3 met their criteria; before that one start that was not a run, one repeated run of I1 and one stopped attempt of I2 | the commit of this line | with it |
 
 Order of work: detectors and the sweep came before the schema, because the schema stores what they give. Stages B to F were not pushed one by one but together, after the whole suites had run: a deviation from "push at every stage".
 
