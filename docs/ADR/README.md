@@ -29,6 +29,7 @@ Each ADR records: context, decision, alternatives rejected, consequences. Amendm
 | [0021](0021-phase-5-decisions.md) | Phase 5 decisions | Accepted (2026-12-27) | Phase 5 planning |
 | [0022](0022-phase-6-decisions.md) | Phase 6 decisions | Accepted (2026-12-28) | Phase 6 planning |
 | [0023](0023-phase-6a-decisions.md) | Phase 6A decisions | Proposed (standing delegation, owner review pending) | Phase 6A planning |
+| [0024](0024-phase-7-decisions.md) | Phase 7 decisions | Proposed (standing delegation, owner review pending) | Phase 7 planning |
 
 ## Conventions
 

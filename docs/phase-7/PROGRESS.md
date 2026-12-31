@@ -1,0 +1,63 @@
+# Phase 7 progress
+
+Working notes, enough to resume from. **Nothing here closes a gate: only the owner does.**
+
+- **Branch:** `phase-7/implementation`, made on 2027-01-01 from `origin/phase-6a/implementation` at `2fc2016`.
+- **Base decision:** Phases 6 and 6A are not merged and the tags `phase-6-complete` and `phase-6a-complete` do not exist. The branch therefore starts from the head of Phase 6A. This deviates from the rule that a dependency is merged and tagged first; the owner authorised it on 2026-12-31. **Merge order: Phase 6, then Phase 6A, then Phase 7.**
+- **How to resume:** read this file, then `git log` of the branch, then the first stage below that is not done.
+
+## First check
+
+| Check | Result |
+|---|---|
+| CI on the base head `2fc2016` | run 53033096738, success |
+| Tag `phase-5-complete` on origin | present |
+| Phase 6, as the owner decided on 2026-12-28 | P6-2, 3, 4, 7, 9, 11, 12, 13, 14 closed; P6-5 and P6-6 closed as limited; P6-1 and P6-8 open until the re-check is reported; P6-10 open, its next step is in this phase |
+| Another session on this computer | it finished Phase 6A and reported no container, volume or model left; Phase 7 started after that |
+
+**Live results of Phase 6A that exist:** I1 (Compose profile, PASS), I2 (quiet on real traffic, second attempt, no alert) and I3 (staleness, PASS), in [results.md](../evidence/phase-6a/results.md). The first attempt of I2 is invalid. **What does not exist:** any live run in which a detector of Phase 6A caught a fault, and an independent audit of Phase 6A.
+
+## Stages
+
+| Stage | Status | Commit | CI |
+|---|---|---|---|
+| 0 Recon | done | this one | |
+| A Documents | in progress | | |
+
+## Stage 0
+
+- **Versions:** Git 2.56.1, uv 0.13.17, Python 3.14.11, Docker 29.10.2, Compose 5.8.1, Ollama 0.40.26.
+- **Resources at the start:** 4.2 GB of memory and 16 GB of disk free, mains power, no browser process, no container, no loaded model.
+- **Models:** the sample application uses `qwen2.5:1.5b` and `nomic-embed-text:v1.5`. The other chat models installed (`qwen2.5:3b`, `granite4:3b`, `phi4-mini`, `qwen2.5:7b`) are larger. **No weaker chat model is installed**, so the live variant of scenario 3 is not run.
+- **Clock probe (recon, not a benchmark result):** the alert store takes `created_at` from `clock_timestamp()` of PostgreSQL. In a throwaway database, functions of the same name in a schema that comes first on the search path of the benchmark's own connections give it a virtual clock. The runner and the store of Phase 6A ran unchanged on it.
+
+### Baseline on the base commit
+
+Run on the laptop in a clone of `2fc2016`, one Docker group at a time.
+
+| Suite | Result |
+|---|---|
+| Unit and contract | 4,341 passed, 1 skipped (a path case for Windows) |
+| Integration | 310 passed |
+| `poe proof` (Phase 2) | **first run: 1 failed, 9 errors, 5 passed; second full run: 15 passed** |
+| `poe proof-rag`, `proof-observability`, `proof-evaluation`, `proof-release`, `proof-detection` (stub) | passed |
+| `poe check-held-out`, `poe check-decisions` | no mistake |
+
+**The failure:** `test_s04_redis_restart_under_load[kill]`. After `kill` and `start` of the Redis container, Redis was not running and the API did not become ready within 60 s. The nine errors are of later tests on the same stack. The same test passed in the integration run, alone, and in the second full run. **The cause is not established**; a race between the two Docker commands with little free memory is a guess. It is an existing test of Phase 2 and was not changed. It is listed as intermittent.
+
+**Memory:** 3.0 to 3.3 GB were free after the baseline, below the floor of 4 GB of the task. Docker groups therefore run one at a time.
+
+Two more readings within ten minutes gave 4.7 and 6.5 GB, so the live probe could run.
+
+### Throughput probe (live-model; recon, not a benchmark result)
+
+Sample stack with `qwen2.5:1.5b`, the 40 questions back to back for four minutes:
+
+| Figure | Value |
+|---|---|
+| Answered | 337 of 337, 84 a minute |
+| Time of a question: 10 %, median, 90 %, longest | 0.44 s, 0.69 s, 0.94 s, 1.80 s |
+| Input tokens: 10 %, median, 90 % | 658, 894, 1,145 |
+| Output tokens: 10 %, median, 90 % | 24, 41.5, 59 |
+
+At 30 questions a minute a window of 5 minutes has 150 (least count 40) and a sampled quality window of 10 minutes about 225 (least count 60), so live runs can be evaluated. One virtual run of about two hours takes about 10 s.
