@@ -419,7 +419,8 @@ def _patterns(path: str, text: str, recorded: dict[str, Any]) -> Iterator[str]:
             if not re.search(r"(?i)\b(?:no|not|none|never|nobody)\b", match[0]):
                 yield f"{path}: {match[0]!r}: no gate of Phase 7 is closed"
         for match in _BEST.finditer(line) if "phase-7" in path or path == GUIDE else ():
-            if not re.search(r"(?i)\b(?:no|not|never|nothing)\b", line[max(0, match.start() - 25) : match.start()]):
+            just_before = line[max(0, match.start() - 25) : match.start()]
+            if not re.search(r"(?i)\b(?:no|not|never|nothing)\b", just_before):
                 yield f"{path}: {match[0]!r}: the benchmark compares nothing"
         if "phase-7" in path:
             for told in re.findall(r"(?<![\d,.])(\d+ of \d+) (?:mutations|statements)", line):
