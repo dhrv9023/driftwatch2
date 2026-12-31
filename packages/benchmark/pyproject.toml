@@ -1,0 +1,17 @@
+[project]
+name = "driftwatch-benchmark"
+version = "0.1.0"
+description = "DriftWatch failure scenarios, labels, metrics and reports. No database, no network."
+requires-python = ">=3.14,<3.15"
+# Exact pins (ADR-0017 D2, ADR-0018 D26).
+dependencies = [
+    "driftwatch-evaluations",
+    "pydantic==2.14.4",
+]
+
+[build-system]
+requires = ["uv_build==0.13.17"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+driftwatch-evaluations = { workspace = true }

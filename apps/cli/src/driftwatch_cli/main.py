@@ -3,8 +3,8 @@
 The exit codes are fixed: 0 good, 1 unexpected error, 2 wrong usage, 3 a needed service is not
 ready, 4 the dataset or a setting is refused, 5 the run finished with incomplete cases,
 6 degraded. ``release check`` has 0 pass, 10 policy regression, 11 invalid or incomplete and
-12 inconclusive; 1 to 4 mean the same as above. Results go to the standard output, everything
-else to the standard error.
+12 inconclusive; 1 to 4 mean the same as above. ``benchmark`` has its own codes from 20 on, in
+``benchmark_command``. Results go to the standard output, everything else to the standard error.
 """
 
 import argparse
@@ -27,7 +27,7 @@ from driftwatch_evaluations.runner import MAX_REPEATS
 from driftwatch_ingest.evaluations import WriteFailed
 from driftwatch_providers import ProviderError
 
-from driftwatch_cli import evaluation, release
+from driftwatch_cli import benchmark_command, evaluation, release
 
 DEFAULT_POLICY: Final = Path("release/policies/sample-rag-2.json")  # Owner decision O3.
 
@@ -96,6 +96,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     check.add_argument("--project", default=None, help="default: DRIFTWATCH_SAMPLE_PROJECT_ID")
     check.add_argument("--output", type=Path, default=Path("release-check"), help="a folder")
+    benchmark_command.add_to(commands)
     return parser
 
 
@@ -118,6 +119,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
     given = parser.parse_args(arguments)
     if given.command == "release":
         _check_usage(parser, given)
+    if given.command == "benchmark":
+        return benchmark_command.run(given)
     try:
         if given.command == "health":
             return _health(given.api_url, as_json=given.json)

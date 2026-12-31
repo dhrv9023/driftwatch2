@@ -1,0 +1,42 @@
+{
+ "format": "driftwatch-scenario/1",
+ "scenario_version": "1",
+ "kind": "fixture",
+ "runnable": false,
+ "seed": "phase-8-example",
+ "repeats": {
+  "calibration": 1,
+  "held_out": 1
+ },
+ "scenario_id": "p8-stable-baseline",
+ "title": "No change in any feature",
+ "detectors": [
+  "feature-drift"
+ ],
+ "fault": null,
+ "injection": {
+  "point": "none",
+  "workload": "public-dataset",
+  "sources": [],
+  "changed": {}
+ },
+ "timeline": {
+  "requests_per_minute": 1,
+  "baseline_s": 604800,
+  "watch_s": 86400,
+  "fault_earliest_s": null,
+  "fault_latest_s": null,
+  "fault_length_s": null
+ },
+ "expected": {
+  "judged_per": "window",
+  "behaviour": "no_alert"
+ },
+ "labels": {
+  "granularity": "feature",
+  "rule": "declared"
+ },
+ "evidence": [
+  "feature_windows"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "format": "driftwatch-scenario/1",
+ "scenario_version": "1",
+ "kind": "fixture",
+ "runnable": false,
+ "seed": "phase-8-example",
+ "repeats": {
+  "calibration": 1,
+  "held_out": 1
+ },
+ "scenario_id": "p8-concept-drift",
+ "title": "The rule behind the target changes",
+ "detectors": [
+  "concept-drift"
+ ],
+ "fault": {
+  "type": "concept_change",
+  "unit": "share",
+  "harmful": true,
+  "levels": [
+   {
+    "level": 0.2,
+    "expected": true
+   }
+  ]
+ },
+ "injection": {
+  "point": "dataset_transform",
+  "workload": "public-dataset",
+  "sources": [],
+  "changed": {}
+ },
+ "timeline": {
+  "requests_per_minute": 1,
+  "baseline_s": 604800,
+  "watch_s": 86400,
+  "fault_earliest_s": 3600,
+  "fault_latest_s": 7200,
+  "fault_length_s": null
+ },
+ "expected": {
+  "judged_per": "run",
+  "behaviour": "alert_from_expected_levels"
+ },
+ "labels": {
+  "granularity": "scenario",
+  "rule": "declared"
+ },
+ "evidence": [
+  "labels",
+  "feature_windows"
+ ]
+}

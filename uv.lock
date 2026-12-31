@@ -5,6 +5,7 @@ requires-python = "==3.14.*"
 [manifest]
 members = [
     "driftwatch-api",
+    "driftwatch-benchmark",
     "driftwatch-cli",
     "driftwatch-core",
     "driftwatch-detection",
@@ -190,26 +191,49 @@ requires-dist = [
 ]
 
 [[package]]
+name = "driftwatch-benchmark"
+version = "0.1.0"
+source = { editable = "packages/benchmark" }
+dependencies = [
+    { name = "driftwatch-evaluations" },
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "driftwatch-evaluations", editable = "packages/evaluations" },
+    { name = "pydantic", specifier = "==2.14.4" },
+]
+
+[[package]]
 name = "driftwatch-cli"
 version = "0.1.0"
 source = { editable = "apps/cli" }
 dependencies = [
+    { name = "driftwatch-benchmark" },
     { name = "driftwatch-core" },
+    { name = "driftwatch-detection" },
+    { name = "driftwatch-detector" },
     { name = "driftwatch-evaluations" },
     { name = "driftwatch-ingest" },
     { name = "driftwatch-providers" },
     { name = "driftwatch-sample-rag" },
     { name = "httpx" },
+    { name = "sqlalchemy" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "driftwatch-benchmark", editable = "packages/benchmark" },
     { name = "driftwatch-core", editable = "packages/core" },
+    { name = "driftwatch-detection", editable = "packages/detection" },
+    { name = "driftwatch-detector", editable = "apps/detector" },
     { name = "driftwatch-evaluations", editable = "packages/evaluations" },
     { name = "driftwatch-ingest", editable = "packages/ingest" },
     { name = "driftwatch-providers", editable = "packages/providers" },
     { name = "driftwatch-sample-rag", editable = "apps/sample-rag" },
     { name = "httpx", specifier = "==0.29.0" },
+    { name = "sqlalchemy", specifier = "==2.1.10" },
 ]
 
 [[package]]

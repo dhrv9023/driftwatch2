@@ -1,0 +1,37 @@
+{
+ "format": "driftwatch-scenario-set/1",
+ "set_id": "fixture",
+ "set_version": "1",
+ "kind": "fixture",
+ "controls": true,
+ "scenarios": [
+  {
+   "file": "scenarios/prompt-regression-1.json",
+   "sha256": "dad7c31bdbec2e7a49ac5fa9f7b48777aa68568348a82013988c703914c33671"
+  },
+  {
+   "file": "scenarios/groundedness-regression-1.json",
+   "sha256": "886c19f9b90ce89fe333395a5571d79debb99948a754264fa8676bc206b86f25"
+  },
+  {
+   "file": "scenarios/token-increase-input-1.json",
+   "sha256": "ae4872bd07c273a13431f7632e8b8a92f48c330af6865b37a58db93b3a9fb9d5"
+  },
+  {
+   "file": "scenarios/token-increase-output-1.json",
+   "sha256": "e6de01ab11f7abd0cb79cc15fba6365c580231d1da2167901718bf4929a6f033"
+  },
+  {
+   "file": "scenarios/latency-increase-1.json",
+   "sha256": "d5622d321c049ea82c5aa3a298ebc27f708014245821515d3feec28ad08e2e41"
+  },
+  {
+   "file": "scenarios/no-fault-1.json",
+   "sha256": "fb271dfbf81b7d95c4a6389edd2922ec0427e71456c19b06424552ce3826d698"
+  },
+  {
+   "file": "scenarios/benign-question-mix-1.json",
+   "sha256": "693c708d4c0c8597e156684348e570673f83d55cced792d2672fac0966cc40ac"
+  }
+ ]
+}

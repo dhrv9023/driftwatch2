@@ -1,0 +1,21 @@
+{
+ "format": "driftwatch-scenario-set/1",
+ "set_id": "synthetic",
+ "set_version": "1",
+ "kind": "synthetic",
+ "controls": false,
+ "scenarios": [
+  {
+   "file": "scenarios/retrieval-degradation-1.json",
+   "sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80"
+  },
+  {
+   "file": "scenarios/weaker-model-stub-1.json",
+   "sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171"
+  },
+  {
+   "file": "scenarios/no-fault-synthetic-1.json",
+   "sha256": "c8eb43f797bb3571a439aeb766905d7e79e09e8c40a4579217cfec40045c22db"
+  }
+ ]
+}

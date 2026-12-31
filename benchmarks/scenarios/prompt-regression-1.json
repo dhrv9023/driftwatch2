@@ -1,0 +1,90 @@
+{
+ "format": "driftwatch-scenario/1",
+ "scenario_id": "prompt-regression",
+ "scenario_version": "1",
+ "title": "Recorded answers to a degraded prompt take over",
+ "kind": "fixture",
+ "runnable": true,
+ "detectors": [
+  "quality"
+ ],
+ "fault": {
+  "type": "prompt_regression",
+  "unit": "prompt",
+  "harmful": true,
+  "levels": [
+   {
+    "level": "degraded",
+    "expected": true
+   },
+   {
+    "level": "degraded-2",
+    "expected": true
+   }
+  ]
+ },
+ "injection": {
+  "point": "prompt_change",
+  "workload": "recorded",
+  "sources": [
+   {
+    "file": "docs/evidence/phase-6/release-v2/m2-degraded-2/saved-run.json",
+    "sha256": "c6f990805cc4e2849dccad37b270f220f55ffbf96ed95ad0655d66e8211d8287",
+    "arms": [
+     "baseline",
+     "repeat"
+    ]
+   },
+   {
+    "file": "docs/evidence/phase-6/release-v2/m3-reworded/saved-run.json",
+    "sha256": "9225d5ad54fb1152328f1777f1a21f58e650322af16b486164016a90466f5785",
+    "arms": [
+     "baseline",
+     "repeat"
+    ]
+   }
+  ],
+  "changed": {
+   "degraded": {
+    "file": "docs/evidence/phase-6/release/i2-degraded/saved-run.json",
+    "sha256": "ca2f901b825c8d7b78193e379f299f463e1420b8411c10151e930bf828a8dbef",
+    "arms": [
+     "candidate"
+    ]
+   },
+   "degraded-2": {
+    "file": "docs/evidence/phase-6/release-v2/m2-degraded-2/saved-run.json",
+    "sha256": "c6f990805cc4e2849dccad37b270f220f55ffbf96ed95ad0655d66e8211d8287",
+    "arms": [
+     "candidate"
+    ]
+   }
+  }
+ },
+ "timeline": {
+  "requests_per_minute": 12,
+  "baseline_s": 1800,
+  "watch_s": 4800,
+  "fault_earliest_s": 1800,
+  "fault_latest_s": 2400,
+  "fault_length_s": null
+ },
+ "expected": {
+  "judged_per": "window",
+  "behaviour": "alert_from_expected_levels"
+ },
+ "labels": {
+  "granularity": "window",
+  "rule": "overlap_with_fault_window"
+ },
+ "evidence": [
+  "requests",
+  "traces",
+  "windows"
+ ],
+ "seed": "driftwatch-7",
+ "repeats": {
+  "calibration": 5,
+  "held_out": 20
+ }
+}

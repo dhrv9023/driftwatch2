@@ -1,0 +1,91 @@
+{
+ "format": "driftwatch-scenario/1",
+ "scenario_id": "groundedness-regression",
+ "scenario_version": "1",
+ "title": "A share of recorded answers loses its support",
+ "kind": "fixture",
+ "runnable": true,
+ "detectors": [
+  "quality"
+ ],
+ "fault": {
+  "type": "groundedness_regression",
+  "unit": "share",
+  "harmful": true,
+  "levels": [
+   {
+    "level": 0.1,
+    "expected": false
+   },
+   {
+    "level": 0.2,
+    "expected": false
+   },
+   {
+    "level": 0.3,
+    "expected": false
+   },
+   {
+    "level": 0.4,
+    "expected": false
+   },
+   {
+    "level": 0.5,
+    "expected": true
+   },
+   {
+    "level": 0.75,
+    "expected": true
+   }
+  ]
+ },
+ "injection": {
+  "point": "dataset_transform",
+  "workload": "recorded",
+  "sources": [
+   {
+    "file": "docs/evidence/phase-6/release-v2/m2-degraded-2/saved-run.json",
+    "sha256": "c6f990805cc4e2849dccad37b270f220f55ffbf96ed95ad0655d66e8211d8287",
+    "arms": [
+     "baseline",
+     "repeat"
+    ]
+   },
+   {
+    "file": "docs/evidence/phase-6/release-v2/m3-reworded/saved-run.json",
+    "sha256": "9225d5ad54fb1152328f1777f1a21f58e650322af16b486164016a90466f5785",
+    "arms": [
+     "baseline",
+     "repeat"
+    ]
+   }
+  ],
+  "changed": {}
+ },
+ "timeline": {
+  "requests_per_minute": 12,
+  "baseline_s": 1800,
+  "watch_s": 4800,
+  "fault_earliest_s": 1800,
+  "fault_latest_s": 2400,
+  "fault_length_s": null
+ },
+ "expected": {
+  "judged_per": "window",
+  "behaviour": "alert_from_expected_levels"
+ },
+ "labels": {
+  "granularity": "window",
+  "rule": "overlap_with_fault_window"
+ },
+ "evidence": [
+  "requests",
+  "traces",
+  "windows"
+ ],
+ "seed": "driftwatch-7",
+ "repeats": {
+  "calibration": 5,
+  "held_out": 20
+ }
+}

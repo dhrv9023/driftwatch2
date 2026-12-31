@@ -1,0 +1,70 @@
+{
+ "format": "driftwatch-scenario/1",
+ "scenario_id": "weaker-model-stub",
+ "scenario_version": "1",
+ "title": "A degraded stub gives a share of answers without support",
+ "kind": "synthetic",
+ "runnable": true,
+ "detectors": [
+  "quality"
+ ],
+ "fault": {
+  "type": "weaker_model",
+  "unit": "share",
+  "harmful": true,
+  "levels": [
+   {
+    "level": 0.1,
+    "expected": false
+   },
+   {
+    "level": 0.25,
+    "expected": false
+   },
+   {
+    "level": 0.5,
+    "expected": true
+   },
+   {
+    "level": 0.75,
+    "expected": true
+   },
+   {
+    "level": 1.0,
+    "expected": true
+   }
+  ]
+ },
+ "injection": {
+  "point": "adapter_wrapper",
+  "workload": "generated",
+  "sources": [],
+  "changed": {}
+ },
+ "timeline": {
+  "requests_per_minute": 12,
+  "baseline_s": 1800,
+  "watch_s": 4800,
+  "fault_earliest_s": 1800,
+  "fault_latest_s": 2400,
+  "fault_length_s": null
+ },
+ "expected": {
+  "judged_per": "window",
+  "behaviour": "alert_from_expected_levels"
+ },
+ "labels": {
+  "granularity": "window",
+  "rule": "overlap_with_fault_window"
+ },
+ "evidence": [
+  "requests",
+  "traces",
+  "windows"
+ ],
+ "seed": "driftwatch-7",
+ "repeats": {
+  "calibration": 5,
+  "held_out": 20
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "format": "driftwatch-scenario/1",
+ "scenario_id": "no-fault-synthetic",
+ "scenario_version": "1",
+ "title": "Made-up requests without any change",
+ "kind": "synthetic",
+ "runnable": true,
+ "detectors": [
+  "latency",
+  "tokens-input",
+  "tokens-output",
+  "quality"
+ ],
+ "fault": null,
+ "injection": {
+  "point": "none",
+  "workload": "generated",
+  "sources": [],
+  "changed": {}
+ },
+ "timeline": {
+  "requests_per_minute": 12,
+  "baseline_s": 1800,
+  "watch_s": 4800,
+  "fault_earliest_s": null,
+  "fault_latest_s": null,
+  "fault_length_s": null
+ },
+ "expected": {
+  "judged_per": "window",
+  "behaviour": "no_alert"
+ },
+ "labels": {
+  "granularity": "window",
+  "rule": "overlap_with_fault_window"
+ },
+ "evidence": [
+  "requests",
+  "traces",
+  "windows"
+ ],
+ "seed": "driftwatch-7",
+ "repeats": {
+  "calibration": 5,
+  "held_out": 80
+ }
+}

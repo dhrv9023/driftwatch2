@@ -103,4 +103,9 @@ verify-wheel = "python scripts/verify_wheel.py"
 check-docs = "python scripts/check_docs.py"
 # The held-out ledger, freeze, raw output and record against their Git history (P5-D25).
 check-held-out = "python scripts/check_held_out.py"
-check = ["format-check", "lint", "types", "check-docs", "check-held-out", "check-decisions", "test"]
+# Failure scenarios and the detector benchmark (Phase 7): injected faults, no model. Needs PostgreSQL.
+benchmark-fixture = "driftwatch benchmark run --set benchmarks/fixture-1.json"
+benchmark-synthetic = "driftwatch benchmark run --set benchmarks/synthetic-1.json"
+# The ledger, freezes and results of the benchmark's held-out split against their Git history.
+check-benchmark = "python scripts/check_benchmark.py"
+check = ["format-check", "lint", "types", "check-docs", "check-held-out", "check-decisions", "check-benchmark", "test"]
