@@ -18,6 +18,7 @@ from driftwatch_benchmark import ledger
 from driftwatch_benchmark.ledger import HeldOutRefused
 from driftwatch_cli import benchmark, main
 from driftwatch_cli.benchmark_command import BenchmarkExit
+from driftwatch_core.settings import load_settings
 from driftwatch_evaluations.files import Refused
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -255,6 +256,14 @@ def test_changed_result_ends_with_20_and_writes_nothing(place: Path) -> None:
     path.write_text(path.read_text("utf-8").replace('"ok"', '"detected"', 1), encoding="utf-8")
     assert main.main(["benchmark", "report", "--result", "results.json", "--output", "o"]) == 20
     assert not (place / "o").exists()
+
+
+def test_live_set_is_never_run_with_made_up_requests(place: Path) -> None:
+    live = Path(__file__).parents[2] / "benchmarks" / "live-1.json"
+    options = benchmark.Options(set_file=live, split="calibration", output=place / "new")
+    with pytest.raises(Refused, match="a live set is run by"):
+        benchmark.run(load_settings(env_file=None), options)
+    assert not (place / "new").exists()
 
 
 def test_missing_password_ends_with_20_before_anything_is_written(place: Path) -> None:

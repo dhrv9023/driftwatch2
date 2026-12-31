@@ -9,6 +9,8 @@ splits and every scenario. It never replaces a file.
 """
 
 import argparse
+import importlib
+import os
 import sys
 from pathlib import Path
 from typing import Final
@@ -38,11 +40,11 @@ def main() -> int:
             scenarios += load_set(folder / name)[1]
         content = benchmark.freeze_now(ROOT, scenarios)
         if kind == "live-model":
-            if sys.platform != "win32":
+            if os.name != "nt":
                 raise Refused("a live freeze is made on the laptop that runs the benchmark")
-            import benchmark_live
-
-            content["engine_sha256"] = benchmark_live.engine_hash()
+            # By name: the type check for Linux does not look into that module.
+            live = importlib.import_module("benchmark_live")
+            content["engine_sha256"] = live.engine_hash()
         write_text(target, json_text(content))
     except Refused as error:
         print(f"refused: {error}", file=sys.stderr)

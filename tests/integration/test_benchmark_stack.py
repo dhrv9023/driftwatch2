@@ -4,12 +4,14 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import time
 from collections import Counter
 from collections.abc import Iterator
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
@@ -164,6 +166,19 @@ def test_time_of_an_alert_is_that_of_the_store_and_no_truth_is_stored(
     assert "fixture question" in stored  # The search does look at the rows.
     for word in (task.seed, "test-latency", "scenario", "inject", "expected"):
         assert word not in stored, word
+    assert not re.search(r"(?<!de)fault", stored)
+
+
+def test_window_without_a_state_is_no_quiet_window(env: Settings) -> None:
+    """Nobody looked. That must end the run, and not count as ``ok``."""
+    begin = benchmark_engine.BEGIN
+    configs = benchmark_engine.configurations(controls=False)
+    with (
+        Server(env, ROOT) as server,
+        virtual_engine(server.add_database(1), VirtualTime(begin)) as engine,
+        pytest.raises(benchmark_engine.Incomplete),
+    ):
+        benchmark_engine.outcome(engine, "app-one", configs, begin, begin + timedelta(minutes=30))
 
 
 def test_clock_of_one_transaction_is_the_clock_of_the_run(env: Settings) -> None:

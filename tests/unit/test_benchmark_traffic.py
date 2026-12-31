@@ -167,6 +167,9 @@ def test_rows_do_not_say_that_there_is_a_fault() -> None:
     text = repr([*first, *second]).lower()
     for word in ("fault", "scenario", "test-latency", "level", "inject", "degrad", SEED):
         assert word not in text
+    # Each request has ids of its own; one that all rows share could stand for the run.
+    for name, count in (("trace_id", 5), ("request_id", 5), ("event_id", 10)):
+        assert len({row[name] for row in second}) == count
 
 
 def test_failed_answer_is_kept_as_a_failed_request() -> None:

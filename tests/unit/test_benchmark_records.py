@@ -11,10 +11,12 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from benchmark_support import made, quiet, result, run, scenario
+from benchmark_support import at, made, quiet, result, run, scenario
 from driftwatch_benchmark import records, report
 from driftwatch_benchmark.records import as_file, planned, read_result, run_seed
+from driftwatch_cli import benchmark
 from driftwatch_evaluations.files import Refused, value_hash
+from pydantic import ValidationError
 
 FAULT = (22.0, 40.0)
 
@@ -120,6 +122,30 @@ def test_invalid_run_is_listed_and_not_counted() -> None:
     ]
     row = next(r for r in found["rows"] if r["level"] == "1500")
     assert row["runs"]["runs"] == 1
+
+
+def test_run_without_a_valid_record_is_missing() -> None:
+    whole = _result()
+    bad = whole.runs[1].model_copy(update={"invalid": ["database_failed"]})
+    short = whole.model_copy(update={"runs": [whole.runs[0], bad, whole.runs[2]]})
+    assert short.missing() == [("test-latency@1", "1500.0", 1)]
+    assert not benchmark.Done(short, "0" * 64, {}).complete
+    assert benchmark.Done(whole, "0" * 64, {}).complete
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"baseline_end": at(11)},  # After the begin of the watch.
+        {"fault_start": at(9)},
+        {"fault_end": at(41)},
+        {"fault_start": at(35), "fault_end": at(30)},
+        {"fault_end": None},
+    ],
+)
+def test_run_with_times_out_of_order_is_refused(changes: dict[str, Any]) -> None:
+    with pytest.raises(ValidationError, match="not in order"):
+        run(states="oooooo", fault=FAULT, **changes)
 
 
 # ----- seeds

@@ -50,6 +50,25 @@ def test_window_figures_by_hand() -> None:
     assert found.specificity.value == 0.5
 
 
+def test_window_that_could_not_be_judged_is_in_no_rate() -> None:
+    # Clean: insufficient, not evaluable. Straddling. Faulty: detected, not evaluable, insufficient.
+    found = window_figures([run(states="inodni", fault=FAULT)], L)
+    assert (found.tp, found.fp, found.fn, found.tn) == (1, 0, 0, 0)
+    assert found.not_judged == {
+        "negative insufficient_data": 1,
+        "negative not_evaluable": 1,
+        "positive insufficient_data": 1,
+        "positive not_evaluable": 1,
+    }
+
+
+def test_window_that_is_partly_outside_the_watch_is_left_out() -> None:
+    healthy = run(states="oooo")
+    early = healthy.model_copy(update={"watch_start": at(12)})
+    late = healthy.model_copy(update={"watch_end": at(28)})
+    assert [len(windows_of(one, L)) for one in (healthy, early, late)] == [4, 3, 3]
+
+
 def test_pooled_rates_are_sums_and_not_means_of_runs() -> None:
     runs = [run(states="oooddd", fault=FAULT), run(states="oooodo", fault=FAULT, repeat=2)]
     found = window_figures(runs, L)
@@ -191,6 +210,13 @@ def test_bootstrap_draws_runs_and_not_windows() -> None:
     assert intervals.bootstrap(pairs) == found  # Seeded.
     assert intervals.bootstrap([(1, 2)]) is None
     assert intervals.bootstrap([(0, 0), (0, 0)]) is None
+    # A drawn set without a denominator has no value; it must not end the calculation.
+    assert intervals.bootstrap([(0, 0), (1, 1)]) == (1.0, 1.0)
+
+
+def test_values_of_the_pre_registration_are_in_use() -> None:
+    assert (intervals.LEVEL, intervals.RESAMPLES, intervals.SEED) == (0.95, 10_000, 20270101)
+    assert (metrics.LEAST_DETECTED, metrics.MOST_FALSE) == (0.80, 0.05)
 
 
 def test_runs_that_all_agree_get_the_exact_interval_over_runs() -> None:
