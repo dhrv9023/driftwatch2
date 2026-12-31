@@ -21,8 +21,18 @@ Working notes, enough to resume from. **Nothing here closes a gate: only the own
 
 | Stage | Status | Commit | CI |
 |---|---|---|---|
-| 0 Recon | done | this one | |
-| A Documents | in progress | | |
+| 0 Recon, A Documents | done | `928efc8`, `f563443` | 53044349685 green |
+| B Housekeeping, C Schema, D Runner, E Scenarios | built; whole suites run before the push | `916130a` to the head of the next push | |
+| F Calibration and freeze | next | | |
+| G Held-out, H Integration proof, I Self-review, J Completion, K Live | not started | | |
+
+**Order of files for resuming:** `scripts/benchmark_files.py` compares the scenario files with the pre-registration; `scripts/benchmark_freeze.py` freezes; `poe benchmark-fixture`, `poe benchmark-synthetic` run; `scripts/benchmark_live.py` runs the live part; `scripts/phase7_facts.py --write` makes every table and new rows of the manifest.
+
+## Decisions while building
+
+- P5-F15 (row K4) is deferred to Phase 11A, after the merge of Phase 6: the clean repair is in a protected file.
+- Tests of Phases 5 and 6 fix the command's list of exit codes and of options with a path. The benchmark therefore has a module of its own for both, with its own tests (P7-D20).
+- The live results of the held-out split are stored as `outputs/held-out-live-1`, so that `poe check-benchmark` watches them like the others.
 
 ## Stage 0
 

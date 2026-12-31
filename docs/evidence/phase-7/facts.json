@@ -1,0 +1,64 @@
+{
+ "about": "What no file can give again, for Phase 7. Gates are closed by the owner only.",
+ "gates": {
+  "P7-1": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-2": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-3": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-4": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-5": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-6": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-7": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-8": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-9": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-10": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-11": {
+   "state": "open",
+   "evidence": "in progress"
+  },
+  "P7-12": {
+   "state": "open",
+   "evidence": "in progress"
+  }
+ },
+ "tests": {},
+ "counts": [
+  "15 of 15"
+ ],
+ "ci_runs": {
+  "53044349685": "green"
+ },
+ "locked": {
+  "docs/phase-7/PREREGISTRATION.md": "9404ef8b1184df9cf86673216a48d3579d40603882d6e811ae86254ceff3b654"
+ },
+ "must_say": []
+}

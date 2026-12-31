@@ -56,6 +56,10 @@ scenario files --> schema --> runner (virtual or wall clock)
 | P7-D15 | **The verdict on a detector is text made from its numbers by a fixed rule** | Written by hand: it could flatter | Rule in the pre-registration |
 | P7-D16 | **Splits are by question**, with owner-approved and AI-drafted questions in the same share in both, and seeds that do not overlap | By seed only: both splits would draw the same recorded answers | Twenty questions a side. The recorded answers were used in Phases 6 and 6A already; section 9 |
 | P7-D17 | **Exit codes:** 0 report written, 20 scenario or configuration refused, 21 run incomplete or invalid, 22 refused by the held-out guard, 23 output place refused; 1 to 3 keep their meaning in the whole command | New numbers for "unexpected error" and "wrong usage" as well: `argparse` itself ends with 2 | Phase 5 has 0 to 6 and Phase 6 has 0, 10, 11, 12. The codes that only the benchmark uses occur nowhere else |
+| P7-D19 | **The freeze also covers the scoring:** labels, metrics and intervals, beside the runner, the configurations, the splits and the scenarios | Only what makes a run: a changed metric after a look at the held-out result would be tuning as well | A repair of the scoring after the freeze needs a new freeze and a reason in the ledger |
+| P7-D20 | **Options and exit codes of the benchmark are in a module of their own** and not in the command's list of codes | Adding them there: tests of Phases 5 and 6 fix that list and the list of options with a path, and those tests may not change | The benchmark has its own test of both lists |
+| P7-D21 | **All live faults of a split share one stack and one baseline and follow each other in blocks.** A healthy window between two faults ends an alert, so each block can raise its own | A stack for each fault: 20 minutes of baseline more for each, beyond the time that there is | The blocks are not independent: a disturbance of the laptop can touch several. No interval is formed over them |
+| P7-D22 | **Who makes a run is looked up by the workload of its scenario** | A branch in the runner: Phase 8 would have to change it (P7-11) | [schema-review.md](schema-review.md) |
 | P7-D18 | **No new dependency, image, table, endpoint, error code or contract change** | A statistics library: the intervals need about 40 lines | |
 
 ## 4. The scenario schema
@@ -99,7 +103,7 @@ Each fault has levels that the detector is **not** expected to find, so that mis
 | K1 | Benchmark CLI exit codes (P7-12) | do now: P7-D17 |
 | K2 | Repeats, seeds, split sizes, unit, severity grid, benign control | do now: PREREGISTRATION, P7-D6, P7-D13 |
 | K3 | P5-F12, length limit of the judge output untested at its edge | do now, stage B: a test only; the judge does not change |
-| K4 | P5-F15, the lexical evaluator needs about 12 s at all limits | do now, stage B, if it can be done without `evaluators.py`, which Phase 6 changed; otherwise deferred to the merge of Phase 6 |
+| K4 | P5-F15, the lexical evaluator needs about 12 s at all limits | defer to Phase 11A, after the merge of Phase 6. The clean repair, splitting each passage into words once for a case, is in `evaluators.py`, which Phase 6 changed and this phase may not touch. A cache outside it would keep captured text in memory after its deletion date |
 | K5 | P6-R1, an A/A test with real variance in the answers | defer to Phase 11A: it needs a temperature above 0, which is a change of the sample application and of the gate's protocol |
 | K6 | P6-R2, more reviewed questions | defer: a person has to review them. Every result says how many questions are drafts |
 | K7 | P6-R9, follow-up of P6-10 | do now: section 7 |
@@ -193,4 +197,13 @@ The program that adds the fault works on the text of answers. It may hold it in 
 
 ## 15. Shared files that change
 
-Additions only: `pyproject.toml` (workspace member, tasks), `uv.lock` (the new member), `apps/cli/pyproject.toml` and the command's entry file (registration of `benchmark`), `scripts/check_docs.py`, `.github/workflows/ci.yml`, `README.md`, `CONTRIBUTING.md`, `docs/PROJECT_STATUS.md`, `docs/ADR/README.md`. **No file of the detector library, its configurations, the runner, the stores, the release gate, the policies, the migrations or their tests changes.** The final check compares them with the base commit.
+| File | Addition |
+|---|---|
+| `pyproject.toml`, `uv.lock` | the new workspace member, tasks for the benchmark and its check |
+| `apps/cli/pyproject.toml` | packages of this repository and SQLAlchemy, in the version that is locked already |
+| `apps/cli/src/driftwatch_cli/main.py` | registers `benchmark`: one import, two calls |
+| `scripts/check_docs.py` | the documents, matrix, register, facts and test files of Phase 7 |
+| `.github/workflows/ci.yml` | two steps, `poe check-benchmark` and `poe proof-benchmark` |
+| `README.md`, `CONTRIBUTING.md`, `docs/PROJECT_STATUS.md`, `docs/ADR/README.md` | what is new |
+
+**No file of the detector library, its configurations, the runner, the stores, the release gate, the policies, the migrations or their tests changes.** The final check compares them with the base commit.
