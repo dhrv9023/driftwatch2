@@ -1,0 +1,54 @@
+{
+ "format": "driftwatch-scenario/1",
+ "scenario_id": "live-latency-increase",
+ "scenario_version": "1",
+ "title": "Time added to each chat call",
+ "kind": "live-model",
+ "runnable": true,
+ "detectors": [
+  "latency"
+ ],
+ "fault": {
+  "type": "latency_increase",
+  "unit": "ms",
+  "harmful": true,
+  "levels": [
+   {
+    "level": 700.0,
+    "expected": true
+   }
+  ]
+ },
+ "injection": {
+  "point": "adapter_wrapper",
+  "workload": "sample-application",
+  "sources": [],
+  "changed": {}
+ },
+ "timeline": {
+  "requests_per_minute": 30,
+  "baseline_s": 1200,
+  "watch_s": 1800,
+  "fault_earliest_s": 660,
+  "fault_latest_s": 840,
+  "fault_length_s": null
+ },
+ "expected": {
+  "judged_per": "window",
+  "behaviour": "alert_from_expected_levels"
+ },
+ "labels": {
+  "granularity": "window",
+  "rule": "overlap_with_fault_window"
+ },
+ "evidence": [
+  "requests",
+  "traces",
+  "windows"
+ ],
+ "seed": "driftwatch-7",
+ "repeats": {
+  "calibration": 1,
+  "held_out": 1
+ }
+}

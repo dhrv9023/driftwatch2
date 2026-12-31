@@ -1,0 +1,55 @@
+{
+ "format": "driftwatch-scenario/1",
+ "scenario_id": "live-token-increase",
+ "scenario_version": "1",
+ "title": "The model reports twice the tokens, input and output",
+ "kind": "live-model",
+ "runnable": true,
+ "detectors": [
+  "tokens-input",
+  "tokens-output"
+ ],
+ "fault": {
+  "type": "token_increase",
+  "unit": "factor",
+  "harmful": true,
+  "levels": [
+   {
+    "level": 2.0,
+    "expected": true
+   }
+  ]
+ },
+ "injection": {
+  "point": "usage_inflation",
+  "workload": "sample-application",
+  "sources": [],
+  "changed": {}
+ },
+ "timeline": {
+  "requests_per_minute": 30,
+  "baseline_s": 1200,
+  "watch_s": 1800,
+  "fault_earliest_s": 660,
+  "fault_latest_s": 840,
+  "fault_length_s": null
+ },
+ "expected": {
+  "judged_per": "window",
+  "behaviour": "alert_from_expected_levels"
+ },
+ "labels": {
+  "granularity": "window",
+  "rule": "overlap_with_fault_window"
+ },
+ "evidence": [
+  "requests",
+  "traces",
+  "windows"
+ ],
+ "seed": "driftwatch-7",
+ "repeats": {
+  "calibration": 1,
+  "held_out": 1
+ }
+}

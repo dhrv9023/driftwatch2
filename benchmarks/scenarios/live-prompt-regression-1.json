@@ -1,0 +1,73 @@
+{
+ "format": "driftwatch-scenario/1",
+ "scenario_id": "live-prompt-regression",
+ "scenario_version": "1",
+ "title": "A degraded prompt of Phase 6 is in use",
+ "kind": "live-model",
+ "runnable": true,
+ "detectors": [
+  "quality"
+ ],
+ "fault": {
+  "type": "prompt_regression",
+  "unit": "prompt",
+  "harmful": true,
+  "levels": [
+   {
+    "level": "degraded",
+    "expected": true
+   },
+   {
+    "level": "degraded-2",
+    "expected": true
+   }
+  ]
+ },
+ "injection": {
+  "point": "prompt_change",
+  "workload": "sample-application",
+  "sources": [],
+  "changed": {
+   "degraded": {
+    "file": "release/prompts/degraded.json",
+    "sha256": "8e078394e1c63aacaa442297e8f76ea6a999e752de0342c30810e28340df1437",
+    "arms": [
+     "prompt"
+    ]
+   },
+   "degraded-2": {
+    "file": "release/prompts/degraded-2.json",
+    "sha256": "ce1d51d37e178057ebeb443734862aaed755205171cddecab79e8e6cd69aea61",
+    "arms": [
+     "prompt"
+    ]
+   }
+  }
+ },
+ "timeline": {
+  "requests_per_minute": 30,
+  "baseline_s": 1200,
+  "watch_s": 1800,
+  "fault_earliest_s": 660,
+  "fault_latest_s": 840,
+  "fault_length_s": null
+ },
+ "expected": {
+  "judged_per": "window",
+  "behaviour": "alert_from_expected_levels"
+ },
+ "labels": {
+  "granularity": "window",
+  "rule": "overlap_with_fault_window"
+ },
+ "evidence": [
+  "requests",
+  "traces",
+  "windows"
+ ],
+ "seed": "driftwatch-7",
+ "repeats": {
+  "calibration": 1,
+  "held_out": 1
+ }
+}

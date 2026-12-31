@@ -26,6 +26,11 @@ FAULT: Final = {"fault_earliest_s": 1800, "fault_latest_s": 2400, "fault_length_
 QUIET: Final = {"fault_earliest_s": None, "fault_latest_s": None, "fault_length_s": None}
 SHARES: Final = (0.1, 0.25, 0.5, 0.75, 1.0)
 FACTORS: Final = (1.1, 1.25, 1.5, 2.0, 3.0)
+WORKLOAD: Final = {
+    "fixture": "recorded",
+    "synthetic": "generated",
+    "live-model": "sample-application",
+}
 ALL: Final = ["latency", "tokens-input", "tokens-output", "quality"]
 
 
@@ -75,7 +80,7 @@ def _scenario(
         },
         "injection": {
             "point": point,
-            "workload": "recorded" if recorded else "generated",
+            "workload": WORKLOAD[kind],
             "sources": [
                 _source(f"{V2}/m2-degraded-2", "baseline", "repeat"),
                 _source(f"{V2}/m3-reworded", "baseline", "repeat"),
@@ -94,6 +99,45 @@ def _scenario(
         "seed": "driftwatch-7",
         "repeats": {"calibration": 5, "held_out": held_out},
     }
+
+
+def live_scenarios() -> list[dict[str, Any]]:
+    """In the order of their priority (section 9). The timeline is that of the held-out course;
+    the calibration has a shorter one, in ``driftwatch_benchmark.live``."""
+    prompts = {
+        name: {
+            "file": f"release/prompts/{name}.json",
+            "sha256": file_hash(ROOT / f"release/prompts/{name}.json"),
+            "arms": ["prompt"],
+        }
+        for name in ("degraded", "degraded-2")
+    }
+    found = [
+        _scenario("live-no-fault", "The sample application without any change", "live-model", ALL,
+                  "none", None),
+        _scenario("live-latency-increase", "Time added to each chat call", "live-model",
+                  ["latency"], "adapter_wrapper",
+                  ("latency_increase", "ms", True, [(700.0, True)])),
+        _scenario("live-token-increase", "The model reports twice the tokens, input and output",
+                  "live-model", ["tokens-input", "tokens-output"], "usage_inflation",
+                  ("token_increase", "factor", True, [(2.0, True)])),
+        _scenario("live-retrieval-degradation",
+                  "Each question gets the passages found for the next one", "live-model",
+                  ["quality"], "retrieval_change",
+                  ("retrieval_degradation", "share", True, [(1.0, True)])),
+        _scenario("live-prompt-regression", "A degraded prompt of Phase 6 is in use",
+                  "live-model", ["quality"], "prompt_change",
+                  ("prompt_regression", "prompt", True, [("degraded", True), ("degraded-2", True)]),
+                  changed=prompts),
+    ]  # fmt: skip
+    for one in found:
+        one["repeats"] = {"calibration": 1, "held_out": 1}
+        one["timeline"] = {"requests_per_minute": 30, "baseline_s": 1200, "watch_s": 1800} | (
+            QUIET
+            if one["fault"] is None
+            else {"fault_earliest_s": 660, "fault_latest_s": 840, "fault_length_s": None}
+        )
+    return found
 
 
 def _from(levels: tuple[float, ...], least: float) -> list[tuple[float | str, bool]]:
@@ -140,7 +184,7 @@ def scenarios() -> list[dict[str, Any]]:
 
 
 def _set(name: str, kind: str, controls: bool) -> dict[str, Any]:
-    chosen = [s for s in scenarios() if s["kind"] == kind]
+    chosen = [s for s in [*scenarios(), *live_scenarios()] if s["kind"] == kind]
     return {
         "format": "driftwatch-scenario-set/1",
         "set_id": name,
@@ -158,11 +202,12 @@ def _set(name: str, kind: str, controls: bool) -> dict[str, Any]:
 
 
 def files() -> dict[str, dict[str, Any]]:
-    found = {f"scenarios/{s['scenario_id']}-1.json": s for s in scenarios()}
+    found = {f"scenarios/{s['scenario_id']}-1.json": s for s in [*scenarios(), *live_scenarios()]}
     return found | {
         "splits.json": splits(),
         "fixture-1.json": _set("fixture", "fixture", controls=True),
         "synthetic-1.json": _set("synthetic", "synthetic", controls=False),
+        "live-1.json": _set("live", "live-model", controls=False),
     }
 
 

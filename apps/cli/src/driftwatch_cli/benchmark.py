@@ -8,7 +8,7 @@ result file is written once, whole, before any export is made from it.
 import logging
 import secrets
 import subprocess
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from concurrent.futures import Future, ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from contextlib import suppress
@@ -196,16 +196,32 @@ def _quiet() -> None:
     structlog.configure(wrapper_class=structlog.make_filtering_bound_logger(logging.ERROR))
 
 
+def _generated(_: Path, __: Sequence[str], database: Settings, task: engine.Task) -> RunRecord:
+    return engine.run(task, database, None, None)
+
+
+def _recorded(
+    root: Path, questions: Sequence[str], database: Settings, task: engine.Task
+) -> RunRecord:
+    injection = task.scenario.injection
+    pool, other = traffic.load_pool(root, injection.sources, questions), None
+    if isinstance(task.level, str):
+        other = traffic.load_pool(root, [injection.changed[task.level]], questions)
+    return engine.run(task, database, pool, other)
+
+
+# Who makes a run, by the workload of its scenario. Phase 8 adds an entry for its datasets; the
+# plan, the databases, the records, the metrics and the exports stay as they are (P7-11).
+WORKLOADS: Final[dict[str, Callable[[Path, Sequence[str], Settings, engine.Task], RunRecord]]] = {
+    "generated": _generated,
+    "recorded": _recorded,
+}
+
+
 def _in_worker(root: Path, questions: Sequence[str], database: Settings,
                task: engine.Task) -> RunRecord:  # fmt: skip
     _quiet()
-    injection = task.scenario.injection
-    pool = other = None
-    if injection.workload == "recorded":
-        pool = traffic.load_pool(root, injection.sources, questions)
-        if isinstance(task.level, str):
-            other = traffic.load_pool(root, [injection.changed[task.level]], questions)
-    return engine.run(task, database, pool, other)
+    return WORKLOADS[task.scenario.injection.workload](root, questions, database, task)
 
 
 def _invalid(task: engine.Task, reason: Reason) -> RunRecord:

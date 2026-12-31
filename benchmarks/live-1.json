@@ -1,0 +1,29 @@
+{
+ "format": "driftwatch-scenario-set/1",
+ "set_id": "live",
+ "set_version": "1",
+ "kind": "live-model",
+ "controls": false,
+ "scenarios": [
+  {
+   "file": "scenarios/live-no-fault-1.json",
+   "sha256": "e9eb89af922517a38c3f646de1f5e104b95d297eccbe64a625c6bb9d934088d5"
+  },
+  {
+   "file": "scenarios/live-latency-increase-1.json",
+   "sha256": "8eca6235a825b32bd66cacdf90afa989fe9e3922968c520f9b839491658e5de5"
+  },
+  {
+   "file": "scenarios/live-token-increase-1.json",
+   "sha256": "f1f307825981a5989f4d5e6c61d740324da3a21f01bec0b6e5539b41cdc19719"
+  },
+  {
+   "file": "scenarios/live-retrieval-degradation-1.json",
+   "sha256": "2865d55d2acf953851fa0bb9146081b74bb1a56ebb096176cbbb8c8ead26c413"
+  },
+  {
+   "file": "scenarios/live-prompt-regression-1.json",
+   "sha256": "9a4a467201b5b045e05623e6a59e4b0e97d70ce05e7d97096e411514abfa1f35"
+  }
+ ]
+}

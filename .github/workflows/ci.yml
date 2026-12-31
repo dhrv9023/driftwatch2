@@ -119,6 +119,8 @@ jobs:
         run: uv run --locked poe proof-release
       - name: Detection proof (evidence kind stub, no model)
         run: uv run --locked poe proof-detection
+      - name: Benchmark proof (evidence kind fixture, no model)
+        run: uv run --locked poe proof-benchmark
 
   secret-scan:
     name: secret-scan (${{ matrix.name }})

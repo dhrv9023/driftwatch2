@@ -108,4 +108,5 @@ benchmark-fixture = "driftwatch benchmark run --set benchmarks/fixture-1.json"
 benchmark-synthetic = "driftwatch benchmark run --set benchmarks/synthetic-1.json"
 # The ledger, freezes and results of the benchmark's held-out split against their Git history.
 check-benchmark = "python scripts/check_benchmark.py"
+proof-benchmark = "python scripts/proof_benchmark.py"
 check = ["format-check", "lint", "types", "check-docs", "check-held-out", "check-decisions", "check-benchmark", "test"]

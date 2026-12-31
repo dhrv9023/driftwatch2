@@ -17,6 +17,7 @@ from typing import Final
 import phase5_facts
 import phase6_facts
 import phase6a_facts
+import phase7_facts
 from driftwatch_api import parameters
 from driftwatch_core.settings import Settings
 from driftwatch_ingest import metrics, pricing, queries
@@ -46,7 +47,7 @@ REGISTERS: Final = {
     "docs/phase-6a/PLAN.md": ("J", 4),
     "docs/phase-7/PLAN.md": ("K", 7),
 }
-NEW_TEST_FILES: Final = (  # the test files that Phases 4 to 6A added
+NEW_TEST_FILES: Final = (  # the test files that Phases 4 to 7 added
     "contract/test_chunking_freeze.py",
     "contract/test_contract_1_1.py",
     "contract/test_docs_check.py",
@@ -54,6 +55,8 @@ NEW_TEST_FILES: Final = (  # the test files that Phases 4 to 6A added
     "contract/test_phase6_facts.py",
     "contract/test_phase6_statements.py",
     "contract/test_phase6a_statements.py",
+    "contract/test_phase7_statements.py",
+    "integration/test_benchmark_stack.py",
     "integration/test_dead_letter_retention.py",
     "integration/test_database_roles.py",
     "integration/test_decision_store.py",
@@ -64,6 +67,14 @@ NEW_TEST_FILES: Final = (  # the test files that Phases 4 to 6A added
     "integration/test_query_stack.py",
     "integration/test_registry.py",
     "integration/test_release_stack.py",
+    "unit/test_benchmark_check.py",
+    "unit/test_benchmark_guards.py",
+    "unit/test_benchmark_live.py",
+    "unit/test_benchmark_metrics.py",
+    "unit/test_benchmark_records.py",
+    "unit/test_benchmark_schema.py",
+    "unit/test_benchmark_traffic.py",
+    "unit/test_judge_output_limit.py",
     "unit/test_alert_api.py",
     "unit/test_check_decisions.py",
     "unit/test_claims.py",
@@ -439,10 +450,16 @@ def facts_of_phase_6a() -> Iterator[str]:
     yield from phase6a_facts.mistakes(_read)
 
 
+def facts_of_phase_7() -> Iterator[str]:
+    """The generated tables, stored exports, figures and records of Phase 7."""
+    yield from phase7_facts.mistakes(_read)
+
+
 CHECKS: Final = (
     facts,
     facts_of_phase_6,
     facts_of_phase_6a,
+    facts_of_phase_7,
     alert_thresholds,
     measured,
     matrix,
