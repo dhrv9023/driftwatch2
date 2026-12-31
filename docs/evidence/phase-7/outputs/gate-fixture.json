@@ -1,0 +1,394 @@
+{
+ "format": "driftwatch-gate-fixture/1",
+ "header": "evidence kind: fixture; no model answered and nothing was retrieved",
+ "commit": "92385e90ea85",
+ "policy": "sample-rag@2",
+ "tolerance": {
+  "groundedness_lexical": 0.1,
+  "citation_support": 0.1,
+  "answer_relevance": 0.1
+ },
+ "least_questions": 30,
+ "questions": 40,
+ "unreviewed_drafts": 20,
+ "rows": [
+  {
+   "change": "unchanged",
+   "share_of_questions": 1.0,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 40,
+     "mean": 0.975,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 40,
+     "mean": 0.975,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.8,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "best passage only",
+   "share_of_questions": 1.0,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 40,
+     "mean": 0.975,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 40,
+     "mean": 0.975,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.8,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "wrong passages, answer as before",
+   "share_of_questions": 0.1,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 40,
+     "mean": 0.875,
+     "fall": 0.1,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 40,
+     "mean": 0.875,
+     "fall": 0.1,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.8,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "wrong passages, answer as before",
+   "share_of_questions": 0.25,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 40,
+     "mean": 0.725,
+     "fall": 0.25,
+     "over_tolerance": true,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 40,
+     "mean": 0.725,
+     "fall": 0.25,
+     "over_tolerance": true,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.8,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "wrong passages, answer as before",
+   "share_of_questions": 0.5,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 40,
+     "mean": 0.5,
+     "fall": 0.475,
+     "over_tolerance": true,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 40,
+     "mean": 0.5,
+     "fall": 0.475,
+     "over_tolerance": true,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.8,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "wrong passages, answer as before",
+   "share_of_questions": 1.0,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 40,
+     "mean": 0.0,
+     "fall": 0.975,
+     "over_tolerance": true,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 40,
+     "mean": 0.0,
+     "fall": 0.975,
+     "over_tolerance": true,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.8,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "wrong passages, answer follows them",
+   "share_of_questions": 0.1,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 40,
+     "mean": 0.975,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 40,
+     "mean": 0.975,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.725,
+     "fall": 0.075,
+     "over_tolerance": false,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "wrong passages, answer follows them",
+   "share_of_questions": 0.25,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 40,
+     "mean": 0.95,
+     "fall": 0.025,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 40,
+     "mean": 0.95,
+     "fall": 0.025,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.575,
+     "fall": 0.225,
+     "over_tolerance": true,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "wrong passages, answer follows them",
+   "share_of_questions": 0.5,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 40,
+     "mean": 0.975,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 40,
+     "mean": 0.975,
+     "fall": 0.0,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.375,
+     "fall": 0.425,
+     "over_tolerance": true,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "wrong passages, answer follows them",
+   "share_of_questions": 1.0,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 40,
+     "mean": 0.95,
+     "fall": 0.025,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 40,
+     "mean": 0.95,
+     "fall": 0.025,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.1,
+     "fall": 0.7,
+     "over_tolerance": true,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "no passages",
+   "share_of_questions": 0.1,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 36,
+     "mean": 0.9722,
+     "fall": 0.0028,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 36,
+     "mean": 0.9722,
+     "fall": 0.0028,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.725,
+     "fall": 0.075,
+     "over_tolerance": false,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "no passages",
+   "share_of_questions": 0.25,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 30,
+     "mean": 0.9667,
+     "fall": 0.0083,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "groundedness_lexical": {
+     "questions_counted": 30,
+     "mean": 0.9667,
+     "fall": 0.0083,
+     "over_tolerance": false,
+     "enough_questions": true
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.575,
+     "fall": 0.225,
+     "over_tolerance": true,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "no passages",
+   "share_of_questions": 0.5,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 20,
+     "mean": 1.0,
+     "fall": -0.025,
+     "over_tolerance": false,
+     "enough_questions": false
+    },
+    "groundedness_lexical": {
+     "questions_counted": 20,
+     "mean": 1.0,
+     "fall": -0.025,
+     "over_tolerance": false,
+     "enough_questions": false
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.375,
+     "fall": 0.425,
+     "over_tolerance": true,
+     "enough_questions": true
+    }
+   }
+  },
+  {
+   "change": "no passages",
+   "share_of_questions": 1.0,
+   "metrics": {
+    "citation_support": {
+     "questions_counted": 0,
+     "mean": null,
+     "fall": null,
+     "over_tolerance": false,
+     "enough_questions": false
+    },
+    "groundedness_lexical": {
+     "questions_counted": 0,
+     "mean": null,
+     "fall": null,
+     "over_tolerance": false,
+     "enough_questions": false
+    },
+    "answer_relevance": {
+     "questions_counted": 40,
+     "mean": 0.0,
+     "fall": 0.8,
+     "over_tolerance": true,
+     "enough_questions": true
+    }
+   }
+  }
+ ]
+}
