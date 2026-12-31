@@ -51,6 +51,10 @@
    "4,333 passed, 0 failed, 1 skipped: a path case that Windows does not have",
    "`7002781`, fresh clone"
   ],
+  "Stage I: unit and contract tests (`fixture`)": [
+   "4,341 passed, 0 failed, the same 1 skipped",
+   "the documents of `ec7b719`"
+  ],
   "The whole integration suite, seeds 631, 632 and 633 (`stub`)": [
    "310 passed each time",
    "`7002781`, fresh clone"
@@ -58,6 +62,14 @@
   "Each of the new integration tests alone (`stub`)": [
    "48 passed",
    "`7002781`, fresh clone"
+  ],
+  "Stage I: each of the 310 integration tests alone (`stub`)": [
+   "310 passed, 0 failed",
+   "`ec7b719`, see [integration-alone.txt](outputs/integration-alone.txt)"
+  ],
+  "Stage I: the whole integration suite in the default order (`stub`)": [
+   "310 passed, 0 failed",
+   "`ec7b719`, fresh clone"
   ],
   "Proofs of Phases 2 to 6 again (`stub`)": [
    "five of five passed",

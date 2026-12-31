@@ -30,7 +30,7 @@ Phase 6 is not merged and `phase-6-complete` does not exist, so this branch star
 | E Runner, Compose, CI | done | `27ada25` | 52365791648 green |
 | F Proof | done: 36 of 36 checks | `dc542f5` | 52365791648 green |
 | G, H Self-review, records | done: 80 mutations, probes, three random orders, fresh clone | `c9b9483` | 52392603872 green |
-| I Measurements | done: I1, I2 and I3 met their criteria; before that one start that was not a run, one repeated run of I1 and one stopped attempt of I2 | the commit of this line | with it |
+| I Measurements | done: I1, I2 and I3 met their criteria; before that one start that was not a run, one repeated run of I1 and one stopped attempt of I2; then each integration test alone and the suite in the default order | `ec7b719` and the commit of this line | with it |
 
 Order of work: detectors and the sweep came before the schema, because the schema stores what they give. Stages B to F were not pushed one by one but together, after the whole suites had run: a deviation from "push at every stage".
 

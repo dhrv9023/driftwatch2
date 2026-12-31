@@ -35,6 +35,7 @@ Every output file of this phase, with its kind, its SHA-256 (of the file with LF
 | [outputs/i2/run-2.json](outputs/i2/run-2.json) | live-model | `a6d36d10f4d07c804ea875b1f4da28da0a40eff93f9b662ec2bcfc7bd6f262a4` | `python scripts/measure_p6a.py i2 --attempt 2` | `532d24d` |
 | [outputs/i2/samples-1.json](outputs/i2/samples-1.json) | live-model | `6983f8ae235e1f494d5ab4a0fd406dd3623fca7383fbbb0e79d5243e373e5dd3` | throwaway script: the numbers of `request_observations`, read once | `532d24d` |
 | [outputs/i2/samples-2.json](outputs/i2/samples-2.json) | live-model | `2ee28ec9b7cc04bc7ace46a6bafd85fd357b761a58df1102005640b6bfceacff` | throwaway script: the numbers of `request_observations`, read once | `532d24d` |
+| [outputs/integration-alone.txt](outputs/integration-alone.txt) | stub | `d8fc0c3bd1792f73624f38267a52684f56d195daca0a8549d57d260c2d46036c` | `pytest -m integration <one test>` for each of the 310; `poe test-integration` | `ec7b719` |
 | [outputs/mutations.txt](outputs/mutations.txt) | fixture, stub | `e607d5bd60211c5d505e8747b847c2874cf933ae0754fb606d97b573854270c9` | one change at a time in a throwaway clone, then `pytest -x` on the named tests | `dc542f5` |
 | [outputs/probes.txt](outputs/probes.txt) | stub | `2a7931dcf11050d50ddcc1d669d8e116539640065680eb873b14a882c0ed1d67` | throwaway script outside the repository | `dc542f5` |
 | [outputs/proof-detection.json](outputs/proof-detection.json) | stub | `d80ad59aff16cef55b100adbc315cf29ef5090bffea3313a1687735b76a63c5d` | `poe proof-detection` | `7002781` |

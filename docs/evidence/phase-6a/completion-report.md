@@ -90,8 +90,11 @@ Kind `fixture`, run once. **It rests on recorded answers with multiplied figures
 | Group | Result | Tree |
 | --- | --- | --- |
 | Unit and contract tests (`fixture`) | 4,333 passed, 0 failed, 1 skipped: a path case that Windows does not have | `7002781`, fresh clone |
+| Stage I: unit and contract tests (`fixture`) | 4,341 passed, 0 failed, the same 1 skipped | the documents of `ec7b719` |
 | The whole integration suite, seeds 631, 632 and 633 (`stub`) | 310 passed each time | `7002781`, fresh clone |
 | Each of the new integration tests alone (`stub`) | 48 passed | `7002781`, fresh clone |
+| Stage I: each of the 310 integration tests alone (`stub`) | 310 passed, 0 failed | `ec7b719`, see [integration-alone.txt](outputs/integration-alone.txt) |
+| Stage I: the whole integration suite in the default order (`stub`) | 310 passed, 0 failed | `ec7b719`, fresh clone |
 | Proofs of Phases 2 to 6 again (`stub`) | five of five passed | `7002781`, fresh clone |
 | `poe proof-detection` (`stub`) | 36 of 36 checks | `7002781`, fresh clone |
 | Faults put in on purpose (`fixture`, `stub`) | 78 of 80 caught at first, all 80 after two tests were added | `dc542f5` with the added tests |
@@ -252,7 +255,7 @@ All were made under delegation; [ADR-0023](../../ADR/0023-phase-6a-decisions.md)
 - The raw durations and token counts of I2 (`samples-1.json`, `samples-2.json`) were read from the database by a throwaway script, after the quiet run had been saved.
 - **One field of two raw files was written differently after the runs.** In `i1/sequence.json` and `i2/run-2.json` the hashes of the four configurations stood beside names with the word "tokens", which the secret scan takes for keys. They are now a list with the same values; nothing else changed, and the scan was not loosened. SHA-256 as the script wrote them: `9195cfcabdc2877da79e7cb4dac78ddbfd88e708dc0949f80d2dd88ac4950b45` and `1067447bd3b7b2c79b694c8d9ac234433c9091f0af8ac9e07157ceabf2f30240`.
 - In I1 the load begins 4 s before a look of the runner, so that its work falls into the load of a few seconds. That detail is in the script and not in the pre-registration.
-- The integration tests ran with less than 4 GB of free memory, one group at a time.
+- The integration tests ran with less than 4 GB of free memory, one group at a time; the 310 single tests of Stage I ran three at a time with about 3 GB free.
 
 ## 14. Proposed rows for the register
 

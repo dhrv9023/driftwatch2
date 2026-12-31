@@ -47,7 +47,7 @@ The tests of each rule are in the [RTM](../../phase-6a/RTM.md), section Rules. W
 | AR-3 time | largest input within its limit in the tests; probe with 6,000 requests |
 | AR-5 privacy | the proof: 6 channels searched for a mark that every captured text carries, 0 found, 3,360 in the observations where they belong ([outputs/proof-detection.json](outputs/proof-detection.json)) |
 | AR-10 changed behaviour | completion report, section 9; the proofs of Phases 2 to 6 again: all five passed |
-| AR-11, AR-19 order | The whole integration suite in three random orders, 310 passed each time. Each of the 48 new integration tests alone; the older ones were not run alone in this phase. |
+| AR-11, AR-19 order | The whole integration suite in three random orders, 310 passed each time. Each of the 48 new integration tests alone; in Stage I each of all 310 alone, and the whole suite in the default order: 310 passed both times. |
 | AR-13 documents | The commands of CONTRIBUTING and of README, Run it, literally in a fresh clone ([outputs/fresh-clone.txt](outputs/fresh-clone.txt)) |
 | AR-21 rights | rights read from the catalog of the database, and compared with a fixed list |
 | AR-23, AR-26 parameters | pre-registration `5943b45`, before the first line of a detector; the sweep was run once |
