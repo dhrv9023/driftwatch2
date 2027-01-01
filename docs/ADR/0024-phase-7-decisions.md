@@ -40,3 +40,10 @@ P7-D1 to P7-D24, each with the rejected alternative, are in [docs/phase-7/PLAN.m
 ## Migration path
 
 None: no table, contract, endpoint or setting changes.
+
+## Addendum, 2027-01-01: after the independent audit
+
+The status stays **Proposed**. Nothing above is changed.
+
+- **Owner decisions.** O2: an error-rate detector is a small phase of its own, "Phase 7B (proposed)", after the merges of Phases 6, 6A and 7 and before Phase 10A; until then there is no detector for failed requests. O3: small prompt changes are not detected live, deferred to v1.1.
+- **P7-D25 to P7-D28** (proposed, owner review pending): [PLAN](../phase-7/PLAN.md) section 16.

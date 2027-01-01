@@ -23,7 +23,7 @@
   },
   "P7-6": {
    "state": "limited",
-   "evidence": "split files, freeze and ledger against the Git history. The fixture set was started twice; held out from this phase only"
+   "evidence": "split files, freeze and ledger against the Git history. The fixture set was started twice; held out from this phase only. The freezes do not cover the code of detectors, runner and planner; a list of its hashes was made afterwards"
   },
   "P7-7": {
    "state": "limited",
@@ -31,15 +31,15 @@
   },
   "P7-8": {
    "state": "evidence ready",
-   "evidence": "faults found, and false alarms counted in 240 held-out runs without a fault; live, three faults found and a quiet half hour"
+   "evidence": "faults found; no false alarm in the held-out runs without a fault: 80 fixture and 80 synthetic runs, and 80 fixture runs with a harmless change. Live, three faults found once each, and a quiet half hour"
   },
   "P7-9": {
    "state": "evidence ready",
-   "evidence": "40 of 40 missed prompt regressions and every false alert published; four weak controls called weak"
+   "evidence": "missed prompts published: `degraded` 20 of 20 fixture runs, `degraded-2` 20 of 20 fixture runs, and only the first lowers groundedness. Every false alert published: three in fixture runs, one in synthetic runs. Four weak controls called weak"
   },
   "P7-10": {
    "state": "evidence ready",
-   "evidence": "one kind in each file and table; fixture, synthetic and live results are never added up"
+   "evidence": "one kind in each file and table; fixture, synthetic and live results are never added up; three sums in the report were corrected after the audit"
   },
   "P7-11": {
    "state": "evidence ready",
@@ -86,7 +86,8 @@
   "53077358460": "red",
   "53079832831": "green",
   "53095981082": "green",
-  "53110674352": "green"
+  "53110674352": "green",
+  "53033096738": "green"
  },
  "locked": {
   "docs/phase-7/PREREGISTRATION.md": "9404ef8b1184df9cf86673216a48d3579d40603882d6e811ae86254ceff3b654",
@@ -137,7 +138,7 @@
   ],
   [
    "docs/evidence/phase-7/self-review.md",
-   "It is not an independent audit, and nothing of Phase 7 has been independently audited."
+   "It is not an independent audit, and nothing of Phase 7 had been independently audited when it was written."
   ],
   [
    "README.md",
@@ -170,6 +171,34 @@
   [
    "docs/evidence/phase-7/completion-report.md",
    "so P6-10 stays open."
+  ],
+  [
+   "docs/phase-7/ADDENDUM-2027-01-01.md",
+   "A detector that looks for a fall cannot find a rise."
+  ],
+  [
+   "docs/phase-7/ADDENDUM-2027-01-01.md",
+   "0 of 20 runs of one prompt, not 0 of 40"
+  ],
+  [
+   "docs/phase-7/ADDENDUM-2027-01-01.md",
+   "it is no freeze made beforehand"
+  ],
+  [
+   "docs/evidence/phase-7/results.md",
+   "These are two cases, 20 runs each"
+  ],
+  [
+   "docs/phase-7/benchmark.md",
+   "There is no detector for failed requests"
+  ],
+  [
+   "docs/phase-7/benchmark.md",
+   "Small prompt changes are not detected live"
+  ],
+  [
+   "docs/phase-7/benchmark.md",
+   "The live detectors catch large faults only"
   ]
  ]
 }

@@ -24,11 +24,21 @@ Every table is made by `scripts/phase7_facts.py` from the stored runs, and `poe 
 | `held-out-synthetic-1` | synthetic | held-out | `24b05381ee7a` | 280 | 280 | 0 | 0 | `fbcd4d758024` |
 <!-- /7 -->
 
+**Runs and false alerts of the held-out split by kind** (added 2027-01-01, audit finding B-2; there is no sum on purpose):
+
+<!-- 7:by-kind -->
+| Kind | Runs without a fault | Runs with a harmless change | Runs with a fault | False alerts in the runs without a fault or with a harmless change | False alerts of a tested detector in runs with a fault | Alerts of another detector in runs with a fault |
+| --- | --- | --- | --- | --- | --- | --- |
+| fixture | 80 | 80 | 480 | 0 | 1 | 2 |
+| synthetic | 80 | 0 | 200 | 0 | 1 | 0 |
+| live-model | 1 | 0 | 5 | 0 | 0 | 0 |
+<!-- /7 -->
+
 ## 2. Calibration (all of it; nothing was tuned)
 
-Each set was calibrated once at first. No run was invalid, no window of a detector under test was without a judgement, and the harness showed no defect. **By the rule of the pre-registration every level therefore stays, including those that were missed in every run.** What was frozen: [FREEZE.md](../../phase-7/FREEZE.md).
+Each set was calibrated once at first. No fixture run and no synthetic run was invalid, no window of a detector under test was without a judgement, and the harness showed no defect. **By the rule of the pre-registration every level therefore stays, including those that were missed in every run.** What was frozen: [FREEZE.md](../../phase-7/FREEZE.md).
 
-**The calibration ran a second time, as a whole, after a repair of the harness** (`bd6f1f1`): the first held-out run of the fixture set had ended with an error before it wrote or showed anything, because one recorded answer, a failed call, has no duration. **All 185 runs of the second calibration are equal to those of the first**, so the tables below hold for both. Reason and second freeze: [FREEZE-2.md](../../phase-7/FREEZE-2.md).
+**The calibration ran a second time, as a whole, after a repair of the harness** (`bd6f1f1`): the first held-out run of the fixture set had ended with an error before it wrote or showed anything, because one recorded answer, a failed call, has no duration. **All runs of the second calibration, 130 fixture runs and 55 synthetic runs, are equal to those of the first**, so the tables below hold for both. Reason and second freeze: [FREEZE-2.md](../../phase-7/FREEZE-2.md).
 
 ### Fixture
 
@@ -145,10 +155,25 @@ Each set was calibrated once at first. No run was invalid, no window of a detect
 
 **What this shows:**
 
-- **The prompt regressions were missed in all 40 runs.** The detector judged every window and called none of the 160 with a fault unhealthy. This was expected before the first run: those prompts moved the mean groundedness by 0.03 to 0.04 in Phase 6, and the detector's limit is 0.20. **The quality detector of Phase 6A does not find a prompt change of this size.**
+- **The prompt regressions were missed in all 40 runs.** The detector judged every window and called none of the 160 with a fault unhealthy. This was expected before the first run. **These are two cases, 20 runs each** (post-hoc, [addendum](../../phase-7/ADDENDUM-2027-01-01.md) section 1): `degraded` lowers the mean groundedness by 0.036, where the detector's limit is 0.20; `degraded-2` raises it, so a detector that looks for a fall cannot find it, and its runs are no evidence of a missed loss. **The quality detector of Phase 6A does not find a loss as small as that of `degraded`.**
 - **The other four faults were found in every run at the levels that had to be found.** These levels are large by design. Below them detection fades: 6 of 20 runs for groundedness at 0.2, and none at 0.1; 5 of 20 for output tokens at 1.1, and none for input tokens; none for 50 ms of latency.
 - **Three false alerts.** `quality` raised one before the fault began, in a run of `prompt-regression@1`. **Two more are not in the table, because it lists only the detector under test:** in `token-increase-input@1`, `tokens-output` raised one before the fault began, and `quality` one during a fault that changes no answer. `report.json` lists them under `other_detectors`. Without a fault there was no alert, in 80 runs of `no-fault@1` and 80 of `benign-question-mix@1`. An interval for zero of 80 still reaches 0.045.
 - **Finding a fault takes minutes.** The medians at the levels that had to be found lie between 314 s and 738 s. A window has to be full and settled before it is judged.
+
+### The two degraded prompts apart (post-hoc, added 2027-01-01)
+
+<!-- 7:prompts -->
+| Kind | Split | Prompt | Runs found | Exact 95 % interval of the share | Change of groundedness in the recorded answers |
+| --- | --- | --- | --- | --- | --- |
+| fixture | calibration | `degraded` | 0 of 5 | 0.000 to 0.522 | -0.022 |
+| fixture | calibration | `degraded-2` | 0 of 5 | 0.000 to 0.522 | +0.009 |
+| fixture | held-out | `degraded` | 0 of 20 | 0.000 to 0.168 | -0.036 |
+| fixture | held-out | `degraded-2` | 0 of 20 | 0.000 to 0.168 | +0.073 |
+| live-model | calibration | `degraded` | 0 of 1 | none: one run | not stored |
+| live-model | calibration | `degraded-2` | 0 of 1 | none: one run | not stored |
+| live-model | held-out | `degraded` | 0 of 1 | none: one run | not stored |
+| live-model | held-out | `degraded-2` | 0 of 1 | none: one run | not stored |
+<!-- /7 -->
 
 ### Controls: weak by construction
 
@@ -232,9 +257,9 @@ Each fault ran once in each split. **One run is one event: no share and no verdi
 6,023 questions in three and a half hours. What was seen, each time once:
 
 - **Found in both sessions:** 700 ms more for each model call, doubled token counts, and wrong passages for every question. These are the first live runs in which the detectors of Phase 6A caught a fault.
-- **Missed in both sessions: both degraded prompts.** This agrees with the recorded answers in section 3.
+- **Missed in both sessions: both degraded prompts.** This agrees with the recorded answers in section 3, where only the first of them lowers groundedness.
 - **No false alert**, neither in the 30 minutes without a fault nor before a fault began. The model repeats itself, so real traffic would be less quiet.
-- **47 questions failed, and no detector reported it.** Each was the same question of its block: `q07` in 22 of 22 cases with wrong passages, and `q15` in 25 of 25 cases with `degraded-2`. Without a fault none failed. So the faults caused them. Why the model call failed was not stored. The detectors count failed requests and have no rule for them.
+- **47 questions failed, and no detector reported it.** Each was the same question of its block: `q07` in 22 of 22 cases with wrong passages, and `q15` in 25 of 25 cases with `degraded-2`. Without a fault none failed. So the faults caused them. Why the model call failed was not stored. The detectors count failed requests and have no rule for them: **there is no detector for failed requests** (Phase 7B is proposed, owner decision O2).
 - **Time-to-detect is mostly waiting for a full window.** It was 211 s to 1,062 s here and 380 s to 680 s in the calibration, for the same faults.
 
 The same stored result was reported twice more, in two processes: every export is identical ([twice-held-out-live.json](outputs/twice-held-out-live.json)).

@@ -206,7 +206,20 @@ The program that adds the fault works on the text of answers. It may hold it in 
 | `apps/cli/src/driftwatch_cli/main.py` | registers `benchmark`: one import, two calls |
 | `scripts/check_docs.py` | the documents, matrix, register, facts and test files of Phase 7 |
 | `.gitleaks.toml` | new: two public hashes, nothing else (P7-D23) |
-| `.github/workflows/ci.yml` | two steps, `poe check-benchmark` and `poe proof-benchmark` |
+| `.github/workflows/ci.yml` | three steps, `poe check-benchmark`, `poe proof-benchmark` and, since 2027-01-01, `poe check-code-pins` |
 | `README.md`, `CONTRIBUTING.md`, `docs/PROJECT_STATUS.md`, `docs/ADR/README.md` | what is new |
 
 **No file of the detector library, its configurations, the runner, the stores, the release gate, the policies, the migrations or their tests changes.** The final check compares them with the base commit.
+
+## 16. Owner decisions 2027-01-01, and delegated decisions after the audit
+
+They change the state of no gate. Owner: **O2**, `P7-R5` becomes a small separate phase, "Phase 7B: error-rate detector (proposed)", after the merges of Phases 6, 6A and 7 and before Phase 10A. **O3**, `P7-R1` is deferred to v1.1.
+
+Delegated, all of them **proposed, owner review pending**:
+
+| Id | Decision | Alternative rejected, and why | Consequence; reversal | RTM |
+|---|---|---|---|---|
+| P7-D25 | **A versioned list of the code that made the held-out results**, `benchmarks/code-pins-1.json`, with a check of its own in CI. It is made from the Git history at the commit of the live session | A new freeze file: a frozen file is never edited, and a freeze made after the run would look like one made before. Only a sentence in the report: nobody would notice a changed detector | A wanted change of these files, for example in Phase 7B, needs the next list with a reason. Reversal: remove list, check and step | FX4 |
+| P7-D26 | **The split of the prompts and the totals by kind are generated tables**, made from the stored runs, and a dated addendum names what it corrects | A sentence written by hand: the mistake that it corrects was one. A new run: the held-out split is used up | Results and report show the same tables. Reversal: remove the tables | FX5, FX6 |
+| P7-D27 | **The fault sizes stand in the test a second time, as literals**, and are compared with the pre-registration, the scenario files and the code | Reading them from the scenario files: a wrong file would then agree with itself | A new scenario of these sets has to be written down in the test. Reversal: remove the test | FX7 |
+| P7-D28 | **A row of a table, too, must name the kind of a number of runs or of false alerts**, in the documents that hold several kinds | Prose only, as P6-D41 had it: one of the three sums stood in the gate matrix | Applies from this branch on. Reversal: one condition in `scripts/statements.py` | FX6 |

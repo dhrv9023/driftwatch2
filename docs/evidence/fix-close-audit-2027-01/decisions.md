@@ -22,3 +22,7 @@ All are **proposed, owner review pending**. Reason, rejected alternative and con
 | P6-D41 | One check for all phases from 6 on reads every sentence | the same |
 | P6-D42 | The exception of the secret scan for two public hashes is copied from the Phase 7 branch | the same |
 | A6-D29 | The sweep is run with eleven more seeds, fixed before the first run | [PLAN of Phase 6A](../../phase-6a/PLAN.md), section 12 |
+| P7-D25 | A versioned list of the code that made the held-out results, with a check in CI | [PLAN of Phase 7](../../phase-7/PLAN.md), section 16 |
+| P7-D26 | The split of the prompts and the totals by kind are generated tables | the same |
+| P7-D27 | The fault sizes stand in a test as literals | the same |
+| P7-D28 | A row of a table must name the kind of evidence too | the same |

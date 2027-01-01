@@ -60,6 +60,8 @@ Run on the laptop: unit 3,574 passed and 5 skipped (four guards of links and rea
 
 **Stage K, live (times in UTC).** 06:04 to 08:02 calibration, 08:05 to 11:32 held-out session, 11:39 to 12:01 five release candidates. Before each part: load at most 4 %, at least 4.3 GB of memory free, mains power, no container, no model. Every part was valid at the first attempt. Afterwards no model was loaded and no container or volume was left.
 
+**After the audit, 2027-01-01:** a merge commit brought the branch of Phase 6A into this one, and the findings B-1 to B-5 were worked off ([PLAN](PLAN.md) section 16). No run was repeated. Next: the owner reviews the gates and merges Phase 6, then Phase 6A, then Phase 7.
+
 ## Stage 0
 
 - **Versions:** Git 2.56.1, uv 0.13.17, Python 3.14.11, Docker 29.10.2, Compose 5.8.1, Ollama 0.40.26.

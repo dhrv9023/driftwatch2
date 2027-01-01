@@ -9,7 +9,7 @@
 
 ## 1. Verdict
 
-**The benchmark works, and it shows one clear gap.** On recorded and made-up data with known faults, the detectors of Phase 6A found every large increase of latency and tokens and every large loss of support in the answers, without an alert in 240 runs that had no fault. **They missed the two degraded prompts of Phase 6 in all 40 runs**, and they mostly miss changes that are smaller than their limits. Four false alerts were raised in the 680 runs with a fault. With a live model each fault ran once in each split, and the picture is the same: latency, tokens and wrong passages were found, both prompts were missed. **The release gate called no worse live candidate a regression, so P6-10 stays open.**
+**The benchmark works, and it shows one clear gap.** On recorded and made-up data with known faults, the detectors of Phase 6A found every large increase of latency and tokens and every large loss of support in the answers, without an alert in the runs that had no fault (80 fixture and 80 synthetic runs, and 80 fixture runs with a harmless change). **They missed the two degraded prompts of Phase 6 in all 40 runs of the fixture set**, 20 runs each, and only the first of these prompts lowers groundedness at all (section 16). They mostly miss changes that are smaller than their limits. False alerts: three in the 480 fixture runs with a fault, one in the 200 synthetic runs with a fault. With a live model each fault ran once in each split, and the picture is the same: latency, tokens and wrong passages were found, both prompts were missed. **The release gate called no worse live candidate a regression, so P6-10 stays open.**
 
 **What this does not say:** that the detectors find faults of real operation. Nothing is compared with another product. Every fault here was made by a program, in the data of one model on one laptop.
 
@@ -48,11 +48,11 @@ States: evidence ready, limited (evidence exists and a limit matters), evidence 
 | P7-3 | evidence ready | [methodology](../../benchmark-methodology.md), fixed before the first run; one unit in each table |
 | P7-4 | evidence ready | [results](results.md) and the report of each stored run |
 | P7-5 | evidence ready | from the declared fault start to `created_at` of the first alert that belongs to the fault |
-| P7-6 | limited | split files, freeze and ledger against the Git history. The fixture set was started twice; held out from this phase only |
+| P7-6 | limited | split files, freeze and ledger against the Git history. The fixture set was started twice; held out from this phase only. The freezes do not cover the code of detectors, runner and planner; a list of its hashes was made afterwards |
 | P7-7 | limited | 20 repeats for each level of recorded and made-up data, every seed and run stored, intervals at 95 %. Live: one run of each fault, no interval |
-| P7-8 | evidence ready | faults found, and false alarms counted in 240 held-out runs without a fault; live, three faults found and a quiet half hour |
-| P7-9 | evidence ready | 40 of 40 missed prompt regressions and every false alert published; four weak controls called weak |
-| P7-10 | evidence ready | one kind in each file and table; fixture, synthetic and live results are never added up |
+| P7-8 | evidence ready | faults found; no false alarm in the held-out runs without a fault: 80 fixture and 80 synthetic runs, and 80 fixture runs with a harmless change. Live, three faults found once each, and a quiet half hour |
+| P7-9 | evidence ready | missed prompts published: `degraded` 20 of 20 fixture runs, `degraded-2` 20 of 20 fixture runs, and only the first lowers groundedness. Every false alert published: three in fixture runs, one in synthetic runs. Four weak controls called weak |
+| P7-10 | evidence ready | one kind in each file and table; fixture, synthetic and live results are never added up; three sums in the report were corrected after the audit |
 | P7-11 | evidence ready | [schema review](../../phase-7/schema-review.md), a review on paper with example files; Phase 8 is not built |
 | P7-12 | evidence ready | exit codes 0, 3 and 20 to 23, tests of the command and `poe proof-benchmark` |
 <!-- /7 -->
@@ -72,9 +72,19 @@ States: evidence ready, limited (evidence exists and a limit matters), evidence 
 | `held-out-synthetic-1` | synthetic | held-out | `24b05381ee7a` | 280 | 280 | 0 | 0 | `fbcd4d758024` |
 <!-- /7 -->
 
+**Held-out runs and false alerts by kind** (added 2027-01-01). Kinds are never added up:
+
+<!-- 7:by-kind -->
+| Kind | Runs without a fault | Runs with a harmless change | Runs with a fault | False alerts in the runs without a fault or with a harmless change | False alerts of a tested detector in runs with a fault | Alerts of another detector in runs with a fault |
+| --- | --- | --- | --- | --- | --- | --- |
+| fixture | 80 | 80 | 480 | 0 | 1 | 2 |
+| synthetic | 80 | 0 | 200 | 0 | 1 | 0 |
+| live-model | 1 | 0 | 5 | 0 | 0 | 0 |
+<!-- /7 -->
+
 The criterion was fixed in `f563443`, before the first line of the benchmark. Calibration was committed in `1c16d46` and the freeze in `8339f6e`, both before the held-out runs, whose results name the commit they were made at.
 
-**The fixture set was started twice on the held-out split.** The first start ended with an error of the harness after 156 s, before any result was written or shown. After the repair the whole calibration was repeated, with 185 of 185 runs equal; then came a second freeze and one repeat ([FREEZE-2](../../phase-7/FREEZE-2.md), [ledger](../../../benchmarks/held-out-ledger.jsonl)).
+**The fixture set was started twice on the held-out split.** The first start ended with an error of the harness after 156 s, before any result was written or shown. After the repair the whole calibration was repeated, with all 130 fixture runs and all 55 synthetic runs equal; then came a second freeze and one repeat ([FREEZE-2](../../phase-7/FREEZE-2.md), [ledger](../../../benchmarks/held-out-ledger.jsonl)).
 
 ## 6. Results on the held-out split
 
@@ -94,6 +104,21 @@ All figures, every miss and every false alert: [results.md](results.md).
 | `latency-increase@1` | `control-always` | 60 of 60 | 1.000 [0.940, 1.000] | 1.000 [0.955, 1.000] | **weak** |
 | `latency-increase@1` | `control-never` | 0 of 60 | 0.000 [0.000, 0.060] | 0.000 [0.000, 0.045] | **weak** |
 | `latency-increase@1` | `control-absurd` | 0 of 60 | 0.000 [0.000, 0.060] | 0.000 [0.000, 0.045] | **weak** |
+<!-- /7 -->
+
+The 40 fixture runs of `prompt-regression@1` are two cases (post-hoc, audit finding B-1):
+
+<!-- 7:prompts -->
+| Kind | Split | Prompt | Runs found | Exact 95 % interval of the share | Change of groundedness in the recorded answers |
+| --- | --- | --- | --- | --- | --- |
+| fixture | calibration | `degraded` | 0 of 5 | 0.000 to 0.522 | -0.022 |
+| fixture | calibration | `degraded-2` | 0 of 5 | 0.000 to 0.522 | +0.009 |
+| fixture | held-out | `degraded` | 0 of 20 | 0.000 to 0.168 | -0.036 |
+| fixture | held-out | `degraded-2` | 0 of 20 | 0.000 to 0.168 | +0.073 |
+| live-model | calibration | `degraded` | 0 of 1 | none: one run | not stored |
+| live-model | calibration | `degraded-2` | 0 of 1 | none: one run | not stored |
+| live-model | held-out | `degraded` | 0 of 1 | none: one run | not stored |
+| live-model | held-out | `degraded-2` | 0 of 1 | none: one run | not stored |
 <!-- /7 -->
 
 ### Synthetic
@@ -227,7 +252,7 @@ Made under the standing delegation; the values are in the [pre-registration](../
 | More than one live run of each fault | the budget of time in the pre-registration |
 | Scenario 3 with a model that is really weaker | none is installed, and a download was not allowed |
 | Slow drift, overlapping faults, late events in the benchmark | outside the schema or the detectors; see section 12 |
-| An independent audit of this phase | it is the owner's to order |
+| An independent audit of this phase | it was the owner's to order; it took place afterwards, on 2027-01-01 (section 16) |
 | How the detectors do with real users | there are none |
 
 ## 14. Disclosures
@@ -242,9 +267,20 @@ Made under the standing delegation; the values are in the [pre-registration](../
 
 | Proposed row | Reason | Target |
 |---|---|---|
-| `P7-R1` A detector that finds prompt changes of the size seen in Phase 6 | missed in 40 of 40 runs: the change moves groundedness by at most a fifth of the limit | owner decides |
+| `P7-R1` A detector that finds prompt changes of the size seen in Phase 6 | `degraded` missed in 20 of 20 fixture runs: it lowers groundedness by about a fifth of the limit. `degraded-2` raises groundedness and is no loss to find | **deferred to v1.1** (owner decision O3, 2027-01-01) |
 | `P7-R2` Scenario 3 with a genuinely weaker local model | none installed | when the owner installs one |
-| `P7-R3` Repeats of live runs | one run per configuration allows no interval | owner decides |
-| `P7-R4` `test_s04_redis_restart_under_load[kill]` failed once in three runs on the base commit | cause not established | Phase 11A |
-| `P7-R5` No detector reports a question that always fails: the detectors count failed requests and have no rule for them | 47 failed questions in the live session, no alert | owner decides |
+| `P7-R3` Repeats of live runs | one live run per configuration allows no interval | owner decides |
+| `P7-R4` `test_s04_redis_restart_under_load[kill]` failed once on the base commit and passed twice | cause not established | Phase 11A |
+| `P7-R5` No detector reports a question that always fails: the detectors count failed requests and have no rule for them | 47 failed questions in the live session, no alert | **Phase 7B (proposed)**, after the merges and before Phase 10A (owner decision O2, 2027-01-01) |
 | `P7-R6` More questions for the release gate (with `P6-R2`), or another criterion for P6-10 | its intervals are wider than the tolerance with 40 questions | owner decides |
+
+## 16. Addendum, 2027-01-01: after the independent audit
+
+An independent audit of `b262395` gave the verdict READY WITH LIMITATIONS: no S1, no S2. All gates stay open; only the owner closes one. Nothing was measured again. Details: [ADDENDUM-2027-01-01.md](../../phase-7/ADDENDUM-2027-01-01.md).
+
+- **B-1:** "0 of 40" in the fixture runs is 0 of 20 for a prompt that lowers groundedness by 0.036, and 0 of 20 for one that raises it. Only the first half says something about a missed loss.
+- **B-2:** sums over fixture and synthetic runs are taken out of sections 1 and 4, and the document check refuses them (P7-D28).
+- **B-3:** the freezes do not cover the code of the detectors, the runner and the planner. A list of 63 files with their Git hashes at `406ea8e` was written afterwards, and CI checks it (P7-D25).
+- **B-4, B-5:** tests for a forged held-out result, and for the exact size of every injected fault.
+- **O2:** there is no detector for failed requests in v1 until a proposed Phase 7B. **O3:** small prompt changes are not detected live; deferred to v1.1. The live detectors catch large faults only, and the release gate, which is the tool for a changed prompt, is underpowered itself.
+- The document check was made stronger in Phase 6 (P6-D39 to P6-D41). What it found here, and what was a false alarm: [SUMMARY.md](../fix-close-audit-2027-01/SUMMARY.md).

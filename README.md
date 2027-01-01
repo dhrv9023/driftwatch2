@@ -6,7 +6,7 @@ DriftWatch is intended to become a local-first platform that shows how an applic
 
 **Phase 6A (live detectors and a basic alert model) is built on its own branch, independently audited and not merged.** It has no detector for failed requests, and it finds large faults only. Its detection power was measured with recorded answers and made-up increases, not with a real fault ([the detectors](docs/phase-6a/live-detection.md)).
 
-**Phase 7 (failure injection and a benchmark of the detectors) is built on its own branch and was not audited.** On recorded and made-up data the detectors found every large injected increase of latency and tokens and every large loss of support in the answers. **They missed both degraded prompts of Phase 6 in all 40 runs**, and they mostly miss small changes. Live runs, one of each fault, showed the same ([results](docs/evidence/phase-7/results.md)).
+**Phase 7 (failure injection and a benchmark of the detectors) is built on its own branch, independently audited and not merged.** On recorded and made-up data the detectors found every large injected increase of latency and tokens and every large loss of support in the answers. **They missed both degraded prompts of Phase 6 in all 40 fixture runs** (only one of the two lowers groundedness, and only a little). Small changes are mostly missed, and no detector reacts to failed requests. Live runs, one of each fault, showed the same ([results](docs/evidence/phase-7/results.md)).
 
 | Exists today | Does not exist yet |
 |---|---|

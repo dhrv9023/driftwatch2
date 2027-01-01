@@ -39,6 +39,8 @@ Required per-phase artifacts: `completion-report.md` (roadmap §5 format), comma
 | **v1.1** | 8 → **11B** |
 | **v1.2** | 9 → **10B** → **11C** |
 
+**Proposed on 2027-01-01 (owner decision O2), not yet a part of the map:** Phase 7B, an error-rate detector, between Phase 7 and Phase 10A. It gets its gates when the owner starts it.
+
 Dependencies that replace roadmap §7: 6A depends on 2, 3, 4, 5, 6. Phase 7 depends on 5, 6, 6A. Phase 10A depends on 4, 6, 6A (it consumes the APIs of F-45, F-46 and F-30 and builds none). Phase 11A depends on all v1 phases. Phase 8 depends on 2, 6A (alert model) and the Phase 7 scenario framework. Phase 9 depends on 6A and 7 (and 8 for ML alerts). Phase 10B depends on 8, 9 and 10A. Phase 11B depends on 8 and 11A. Phase 11C depends on 9, 10B and 11B.
 
 ## 2. Gates
@@ -682,3 +684,5 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | **P6-R11** (owner decision O1, 2027-01-01). P6-10 stays OPEN: safe, but underpowered at 40 questions. A larger question set. Facts from the audit: at a true loss of exactly 0.10 a regression is called about half the time however many questions are used; an 80 % chance needs about 80 to 120 questions at 0.15 and about 40 to 80 at 0.20; more repeats hardly help, because the spread lies between questions | Later, target v1.1 or Phase 11A, not scheduled |
 | **6A-R1** (fix and close, 2027-01-01; S3; builder). With one of twelve seeds of the sweep the `quality` detector gives 5 false alerts of 1,000 windows without a change; the criterion allows 4 ([seed-sweep.md](evidence/fix-close-audit-2027-01/seed-sweep.md)). The detector is unchanged | Owner decides |
 | **6A-R2** (audit A-1; S3). Validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded | Stated as a limitation, not re-run: owner decision 2027-01-01 |
+| **P7-R1** (Phase 7). A detector for prompt changes as small as those of Phase 6. Small prompt changes are not detected live | **Deferred to v1.1:** owner decision O3, 2027-01-01. The release gate is the tool for a changed prompt |
+| **P7-R5** (Phase 7). There is no detector for failed requests: 47 of 6,023 live questions failed, and no rule reacts to that | **"Phase 7B: error-rate detector (proposed)"**, a small separate phase after the merges of Phases 6, 6A and 7 and before Phase 10A: owner decision O2, 2027-01-01. Not started |

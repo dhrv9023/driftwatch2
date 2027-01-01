@@ -90,3 +90,15 @@ Scenarios 7, 8 and 10 of the roadmap belong to classical models and come in Phas
 - One fault at a time. The scenario schema has one fault, so overlapping faults cannot be declared.
 - Events do not arrive late or out of order in a virtual run. How the detectors handle that is tested in Phase 6A.
 - The detectors are not tuned here, and no result changes them.
+
+## What no live detector of v1 finds
+
+Owner decisions O2 and O3, 2027-01-01.
+
+- **There is no detector for failed requests.** The benchmark counts them, and no rule reacts to them. Phase 7B, an error-rate detector, is proposed and not built.
+- **The live detectors catch large faults only. Small prompt changes are not detected live.** This is deferred to v1.1. The release gate is the tool for a changed prompt, and with 40 questions it has little power itself.
+- **A miss of `prompt-regression@1` is two cases:** the prompt `degraded` lowers groundedness a little, and `degraded-2` raises it ([addendum](ADDENDUM-2027-01-01.md)).
+
+## Which code made the stored results
+
+`uv run --locked poe check-code-pins` compares the detectors, the runner, the planner and the scenarios with the list in `benchmarks/code-pins-1.json`, also in CI. Whoever changes one of these files on purpose adds the next list with a reason: `python scripts/check_code_pins.py --new "why"` prints it. The stored results then belong to older code, which their own list names.

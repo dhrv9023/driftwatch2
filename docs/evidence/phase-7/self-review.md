@@ -1,6 +1,6 @@
 # Phase 7: adversarial self-review
 
-**This is the builder's own review (Claude, an AI, which also wrote the code). It is not an independent audit, and nothing of Phase 7 has been independently audited.** 2027-01-01, machine `home`.
+**This is the builder's own review (Claude, an AI, which also wrote the code). It is not an independent audit, and nothing of Phase 7 had been independently audited when it was written.** 2027-01-01, machine `home`. An independent audit followed on the same day: READY WITH LIMITATIONS ([completion report](completion-report.md), section 16).
 
 ## 1. Findings
 
@@ -60,3 +60,9 @@ The tests of each rule are in the [RTM](../../phase-7/RTM.md). What is not a tes
 ## 5. What this review cannot show
 
 Whether the faults look like those of a real application, whether the harmless change is the one that matters, and what somebody finds who did not write the code.
+
+## 6. Added after the independent audit, 2027-01-01
+
+- **S7-7 was judged too mildly.** The freezes also leave out the code of the detectors, the runner and the planner (B-3). A list of its hashes was made afterwards (P7-D25).
+- **S7-11:** the owner decided that an error-rate detector is a phase of its own, Phase 7B (proposed). Until then there is no detector for failed requests.
+- **What this review did not see:** that one of the two degraded prompts raises groundedness (B-1), that the report added up kinds (B-2), that the history check of the held-out results had no test that fails without it (B-4), and that no test fixed the size of a fault (B-5).

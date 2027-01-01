@@ -146,6 +146,16 @@ One row for each requirement. Status: `planned`, `built` (test or proof exists a
 | AR-25 | owner's prompt for Phase 6A, 1.6 (paraphrase) | The whole unit, contract and integration suites run before every push that changes code, migrations, Compose or schemas. | rule | PLAN 2, 8 | none: recorded in PROGRESS | self-review | fixture | built | none |
 | AR-26 | owner's prompt for Phase 6A, 1.6 (paraphrase) | No live trial of variants; parameters are pre-registered and run once. | rule | PLAN 2, 8 | `test_live_calibration_has_ten_healthy_and_ten_faulty_minutes`, `test_every_live_fault_leaves_a_whole_faulty_window` | self-review | fixture | built | none |
 
+## Fix and close, 2027-01-01
+
+| Id | Source | Verbatim text | Type | Design element | Test ids | Proof or measurement | Evidence kind | Status | Owner action |
+|---|---|---|---|---|---|---|---|---|---|
+| FX4 | fix-close prompt 2027-01-01, B-3 | The files of detector, runner, planner and scenarios are pinned by hash at the commit of the live held-out run. | fix | P7-D25 | `test_the_code_is_the_one_of_the_held_out_live_run`, `test_one_changed_character_is_found`, `test_a_list_that_is_edited_with_the_code_is_found`, `test_a_folder_without_history_is_a_mistake`, `test_a_new_and_a_removed_file_are_found`, `test_a_removed_list_is_found`, `test_a_wanted_change_needs_the_next_list_and_a_reason`, `test_an_unchanged_copy_has_no_mistake`, `test_line_ends_are_no_change`, `test_the_check_is_a_step_of_ci_and_of_the_local_check` | poe check-code-pins | fixture | built | none |
+| FX5 | fix-close prompt 2027-01-01, B-1 | The two degraded prompts are reported apart, with exact intervals, marked as post-hoc. | fix | P7-D26 | `test_the_two_prompts_are_shown_apart` | ADDENDUM-2027-01-01.md section 1 | fixture | built | none |
+| FX6 | fix-close prompt 2027-01-01, B-2 | Every total of runs and false alerts names its kind, and the document check enforces it. | fix | P7-D26, P7-D28 | `test_a_number_of_runs_in_a_table_needs_its_kind`, `test_runs_and_false_alerts_by_kind` | ADDENDUM-2027-01-01.md section 2 | fixture | built | none |
+| FX7 | fix-close prompt 2027-01-01, B-5 | The exact size of every fault of scenarios 1 to 6 and 9 is fixed by a test. | fix | P7-D27 | `test_levels_are_the_pre_registered_ones`, `test_degraded_prompts_are_the_ones_of_phase_6`, `test_every_scenario_of_the_sets_is_pinned_here`, `test_fault_acts_from_its_start_to_its_end_and_on_every_request`, `test_made_up_requests_are_the_pre_registered_ones`, `test_recorded_answers_come_from_the_named_runs`, `test_time_and_amount_of_traffic_are_the_pre_registered_ones`, `test_the_values_here_are_those_of_the_pre_registration`, `test_delay_is_added_in_full`, `test_tokens_are_multiplied_by_the_factor`, `test_share_is_hit_exactly_below_the_level`, `test_live_session_injects_exactly_the_level` | mutations | fixture | built | none |
+| FX8 | fix-close prompt 2027-01-01, B-4 | A test fails if the history check of the held-out results is removed, and the check is a command and a step of CI. | fix | PLAN 16 | `test_forged_result_with_new_hashes_is_found_by_its_history`, `test_every_stored_held_out_result_is_compared_with_its_history`, `test_command_fails_for_a_forged_result`, `test_records_of_the_repository_are_checked_in_ci` | mutations | fixture | built | none |
+
 ## Not in scope
 
 | What | Why |

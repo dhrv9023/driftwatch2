@@ -22,4 +22,15 @@ Work of the builder on 2027-01-01, after the independent audit (READY WITH LIMIT
 | Mistakes that the stronger check found in the documents of Phase 6A | Two CI runs were missing from the facts; added after their result was read from GitHub | `docs/evidence/phase-6a/facts.json` |
 | False alarms of the stronger check in Phase 6A | One sentence, in two documents: "Using a validated judge to detect: there is none". Let through by name, with the reason | `docs/evidence/statements.json` |
 
+## Phase 7
+
+| Finding | What was changed | Where |
+|---|---|---|
+| B-1: "0 of 40" adds a prompt that lowers groundedness and one that raises it | The two are shown apart, post-hoc, with exact intervals: 0 of 20 and 0 of 20 fixture runs | [ADDENDUM-2027-01-01.md](../../phase-7/ADDENDUM-2027-01-01.md) section 1, results, report |
+| B-2: sums over fixture and synthetic runs | Corrected in the verdict of the report and in the rows P7-8 and P7-9; a table by kind; the check refuses it (P7-D28) | the same, section 2 |
+| B-3: the freezes leave out the code of detectors, runner and planner | A list of 63 files with their Git hashes at the commit of the live session, checked in CI (P7-D25) | `benchmarks/code-pins-1.json`, `scripts/check_code_pins.py` |
+| B-4: no test failed without the history check of the held-out results | Three tests with a forged result | `tests/unit/test_benchmark_check.py` |
+| B-5: no test fixed the size of a fault | Every value written down a second time (P7-D27) | `tests/unit/test_fault_sizes.py` |
+| O2, O3 | There is no detector for failed requests, and small prompt changes are not detected live: written where detectors are listed, register rows `P7-R5` and `P7-R1` | [benchmark.md](../../phase-7/benchmark.md), `docs/PHASE_GATES.md` |
+
 Decisions: [decisions.md](decisions.md).

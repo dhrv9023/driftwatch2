@@ -98,3 +98,11 @@ What this cannot stop: somebody who runs the held-out split in a private copy an
 ## 10. Poor results
 
 Every false positive and every miss is listed with its run and seed. A deliberately weak detector, one that always fires and one that never fires go through the same code as the real ones. The words that judge a detector come from its numbers by a fixed rule. No code path changes a result, and a poor detector does not change the exit code: the report is the product.
+
+## 11. Addendum, 2027-01-01: after the independent audit
+
+The text above is unchanged.
+
+- **To section 4:** a scenario counts a run as missed if no alert belongs to the fault. That says nothing about the direction in which the fault moves the metric. For `degraded-2` the metric rises, so a miss there is no missed loss. From now on a fault that is declared as harmful is reported with the change that it makes in the metric of its detector ([addendum](phase-7/ADDENDUM-2027-01-01.md), section 1).
+- **To section 8:** the rule was broken by three sums in the completion report. The document check now asks for a kind beside every number of runs and of false alerts.
+- **To section 9:** a freeze should cover the code of the detectors, the runner and the planner too. For the stored results this was done afterwards, from the Git history (section 3 of the addendum).
