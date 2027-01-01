@@ -22,8 +22,8 @@ Working notes, enough to resume from. **Nothing here closes a gate: only the own
 | Stage | Status | Commit | CI |
 |---|---|---|---|
 | 0 Recon, A Documents | done | `928efc8`, `f563443` | 53044349685 green |
-| B Housekeeping, C Schema, D Runner, E Scenarios | built; whole suites run before the push | `916130a` to the head of the next push | |
-| F Calibration and freeze | next | | |
+| B Housekeeping, C Schema, D Runner, E Scenarios | done | `916130a` to `755c787` | 53052308698 red (type check), 53056622916 green |
+| F Calibration and freeze | done | `1c16d46`, `8339f6e` | |
 | G Held-out, H Integration proof, I Self-review, J Completion, K Live | not started | | |
 
 **Order of files for resuming:** `scripts/benchmark_files.py` compares the scenario files with the pre-registration; `scripts/benchmark_freeze.py` freezes; `poe benchmark-fixture`, `poe benchmark-synthetic` run; `scripts/benchmark_live.py` runs the live part; `scripts/phase7_facts.py --write` makes every table and new rows of the manifest.

@@ -11,7 +11,7 @@ ADR-0002 defines time-to-detect by the `created_at` of an alert. ADR-0003 moves 
 
 ## Decision
 
-P7-D1 to P7-D18, each with the rejected alternative, are in [docs/phase-7/PLAN.md](../phase-7/PLAN.md) section 3. The values are in [PREREGISTRATION.md](../phase-7/PREREGISTRATION.md). The ones that later phases build on:
+P7-D1 to P7-D22, each with the rejected alternative, are in [docs/phase-7/PLAN.md](../phase-7/PLAN.md) section 3. The values are in [PREREGISTRATION.md](../phase-7/PREREGISTRATION.md). The ones that later phases build on:
 
 1. **The benchmark drives the production runner and alert store, unchanged** (D2), in a throwaway database (D4).
 2. **Synthetic and fixture runs share one virtual clock with the alert store** (D3), so that time-to-detect comes from real alerts.
@@ -19,6 +19,10 @@ P7-D1 to P7-D18, each with the rejected alternative, are in [docs/phase-7/PLAN.m
 4. **Registries are closed and extended by entries, not by fields** (D8). Phase 8 adds detectors, injection points and evidence types.
 5. **Results are hashed files, not tables** (D5).
 6. **The words that judge a detector are made from its numbers** (D15).
+7. **The freeze before the held-out split covers the scoring as well as the runner** (D19). A metric that is changed after a look at the held-out result would be tuning too.
+8. **All live faults of a split share one stack and one baseline and follow each other in blocks** (D21). That saves 20 minutes for each fault; the price is that the blocks are not independent, so nothing is averaged over them.
+9. **Who makes a run is looked up by the workload of its scenario** (D22). Phase 8 adds one function.
+10. **The command's new exit codes and options are in a module of their own** (D20), because tests of Phases 5 and 6 fix the older lists.
 
 ## Alternatives rejected
 
@@ -30,6 +34,7 @@ P7-D1 to P7-D18, each with the rejected alternative, are in [docs/phase-7/PLAN.m
 
 - A benchmark run needs Docker.
 - Time-to-detect cannot be shorter than what is left of a window plus the settling time.
+- Scoring code cannot be repaired after the held-out run without a new freeze and a reason in the ledger.
 - A changed result file whose hash was changed as well is found by the Git history only.
 
 ## Migration path
