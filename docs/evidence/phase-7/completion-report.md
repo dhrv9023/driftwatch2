@@ -119,8 +119,9 @@ The fixture part exists ([results.md](results.md), section 6): each metric of th
 <!-- 7:tests -->
 | Group | Result | Tree |
 | --- | --- | --- |
-| Unit | 3,587 passed, 5 skipped (Windows: links, read-only folders, a path case; CI on Linux runs them) | `8339f6e` |
-| Contract | 1,047 passed | `755903f` |
+| Unit | 3,590 passed, 5 skipped (Windows: links, read-only folders, a path case; CI on Linux runs them) | `f95c327` |
+| Contract | 1,093 passed | `f95c327` |
+| Integration | 322 passed | `f95c327` |
 | Integration, the whole suite in three random orders | 321 passed, three times | `755c787`, `755c787`, `8339f6e` |
 | Integration, each test alone | 321 passed | `86dc448` |
 <!-- /7 -->
