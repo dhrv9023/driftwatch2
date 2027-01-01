@@ -1,0 +1,644 @@
+{
+ "format": "driftwatch-benchmark-result/1",
+ "header": {
+  "run_id": "bench-507812268c10",
+  "kind": "live-model",
+  "split": "calibration",
+  "set_id": "live",
+  "set_version": "1",
+  "set_sha256": "a73d5022503fa1796c8da9870e526c3a68cba258f9a74e69c04fa63bf6174e6a",
+  "commit": "7c50ae1f65ea",
+  "engine_sha256": "978a95d0bcd307dc3918270e979f3b8fffa93ddc8a730982033144a81ffa63c1",
+  "freeze_sha256": null,
+  "planned_runs": 5,
+  "controls": false,
+  "drafts_note": "20 of 40 questions; 10 of the 20 are AI drafts that nobody reviewed. One model, one laptop."
+ },
+ "scenarios": [
+  {
+   "format": "driftwatch-scenario/1",
+   "scenario_id": "live-latency-increase",
+   "scenario_version": "1",
+   "title": "Time added to each chat call",
+   "kind": "live-model",
+   "runnable": true,
+   "detectors": [
+    "latency"
+   ],
+   "fault": {
+    "type": "latency_increase",
+    "unit": "ms",
+    "harmful": true,
+    "levels": [
+     {
+      "level": 700.0,
+      "expected": true
+     }
+    ]
+   },
+   "injection": {
+    "point": "adapter_wrapper",
+    "workload": "sample-application",
+    "sources": [],
+    "changed": {}
+   },
+   "timeline": {
+    "requests_per_minute": 30,
+    "baseline_s": 1200,
+    "watch_s": 1800,
+    "fault_earliest_s": 660,
+    "fault_latest_s": 840,
+    "fault_length_s": null
+   },
+   "expected": {
+    "judged_per": "window",
+    "behaviour": "alert_from_expected_levels"
+   },
+   "labels": {
+    "granularity": "window",
+    "rule": "overlap_with_fault_window"
+   },
+   "evidence": [
+    "requests",
+    "traces",
+    "windows"
+   ],
+   "seed": "driftwatch-7",
+   "repeats": {
+    "calibration": 1,
+    "held_out": 1
+   }
+  },
+  {
+   "format": "driftwatch-scenario/1",
+   "scenario_id": "live-token-increase",
+   "scenario_version": "1",
+   "title": "The model reports twice the tokens, input and output",
+   "kind": "live-model",
+   "runnable": true,
+   "detectors": [
+    "tokens-input",
+    "tokens-output"
+   ],
+   "fault": {
+    "type": "token_increase",
+    "unit": "factor",
+    "harmful": true,
+    "levels": [
+     {
+      "level": 2.0,
+      "expected": true
+     }
+    ]
+   },
+   "injection": {
+    "point": "usage_inflation",
+    "workload": "sample-application",
+    "sources": [],
+    "changed": {}
+   },
+   "timeline": {
+    "requests_per_minute": 30,
+    "baseline_s": 1200,
+    "watch_s": 1800,
+    "fault_earliest_s": 660,
+    "fault_latest_s": 840,
+    "fault_length_s": null
+   },
+   "expected": {
+    "judged_per": "window",
+    "behaviour": "alert_from_expected_levels"
+   },
+   "labels": {
+    "granularity": "window",
+    "rule": "overlap_with_fault_window"
+   },
+   "evidence": [
+    "requests",
+    "traces",
+    "windows"
+   ],
+   "seed": "driftwatch-7",
+   "repeats": {
+    "calibration": 1,
+    "held_out": 1
+   }
+  },
+  {
+   "format": "driftwatch-scenario/1",
+   "scenario_id": "live-retrieval-degradation",
+   "scenario_version": "1",
+   "title": "Each question gets the passages found for the next one",
+   "kind": "live-model",
+   "runnable": true,
+   "detectors": [
+    "quality"
+   ],
+   "fault": {
+    "type": "retrieval_degradation",
+    "unit": "share",
+    "harmful": true,
+    "levels": [
+     {
+      "level": 1.0,
+      "expected": true
+     }
+    ]
+   },
+   "injection": {
+    "point": "retrieval_change",
+    "workload": "sample-application",
+    "sources": [],
+    "changed": {}
+   },
+   "timeline": {
+    "requests_per_minute": 30,
+    "baseline_s": 1200,
+    "watch_s": 1800,
+    "fault_earliest_s": 660,
+    "fault_latest_s": 840,
+    "fault_length_s": null
+   },
+   "expected": {
+    "judged_per": "window",
+    "behaviour": "alert_from_expected_levels"
+   },
+   "labels": {
+    "granularity": "window",
+    "rule": "overlap_with_fault_window"
+   },
+   "evidence": [
+    "requests",
+    "traces",
+    "windows"
+   ],
+   "seed": "driftwatch-7",
+   "repeats": {
+    "calibration": 1,
+    "held_out": 1
+   }
+  },
+  {
+   "format": "driftwatch-scenario/1",
+   "scenario_id": "live-prompt-regression",
+   "scenario_version": "1",
+   "title": "A degraded prompt of Phase 6 is in use",
+   "kind": "live-model",
+   "runnable": true,
+   "detectors": [
+    "quality"
+   ],
+   "fault": {
+    "type": "prompt_regression",
+    "unit": "prompt",
+    "harmful": true,
+    "levels": [
+     {
+      "level": "degraded",
+      "expected": true
+     },
+     {
+      "level": "degraded-2",
+      "expected": true
+     }
+    ]
+   },
+   "injection": {
+    "point": "prompt_change",
+    "workload": "sample-application",
+    "sources": [],
+    "changed": {
+     "degraded": {
+      "file": "release/prompts/degraded.json",
+      "sha256": "8e078394e1c63aacaa442297e8f76ea6a999e752de0342c30810e28340df1437",
+      "arms": [
+       "prompt"
+      ]
+     },
+     "degraded-2": {
+      "file": "release/prompts/degraded-2.json",
+      "sha256": "ce1d51d37e178057ebeb443734862aaed755205171cddecab79e8e6cd69aea61",
+      "arms": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   "timeline": {
+    "requests_per_minute": 30,
+    "baseline_s": 1200,
+    "watch_s": 1800,
+    "fault_earliest_s": 660,
+    "fault_latest_s": 840,
+    "fault_length_s": null
+   },
+   "expected": {
+    "judged_per": "window",
+    "behaviour": "alert_from_expected_levels"
+   },
+   "labels": {
+    "granularity": "window",
+    "rule": "overlap_with_fault_window"
+   },
+   "evidence": [
+    "requests",
+    "traces",
+    "windows"
+   ],
+   "seed": "driftwatch-7",
+   "repeats": {
+    "calibration": 1,
+    "held_out": 1
+   }
+  }
+ ],
+ "runs": [
+  {
+   "scenario_id": "live-latency-increase",
+   "scenario_version": "1",
+   "scenario_sha256": "8eca6235a825b32bd66cacdf90afa989fe9e3922968c520f9b839491658e5de5",
+   "kind": "live-model",
+   "split": "calibration",
+   "level": 700.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "e5dc6d356e23ec94538ab5de59665434163594c8cd6ed6c95b2d3ef4537690f4",
+   "clock": "wall",
+   "baseline_start": "2027-01-01T06:10:00Z",
+   "baseline_end": "2027-01-01T06:20:00Z",
+   "watch_start": "2027-01-01T06:20:00Z",
+   "watch_end": "2027-01-01T06:40:00Z",
+   "fault_start": "2027-01-01T06:30:00Z",
+   "fault_end": "2027-01-01T06:40:00Z",
+   "requests": 598,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2027-01-01T06:20:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "detected",
+      "detected"
+     ]
+    },
+    "tokens-input": {
+     "first": "2027-01-01T06:20:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2027-01-01T06:20:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2027-01-01T06:20:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "latency",
+     "severity": "critical",
+     "window_start": "2027-01-01T06:30:00Z",
+     "window_end": "2027-01-01T06:35:00Z",
+     "created_at": "2027-01-01T06:36:19.506584Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "39a18345487326efc9ca9126416ca65ea0402c58efaf4a2d973b1aee4c548dbc"
+  },
+  {
+   "scenario_id": "live-token-increase",
+   "scenario_version": "1",
+   "scenario_sha256": "f1f307825981a5989f4d5e6c61d740324da3a21f01bec0b6e5539b41cdc19719",
+   "kind": "live-model",
+   "split": "calibration",
+   "level": 2.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "7295c7fbb6f6491dc4498e70a950896f91233a75eb673aa398fdd7499a49071f",
+   "clock": "wall",
+   "baseline_start": "2027-01-01T06:10:00Z",
+   "baseline_end": "2027-01-01T06:20:00Z",
+   "watch_start": "2027-01-01T06:40:00Z",
+   "watch_end": "2027-01-01T07:00:00Z",
+   "fault_start": "2027-01-01T06:50:00Z",
+   "fault_end": "2027-01-01T07:00:00Z",
+   "requests": 600,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2027-01-01T06:40:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2027-01-01T06:40:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "detected",
+      "detected"
+     ]
+    },
+    "tokens-output": {
+     "first": "2027-01-01T06:40:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "detected",
+      "detected"
+     ]
+    },
+    "quality": {
+     "first": "2027-01-01T06:40:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "tokens-input",
+     "severity": "critical",
+     "window_start": "2027-01-01T06:50:00Z",
+     "window_end": "2027-01-01T06:55:00Z",
+     "created_at": "2027-01-01T06:56:19.531268Z"
+    },
+    {
+     "detector": "tokens-output",
+     "severity": "warning",
+     "window_start": "2027-01-01T06:50:00Z",
+     "window_end": "2027-01-01T06:55:00Z",
+     "created_at": "2027-01-01T06:56:19.553363Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "6a8e37770c2a88b20b69161edf4d89c57e34a774c0fa3df65dc78222921d5af0"
+  },
+  {
+   "scenario_id": "live-retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "2865d55d2acf953851fa0bb9146081b74bb1a56ebb096176cbbb8c8ead26c413",
+   "kind": "live-model",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "1c0e8ba0f611639718363b92aa0ea19f3e6c4d7cf6787f8bac117f2a277eca32",
+   "clock": "wall",
+   "baseline_start": "2027-01-01T06:10:00Z",
+   "baseline_end": "2027-01-01T06:20:00Z",
+   "watch_start": "2027-01-01T07:00:00Z",
+   "watch_end": "2027-01-01T07:20:00Z",
+   "fault_start": "2027-01-01T07:10:00Z",
+   "fault_end": "2027-01-01T07:20:00Z",
+   "requests": 600,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2027-01-01T07:00:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2027-01-01T07:00:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2027-01-01T07:00:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2027-01-01T07:00:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2027-01-01T07:10:00Z",
+     "window_end": "2027-01-01T07:20:00Z",
+     "created_at": "2027-01-01T07:21:20.285634Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "b21a7a480431711bd2c5dccb5a9a9c421be58b0184b874e27105cd77f006852e"
+  },
+  {
+   "scenario_id": "live-prompt-regression",
+   "scenario_version": "1",
+   "scenario_sha256": "9a4a467201b5b045e05623e6a59e4b0e97d70ce05e7d97096e411514abfa1f35",
+   "kind": "live-model",
+   "split": "calibration",
+   "level": "degraded",
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "dcf6464b5c2ae193304e381e17d657c3dd552384916ad74fb007d87858150db1",
+   "clock": "wall",
+   "baseline_start": "2027-01-01T06:10:00Z",
+   "baseline_end": "2027-01-01T06:20:00Z",
+   "watch_start": "2027-01-01T07:20:00Z",
+   "watch_end": "2027-01-01T07:40:00Z",
+   "fault_start": "2027-01-01T07:30:00Z",
+   "fault_end": "2027-01-01T07:40:00Z",
+   "requests": 600,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2027-01-01T07:20:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2027-01-01T07:20:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2027-01-01T07:20:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2027-01-01T07:20:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "950462d501e9fa8bf72b7e9fd37e6206bb29f5848f4a123a61b3fef7bd99d6df"
+  },
+  {
+   "scenario_id": "live-prompt-regression",
+   "scenario_version": "1",
+   "scenario_sha256": "9a4a467201b5b045e05623e6a59e4b0e97d70ce05e7d97096e411514abfa1f35",
+   "kind": "live-model",
+   "split": "calibration",
+   "level": "degraded-2",
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "ce9fb9ac068aab74a7076534311b6abccc9f137abf8feb7fa334f4029d95317a",
+   "clock": "wall",
+   "baseline_start": "2027-01-01T06:10:00Z",
+   "baseline_end": "2027-01-01T06:20:00Z",
+   "watch_start": "2027-01-01T07:40:00Z",
+   "watch_end": "2027-01-01T08:00:00Z",
+   "fault_start": "2027-01-01T07:50:00Z",
+   "fault_end": "2027-01-01T08:00:00Z",
+   "requests": 600,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2027-01-01T07:40:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2027-01-01T07:40:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2027-01-01T07:40:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2027-01-01T07:40:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "dc7d00eee5ac7494c662f418dea2a7661bf8eba94d4a276c9ee0aa182802cd3a"
+  }
+ ],
+ "result_sha256": "02dadbe96f85311b0f30f50424d3be3dedbf567fa2ca47a7267666d828d20bcc"
+}

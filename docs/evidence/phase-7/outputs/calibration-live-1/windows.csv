@@ -1,0 +1,7 @@
+unit,kind,split,scenario,level,expected,detector,true_positive,false_positive,false_negative,true_negative,straddling_not_scored,not_judged,precision,precision_low,precision_high,recall,recall_low,recall_high,f1,f1_low,f1_high,specificity,specificity_low,specificity_high
+detector window,live-model,calibration,live-latency-increase@1,700,True,latency,2,0,0,2,0,0,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,calibration,live-token-increase@1,2,True,tokens-input,2,0,0,2,0,0,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,calibration,live-token-increase@1,2,True,tokens-output,2,0,0,2,0,0,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,calibration,live-retrieval-degradation@1,1,True,quality,1,0,0,1,0,0,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,calibration,live-prompt-regression@1,degraded,True,quality,0,0,1,1,0,0,undefined,undefined,undefined,0.0,undefined,undefined,0.0,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,calibration,live-prompt-regression@1,degraded-2,True,quality,0,0,1,1,0,0,undefined,undefined,undefined,0.0,undefined,undefined,0.0,undefined,undefined,1.0,undefined,undefined

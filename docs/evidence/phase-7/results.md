@@ -16,6 +16,7 @@ Every table is made by `scripts/phase7_facts.py` from the stored runs, and `poe 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `calibration-fixture-1` | fixture | calibration | `127ce51fa56b` | 130 | 130 | 0 | 0 | `5cbca20257f8` |
 | `calibration-fixture-2` | fixture | calibration | `bd6f1f1deb32` | 130 | 130 | 0 | 0 | `60be57f49eda` |
+| `calibration-live-1` | live-model | calibration | `7c50ae1f65ea` | 5 | 5 | 0 | 0 | `02dadbe96f85` |
 | `calibration-synthetic-1` | synthetic | calibration | `127ce51fa56b` | 55 | 55 | 0 | 0 | `1e03b2f114ed` |
 | `calibration-synthetic-2` | synthetic | calibration | `bd6f1f1deb32` | 55 | 55 | 0 | 0 | `d0912a247b39` |
 | `held-out-fixture-2` | fixture | held-out | `da5aa74942ed` | 640 | 640 | 0 | 0 | `10991207e822` |
@@ -198,8 +199,17 @@ Each fault ran once in each split. **One run is one event: no share and no verdi
 ### Calibration
 
 <!-- 7:levels-calibration-live -->
-Not measured yet.
+| Scenario | Level | Meant to be found | Detector | Runs detected | Median time-to-detect | Alerts | False alerts | Windows TP / FP / FN / TN | Windows not judged |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `live-latency-increase@1` | 700 | yes | `latency` | 1 of 1 | 380 s | 1 | 0 | 2 / 0 / 0 / 2 | 0 |
+| `live-token-increase@1` | 2 | yes | `tokens-input` | 1 of 1 | 380 s | 1 | 0 | 2 / 0 / 0 / 2 | 0 |
+| `live-token-increase@1` | 2 | yes | `tokens-output` | 1 of 1 | 380 s | 1 | 0 | 2 / 0 / 0 / 2 | 0 |
+| `live-retrieval-degradation@1` | 1 | yes | `quality` | 1 of 1 | 680 s | 1 | 0 | 1 / 0 / 0 / 1 | 0 |
+| `live-prompt-regression@1` | degraded | yes | `quality` | 0 of 1 | none | 0 | 0 | 0 / 0 / 1 / 1 | 0 |
+| `live-prompt-regression@1` | degraded-2 | yes | `quality` | 0 of 1 | none | 0 | 0 | 0 / 0 / 1 / 1 | 0 |
 <!-- /7 -->
+
+3,448 questions in two hours, all answered; the longest time between two questions was 3.1 s. Every window could be judged, so by the rule of the pre-registration no fault was removed. Nothing was tuned.
 
 ### Held-out
 

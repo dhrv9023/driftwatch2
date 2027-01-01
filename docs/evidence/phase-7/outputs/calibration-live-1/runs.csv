@@ -1,0 +1,7 @@
+unit,kind,split,scenario,level,expected,detector,runs,evaluable,detected,missed,alerts,false_alerts,missed_share,missed_low,missed_high,ttd_median_s,ttd_low_s,ttd_high_s,ttd_shortest_s,ttd_longest_s,ttd_censored
+scenario run,live-model,calibration,live-latency-increase@1,700,True,latency,1,1,1,0,1,0,0.0,0.0,0.975,379.506584,undefined,undefined,379.506584,379.506584,0
+scenario run,live-model,calibration,live-token-increase@1,2,True,tokens-input,1,1,1,0,1,0,0.0,0.0,0.975,379.531268,undefined,undefined,379.531268,379.531268,0
+scenario run,live-model,calibration,live-token-increase@1,2,True,tokens-output,1,1,1,0,1,0,0.0,0.0,0.975,379.553363,undefined,undefined,379.553363,379.553363,0
+scenario run,live-model,calibration,live-retrieval-degradation@1,1,True,quality,1,1,1,0,1,0,0.0,0.0,0.975,680.285634,undefined,undefined,680.285634,680.285634,0
+scenario run,live-model,calibration,live-prompt-regression@1,degraded,True,quality,1,1,0,1,0,0,1.0,0.025,1.0,undefined,undefined,undefined,undefined,undefined,1
+scenario run,live-model,calibration,live-prompt-regression@1,degraded-2,True,quality,1,1,0,1,0,0,1.0,0.025,1.0,undefined,undefined,undefined,undefined,undefined,1
