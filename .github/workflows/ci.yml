@@ -80,6 +80,9 @@ jobs:
         run: uv run --locked poe check-decisions
       - name: Held-out records of the benchmark are intact
         run: uv run --locked poe check-benchmark
+      # The code that made the stored held-out results (audit finding B-3).
+      - name: Code of the benchmark is the pinned one
+        run: uv run --locked poe check-code-pins
       - name: Unit and contract tests
         run: uv run --locked poe test
       - name: Build wheel

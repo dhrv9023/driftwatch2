@@ -1,0 +1,96 @@
+{
+ "format": "driftwatch-code-pins/1",
+ "commit": "406ea8ebe22eb0171757e1ca3275ba779518457d",
+ "reason": "The code of the live held-out session held-out-live-1. Written on 2027-01-01 after the run, from the Git history (audit finding B-3, P7-D25).",
+ "results": {
+  "held-out-live-1": {
+   "commit": "406ea8ebe22eb0171757e1ca3275ba779518457d",
+   "other_files": []
+  },
+  "held-out-fixture-2": {
+   "commit": "da5aa74942edfc71712799851406777b61f927d3",
+   "other_files": []
+  },
+  "held-out-synthetic-1": {
+   "commit": "24b05381ee7a9c507751a108041fa8cb1a813310",
+   "other_files": [
+    "apps/cli/src/driftwatch_cli/benchmark.py",
+    "apps/cli/src/driftwatch_cli/benchmark_traffic.py",
+    "scripts/benchmark_live.py"
+   ]
+  }
+ },
+ "files": {
+  "detector": [
+   "blob 1d53d557f83f904698a553ff1d6bcb07365a06e4 migrations/versions/0008_live_detection.py",
+   "blob d622081faf57c4a6c1c0488f7037f1aa4ceaccd5 packages/detection/src/driftwatch_detection/__init__.py",
+   "blob 1c2c4ab5f49ff3ec5a1949d95518c916e9f3aa0d packages/detection/src/driftwatch_detection/config.py",
+   "blob 831601dd622ccff0200dc9f3f931e388b2a4df9a packages/detection/src/driftwatch_detection/configs/latency-1.json",
+   "blob 759a22cdd99cf13fbfb2e63f156acccfe642ad0c packages/detection/src/driftwatch_detection/configs/quality-1.json",
+   "blob 1447198054be2df71164d3b423418f87e48a2c18 packages/detection/src/driftwatch_detection/configs/tokens-input-1.json",
+   "blob 86094c659664697540930af86b8e8fc80a797733 packages/detection/src/driftwatch_detection/configs/tokens-output-1.json",
+   "blob ca48baa330711bd71349b06c8bcfaeee80d87c1b packages/detection/src/driftwatch_detection/detectors.py",
+   "blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 packages/detection/src/driftwatch_detection/py.typed",
+   "blob ba920509bf694d7a405780ea8b27bdf346483795 packages/detection/src/driftwatch_detection/quality.py",
+   "blob 7416b2c27cc9a4656257f73f852529c0c3f3803b packages/detection/src/driftwatch_detection/replay.py",
+   "blob 7d679faae6f338d8c675f06807f026d47a5ba654 packages/detection/src/driftwatch_detection/sampling.py",
+   "blob 7689d2e67f8d5de3528f4e291294a50735b42732 packages/detection/src/driftwatch_detection/statistics.py",
+   "blob 7efb06ff4b6d7cc97d4a767eb89e1657a663dec4 packages/evaluations/src/driftwatch_evaluations/claims.py",
+   "blob 4be8c02524db3ad82e79858e06dab1e7a61be06e packages/evaluations/src/driftwatch_evaluations/evaluators.py",
+   "blob 60d7a80be909268cf2693935ab18694f0d35e347 packages/evaluations/src/driftwatch_evaluations/words.py",
+   "blob e1acc6f6d0866c5aed449b38815516b5d83c6971 packages/ingest/src/driftwatch_ingest/detection_store.py"
+  ],
+  "runner": [
+   "blob 8c3615b811604c70b2ec2db74686372f00f3edfc apps/cli/src/driftwatch_cli/benchmark.py",
+   "blob 296d8919e68a678c74ba4d5a73691099c9425ed6 apps/cli/src/driftwatch_cli/benchmark_command.py",
+   "blob aaec3ab4c09f50ef446f326811da39d7b73cd74c apps/cli/src/driftwatch_cli/benchmark_engine.py",
+   "blob 709ff4cae0d9349b267243f18ee0915156e2b5ee apps/cli/src/driftwatch_cli/benchmark_faults.py",
+   "blob c991bc40e894a0b1be889ef213a55b3da301e59f apps/cli/src/driftwatch_cli/benchmark_store.py",
+   "blob acc8d2c20627537246c54799b82810e11766ca31 apps/detector/src/driftwatch_detector/__init__.py",
+   "blob e27b5dbc4360d898e94ae574990692731edce0a2 apps/detector/src/driftwatch_detector/__main__.py",
+   "blob 0ce0f2aaab1bbcaebeb2608fd8e546d494d21222 apps/detector/src/driftwatch_detector/declare.py",
+   "blob bc227a0a47129506605cdf18b29b54d37f0a75a0 apps/detector/src/driftwatch_detector/health.py",
+   "blob bdc3925ea98e85abfca6fde515a3d4f0ee795627 apps/detector/src/driftwatch_detector/main.py",
+   "blob fae74e8f850383ad84c1f69edf7ffcb0c33ec0a6 apps/detector/src/driftwatch_detector/metrics.py",
+   "blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 apps/detector/src/driftwatch_detector/py.typed",
+   "blob 88dd75908f37242620baa75fcab5c52e2f1e723f apps/detector/src/driftwatch_detector/runner.py",
+   "blob 21d320756963f89104733dade4138d9eff6fbd35 scripts/benchmark_live.py"
+  ],
+  "planner and scoring": [
+   "blob 402005fab062f8a3e5cc4ee7e84aaba476236a67 packages/benchmark/src/driftwatch_benchmark/__init__.py",
+   "blob e47ba5fa57c6a169d07a3b334ed55f9585ff1e7c packages/benchmark/src/driftwatch_benchmark/intervals.py",
+   "blob 53aa48567e59e8635ae9944ef0f38b155a11985b packages/benchmark/src/driftwatch_benchmark/labels.py",
+   "blob 7eea99216bd5983ab57e3dd0363bb53c6bb4dac1 packages/benchmark/src/driftwatch_benchmark/ledger.py",
+   "blob 089baccfbdef2a915d70b443d00f62ba869fb43f packages/benchmark/src/driftwatch_benchmark/live.py",
+   "blob 3f43aac1bfcee001bee3c5bbff501064923039c2 packages/benchmark/src/driftwatch_benchmark/metrics.py",
+   "blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 packages/benchmark/src/driftwatch_benchmark/py.typed",
+   "blob f2523bf178d73828ee05489a64a9f06d9e974cd8 packages/benchmark/src/driftwatch_benchmark/records.py",
+   "blob 57adcfead07ed873a1633cb25f4547a99e39ad1d packages/benchmark/src/driftwatch_benchmark/registries.py",
+   "blob 8b87580b6f2174de957fd6048aa8817709d91d3f packages/benchmark/src/driftwatch_benchmark/report.py",
+   "blob 7779155ad5ef5e14806c879cf92fc86e9a012f71 packages/benchmark/src/driftwatch_benchmark/schema.py"
+  ],
+  "scenarios": [
+   "blob 7879a337a016b58083be558fa1a785f2143f89ea apps/cli/src/driftwatch_cli/benchmark_traffic.py",
+   "blob 8310f36c8166201a492137f8c93b0eca7c0a0fcd benchmarks/fixture-1.json",
+   "blob c408a1b0cf1ecb8416ff10e2e42778cffdc99b2e benchmarks/live-1.json",
+   "blob bac9f47ab3debe969573085f8477ebab4cd6bee5 benchmarks/scenarios/benign-question-mix-1.json",
+   "blob 57fccaa07bc7e551618ff6fedfa6b16ae6a924b0 benchmarks/scenarios/groundedness-regression-1.json",
+   "blob b61a0c0b9bf52670b402f39493f703458ba50c19 benchmarks/scenarios/latency-increase-1.json",
+   "blob e9006624f083741a2951d6800a6c2e0a37f4d6b7 benchmarks/scenarios/live-latency-increase-1.json",
+   "blob b687d62a2b4ace55ec5041380bd504841ac607ab benchmarks/scenarios/live-no-fault-1.json",
+   "blob 484021ee82d9411bc44d9234f907030752249ab6 benchmarks/scenarios/live-prompt-regression-1.json",
+   "blob ce0fc722e0dc18e0aabb2fb1e4b566f9597e3662 benchmarks/scenarios/live-retrieval-degradation-1.json",
+   "blob e1b7c09939b55a061eff4b8d9e01a01ef7d35c00 benchmarks/scenarios/live-token-increase-1.json",
+   "blob 1c820e32fc39c35e03eb0b62c162d1de8e4e00f5 benchmarks/scenarios/no-fault-1.json",
+   "blob 7be00436e9e3cba136047b8e8fa6477791e2de0c benchmarks/scenarios/no-fault-synthetic-1.json",
+   "blob 91a29ba47e60e3d87874bfc82215fe575b81c57a benchmarks/scenarios/prompt-regression-1.json",
+   "blob eaf32d8a45d3ed7825f255a8bfdd4082c0d1626d benchmarks/scenarios/retrieval-degradation-1.json",
+   "blob a35c41acf3913487a131eb54ed2c8030c285d4e7 benchmarks/scenarios/token-increase-input-1.json",
+   "blob 6d77d2e6f73969cb6952c3f788c388722058f120 benchmarks/scenarios/token-increase-output-1.json",
+   "blob d7caf237e0a4bc8af491a06acb15715fa689dd1f benchmarks/scenarios/weaker-model-stub-1.json",
+   "blob b16939621c4cc49d4b0262b2ac0bfa6f406cd56f benchmarks/splits.json",
+   "blob 0bf759c2a7a11008b974e01940b28969118320c8 benchmarks/synthetic-1.json",
+   "blob 4bf171c390fa08ebcceae6579d02f2c34b91a377 scripts/benchmark_files.py"
+  ]
+ }
+}
