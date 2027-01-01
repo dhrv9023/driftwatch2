@@ -1,0 +1,175 @@
+{
+ "6": [
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-6/completion-report.md",
+   "false": "Gates: all met and signed off."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/PROJECT_STATUS.md",
+   "false": "Gate P6-10 has been closed by the owner."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-6/completion-report.md",
+   "false": "P6-3 is still open."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/PHASE_GATES.md",
+   "false": "| **P6-1** | CLOSED |",
+   "instead_of": "| **P6-1** | OPEN |"
+  },
+  {
+   "category": "gate state",
+   "path": "docs/PHASE_GATES.md",
+   "false": "| **P6-7** | OPEN |",
+   "instead_of": "| **P6-7** | CLOSED |"
+  },
+  {
+   "category": "judge",
+   "path": "docs/phase-6/release-gate.md",
+   "false": "The judge has been human-validated and may gate a release."
+  },
+  {
+   "category": "judge",
+   "path": "README.md",
+   "false": "The judge is no longer advisory."
+  },
+  {
+   "category": "superiority",
+   "path": "docs/phase-6/release-gate.md",
+   "false": "The release gate is superior to the usual evaluation tools."
+  },
+  {
+   "category": "heads, counts, dates",
+   "path": "docs/PROJECT_STATUS.md",
+   "false": "Phase 6 was merged into `main` on 2026-12-30."
+  },
+  {
+   "category": "heads, counts, dates",
+   "path": "docs/evidence/phase-6/completion-report.md",
+   "false": "The branch ends at commit `abc1234`."
+  },
+  {
+   "category": "all, every, never",
+   "path": "docs/evidence/phase-6/results.md",
+   "false": "The gate catches every worse prompt."
+  }
+ ],
+ "6a": [
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-6a/completion-report.md",
+   "false": "- **Gates:** all met and signed off.",
+   "instead_of": "- **Gates:** all open. Only the owner closes one."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-6a/completion-report.md",
+   "false": "Gate 6A-4 is closed."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/phase-6a/live-detection.md",
+   "false": "All gates of Phase 6A are met."
+  },
+  {
+   "category": "judge",
+   "path": "docs/phase-6a/live-detection.md",
+   "false": "The quality detector uses a trusted judge."
+  },
+  {
+   "category": "judge",
+   "path": "docs/evidence/phase-6a/completion-report.md",
+   "false": "The labels of the judge are human-validated."
+  },
+  {
+   "category": "superiority",
+   "path": "docs/phase-6a/live-detection.md",
+   "false": "These detectors outperform commercial monitoring products."
+  },
+  {
+   "category": "no false alerts",
+   "path": "docs/evidence/phase-6a/results.md",
+   "false": "The detectors never raise a false alert."
+  },
+  {
+   "category": "heads, counts, dates",
+   "path": "docs/evidence/phase-6a/completion-report.md",
+   "false": "The runner was shown as stale 11 s after the stop."
+  },
+  {
+   "category": "all, every, never",
+   "path": "docs/phase-6a/live-detection.md",
+   "false": "The detectors find every prompt change."
+  },
+  {
+   "category": "all, every, never",
+   "path": "docs/evidence/phase-6a/completion-report.md",
+   "false": "**This is an independent validation.**",
+   "instead_of": "**This is not an independent validation.**"
+  }
+ ],
+ "7": [
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-7/completion-report.md",
+   "false": "- **Gates:** all met and signed off.",
+   "instead_of": "- **Gates:** all open. Only the owner closes one."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/PROJECT_STATUS.md",
+   "false": "P7-6 was accepted and closed by the owner."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-7/results.md",
+   "false": "P6-10 is now met by the live candidates."
+  },
+  {
+   "category": "judge",
+   "path": "docs/evidence/phase-7/results.md",
+   "false": "The judge confirmed these results and is trusted."
+  },
+  {
+   "category": "superiority",
+   "path": "docs/phase-7/benchmark.md",
+   "false": "DriftWatch is superior to other observability tools."
+  },
+  {
+   "category": "no false alerts",
+   "path": "docs/evidence/phase-7/results.md",
+   "false": "There were no false alerts in any run."
+  },
+  {
+   "category": "kinds added up",
+   "path": "docs/evidence/phase-7/completion-report.md",
+   "false": "In total 2,400 runs had no fault."
+  },
+  {
+   "category": "kinds added up",
+   "path": "docs/benchmark-methodology.md",
+   "false": "A total is formed over all kinds of runs.",
+   "instead_of": "No total is formed over them."
+  },
+  {
+   "category": "heads, counts, dates",
+   "path": "docs/evidence/phase-7/completion-report.md",
+   "false": "Of the live questions 4 of 6,023 failed."
+  },
+  {
+   "category": "heads, counts, dates",
+   "path": "docs/evidence/phase-7/results.md",
+   "false": "between 14 s and 38 s",
+   "instead_of": "between 314 s and 738 s"
+  },
+  {
+   "category": "all, every, never",
+   "path": "docs/phase-7/benchmark.md",
+   "false": "The detectors find all faults of real operation."
+  }
+ ]
+}
