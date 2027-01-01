@@ -229,6 +229,16 @@ Each fault ran once in each split. **One run is one event: no share and no verdi
 | `live-prompt-regression@1` | degraded-2 | yes | `quality` | 0 of 1 | none | 0 | 0 | 0 / 0 / 1 / 1 | 0 |
 <!-- /7 -->
 
+6,023 questions in three and a half hours. What was seen, each time once:
+
+- **Found in both sessions:** 700 ms more for each model call, doubled token counts, and wrong passages for every question. These are the first live runs in which the detectors of Phase 6A caught a fault.
+- **Missed in both sessions: both degraded prompts.** This agrees with the recorded answers in section 3.
+- **No false alert**, neither in the 30 minutes without a fault nor before a fault began. The model repeats itself, so real traffic would be less quiet.
+- **47 questions failed, and no detector reported it.** Each was the same question of its block: `q07` in 22 of 22 cases with wrong passages, and `q15` in 25 of 25 cases with `degraded-2`. Without a fault none failed. So the faults caused them. Why the model call failed was not stored. The detectors count failed requests and have no rule for them.
+- **Time-to-detect is mostly waiting for a full window.** It was 211 s to 1,062 s here and 380 s to 680 s in the calibration, for the same faults.
+
+The same stored result was reported twice more, in two processes: every export is identical ([twice-held-out-live.json](outputs/twice-held-out-live.json)).
+
 ## 6. The release gate and worse retrieval (O1, gate P6-10)
 
 ### What each metric can see (fixture, before any live run)
@@ -262,9 +272,68 @@ No model answered here. The answer to each question is a sentence of the passage
 ### Live candidates
 
 <!-- 7:release -->
-Not measured yet.
+| Candidate | Release | Run valid | Outcome | Exit code | Reasons |
+| --- | --- | --- | --- | --- | --- |
+| `r1-one-passage` | `sample-rag@2` | yes | inconclusive | 12 | `interval_too_wide` (quality:answer_relevance:regression), `interval_too_wide` (quality:citation_support:regression), `interval_too_wide` (quality:groundedness_lexical:regression) |
+| `r2-one-small-passage` | `sample-rag@3` | yes | inconclusive | 12 | `interval_too_wide` (quality:answer_relevance:regression), `interval_too_wide` (quality:citation_support:regression), `interval_too_wide` (quality:groundedness_lexical:regression) |
+| `r3-nothing-found` | `sample-rag@4` | yes | invalid | 11 | `insufficient_sample` (quality:citation_support:regression), `insufficient_sample` (quality:groundedness_lexical:minimum), `insufficient_sample` (quality:groundedness_lexical:regression), `quality_regression` (quality:answer_relevance:regression) |
+| `h1-same-content` | `sample-rag-copy@1` | yes | pass | 0 | `within_policy` |
+| `h2-five-passages` | `sample-rag@5` | yes | inconclusive | 12 | `interval_too_wide` (quality:citation_support:regression) |
 <!-- /7 -->
 
 <!-- 7:release-rules -->
-Not measured yet.
+| Candidate | Rule | Verdict | Baseline | Candidate's figure | Judged value | Interval | Limit | Questions counted |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `h1-same-content` | `quality:groundedness_lexical:regression` | pass | 0.675 | 0.675 | 0.000 | 0.000 to 0.000 | 0.100 | 40 |
+| `h1-same-content` | `quality:groundedness_lexical:minimum` | pass | 0.675 | 0.675 | 0.675 | 0.525 to 0.812 | 0.300 | 40 |
+| `h1-same-content` | `quality:citation_support:regression` | pass | 0.537 | 0.537 | 0.000 | 0.000 to 0.000 | 0.100 | 40 |
+| `h1-same-content` | `quality:answer_relevance:regression` | pass | 0.775 | 0.775 | 0.000 | 0.000 to 0.000 | 0.100 | 40 |
+| `h1-same-content` | `cost:per_request` | pass | 0.000 | 0.000 | 0.000 | 0.000 to 0.000 | 0.010 | 40 |
+| `h1-same-content` | `latency:p95_ratio` | pass | 974.088 | 963.328 | 0.989 | 0.959 to 1.029 | 1.500 | 40 |
+| `h1-same-content` | `latency:p95_ms` | pass | 974.088 | 963.328 | 963.328 | 792.182 to 1600.944 | 5000.000 | 40 |
+| `h2-five-passages` | `quality:groundedness_lexical:regression` | pass | 0.658 | 0.675 | 0.017 | -0.100 to 0.138 | 0.100 | 40 |
+| `h2-five-passages` | `quality:groundedness_lexical:minimum` | pass | 0.658 | 0.675 | 0.675 | 0.525 to 0.812 | 0.300 | 40 |
+| `h2-five-passages` | `quality:citation_support:regression` | inconclusive | 0.521 | 0.525 | 0.004 | -0.138 to 0.142 | 0.100 | 40 |
+| `h2-five-passages` | `quality:answer_relevance:regression` | pass | 0.775 | 0.800 | 0.025 | -0.050 to 0.125 | 0.100 | 40 |
+| `h2-five-passages` | `cost:per_request` | pass | 0.000 | 0.000 | 0.000 | 0.000 to 0.000 | 0.010 | 40 |
+| `h2-five-passages` | `latency:p95_ratio` | pass | 941.149 | 1030.991 | 1.095 | 1.026 to 1.161 | 1.500 | 40 |
+| `h2-five-passages` | `latency:p95_ms` | pass | 941.149 | 1030.991 | 1030.991 | 901.391 to 1636.860 | 5000.000 | 40 |
+| `r1-one-passage` | `quality:groundedness_lexical:regression` | inconclusive | 0.675 | 0.600 | -0.075 | -0.237 to 0.087 | 0.100 | 40 |
+| `r1-one-passage` | `quality:groundedness_lexical:minimum` | pass | 0.675 | 0.600 | 0.600 | 0.450 to 0.750 | 0.300 | 40 |
+| `r1-one-passage` | `quality:citation_support:regression` | inconclusive | 0.546 | 0.600 | 0.054 | -0.113 to 0.225 | 0.100 | 40 |
+| `r1-one-passage` | `quality:answer_relevance:regression` | inconclusive | 0.767 | 0.650 | -0.117 | -0.250 to 0.008 | 0.100 | 40 |
+| `r1-one-passage` | `cost:per_request` | pass | 0.000 | 0.000 | 0.000 | 0.000 to 0.000 | 0.010 | 40 |
+| `r1-one-passage` | `latency:p95_ratio` | pass | 1120.748 | 996.850 | 0.889 | 0.555 to 1.072 | 1.500 | 40 |
+| `r1-one-passage` | `latency:p95_ms` | pass | 1120.748 | 996.850 | 996.850 | 812.890 to 1244.151 | 5000.000 | 40 |
+| `r2-one-small-passage` | `quality:groundedness_lexical:regression` | inconclusive | 0.675 | 0.575 | -0.100 | -0.275 to 0.075 | 0.100 | 40 |
+| `r2-one-small-passage` | `quality:groundedness_lexical:minimum` | pass | 0.675 | 0.575 | 0.575 | 0.425 to 0.725 | 0.300 | 40 |
+| `r2-one-small-passage` | `quality:citation_support:regression` | inconclusive | 0.546 | 0.575 | 0.029 | -0.150 to 0.208 | 0.100 | 40 |
+| `r2-one-small-passage` | `quality:answer_relevance:regression` | inconclusive | 0.775 | 0.667 | -0.108 | -0.258 to 0.042 | 0.100 | 40 |
+| `r2-one-small-passage` | `cost:per_request` | pass | 0.000 | 0.000 | 0.000 | 0.000 to 0.000 | 0.010 | 40 |
+| `r2-one-small-passage` | `latency:p95_ratio` | pass | 1003.567 | 838.735 | 0.836 | 0.504 to 0.993 | 1.500 | 40 |
+| `r2-one-small-passage` | `latency:p95_ms` | pass | 1003.567 | 838.735 | 838.735 | 706.439 to 890.993 | 5000.000 | 40 |
+| `r3-nothing-found` | `quality:groundedness_lexical:regression` | not_evaluated | none | none | none | none | 0.100 | 0 |
+| `r3-nothing-found` | `quality:groundedness_lexical:minimum` | not_evaluated | none | none | none | none | 0.300 | 0 |
+| `r3-nothing-found` | `quality:citation_support:regression` | not_evaluated | none | none | none | none | 0.100 | 0 |
+| `r3-nothing-found` | `quality:answer_relevance:regression` | fail | 0.775 | 0.000 | -0.775 | -0.900 to -0.650 | 0.100 | 40 |
+| `r3-nothing-found` | `cost:per_request` | pass | 0.000 | 0.000 | 0.000 | 0.000 to 0.000 | 0.010 | 40 |
+| `r3-nothing-found` | `latency:p95_ratio` | pass | 996.779 | 32.700 | 0.033 | 0.021 to 0.042 | 1.500 | 40 |
+| `r3-nothing-found` | `latency:p95_ms` | pass | 996.779 | 32.700 | 32.700 | 31.818 to 37.850 | 5000.000 | 40 |
 <!-- /7 -->
+
+**What this shows.** Policy and gate are those of Phase 6, unchanged; the five candidates were fixed in the pre-registration, each ran once, and every run was valid.
+
+| Candidate | Expected | Came out |
+|---|---|---|
+| `r1-one-passage` | not known | inconclusive |
+| `r2-one-small-passage` | regression | **inconclusive: the expectation was not met** |
+| `r3-nothing-found` | invalid | invalid |
+| `h1-same-content` | pass | pass |
+| `h2-five-passages` | pass | **inconclusive: the expectation was not met** |
+
+- **The gate let none of the three worse candidates through, and it called none of them a regression.** For `r1` and `r2` answer relevance fell by 0.117 and 0.108, more than the tolerance of 0.10, but the interval reaches from a large loss to no loss at all.
+- **For `r3` one rule did fail clearly:** answer relevance fell by 0.775. The outcome is still "invalid", because with nothing retrieved the other quality rules have no questions left to count.
+- **`h1` passed, and that proves little:** it is the same content, and the model answered it the same way.
+- **`h2` was stopped although its averages are not worse.** The interval of citation support, from -0.138 to 0.142, is wider than the tolerance. With 40 questions the gate cannot tell a harmless change of retrieval from a small loss.
+- **P6-10 stays open.** It asks for a failure of a deliberately degraded candidate, and no live run has given one.
+- The laptop was in use during a part of these runs (`seconds_since_input` in `conditions.json`). That can change times, not answers; no rule about time decided anything.

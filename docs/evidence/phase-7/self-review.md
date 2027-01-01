@@ -16,6 +16,7 @@
 | S7-8 | **S2** | **The first held-out run of the fixture set ended with an error of the harness.** A recorded answer without a duration, in a held-out question only, was not expected. Nothing had been written or shown | Repaired in `bd6f1f1`; the whole calibration was repeated with equal runs, a second freeze was committed, and the set was run once more with its reason in the ledger (P7-D24, [FREEZE-2](../../phase-7/FREEZE-2.md)). A test now reads the input of both splits without running anything |
 | S7-9 | S3 | One broken run ended the whole set, although the plan says that the others finish | Repaired in `bd6f1f1`: the run is listed as invalid and repeated once |
 | S7-10 | S4 | The README's example left a folder that `git status` showed, so that it could be committed by mistake | Repaired: the folder is ignored |
+| S7-11 | S3 | 47 questions of the live session failed because of the injected fault, and no detector has a rule for failed requests | **Not changed:** the detectors belong to Phase 6A. Published, and proposed as row `P7-R5` |
 
 No S1 finding. **S7-8 is the one that matters for trust:** the held-out split of the fixture set was started twice. Why the second start is allowed can be checked in the ledger, in the Git history and in the order of the commits; that nobody saw a figure in between rests on the builder's word and on the fact that the program writes results only at the end.
 
@@ -38,7 +39,7 @@ Throwaway scripts outside the repository ([outputs/probes.txt](outputs/probes.tx
 
 - **74 of 85 mutations** caught at first, **85 of 85 mutations** after tests were added (S7-2): 75 in the pure code, guards, traffic and checks, 10 against a real database. Every one is in [outputs/mutations.txt](outputs/mutations.txt), with the test that noticed it.
 - **Kill proofs.** With the guard removed, its test fails: second use of the held-out split, its refusal not written down, a changed scenario, engine or split after the freeze, a deleted or changed ledger, an uncommitted ledger, a question in both splits, the hash of a run and of a file, attribution before the declared start, the output folder (three guards), the throwaway databases of another benchmark.
-- **61 of 61 statements** that were made false in the documents are noticed, in 16 categories (`test_phase7_statements.py`). A false sentence in words of its own is not noticed.
+- **70 of 70 statements** that were made false in the documents are noticed, in 18 categories (`test_phase7_statements.py`). A false sentence in words of its own is not noticed.
 
 ## 4. The rules AR-1 to AR-26
 
@@ -53,7 +54,7 @@ The tests of each rule are in the [RTM](../../phase-7/RTM.md). What is not a tes
 | AR-13 documents | commands of CONTRIBUTING and README in a fresh clone ([outputs/fresh-clone.txt](outputs/fresh-clone.txt)) |
 | AR-14 conditions | memory, load, power, containers and models before and after each live part, in its `session.json` or `conditions.json` |
 | AR-21 rights | no new table. The rights of the throwaway role were probed |
-| AR-23, AR-26 order | pre-registration `f563443`, calibration `1c16d46`, freeze `8339f6e`, then the held-out split, once; the fixture set twice, with the reason (S7-8) |
+| AR-23, AR-26 order | pre-registration `f563443`, calibration `1c16d46`, freeze `8339f6e`, then the held-out split, once; the fixture set twice, with the reason (S7-8). Live: calibration, freeze `406ea8e`, then one session |
 | AR-25 whole suites before a push | PROGRESS |
 
 ## 5. What this review cannot show

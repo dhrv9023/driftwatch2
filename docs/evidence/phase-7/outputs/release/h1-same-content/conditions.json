@@ -1,0 +1,51 @@
+{
+ "header": "evidence kind: live-model; machine: home",
+ "commit": "697d33f509fc",
+ "candidate": "h1-same-content",
+ "reference": "sample-rag-copy@1",
+ "attempt": 1,
+ "exit_code": 0,
+ "outcome": "pass",
+ "reasons": [
+  {
+   "code": "within_policy",
+   "where": null
+  }
+ ],
+ "unexplained_s": 21.4,
+ "invalid": [],
+ "before": {
+  "at": "2027-01-01T11:52:19+00:00",
+  "available_mb": 1306,
+  "on_mains": true,
+  "models": [
+   {
+    "name": "nomic-embed-text:v1.5",
+    "gpu_share": 1.0
+   },
+   {
+    "name": "qwen2.5:1.5b",
+    "gpu_share": 1.0
+   }
+  ],
+  "containers": 1,
+  "seconds_since_input": 3
+ },
+ "after": {
+  "at": "2027-01-01T11:56:42+00:00",
+  "available_mb": 2477,
+  "on_mains": true,
+  "models": [
+   {
+    "name": "qwen2.5:1.5b",
+    "gpu_share": 1.0
+   },
+   {
+    "name": "nomic-embed-text:v1.5",
+    "gpu_share": 1.0
+   }
+  ],
+  "containers": 1,
+  "seconds_since_input": 0
+ }
+}

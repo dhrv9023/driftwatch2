@@ -9,7 +9,7 @@
 
 ## 1. Verdict
 
-**The benchmark works, and it shows one clear gap.** On recorded and made-up data with known faults, the detectors of Phase 6A found every large increase of latency and tokens and every large loss of support in the answers, without an alert in 240 runs that had no fault. **They missed the two degraded prompts of Phase 6 in all 40 runs**, and they mostly miss changes that are smaller than their limits. Four false alerts were raised in the 680 runs with a fault. Live runs: section 6.
+**The benchmark works, and it shows one clear gap.** On recorded and made-up data with known faults, the detectors of Phase 6A found every large increase of latency and tokens and every large loss of support in the answers, without an alert in 240 runs that had no fault. **They missed the two degraded prompts of Phase 6 in all 40 runs**, and they mostly miss changes that are smaller than their limits. Four false alerts were raised in the 680 runs with a fault. With a live model each fault ran once in each split, and the picture is the same: latency, tokens and wrong passages were found, both prompts were missed. **The release gate called no worse live candidate a regression, so P6-10 stays open.**
 
 **What this does not say:** that the detectors find faults of real operation. Nothing is compared with another product. Every fault here was made by a program, in the data of one model on one laptop.
 
@@ -33,7 +33,8 @@ No dependency from outside, no image, no model, no table, no endpoint and no err
 | B to E Housekeeping, schema, runner, scenarios | `916130a` to `755c787` | 53052308698, then 53056622916 | red (type check), then green |
 | F Calibration and freeze | `1c16d46`, `8339f6e`, `755903f` | 53065079561 | green |
 | G Held-out | `a626bc5`, `bd6f1f1`, `4ff1ed9`, `64ffaf5`, `35ec1e9` | 53079832831 | green after a repair of the secret scan (53077358460 red) |
-| H to K | see [PROGRESS](../../phase-7/PROGRESS.md) | | |
+| H to J Proof, self-review, report | `f95c327`, `97296b2` | 53095981082 | green |
+| K Live | `406ea8e` (freeze), `697d33f` (held-out) | 53110674352 | green for the freeze; the rest: [PROGRESS](../../phase-7/PROGRESS.md) |
 
 ## 4. Gate matrix
 
@@ -48,10 +49,10 @@ States: evidence ready, limited (evidence exists and a limit matters), evidence 
 | P7-4 | evidence ready | [results](results.md) and the report of each stored run |
 | P7-5 | evidence ready | from the declared fault start to `created_at` of the first alert that belongs to the fault |
 | P7-6 | limited | split files, freeze and ledger against the Git history. The fixture set was started twice; held out from this phase only |
-| P7-7 | evidence ready | 20 repeats for each level, every seed and run stored, intervals at 95 % |
-| P7-8 | evidence ready | faults found, and false alarms counted in 240 held-out runs without a fault |
+| P7-7 | limited | 20 repeats for each level of recorded and made-up data, every seed and run stored, intervals at 95 %. Live: one run of each fault, no interval |
+| P7-8 | evidence ready | faults found, and false alarms counted in 240 held-out runs without a fault; live, three faults found and a quiet half hour |
 | P7-9 | evidence ready | 40 of 40 missed prompt regressions and every false alert published; four weak controls called weak |
-| P7-10 | limited | fixture and synthetic results in files and tables of their own; no live result yet |
+| P7-10 | evidence ready | one kind in each file and table; fixture, synthetic and live results are never added up |
 | P7-11 | evidence ready | [schema review](../../phase-7/schema-review.md), a review on paper with example files; Phase 8 is not built |
 | P7-12 | evidence ready | exit codes 0, 3 and 20 to 23, tests of the command and `poe proof-benchmark` |
 <!-- /7 -->
@@ -106,15 +107,40 @@ All figures, every miss and every false alert: [results.md](results.md).
 
 ### Live model
 
-Not measured yet. The live part is the last one of this phase.
+**One run of each fault, so these are single events without a share, an interval or a verdict.** Sample application with `qwen2.5:1.5b` on the home laptop, 30 questions a minute, real time.
+
+<!-- 7:levels-held-out-live -->
+| Scenario | Level | Meant to be found | Detector | Runs detected | Median time-to-detect | Alerts | False alerts | Windows TP / FP / FN / TN | Windows not judged |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `live-no-fault@1` | none | no fault | `latency` | no fault | none | 0 | 0 | 0 / 0 / 0 / 6 | 0 |
+| `live-no-fault@1` | none | no fault | `tokens-input` | no fault | none | 0 | 0 | 0 / 0 / 0 / 6 | 0 |
+| `live-no-fault@1` | none | no fault | `tokens-output` | no fault | none | 0 | 0 | 0 / 0 / 0 / 6 | 0 |
+| `live-no-fault@1` | none | no fault | `quality` | no fault | none | 0 | 0 | 0 / 0 / 0 / 3 | 0 |
+| `live-latency-increase@1` | 700 | yes | `latency` | 1 of 1 | 211 s | 1 | 0 | 3 / 0 / 0 / 2 | 0 |
+| `live-token-increase@1` | 2 | yes | `tokens-input` | 1 of 1 | 523 s | 1 | 0 | 3 / 0 / 0 / 2 | 0 |
+| `live-token-increase@1` | 2 | yes | `tokens-output` | 1 of 1 | 223 s | 1 | 0 | 3 / 0 / 0 / 2 | 0 |
+| `live-retrieval-degradation@1` | 1 | yes | `quality` | 1 of 1 | 1062 s | 1 | 0 | 1 / 0 / 0 / 1 | 0 |
+| `live-prompt-regression@1` | degraded | yes | `quality` | 0 of 1 | none | 0 | 0 | 0 / 0 / 1 / 1 | 0 |
+| `live-prompt-regression@1` | degraded-2 | yes | `quality` | 0 of 1 | none | 0 | 0 | 0 / 0 / 1 / 1 | 0 |
+<!-- /7 -->
+
+47 of 6,023 questions failed, always the same question under the same fault, and no detector reported it. Details: [results.md](results.md), section 5.
 
 ## 7. The release gate and worse retrieval (O1, P6-10)
 
 <!-- 7:release -->
-Not measured yet.
+| Candidate | Release | Run valid | Outcome | Exit code | Reasons |
+| --- | --- | --- | --- | --- | --- |
+| `r1-one-passage` | `sample-rag@2` | yes | inconclusive | 12 | `interval_too_wide` (quality:answer_relevance:regression), `interval_too_wide` (quality:citation_support:regression), `interval_too_wide` (quality:groundedness_lexical:regression) |
+| `r2-one-small-passage` | `sample-rag@3` | yes | inconclusive | 12 | `interval_too_wide` (quality:answer_relevance:regression), `interval_too_wide` (quality:citation_support:regression), `interval_too_wide` (quality:groundedness_lexical:regression) |
+| `r3-nothing-found` | `sample-rag@4` | yes | invalid | 11 | `insufficient_sample` (quality:citation_support:regression), `insufficient_sample` (quality:groundedness_lexical:minimum), `insufficient_sample` (quality:groundedness_lexical:regression), `quality_regression` (quality:answer_relevance:regression) |
+| `h1-same-content` | `sample-rag-copy@1` | yes | pass | 0 | `within_policy` |
+| `h2-five-passages` | `sample-rag@5` | yes | inconclusive | 12 | `interval_too_wide` (quality:citation_support:regression) |
 <!-- /7 -->
 
-The fixture part exists ([results.md](results.md), section 6): each metric of the policy moves for some kinds of bad retrieval and not for others. The live candidates have not run yet. **P6-10 stays open.**
+**Two of four expectations were not met.** One small passage in place of four was expected to be a regression and was inconclusive; five passages were expected to pass and were inconclusive. Nothing found was invalid, as expected, and the same content passed. For the fifth candidate, one passage, nothing was expected. A fixture had shown first which metric moves for which kind of bad retrieval ([results.md](results.md), section 6).
+
+**P6-10 stays open:** the gate let no worse candidate through, but it did not call one a regression. With 40 questions its intervals are wider than the tolerance.
 
 ## 8. Tests
 
@@ -198,6 +224,7 @@ Made under the standing delegation; the values are in the [pre-registration](../
 
 | What | Why |
 |---|---|
+| More than one live run of each fault | the budget of time in the pre-registration |
 | Scenario 3 with a model that is really weaker | none is installed, and a download was not allowed |
 | Slow drift, overlapping faults, late events in the benchmark | outside the schema or the detectors; see section 12 |
 | An independent audit of this phase | it is the owner's to order |
@@ -219,3 +246,5 @@ Made under the standing delegation; the values are in the [pre-registration](../
 | `P7-R2` Scenario 3 with a genuinely weaker local model | none installed | when the owner installs one |
 | `P7-R3` Repeats of live runs | one run per configuration allows no interval | owner decides |
 | `P7-R4` `test_s04_redis_restart_under_load[kill]` failed once in three runs on the base commit | cause not established | Phase 11A |
+| `P7-R5` No detector reports a question that always fails: the detectors count failed requests and have no rule for them | 47 failed questions in the live session, no alert | owner decides |
+| `P7-R6` More questions for the release gate (with `P6-R2`), or another criterion for P6-10 | its intervals are wider than the tolerance with 40 questions | owner decides |

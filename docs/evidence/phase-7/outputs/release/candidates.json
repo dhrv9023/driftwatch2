@@ -1,0 +1,19 @@
+{
+ "header": "evidence kind: live-model; machine: home",
+ "commit": "697d33f509fc",
+ "conditions": {
+  "load": 0.05,
+  "memory_mb": 4532,
+  "disk_gb": 15.1,
+  "on_mains": true,
+  "containers": 0,
+  "models": 0
+ },
+ "candidates": {
+  "r1-one-passage": "sample-rag@2",
+  "r2-one-small-passage": "sample-rag@3",
+  "r3-nothing-found": "sample-rag@4",
+  "h1-same-content": "sample-rag-copy@1",
+  "h2-five-passages": "sample-rag@5"
+ }
+}

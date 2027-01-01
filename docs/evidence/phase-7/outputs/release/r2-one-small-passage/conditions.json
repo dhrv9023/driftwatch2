@@ -1,0 +1,59 @@
+{
+ "header": "evidence kind: live-model; machine: home",
+ "commit": "697d33f509fc",
+ "candidate": "r2-one-small-passage",
+ "reference": "sample-rag@3",
+ "attempt": 1,
+ "exit_code": 12,
+ "outcome": "inconclusive",
+ "reasons": [
+  {
+   "code": "interval_too_wide",
+   "where": "quality:answer_relevance:regression"
+  },
+  {
+   "code": "interval_too_wide",
+   "where": "quality:citation_support:regression"
+  },
+  {
+   "code": "interval_too_wide",
+   "where": "quality:groundedness_lexical:regression"
+  }
+ ],
+ "unexplained_s": 23.1,
+ "invalid": [],
+ "before": {
+  "at": "2027-01-01T11:44:53+00:00",
+  "available_mb": 2833,
+  "on_mains": true,
+  "models": [
+   {
+    "name": "qwen2.5:1.5b",
+    "gpu_share": 1.0
+   },
+   {
+    "name": "nomic-embed-text:v1.5",
+    "gpu_share": 1.0
+   }
+  ],
+  "containers": 1,
+  "seconds_since_input": 7
+ },
+ "after": {
+  "at": "2027-01-01T11:49:15+00:00",
+  "available_mb": 3585,
+  "on_mains": true,
+  "models": [
+   {
+    "name": "nomic-embed-text:v1.5",
+    "gpu_share": 1.0
+   },
+   {
+    "name": "qwen2.5:1.5b",
+    "gpu_share": 1.0
+   }
+  ],
+  "containers": 1,
+  "seconds_since_input": 269
+ }
+}

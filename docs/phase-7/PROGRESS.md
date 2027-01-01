@@ -26,7 +26,7 @@ Working notes, enough to resume from. **Nothing here closes a gate: only the own
 | F Calibration and freeze | done | `1c16d46`, `8339f6e`, `755903f` | 53064676570 cancelled by the next push, 53065079561 green |
 | G Held-out | done | `a626bc5`, `bd6f1f1`, `4ff1ed9`, `64ffaf5`, `35ec1e9` | 53077358460 red (secret scan), 53079832831 green |
 | H Integration proof, I Self-review, J Completion | done, except what only the live runs can fill in | `f95c327`, `97296b2` | 53095981082 green |
-| K Live | running | | |
+| K Live | done: calibration, freeze, held-out session, five candidates, the same run reported twice | `406ea8e`, `697d33f`, this commit | 53110674352 green for the freeze |
 
 **Order of files for resuming:** `scripts/benchmark_files.py` compares the scenario files with the pre-registration; `scripts/benchmark_freeze.py` freezes; `poe benchmark-fixture`, `poe benchmark-synthetic` run; `scripts/benchmark_live.py` runs the live part; `scripts/phase7_facts.py --write` makes every table and new rows of the manifest.
 
@@ -55,6 +55,8 @@ Run on the laptop: unit 3,574 passed and 5 skipped (four guards of links and rea
 **The repeat of the fixture set (03:55 to 04:37 UTC, at `da5aa74`):** 640 of 640 runs valid, exit code 0. Both degraded prompts were missed in all 40 runs, as the pre-registration expected.
 
 **A row of PROJECT_STATUS about P6-10 stays word for word**, because the document check of Phase 6 asks for it.
+
+**Stage K, live (times in UTC).** 06:04 to 08:02 calibration, 08:05 to 11:32 held-out session, 11:39 to 12:01 five release candidates. Before each part: load at most 4 %, at least 4.3 GB of memory free, mains power, no container, no model. Every part was valid at the first attempt. Afterwards no model was loaded and no container or volume was left.
 
 ## Stage 0
 

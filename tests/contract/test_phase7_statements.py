@@ -61,6 +61,31 @@ FALSE: dict[str, list[tuple[str, str, str]]] = {
         (RES, "| 21 | 1 | 32 / 1 / 48 / 59 |", "| 21 | 0 | 32 / 0 / 48 / 60 |"),
         (RES, "nothing about a real retrieval", "something about a real retrieval"),
     ],
+    "live runs": [
+        (
+            RES,
+            "| `live-prompt-regression@1` | degraded | yes | `quality` | 0 of 1 |",
+            "| `live-prompt-regression@1` | degraded | yes | `quality` | 1 of 1 |",
+        ),
+        (RES, "| 1 of 1 | 1062 s |", "| 1 of 1 | 62 s |"),
+        (RES, "47 questions failed, and no detector reported it.", "No question failed."),
+        (REP, "these are single events without a share", "these are proofs with a share"),
+    ],
+    "the gate, live": [
+        (
+            RES,
+            "| `sample-rag@3` | yes | inconclusive | 12 |",
+            "| `sample-rag@3` | yes | fail | 10 |",
+        ),
+        (
+            RES,
+            "| `sample-rag@5` | yes | inconclusive | 12 |",
+            "| `sample-rag@5` | yes | pass | 0 |",
+        ),
+        (RES, "| -0.117 | -0.250 to 0.008 |", "| -0.117 | -0.150 to -0.108 |"),
+        (RES, "**P6-10 stays open.**", "**P6-10 is met.**"),
+        (REP, "**Two of four expectations were not met.**", "**Every expectation was met.**"),
+    ],
     "calibration": [
         (RES, "| `quality` | 4 of 5 |", "| `quality` | 5 of 5 |"),
         (RES, "| `latency` | 3 of 5 |", "| `latency` | 5 of 5 |"),

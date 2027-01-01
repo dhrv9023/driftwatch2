@@ -1,0 +1,33 @@
+{
+ "header": "evidence kind: live-model; machine: home",
+ "commit": "697d33f509fc",
+ "result_file": "held-out-live-1",
+ "result_sha256": "612fbd4fcbb4452a010c31a15047586398d05880ad172adcae2e59a8789bf5d1",
+ "identical": true,
+ "stored_exports": {
+  "report.json": "1aba88e5a848444190413a5c479cc60c3d87faefe3ac2ec10ec698dad64e4756",
+  "report.md": "6bff5f717f6f92dd10044492243464d3b612e73eac80550d68e6ef55f77ac4f9",
+  "runs.csv": "e25957f201258fef996a37b777b75df180d0d3f15d8f43a7d02f4e82bcc84142",
+  "windows.csv": "dab32d3419e6b20da14149db6e7a01d6c122e1b768a980800591f4d28ea03ede"
+ },
+ "repeats": [
+  {
+   "pythonhashseed": "1",
+   "files": {
+    "report.json": "1aba88e5a848444190413a5c479cc60c3d87faefe3ac2ec10ec698dad64e4756",
+    "report.md": "6bff5f717f6f92dd10044492243464d3b612e73eac80550d68e6ef55f77ac4f9",
+    "runs.csv": "e25957f201258fef996a37b777b75df180d0d3f15d8f43a7d02f4e82bcc84142",
+    "windows.csv": "dab32d3419e6b20da14149db6e7a01d6c122e1b768a980800591f4d28ea03ede"
+   }
+  },
+  {
+   "pythonhashseed": "2",
+   "files": {
+    "report.json": "1aba88e5a848444190413a5c479cc60c3d87faefe3ac2ec10ec698dad64e4756",
+    "report.md": "6bff5f717f6f92dd10044492243464d3b612e73eac80550d68e6ef55f77ac4f9",
+    "runs.csv": "e25957f201258fef996a37b777b75df180d0d3f15d8f43a7d02f4e82bcc84142",
+    "windows.csv": "dab32d3419e6b20da14149db6e7a01d6c122e1b768a980800591f4d28ea03ede"
+   }
+  }
+ ]
+}
