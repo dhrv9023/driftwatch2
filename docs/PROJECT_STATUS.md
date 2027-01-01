@@ -84,7 +84,7 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 | Phase 6: decide P6-1 to P6-14 | Done 2026-12-28 for eleven gates; P6-1, P6-8 and P6-10 stay open | Owner |
 | Phase 6: independent re-check of the fixes of F1 and F2, then P6-1 and P6-8 | Pending, in a separate session | Owner |
 | Phase 6: review P6-D26 to P6-D38 | Open | Owner |
-| Phase 6: review P6-D39 to P6-D41 (document check, 2027-01-01) | Open | Owner |
+| Phase 6: review P6-D39 to P6-D42 (document check and secret scan, 2027-01-01) | Open | Owner |
 | P6-10: a larger question set (register row `P6-R11`) | Later, target v1.1 or Phase 11A, not scheduled | Owner |
 | Phase 6: merge into `main`, tag `phase-6-complete` | Not done | Owner |
 | Phase 7: new test for P6-10 (register row `P6-R9`) | Open, in Phase 7 | Owner, Claude |

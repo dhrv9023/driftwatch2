@@ -20,3 +20,4 @@ All are **proposed, owner review pending**. Reason, rejected alternative and con
 | P6-D39 | The check is measured with a tuning set and a held-back set | [PLAN of Phase 6](../../phase-6/PLAN.md), section 9.2 |
 | P6-D40 | The owner's record is the only source for the state of a gate | the same |
 | P6-D41 | One check for all phases from 6 on reads every sentence | the same |
+| P6-D42 | The exception of the secret scan for two public hashes is copied from the Phase 7 branch | the same |

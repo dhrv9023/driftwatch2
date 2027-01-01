@@ -1475,7 +1475,7 @@
    ]
   ],
   "rtm": {
-   "rows": 122,
+   "rows": 123,
    "rows_first_report": 86,
    "open": [
     "G10",
@@ -1486,7 +1486,7 @@
     "G8"
    ],
    "planned": [],
-   "built": 115
+   "built": 116
   },
   "gates_note": "There is one source for the state of a gate: owner_gate_decisions.gates. Until 2027-01-01 a second map here still said \"open\" for all 14 gates (P6-D40). Sentences that tell of an earlier day are in quotations.",
   "owner_gate_decisions": {
