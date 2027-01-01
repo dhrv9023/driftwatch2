@@ -47,6 +47,8 @@ Run on the laptop: unit 3,574 passed and 5 skipped (four guards of links and rea
 
 **Push of stage F, `86dc448`: the secret scan is red, and it contains no secret.** It counted 376 findings in the results, all of them two public values: the SHA-256 of the configurations of `tokens-input` and `tokens-output`, which the rule for API keys takes for a token. The builder's mistake was to start the push without waiting for the result of the scan. Repaired by letting exactly these two values through (P7-D23); any other value in the same place is still found. The history was not rewritten.
 
+**Stage G, the held-out split (times in UTC, from the ledger).** 01:43 synthetic set: 280 of 280 runs valid. 01:59 fixture set: **the command ended after 156 s with a `TypeError` of the harness**, without a result and without any figure shown. Cause: one recorded answer to the prompt `degraded-2` is a failed call, for which Phase 6 stored no duration. It belongs to a held-out question, so the calibration could not meet it. Second weakness: one broken run ended the whole set. Both are repaired, with tests that failed before. The ledger keeps its lines, and `benchmarks/held-out-unfinished.json` explains the run. What follows was decided as P7-D24.
+
 ## Stage 0
 
 - **Versions:** Git 2.56.1, uv 0.13.17, Python 3.14.11, Docker 29.10.2, Compose 5.8.1, Ollama 0.40.26.

@@ -27,9 +27,10 @@ OTHER: Final = "Fixture text: the harbour ferry leaves twice before noon."
 
 @dataclass(frozen=True, slots=True)
 class Answer:
-    """One request in numbers. ``statements`` 0: an answer that states nothing."""
+    """One request in numbers. ``statements`` 0: an answer that states nothing. None is unknown:
+    Phase 6 stored no duration and no tokens for some calls that failed."""
 
-    duration_ms: float
+    duration_ms: float | None
     input_tokens: int | None
     output_tokens: int | None
     supported: int
@@ -63,7 +64,7 @@ def _recorded(answer: Mapping[str, Any]) -> Answer:
     # An answer without a claim has no statement; it counts as 0 there and here.
     good = basis["state"] == "ok"
     return Answer(
-        duration_ms=float(answer["latency_ms"]),
+        duration_ms=None if answer["latency_ms"] is None else float(answer["latency_ms"]),
         input_tokens=answer["input_tokens"],
         output_tokens=answer["output_tokens"],
         supported=basis["n"] if good else 0,
@@ -85,7 +86,8 @@ def _made_up(chance: random.Random) -> Answer:
 def changed(answer: Answer, fault: str, level: float, chance: random.Random) -> Answer:
     """The answer with the fault. ``question_mix`` and ``prompt_regression`` act on the draw."""
     if fault == "latency_increase":
-        return replace(answer, duration_ms=answer.duration_ms + level)
+        known = answer.duration_ms
+        return replace(answer, duration_ms=None if known is None else known + level)
     if fault == "token_increase_input":
         return replace(answer, input_tokens=_times(answer.input_tokens, level))
     if fault == "token_increase_output":

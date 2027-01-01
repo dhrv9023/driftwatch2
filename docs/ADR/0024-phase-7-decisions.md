@@ -11,7 +11,7 @@ ADR-0002 defines time-to-detect by the `created_at` of an alert. ADR-0003 moves 
 
 ## Decision
 
-P7-D1 to P7-D23, each with the rejected alternative, are in [docs/phase-7/PLAN.md](../phase-7/PLAN.md) section 3. The values are in [PREREGISTRATION.md](../phase-7/PREREGISTRATION.md). The ones that later phases build on:
+P7-D1 to P7-D24, each with the rejected alternative, are in [docs/phase-7/PLAN.md](../phase-7/PLAN.md) section 3. The values are in [PREREGISTRATION.md](../phase-7/PREREGISTRATION.md). The ones that later phases build on:
 
 1. **The benchmark drives the production runner and alert store, unchanged** (D2), in a throwaway database (D4).
 2. **Synthetic and fixture runs share one virtual clock with the alert store** (D3), so that time-to-detect comes from real alerts.

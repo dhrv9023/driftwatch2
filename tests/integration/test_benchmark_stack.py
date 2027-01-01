@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from benchmark_support import made, project, quiet, scenario
+from benchmark_support import made, project, quiet, recorded_file, scenario
 from driftwatch_benchmark import ledger, records
 from driftwatch_benchmark.labels import time_to_detect
 from driftwatch_benchmark.report import json_text
@@ -318,3 +318,46 @@ def test_one_failing_scenario_does_not_stop_the_others(
     assert sum(run.valid for run in found.runs) == 2
     text_ = (place / "out" / "report.md").read_text("utf-8")
     assert "INCOMPLETE" in text_ and json_text(records.as_file(found))
+
+
+def _recorded(root: Path, name: str, answers: list[dict[str, Any]]) -> dict[str, Any]:
+    source = recorded_file(root, answers)
+    (root / "recorded.json").rename(root / f"{name}.json")
+    value = quiet(name) | {"kind": "fixture"}
+    value["injection"] = value["injection"] | {
+        "workload": "recorded",
+        "sources": [source | {"file": f"{name}.json"}],
+    }
+    return value
+
+
+def test_error_in_one_run_is_listed_and_the_others_finish(env: Settings, tmp_path: Path) -> None:
+    good: dict[str, Any] = {
+        "case_id": "q01",
+        "error": None,
+        "latency_ms": 600.0,
+        "input_tokens": 700,
+        "output_tokens": 30,
+        "results": {"groundedness_lexical": {"state": "ok", "n": 1, "d": 1}},
+    }
+    failed = good | {"error": "model_other", "latency_ms": None, "input_tokens": None}
+    values = [
+        _recorded(tmp_path, "test-broken", [good | {"latency_ms": "no number"}]),
+        _recorded(tmp_path, "test-failed-calls", [good] * 9 + [failed]),
+    ]
+    project(tmp_path, *values, kind="fixture")
+    shutil.copy(ROOT / "alembic.ini", tmp_path)
+    shutil.copytree(ROOT / "migrations", tmp_path / "migrations")
+    assert main.main(_command(tmp_path, "out")) == 21
+    found, _ = records.read_result(tmp_path / "out" / "results.json")
+    assert found.missing() == [("test-broken@1", "None", 1)]
+    told = [(run.name, run.attempt, run.invalid) for run in found.runs]
+    assert told == [
+        ("test-broken@1", 1, ["process_failed"]),
+        ("test-broken@1", 2, ["process_failed"]),
+        ("test-failed-calls@1", 1, []),
+    ]
+    # A call that failed without a duration is a request like any other, and is counted.
+    last = found.runs[-1]
+    assert 0 < last.failed_requests < last.requests
+    assert set(last.series["latency"].states) == {"ok"}

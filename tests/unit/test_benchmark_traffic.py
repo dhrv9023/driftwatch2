@@ -9,7 +9,8 @@ from typing import Any
 
 import pytest
 from benchmark_support import T0, made, quiet, recorded_file, scenario
-from driftwatch_benchmark.schema import Scenario, Source
+from driftwatch_benchmark.schema import Scenario, Source, load_set
+from driftwatch_cli import benchmark
 from driftwatch_cli import benchmark_traffic as traffic
 from driftwatch_cli.benchmark_store import VirtualTime, virtual_engine
 from driftwatch_core.settings import Settings
@@ -177,6 +178,34 @@ def test_failed_answer_is_kept_as_a_failed_request() -> None:
     rows = traffic.rows([traffic.Request(T0, bad)], "p", SEED)
     assert [row["status"] for row in rows] == ["error", "error"]
     assert rows[0]["content"] is None
+
+
+def test_failed_answer_without_a_duration_stays_without_one(tmp_path: Path) -> None:
+    """Phase 6 stored no duration for a call that failed. Unknown must not become 0."""
+    failed = _answer("q01", "incomplete", "model_other") | {"latency_ms": None}
+    pool = traffic.load_pool(tmp_path, _sources(tmp_path, [failed]), ["q01"])
+    [answer] = pool["q01"]
+    assert answer.duration_ms is None and answer.error == "model_other"
+    slower = traffic.changed(answer, "latency_increase", 700.0, random.Random(1))  # noqa: S311
+    assert slower.duration_ms is None
+    rows = traffic.rows([traffic.Request(T0, slower)], "p", SEED)
+    assert [row["duration"] for row in rows] == [None, None]
+
+
+@pytest.mark.parametrize("split", ["calibration", "held_out"])
+def test_every_recorded_answer_that_a_scenario_names_can_be_read(split: str) -> None:
+    """Reads the input of both splits and runs nothing. One answer that could not be read ended
+    the first held-out run of the fixture set."""
+    root = Path(__file__).parents[2]
+    questions = benchmark.split_questions(root)[split]
+    _, scenarios = load_set(root / "benchmarks" / "fixture-1.json")
+    for scenario_ in scenarios:
+        injection = scenario_.injection
+        for sources in (injection.sources, *([one] for one in injection.changed.values())):
+            pool = traffic.load_pool(root, sources, questions)
+            assert set(pool) == set(questions)
+            assert traffic.rows([traffic.Request(T0, a) for q in pool.values() for a in q],
+                                "p", SEED)  # fmt: skip
 
 
 # ----- recorded data

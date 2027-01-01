@@ -313,6 +313,13 @@ def _part(server: Server, pool: ProcessPoolExecutor, work: Any, part: Iterable[e
             found.append(_invalid(task, "process_failed"))
         except engine.Incomplete:
             found.append(_invalid(task, "service_failed"))
+        except Exception as error:
+            # One broken run must not hide the others. It is listed and repeated once. Only the
+            # type is told: a message could hold a value.
+            structlog.get_logger("driftwatch.benchmark").error(
+                "benchmark_run_failed", scenario=task.scenario.name, error=type(error).__name__
+            )
+            found.append(_invalid(task, "process_failed"))
         with suppress(SQLAlchemyError):  # Else it goes with the rest at the end.
             server.drop_database(database)
     return found
