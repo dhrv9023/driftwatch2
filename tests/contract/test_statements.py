@@ -250,3 +250,14 @@ def test_a_number_of_runs_in_a_table_needs_its_kind() -> None:
     assert list(statements.kinds("x.md", table.format("counted in 240 held-out runs")))
     assert list(statements.kinds("x.md", table.format("240 held-out runs; live, 3 faults found")))
     assert not list(statements.kinds("x.md", table.format("80 fixture runs and 80 synthetic runs")))
+
+
+def test_the_document_check_runs_the_checks_of_every_phase() -> None:
+    """A check that nobody calls notices nothing. Found by a mutation on 2027-01-01."""
+    wanted = {
+        check_docs.facts_of_phase_6,
+        check_docs.facts_of_phase_6a,
+        check_docs.facts_of_phase_7,
+        check_docs.statements_of_all_phases,
+    }
+    assert wanted <= set(check_docs.CHECKS)
