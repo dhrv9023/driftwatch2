@@ -147,11 +147,11 @@ All figures, every miss and every false alert: [results.md](results.md).
 <!-- 7:tests -->
 | Group | Result | Tree |
 | --- | --- | --- |
-| Unit | 3,590 passed, 5 skipped (Windows: links, read-only folders, a path case; CI on Linux runs them) | `f95c327` |
-| Contract | 1,093 passed | `f95c327` |
+| Unit | 3,590 passed, 5 skipped (Windows: links, read-only folders, a path case; CI on Linux runs them) | `bd8fbce` |
+| Contract | 1,102 passed | `bd8fbce` |
 | Integration | 322 passed | `f95c327` |
 | Integration, the whole suite in three random orders | 321 passed, three times | `755c787`, `755c787`, `8339f6e` |
-| Integration, each test alone | 321 passed | `86dc448` |
+| Integration, each test alone | 322 passed | `bd8fbce` |
 <!-- /7 -->
 
 The proofs of Phases 2, 3, 4, 5, 6 and 6A were run again in a clone of `755903f`: all passed.
@@ -174,7 +174,7 @@ The proofs of Phases 2, 3, 4, 5, 6 and 6A were run again in a clone of `755903f`
 | `P6-R1`, `P6-R2` | deferred, with reasons in [PLAN](../../phase-7/PLAN.md) section 6 |
 | `P6-R9` | done: section 7 |
 
-**No file of Phases 6 and 6A changed, and no audited behaviour.** Shared files that changed are listed in PLAN section 15.
+**No file of Phases 6 and 6A changed, and no audited behaviour** ([comparison with the base](outputs/final-check.txt)). Shared files that changed are listed in PLAN section 15.
 
 ## 11. DECISIONS FOR OWNER REVIEW
 

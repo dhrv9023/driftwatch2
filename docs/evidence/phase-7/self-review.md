@@ -50,7 +50,7 @@ The tests of each rule are in the [RTM](../../phase-7/RTM.md). What is not a tes
 | AR-3 time | 1,600 hostile files, slowest 15 ms; a file above its limit is refused before it is parsed |
 | AR-5 privacy | the proof: texts, both passwords, folder, computer and user name searched in all files and the output of the command; live runs: completion report, section 9 |
 | AR-10 changed behaviour | none of audited code. Proofs of Phases 2 to 6A again in a clone: all passed |
-| AR-11, AR-19 order | the whole integration suite in three random orders, and each of the 321 tests alone ([outputs/integration-alone.txt](outputs/integration-alone.txt)) |
+| AR-11, AR-19 order | the whole integration suite in three random orders, and each test alone, twice: 321 of `86dc448` ([list](outputs/integration-alone.txt)) and 322 of the last commit with code or tests ([final-check.txt](outputs/final-check.txt)) |
 | AR-13 documents | commands of CONTRIBUTING and README in a fresh clone ([outputs/fresh-clone.txt](outputs/fresh-clone.txt)) |
 | AR-14 conditions | memory, load, power, containers and models before and after each live part, in its `session.json` or `conditions.json` |
 | AR-21 rights | no new table. The rights of the throwaway role were probed |

@@ -53,11 +53,11 @@
  "tests": {
   "Unit": [
    "3,590 passed, 5 skipped (Windows: links, read-only folders, a path case; CI on Linux runs them)",
-   "`f95c327`"
+   "`bd8fbce`"
   ],
   "Contract": [
-   "1,093 passed",
-   "`f95c327`"
+   "1,102 passed",
+   "`bd8fbce`"
   ],
   "Integration": [
    "322 passed",
@@ -68,8 +68,8 @@
    "`755c787`, `755c787`, `8339f6e`"
   ],
   "Integration, each test alone": [
-   "321 passed",
-   "`86dc448`"
+   "322 passed",
+   "`bd8fbce`"
   ]
  },
  "counts": [
