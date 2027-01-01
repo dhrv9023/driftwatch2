@@ -21,11 +21,15 @@ from pathlib import Path
 from typing import Any, Final
 
 import phase6_statements
+from driftwatch_benchmark.intervals import exact
+from driftwatch_benchmark.labels import attributable
 from driftwatch_benchmark.metrics import LEAST_DETECTED, MOST_FALSE
-from driftwatch_benchmark.records import read_result
+from driftwatch_benchmark.records import RunRecord, read_result
 from driftwatch_benchmark.report import exports as made_from
-from driftwatch_benchmark.schema import load_set
+from driftwatch_benchmark.schema import Source, load_set
+from driftwatch_cli.benchmark import split_questions
 from driftwatch_cli.benchmark_command import BenchmarkExit
+from driftwatch_cli.benchmark_traffic import load_pool
 from driftwatch_evaluations.files import file_hash
 from driftwatch_evaluations.release.decision import EXIT_CODES
 
@@ -37,6 +41,8 @@ MANIFEST: Final = f"{EVIDENCE}/MANIFEST.md"
 RESULTS: Final = f"{EVIDENCE}/results.md"
 REPORT: Final = f"{EVIDENCE}/completion-report.md"
 GUIDE: Final = "docs/phase-7/benchmark.md"
+MOVED: Final = "docs/evidence/fix-close-audit-2027-01/prompts.json"
+ADDENDUM: Final = "docs/phase-7/ADDENDUM-2027-01-01.md"
 PLAN: Final = "docs/phase-7/PLAN.md"
 STATUS: Final = "docs/PROJECT_STATUS.md"
 DOCUMENTS: Final = (
@@ -50,6 +56,7 @@ DOCUMENTS: Final = (
     "docs/phase-7/RTM.md",
     "docs/phase-7/schema-review.md",
     GUIDE,
+    ADDENDUM,
     RESULTS,
     REPORT,
     f"{EVIDENCE}/self-review.md",
@@ -244,6 +251,86 @@ def runs() -> str:
     return _table([*head, "Hash"], rows) if rows else NOT_MEASURED
 
 
+HELD_OUT: Final = ("held-out-fixture-2", "held-out-synthetic-1", "held-out-live-1")
+
+
+def _false_alerts(run: RunRecord, tested: Sequence[str]) -> tuple[int, int]:
+    """(of a tested detector and not of the fault, of another detector)."""
+    own = [a for a in run.alerts if a.detector in tested]
+    return sum(not attributable(a, run, tested) for a in own), len(run.alerts) - len(own)
+
+
+def by_kind() -> str:
+    """Held-out runs and false alerts of each kind. There is no line for a sum (audit B-2)."""
+    rows = []
+    for folder in HELD_OUT:
+        result, _ = read_result(ROOT / OUTPUTS / folder / "results.json")
+        tested = {s.name: s.detectors for s in result.scenarios}
+        sides: dict[str, list[RunRecord]] = {"calm": [], "harmless": [], "fault": []}
+        for run in result.runs:
+            side = "fault" if run.harmful else "harmless" if run.fault_start else "calm"
+            sides[side].append(run)
+        false = {
+            side: [_false_alerts(r, tested[r.name]) for r in runs] for side, runs in sides.items()
+        }
+        own, other = (sum(pair[n] for pair in false["fault"]) for n in (0, 1))
+        calm = sum(map(sum, [*false["calm"], *false["harmless"]]))
+        rows.append([result.header.kind, *(len(runs) for runs in sides.values()), calm, own, other])
+    head = ["Kind", "Runs without a fault", "Runs with a harmless change", "Runs with a fault"]
+    head += ["False alerts in the runs without a fault or with a harmless change"]
+    head += ["False alerts of a tested detector in runs with a fault"]
+    return _table([*head, "Alerts of another detector in runs with a fault"], rows)
+
+
+def _groundedness(sources: Sequence[Source], questions: Sequence[str]) -> float:
+    """The mean over the questions of the mean of the recorded answers, as the detector counts:
+    a failed call is left out, an answer that states nothing counts as 0."""
+    pool = load_pool(ROOT, sources, questions)
+    means = []
+    for answers in pool.values():
+        found = [a.supported / max(1, a.statements) for a in answers if a.error is None]
+        means.append(sum(found) / len(found))
+    return sum(means) / len(means)
+
+
+def moved() -> dict[str, dict[str, float]]:
+    """What each degraded prompt does to groundedness in the recorded answers, by split."""
+    chosen = {s.scenario_id: s for s in load_set(ROOT / "benchmarks" / "fixture-1.json")[1]}
+    given, found = chosen["prompt-regression"].injection, {}
+    for split, questions in split_questions(ROOT).items():
+        before = _groundedness(given.sources, questions)
+        found[split.replace("_", "-")] = {
+            str(level): round(_groundedness([source], questions) - before, 6)
+            for level, source in given.changed.items()
+        }
+    return found
+
+
+def prompts() -> str:
+    """POST-HOC (audit finding B-1): the two degraded prompts apart, from the stored runs."""
+    changes = moved()
+    rows = []
+    for folder in ("calibration-fixture-2", "held-out-fixture-2", "calibration-live-1",
+                   "held-out-live-1"):  # fmt: skip
+        found = _found(folder)
+        assert found is not None  # noqa: S101 - the files are committed
+        split = found["split"].replace("_", "-")
+        for row in found["rows"]:
+            if row["fault"] != "prompt_regression":
+                continue
+            runs, level = row["runs"], row["level"]
+            interval = exact(runs["detected"], runs["evaluable"])
+            shown = "none: one run"
+            if runs["evaluable"] > 1 and interval is not None:
+                shown = f"{interval[0]:.3f} to {interval[1]:.3f}"
+            change = changes[split][level]
+            moved_by = f"{change:+.3f}" if found["kind"] == "fixture" else "not stored"
+            counted = f"{runs['detected']} of {runs['evaluable']}"
+            rows.append([found["kind"], split, f"`{level}`", counted, shown, moved_by])
+    head = ["Kind", "Split", "Prompt", "Runs found", "Exact 95 % interval of the share"]
+    return _table([*head, "Change of groundedness in the recorded answers"], rows)
+
+
 def gate_fixture() -> str:
     found = _json("gate-fixture.json")
     rows = []
@@ -353,7 +440,8 @@ STORED: Final = {
 }
 BLOCKS: Final[dict[str, Callable[[], str]]] = {
     function.__name__.replace("_", "-"): function
-    for function in (scenarios, exit_codes, runs, gate_fixture, release, release_rules, rule,
+    for function in (scenarios, exit_codes, runs, by_kind, prompts, gate_fixture,
+                     release, release_rules, rule,
                      gates, tests, decisions)
 }  # fmt: skip
 BLOCKS.update({f"levels-{k}": (lambda f=v: _levels(f)) for k, v in STORED.items()})
@@ -362,8 +450,11 @@ BLOCKS["controls-held-out"] = lambda: _controls(STORED["held-out-fixture"])
 # Which document must have which tables. One that is not written yet is not asked.
 WHERE: Final[dict[str, tuple[str, ...]]] = {
     GUIDE: ("scenarios", "exit-codes", "rule"),
+    ADDENDUM: ("prompts", "by-kind"),
     RESULTS: (
         "runs",
+        "by-kind",
+        "prompts",
         "gate-fixture",
         *(f"levels-{name}" for name in STORED),
         *(f"verdicts-held-out-{name}" for name in ("fixture", "synthetic")),
@@ -371,7 +462,8 @@ WHERE: Final[dict[str, tuple[str, ...]]] = {
         "release",
         "release-rules",
     ),
-    REPORT: ("gates", "tests", "runs", "decisions", "verdicts-held-out-fixture",
+    REPORT: ("gates", "tests", "runs", "by-kind", "prompts",
+             "decisions", "verdicts-held-out-fixture",
              "verdicts-held-out-synthetic", "release"),
 }  # fmt: skip
 
@@ -508,6 +600,8 @@ def mistakes(read: Read) -> Iterator[str]:
         return
     recorded = json.loads(read(FACTS))
     yield from blocks(read)
+    if json.loads(read(MOVED)) != moved():
+        yield f"{MOVED}: not what the recorded answers give"
     for path, wanted in map(tuple, recorded["must_say"]):
         if wanted not in read(path).replace("**", ""):
             yield f"{path}: must say: {wanted}"

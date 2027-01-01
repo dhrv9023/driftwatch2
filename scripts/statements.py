@@ -14,7 +14,8 @@ reads every document of Phases 6 and later, and the three entry documents, sente
    in it that gives the value, and the words around the figure. Every place where a document writes
    those words must give the same value.
 4. **Kinds.** A number of runs or of false alerts must name its kind of evidence, in the sentence
-   or in the heading above it, and numbers of two kinds are never added up.
+   or in the heading above it, in a table also in a column "Kind", and numbers of two kinds are
+   never added up.
 5. **References:** commits are in the history, CI runs and numbers of passed tests are recorded,
    phases and migrations exist, and headings and numbered
    lists count up by one.
@@ -370,10 +371,12 @@ def _kinds(text: str) -> set[str]:
 def kinds(path: str, text: str) -> Iterator[str]:
     header: list[str] = []
     for heading, line, sentence in sentences(text):
-        if line.startswith("|"):  # A table names its kind in the heading or in a column.
-            header = header or line.lower().split("|")
-            continue
-        header = []
+        if line.startswith("|"):  # A table may name its kind in a column (P7-D28).
+            header = header or [cell.strip() for cell in line.lower().split("|")]
+            if "kind" in header:
+                continue
+        else:
+            header = []
         total = _TOTAL.search(sentence)
         figure = _RUNS.search(sentence)
         if total and not _denied(sentence, total) and (figure or "kind" in sentence.lower()):

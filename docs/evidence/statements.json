@@ -8,7 +8,13 @@
   "4": "8f6a9e5",
   "5": "efc34fa"
  },
- "passed": [],
+ "passed": [
+  "5",
+  "15",
+  "320",
+  "1046",
+  "3574"
+ ],
  "allowed": [
   {
    "document": "docs/phase-6/PROGRESS.md",
@@ -39,6 +45,36 @@
    "document": "docs/evidence/phase-6a/completion-report.md",
    "text": "Using a validated judge to detect",
    "why": "the rejected alternative of A6-D14; the same row says that there is no such judge"
+  },
+  {
+   "document": "docs/benchmark-methodology.md",
+   "text": "A window is one window of one detector in one run, as the detector itself cuts it.",
+   "why": "a definition of the unit"
+  },
+  {
+   "document": "docs/benchmark-methodology.md",
+   "text": "\"No false alert in 20 runs\" is written with its upper bound.",
+   "why": "an example of wording"
+  },
+  {
+   "document": "docs/phase-7/PLAN.md",
+   "text": "a leaderboard or any comparison with other products;",
+   "why": "listed under what is not built"
+  },
+  {
+   "document": "docs/phase-7/PLAN.md",
+   "text": "Claims of superiority",
+   "why": "the row says that it is out of scope"
+  },
+  {
+   "document": "docs/phase-7/RTM.md",
+   "text": "Leaderboard, superiority claims",
+   "why": "the row says that it is out of scope"
+  },
+  {
+   "document": "docs/evidence/phase-7/completion-report.md",
+   "text": "Exit codes: 0 report written, 20 scenario or configuration refused, 21 run incomplete or invalid, 22 refused by the held-out guard, 23 output place refused;",
+   "why": "21 is an exit code"
   }
  ],
  "figures": [
@@ -291,6 +327,538 @@
    ],
    "documents": [
     "docs/evidence/fix-close-audit-2027-01/seed-sweep.md"
+   ]
+  },
+  {
+   "id": "live held-out, failed questions of all",
+   "words": "(\\d+) of ([\\d,]+) (?:live )?questions (?:of the live session )?failed",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-live-1/session.json",
+     "where": [
+      "sessions",
+      0,
+      "statuses",
+      "502"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-live-1/session.json",
+     "where": [
+      "sessions",
+      0,
+      "questions",
+      {
+       "count": {}
+      }
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/completion-report.md",
+    "docs/phase-7/ADDENDUM-2027-01-01.md",
+    "docs/PHASE_GATES.md"
+   ]
+  },
+  {
+   "id": "live held-out, failed questions",
+   "words": "(?<![\\d,])(\\d+) (?:live )?(?:failed )?questions (?:of the live session )?(?:failed|in the live session)",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-live-1/session.json",
+     "where": [
+      "sessions",
+      0,
+      "statuses",
+      "502"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md",
+    "docs/evidence/phase-7/completion-report.md",
+    "docs/PROJECT_STATUS.md",
+    "docs/evidence/phase-7/self-review.md"
+   ]
+  },
+  {
+   "id": "live held-out, questions",
+   "words": "([\\d,]+) questions in three and a half hours",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-live-1/session.json",
+     "where": [
+      "sessions",
+      0,
+      "questions",
+      {
+       "count": {}
+      }
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
+   ]
+  },
+  {
+   "id": "live calibration, questions",
+   "words": "([\\d,]+) questions in two hours",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/calibration-live-1/session.json",
+     "where": [
+      "sessions",
+      0,
+      "questions",
+      {
+       "count": {}
+      }
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
+   ]
+  },
+  {
+   "id": "live calibration, longest gap",
+   "words": "longest time between two questions was (\\d+\\.\\d+) s",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/calibration-live-1/session.json",
+     "where": [
+      "sessions",
+      0,
+      "longest_gap_s"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
+   ]
+  },
+  {
+   "id": "live, times to detect",
+   "words": "It was (\\d+) s to ([\\d,]+) s here and (\\d+) s to (\\d+) s in the calibration",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-live-1/report.json",
+     "where": [
+      "rows",
+      4,
+      "runs",
+      "time_to_detect_s",
+      "median"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-live-1/report.json",
+     "where": [
+      "rows",
+      7,
+      "runs",
+      "time_to_detect_s",
+      "median"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/calibration-live-1/report.json",
+     "where": [
+      "rows",
+      0,
+      "runs",
+      "time_to_detect_s",
+      "median"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/calibration-live-1/report.json",
+     "where": [
+      "rows",
+      3,
+      "runs",
+      "time_to_detect_s",
+      "median"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
+   ]
+  },
+  {
+   "id": "fixture, medians of the time to detect",
+   "words": "lie between (\\d+) s and (\\d+) s",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-fixture-2/report.json",
+     "where": [
+      "rows",
+      12,
+      "runs",
+      "time_to_detect_s",
+      "median"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-fixture-2/report.json",
+     "where": [
+      "rows",
+      6,
+      "runs",
+      "time_to_detect_s",
+      "median"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
+   ]
+  },
+  {
+   "id": "fixture, groundedness at 0.2",
+   "words": "(\\d+) of (\\d+) runs for groundedness at 0\\.2",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-fixture-2/report.json",
+     "where": [
+      "rows",
+      3,
+      "runs",
+      "detected"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-fixture-2/report.json",
+     "where": [
+      "rows",
+      3,
+      "runs",
+      "evaluable"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
+   ]
+  },
+  {
+   "id": "fixture, output tokens at 1.1",
+   "words": "(\\d+) of (\\d+) for output tokens at 1\\.1",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-fixture-2/report.json",
+     "where": [
+      "rows",
+      13,
+      "runs",
+      "detected"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-fixture-2/report.json",
+     "where": [
+      "rows",
+      13,
+      "runs",
+      "evaluable"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
+   ]
+  },
+  {
+   "id": "synthetic, at 0.25",
+   "words": "At 0\\.25, (\\d+) of (\\d+) and (\\d+) of (\\d+) runs",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-synthetic-1/report.json",
+     "where": [
+      "rows",
+      1,
+      "runs",
+      "detected"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-synthetic-1/report.json",
+     "where": [
+      "rows",
+      1,
+      "runs",
+      "evaluable"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-synthetic-1/report.json",
+     "where": [
+      "rows",
+      6,
+      "runs",
+      "detected"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-synthetic-1/report.json",
+     "where": [
+      "rows",
+      6,
+      "runs",
+      "evaluable"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
+   ]
+  },
+  {
+   "id": "held-out runs without a fault",
+   "words": "(\\d+) fixture and (\\d+) synthetic runs, and (\\d+) fixture runs with a harmless change",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-fixture-2/results.json",
+     "where": [
+      "runs",
+      {
+       "count": {
+        "scenario_id": "no-fault"
+       }
+      }
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-synthetic-1/results.json",
+     "where": [
+      "runs",
+      {
+       "count": {
+        "scenario_id": "no-fault-synthetic"
+       }
+      }
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-fixture-2/results.json",
+     "where": [
+      "runs",
+      {
+       "count": {
+        "scenario_id": "benign-question-mix"
+       }
+      }
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/completion-report.md"
+   ]
+  },
+  {
+   "id": "held-out runs with a fault",
+   "words": "three in the (\\d+) fixture runs with a fault, one in the (\\d+) synthetic runs with a fault",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-fixture-2/results.json",
+     "where": [
+      "runs",
+      {
+       "count": {
+        "harmful": true
+       }
+      }
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-synthetic-1/results.json",
+     "where": [
+      "runs",
+      {
+       "count": {
+        "harmful": true
+       }
+      }
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/completion-report.md"
+   ]
+  },
+  {
+   "id": "calibration runs, by kind",
+   "words": "(\\d+) fixture runs and (?:all )?(\\d+) synthetic runs",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/calibration-fixture-2/results.json",
+     "where": [
+      "runs",
+      {
+       "count": {}
+      }
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/calibration-synthetic-2/results.json",
+     "where": [
+      "runs",
+      {
+       "count": {}
+      }
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md",
+    "docs/evidence/phase-7/completion-report.md",
+    "docs/phase-7/ADDENDUM-2027-01-01.md"
+   ]
+  },
+  {
+   "id": "runs of each degraded prompt",
+   "words": "0 of (\\d+) (?:fixture runs )?for a prompt that lowers groundedness",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/held-out-fixture-2/results.json",
+     "where": [
+      "runs",
+      {
+       "count": {
+        "level": "degraded"
+       }
+      }
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/completion-report.md"
+   ]
+  },
+  {
+   "id": "groundedness of degraded, held-out",
+   "words": "groundedness by (0\\.\\d+)",
+   "sources": [
+    {
+     "file": "docs/evidence/fix-close-audit-2027-01/prompts.json",
+     "where": [
+      "held-out",
+      "degraded"
+     ],
+     "times": -1
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md",
+    "docs/evidence/phase-7/completion-report.md"
+   ]
+  },
+  {
+   "id": "groundedness of both prompts, held-out",
+   "words": "the mean falls by (0\\.\\d+)",
+   "sources": [
+    {
+     "file": "docs/evidence/fix-close-audit-2027-01/prompts.json",
+     "where": [
+      "held-out",
+      "degraded"
+     ],
+     "times": -1
+    }
+   ],
+   "documents": [
+    "docs/phase-7/ADDENDUM-2027-01-01.md"
+   ]
+  },
+  {
+   "id": "groundedness of degraded-2, held-out",
+   "words": "rises by (0\\.\\d+) on the held-out",
+   "sources": [
+    {
+     "file": "docs/evidence/fix-close-audit-2027-01/prompts.json",
+     "where": [
+      "held-out",
+      "degraded-2"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/phase-7/ADDENDUM-2027-01-01.md"
+   ]
+  },
+  {
+   "id": "release, r1 and r2",
+   "words": "relevance fell by (0\\.\\d+) and (0\\.\\d+)",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/release/r1-one-passage/decision.json",
+     "where": [
+      "rules",
+      3,
+      "value"
+     ],
+     "times": -1
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/release/r2-one-small-passage/decision.json",
+     "where": [
+      "rules",
+      3,
+      "value"
+     ],
+     "times": -1
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
+   ]
+  },
+  {
+   "id": "release, r3",
+   "words": "relevance fell by (0\\.775|0\\.\\d+)\\. The",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/release/r3-nothing-found/decision.json",
+     "where": [
+      "rules",
+      3,
+      "value"
+     ],
+     "times": -1
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
+   ]
+  },
+  {
+   "id": "release, h2",
+   "words": "from -(0\\.\\d+) to (0\\.\\d+), is wider",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-7/outputs/release/h2-five-passages/decision.json",
+     "where": [
+      "rules",
+      2,
+      "interval",
+      0
+     ],
+     "times": -1
+    },
+    {
+     "file": "docs/evidence/phase-7/outputs/release/h2-five-passages/decision.json",
+     "where": [
+      "rules",
+      2,
+      "interval",
+      1
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-7/results.md"
    ]
   }
  ]

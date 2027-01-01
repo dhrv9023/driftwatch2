@@ -187,3 +187,29 @@ def test_every_false_statement_of_phase_7_is_noticed(
     assert before == set()
     assert old in check_docs._read(path)
     assert list(phase7_facts.mistakes(_with(path, old, new)))
+
+
+# ----- after the audit of 2027-01-01
+
+
+def test_the_two_prompts_are_shown_apart() -> None:
+    """B-1: one prompt lowers groundedness and one raises it, 20 fixture runs each."""
+    table = phase7_facts.prompts()
+    assert "| fixture | held-out | `degraded` | 0 of 20 | 0.000 to 0.168 | -0.036 |" in table
+    assert "| fixture | held-out | `degraded-2` | 0 of 20 | 0.000 to 0.168 | +0.073 |" in table
+    for path in (phase7_facts.ADDENDUM, RES, REP):
+        assert table in check_docs._read(path)
+        assert list(
+            phase7_facts.mistakes(_with(path, "| 0 of 20 | 0.000 to 0.168 |", "| 1 of 20 |"))
+        )
+
+
+def test_runs_and_false_alerts_by_kind() -> None:
+    """B-2: a line for each kind and none for a sum."""
+    rows = [line.split(" | ") for line in phase7_facts.by_kind().splitlines()[2:]]
+    found = {row[0].strip("| "): [int(cell.strip(" |")) for cell in row[1:]] for row in rows}
+    assert found == {
+        "fixture": [80, 80, 480, 0, 1, 2],
+        "synthetic": [80, 0, 200, 0, 1, 0],
+        "live-model": [1, 0, 5, 0, 0, 0],
+    }

@@ -242,3 +242,11 @@ def test_the_two_sets_of_false_statements_are_apart() -> None:
         sets.append({one["false"] for some in found.values() for one in some})
     # The same two gate reports hold the same false line in set T; no line is in both sets.
     assert not sets[0] & sets[1]
+
+
+def test_a_number_of_runs_in_a_table_needs_its_kind() -> None:
+    """P7-D28: one of the three sums of finding B-2 stood in a row of the gate matrix."""
+    table = "| Gate | Evidence |\n|---|---|\n| P7-8 | {} |"
+    assert list(statements.kinds("x.md", table.format("counted in 240 held-out runs")))
+    assert list(statements.kinds("x.md", table.format("240 held-out runs; live, 3 faults found")))
+    assert not list(statements.kinds("x.md", table.format("80 fixture runs and 80 synthetic runs")))

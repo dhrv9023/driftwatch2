@@ -1,0 +1,10 @@
+{
+ "calibration": {
+  "degraded": -0.022222,
+  "degraded-2": 0.009167
+ },
+ "held-out": {
+  "degraded": -0.035833,
+  "degraded-2": 0.073333
+ }
+}

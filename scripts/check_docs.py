@@ -77,6 +77,8 @@ NEW_TEST_FILES: Final = (  # the test files that Phases 4 to 7 added
     "unit/test_benchmark_records.py",
     "unit/test_benchmark_schema.py",
     "unit/test_benchmark_traffic.py",
+    "unit/test_code_pins.py",
+    "unit/test_fault_sizes.py",
     "unit/test_judge_output_limit.py",
     "unit/test_alert_api.py",
     "unit/test_check_decisions.py",
