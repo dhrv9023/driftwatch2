@@ -8,6 +8,7 @@ import check_benchmark
 import pytest
 from benchmark_support import made, quiet, result, run
 from driftwatch_benchmark import ledger, records, report
+from driftwatch_evaluations.files import read_text
 
 VALUE = quiet()
 
@@ -105,6 +106,56 @@ def test_changed_held_out_result_is_found(repo: tuple[Path, Path], change: str) 
     assert check_benchmark.mistakes(*repo)
 
 
+def _forged(path: Path) -> None:
+    """Another outcome with every hash made again: nothing in the file itself is wrong."""
+    content, _ = records.read_result(path)
+    first = content.runs[0]
+    states = dict(first.series)
+    name = next(iter(states))
+    found = list(states[name].states)
+    found[0] = "detected"
+    states[name] = states[name].model_copy(update={"states": found})
+    runs = [first.model_copy(update={"series": states}), *content.runs[1:]]
+    whole = records.as_file(content.model_copy(update={"runs": runs}))
+    path.write_text(report.json_text(whole), encoding="utf-8", newline="\n")
+    assert records.read_result(path)[0] != content
+
+
+def test_forged_result_with_new_hashes_is_found_by_its_history(repo: tuple[Path, Path]) -> None:
+    """Audit finding B-4. Only the comparison with the Git history can see this."""
+    _forged(repo[1] / "held-out-1" / "results.json")
+    _commit(repo[0].parent)
+    assert check_benchmark.state(*repo) == []
+    told = "held-out-1/results.json: differs from a committed version"
+    assert check_benchmark.mistakes(*repo) == [told]
+
+
+@pytest.mark.parametrize("name", ["held-out-fixture-2", "held-out-live-1", "held-out-synthetic-1"])
+def test_every_stored_held_out_result_is_compared_with_its_history(
+    name: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The results of this repository: one that was forged would be named."""
+    real, target = read_text, check_benchmark.EVIDENCE / name / "results.json"
+    assert target.exists()
+    monkeypatch.setattr(
+        check_benchmark, "read_text", lambda path: real(path) + (" " if path == target else "")
+    )
+    found = check_benchmark.history(check_benchmark.FOLDER, check_benchmark.EVIDENCE)
+    assert found == [f"{name}/results.json: differs from a committed version"]
+
+
+def test_command_fails_for_a_forged_result(
+    repo: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(check_benchmark, "FOLDER", repo[0])
+    monkeypatch.setattr(check_benchmark, "EVIDENCE", repo[1])
+    assert check_benchmark.main() == 0
+    _forged(repo[1] / "held-out-1" / "results.json")
+    _commit(repo[0].parent)
+    assert check_benchmark.main() == 1
+    assert "differs from a committed version" in capsys.readouterr().out
+
+
 def test_second_run_needs_a_reason_in_the_ledger(repo: tuple[Path, Path]) -> None:
     second = "bench-00000000000b"
     _use(repo[0], second, reason="the first one was invalid")
@@ -153,5 +204,8 @@ def test_shallow_or_missing_history_is_a_mistake(tmp_path: Path) -> None:
 
 def test_records_of_the_repository_are_checked_in_ci() -> None:
     root = Path(__file__).resolve().parents[2]
-    assert "poe check-benchmark" in (root / ".github/workflows/ci.yml").read_text("utf-8")
-    assert '"check-benchmark"' in (root / "pyproject.toml").read_text("utf-8")
+    workflow = (root / ".github/workflows/ci.yml").read_text("utf-8")
+    assert "\n        run: uv run --locked poe check-benchmark\n" in workflow
+    tasks = (root / "pyproject.toml").read_text("utf-8")
+    assert '\ncheck-benchmark = "python scripts/check_benchmark.py"\n' in tasks
+    assert '"check-benchmark"' in tasks.split("\ncheck = [", 1)[1].split("]", 1)[0]
