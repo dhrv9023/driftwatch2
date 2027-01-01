@@ -1,0 +1,15 @@
+unit,kind,split,scenario,level,expected,detector,true_positive,false_positive,false_negative,true_negative,straddling_not_scored,not_judged,precision,precision_low,precision_high,recall,recall_low,recall_high,f1,f1_low,f1_high,specificity,specificity_low,specificity_high
+detector window,synthetic,held_out,retrieval-degradation@1,0.1,False,quality,0,0,80,60,20,0,undefined,undefined,undefined,0.0,0.0,0.168433,0.0,0.0,0.168433,1.0,0.831567,1.0
+detector window,synthetic,held_out,retrieval-degradation@1,0.25,False,quality,37,0,43,60,20,0,1.0,0.804936,1.0,0.4625,0.325,0.6,0.632479,0.490566,0.75,1.0,0.831567,1.0
+detector window,synthetic,held_out,retrieval-degradation@1,0.5,True,quality,80,0,0,60,20,0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0
+detector window,synthetic,held_out,retrieval-degradation@1,0.75,True,quality,80,0,0,60,20,0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0
+detector window,synthetic,held_out,retrieval-degradation@1,1,True,quality,80,0,0,60,20,0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0
+detector window,synthetic,held_out,weaker-model-stub@1,0.1,False,quality,1,0,79,60,20,0,1.0,1.0,1.0,0.0125,0.0,0.0375,0.024691,0.0,0.072289,1.0,0.831567,1.0
+detector window,synthetic,held_out,weaker-model-stub@1,0.25,False,quality,32,1,48,59,20,0,0.969697,0.903226,1.0,0.4,0.2625,0.5375,0.566372,0.415842,0.693548,0.983333,0.95,1.0
+detector window,synthetic,held_out,weaker-model-stub@1,0.5,True,quality,80,0,0,60,20,0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0
+detector window,synthetic,held_out,weaker-model-stub@1,0.75,True,quality,80,0,0,60,20,0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0
+detector window,synthetic,held_out,weaker-model-stub@1,1,True,quality,80,0,0,60,20,0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0,1.0,0.831567,1.0
+detector window,synthetic,held_out,no-fault-synthetic@1,none,False,latency,0,0,0,1280,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,0.954936,1.0
+detector window,synthetic,held_out,no-fault-synthetic@1,none,False,tokens-input,0,0,0,1280,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,0.954936,1.0
+detector window,synthetic,held_out,no-fault-synthetic@1,none,False,tokens-output,0,0,0,1280,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,0.954936,1.0
+detector window,synthetic,held_out,no-fault-synthetic@1,none,False,quality,0,0,0,640,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,0.954936,1.0

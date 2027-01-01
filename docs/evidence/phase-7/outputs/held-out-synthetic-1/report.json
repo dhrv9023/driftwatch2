@@ -1,0 +1,1679 @@
+{
+ "format": "driftwatch-benchmark-report/1",
+ "kind": "synthetic",
+ "kind_meaning": "synthetic: made-up requests; no model answered",
+ "split": "held_out",
+ "header": {
+  "run_id": "bench-ec64c073beac",
+  "kind": "synthetic",
+  "split": "held_out",
+  "set_id": "synthetic",
+  "set_version": "1",
+  "set_sha256": "9be2b0f9cd49ef36e9cc10c8569032eae78fdc9fba43b58f05e3126c5f65d730",
+  "commit": "24b05381ee7a",
+  "engine_sha256": "333d52cd743c4bb7ff5f3cc8efd627328894e4183426b440eb68329b741966a6",
+  "freeze_sha256": "d93be4df63a2474748ed335401aaf003b60241fa29f8ddf94ccb7c6aeb525910",
+  "planned_runs": 280,
+  "controls": false,
+  "drafts_note": "Made-up requests. No question, no model."
+ },
+ "result_sha256": "fbcd4d758024ca86e1796e9f9e6b5811aa2761c995b03c6f7c60d10d016f1742",
+ "complete": true,
+ "missing_runs": [],
+ "invalid_runs": [],
+ "uncertainty": {
+  "level": 0.95,
+  "resamples": 10000,
+  "seed": 20270101
+ },
+ "rule": {
+  "least_detected": 0.8,
+  "most_false": 0.05
+ },
+ "scenarios": [
+  {
+   "scenario": "retrieval-degradation@1",
+   "title": "A share of requests gets passages that do not fit",
+   "sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "detectors": [
+    "quality"
+   ],
+   "injection_point": "retrieval_change",
+   "repeats": 20,
+   "runs": 100,
+   "failed_requests": 0,
+   "requests": 132000
+  },
+  {
+   "scenario": "weaker-model-stub@1",
+   "title": "A degraded stub gives a share of answers without support",
+   "sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "detectors": [
+    "quality"
+   ],
+   "injection_point": "adapter_wrapper",
+   "repeats": 20,
+   "runs": 100,
+   "failed_requests": 0,
+   "requests": 132000
+  },
+  {
+   "scenario": "no-fault-synthetic@1",
+   "title": "Made-up requests without any change",
+   "sha256": "c8eb43f797bb3571a439aeb766905d7e79e09e8c40a4579217cfec40045c22db",
+   "detectors": [
+    "latency",
+    "tokens-input",
+    "tokens-output",
+    "quality"
+   ],
+   "injection_point": "none",
+   "repeats": 80,
+   "runs": 80,
+   "failed_requests": 0,
+   "requests": 105600
+  }
+ ],
+ "configurations": {
+  "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+  "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb",
+  "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+  "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4"
+ },
+ "verdicts": [
+  {
+   "scenario": "retrieval-degradation@1",
+   "detector": "quality",
+   "control": false,
+   "evaluable_runs": 60,
+   "detected_runs": 60,
+   "detected_interval": [
+    0.940371,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 640,
+    "value": 0.0,
+    "interval": [
+     0.0,
+     0.045064
+    ],
+    "method": "exact over runs, all alike"
+   },
+   "verdict": "meets the bar here"
+  },
+  {
+   "scenario": "weaker-model-stub@1",
+   "detector": "quality",
+   "control": false,
+   "evaluable_runs": 60,
+   "detected_runs": 60,
+   "detected_interval": [
+    0.940371,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 640,
+    "value": 0.0,
+    "interval": [
+     0.0,
+     0.045064
+    ],
+    "method": "exact over runs, all alike"
+   },
+   "verdict": "meets the bar here"
+  }
+ ],
+ "rows": [
+  {
+   "scenario": "retrieval-degradation@1",
+   "fault": "retrieval_degradation",
+   "harmful": true,
+   "level": "0.1",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 80,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 80,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 80,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "retrieval-degradation@1 level 0.1 repeat 1",
+     "retrieval-degradation@1 level 0.1 repeat 2",
+     "retrieval-degradation@1 level 0.1 repeat 3",
+     "retrieval-degradation@1 level 0.1 repeat 4",
+     "retrieval-degradation@1 level 0.1 repeat 5",
+     "retrieval-degradation@1 level 0.1 repeat 6",
+     "retrieval-degradation@1 level 0.1 repeat 7",
+     "retrieval-degradation@1 level 0.1 repeat 8",
+     "retrieval-degradation@1 level 0.1 repeat 9",
+     "retrieval-degradation@1 level 0.1 repeat 10",
+     "retrieval-degradation@1 level 0.1 repeat 11",
+     "retrieval-degradation@1 level 0.1 repeat 12",
+     "retrieval-degradation@1 level 0.1 repeat 13",
+     "retrieval-degradation@1 level 0.1 repeat 14",
+     "retrieval-degradation@1 level 0.1 repeat 15",
+     "retrieval-degradation@1 level 0.1 repeat 16",
+     "retrieval-degradation@1 level 0.1 repeat 17",
+     "retrieval-degradation@1 level 0.1 repeat 18",
+     "retrieval-degradation@1 level 0.1 repeat 19",
+     "retrieval-degradation@1 level 0.1 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "retrieval-degradation@1",
+   "fault": "retrieval_degradation",
+   "harmful": true,
+   "level": "0.25",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 37,
+    "false_positive": 0,
+    "false_negative": 43,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 37,
+     "denominator": 37,
+     "value": 1.0,
+     "interval": [
+      0.804936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 37,
+     "denominator": 80,
+     "value": 0.4625,
+     "interval": [
+      0.325,
+      0.6
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 74,
+     "denominator": 117,
+     "value": 0.632479,
+     "interval": [
+      0.490566,
+      0.75
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 17,
+    "missed": 3,
+    "missed_share": 0.15,
+    "missed_interval": [
+     0.032071,
+     0.378927
+    ],
+    "detected_interval": [
+     0.621073,
+     0.967929
+    ],
+    "time_to_detect_s": {
+     "values": [
+      482.0,
+      664.0,
+      746.0,
+      785.0,
+      802.0,
+      827.0,
+      940.0,
+      995.0,
+      1006.0,
+      1023.0,
+      1353.0,
+      1495.0,
+      1670.0,
+      1761.0,
+      1923.0,
+      2006.0,
+      2624.0
+     ],
+     "median": 1006.0,
+     "median_interval": [
+      802.0,
+      1670.0
+     ],
+     "censored": 3
+    },
+    "alerts": 23,
+    "false_alerts": 0,
+    "missed_runs": [
+     "retrieval-degradation@1 level 0.25 repeat 8",
+     "retrieval-degradation@1 level 0.25 repeat 11",
+     "retrieval-degradation@1 level 0.25 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "retrieval-degradation@1",
+   "fault": "retrieval_degradation",
+   "harmful": true,
+   "level": "0.5",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 80,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 160,
+     "denominator": 160,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      332.0,
+      410.0,
+      428.0,
+      490.0,
+      500.0,
+      511.0,
+      518.0,
+      572.0,
+      742.0,
+      771.0,
+      797.0,
+      856.0,
+      858.0,
+      869.0,
+      897.0,
+      902.0,
+      926.0,
+      932.0,
+      953.0,
+      995.0
+     ],
+     "median": 784.0,
+     "median_interval": [
+      511.0,
+      897.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "retrieval-degradation@1",
+   "fault": "retrieval_degradation",
+   "harmful": true,
+   "level": "0.75",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 80,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 160,
+     "denominator": 160,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      317.0,
+      458.0,
+      482.0,
+      513.0,
+      547.0,
+      602.0,
+      606.0,
+      620.0,
+      629.0,
+      646.0,
+      648.0,
+      651.0,
+      679.0,
+      701.0,
+      726.0,
+      777.0,
+      835.0,
+      866.0,
+      899.0,
+      905.0
+     ],
+     "median": 647.0,
+     "median_interval": [
+      602.0,
+      726.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "retrieval-degradation@1",
+   "fault": "retrieval_degradation",
+   "harmful": true,
+   "level": "1",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 80,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 160,
+     "denominator": 160,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      222.0,
+      225.0,
+      285.0,
+      327.0,
+      332.0,
+      352.0,
+      404.0,
+      405.0,
+      406.0,
+      415.0,
+      456.0,
+      468.0,
+      504.0,
+      509.0,
+      509.0,
+      703.0,
+      713.0,
+      807.0,
+      831.0,
+      847.0
+     ],
+     "median": 435.5,
+     "median_interval": [
+      352.0,
+      509.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "weaker-model-stub@1",
+   "fault": "weaker_model",
+   "harmful": true,
+   "level": "0.1",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 1,
+    "false_positive": 0,
+    "false_negative": 79,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 1,
+     "denominator": 1,
+     "value": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 1,
+     "denominator": 80,
+     "value": 0.0125,
+     "interval": [
+      0.0,
+      0.0375
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 2,
+     "denominator": 81,
+     "value": 0.024691,
+     "interval": [
+      0.0,
+      0.072289
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 1,
+    "missed": 19,
+    "missed_share": 0.95,
+    "missed_interval": [
+     0.751267,
+     0.998735
+    ],
+    "detected_interval": [
+     0.001265,
+     0.248733
+    ],
+    "time_to_detect_s": {
+     "values": [
+      2526.0
+     ],
+     "median": 2526.0,
+     "median_interval": null,
+     "censored": 19
+    },
+    "alerts": 1,
+    "false_alerts": 0,
+    "missed_runs": [
+     "weaker-model-stub@1 level 0.1 repeat 1",
+     "weaker-model-stub@1 level 0.1 repeat 2",
+     "weaker-model-stub@1 level 0.1 repeat 3",
+     "weaker-model-stub@1 level 0.1 repeat 5",
+     "weaker-model-stub@1 level 0.1 repeat 6",
+     "weaker-model-stub@1 level 0.1 repeat 7",
+     "weaker-model-stub@1 level 0.1 repeat 8",
+     "weaker-model-stub@1 level 0.1 repeat 9",
+     "weaker-model-stub@1 level 0.1 repeat 10",
+     "weaker-model-stub@1 level 0.1 repeat 11",
+     "weaker-model-stub@1 level 0.1 repeat 12",
+     "weaker-model-stub@1 level 0.1 repeat 13",
+     "weaker-model-stub@1 level 0.1 repeat 14",
+     "weaker-model-stub@1 level 0.1 repeat 15",
+     "weaker-model-stub@1 level 0.1 repeat 16",
+     "weaker-model-stub@1 level 0.1 repeat 17",
+     "weaker-model-stub@1 level 0.1 repeat 18",
+     "weaker-model-stub@1 level 0.1 repeat 19",
+     "weaker-model-stub@1 level 0.1 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "weaker-model-stub@1",
+   "fault": "weaker_model",
+   "harmful": true,
+   "level": "0.25",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 32,
+    "false_positive": 1,
+    "false_negative": 48,
+    "true_negative": 59,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 32,
+     "denominator": 33,
+     "value": 0.969697,
+     "interval": [
+      0.903226,
+      1.0
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 32,
+     "denominator": 80,
+     "value": 0.4,
+     "interval": [
+      0.2625,
+      0.5375
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 64,
+     "denominator": 113,
+     "value": 0.566372,
+     "interval": [
+      0.415842,
+      0.693548
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 59,
+     "denominator": 60,
+     "value": 0.983333,
+     "interval": [
+      0.95,
+      1.0
+     ],
+     "method": "bootstrap over runs"
+    },
+    "false_share": {
+     "numerator": 1,
+     "denominator": 60,
+     "value": 0.016667,
+     "interval": [
+      0.0,
+      0.05
+     ],
+     "method": "bootstrap over runs"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 15,
+    "missed": 5,
+    "missed_share": 0.25,
+    "missed_interval": [
+     0.086571,
+     0.491046
+    ],
+    "detected_interval": [
+     0.508954,
+     0.913429
+    ],
+    "time_to_detect_s": {
+     "values": [
+      701.0,
+      842.0,
+      848.0,
+      868.0,
+      870.0,
+      884.0,
+      936.0,
+      1101.0,
+      1491.0,
+      1500.0,
+      1579.0,
+      1875.0,
+      2087.0,
+      2149.0,
+      2385.0
+     ],
+     "median": 1101.0,
+     "median_interval": [
+      868.0,
+      1875.0
+     ],
+     "censored": 5
+    },
+    "alerts": 21,
+    "false_alerts": 1,
+    "missed_runs": [
+     "weaker-model-stub@1 level 0.25 repeat 1",
+     "weaker-model-stub@1 level 0.25 repeat 3",
+     "weaker-model-stub@1 level 0.25 repeat 8",
+     "weaker-model-stub@1 level 0.25 repeat 16",
+     "weaker-model-stub@1 level 0.25 repeat 19"
+    ],
+    "false_alert_runs": [
+     "weaker-model-stub@1 level 0.25 repeat 9"
+    ]
+   }
+  },
+  {
+   "scenario": "weaker-model-stub@1",
+   "fault": "weaker_model",
+   "harmful": true,
+   "level": "0.5",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 80,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 160,
+     "denominator": 160,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      356.0,
+      402.0,
+      422.0,
+      422.0,
+      428.0,
+      516.0,
+      534.0,
+      541.0,
+      544.0,
+      548.0,
+      580.0,
+      633.0,
+      646.0,
+      739.0,
+      770.0,
+      803.0,
+      854.0,
+      895.0,
+      984.0,
+      1114.0
+     ],
+     "median": 564.0,
+     "median_interval": [
+      516.0,
+      770.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "weaker-model-stub@1",
+   "fault": "weaker_model",
+   "harmful": true,
+   "level": "0.75",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 80,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 160,
+     "denominator": 160,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      171.0,
+      290.0,
+      309.0,
+      350.0,
+      364.0,
+      375.0,
+      413.0,
+      414.0,
+      441.0,
+      495.0,
+      533.0,
+      590.0,
+      599.0,
+      617.0,
+      624.0,
+      643.0,
+      711.0,
+      764.0,
+      765.0,
+      819.0
+     ],
+     "median": 514.0,
+     "median_interval": [
+      375.0,
+      624.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "weaker-model-stub@1",
+   "fault": "weaker_model",
+   "harmful": true,
+   "level": "1",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 80,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 160,
+     "denominator": 160,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      259.0,
+      306.0,
+      315.0,
+      413.0,
+      446.0,
+      449.0,
+      465.0,
+      465.0,
+      470.0,
+      513.0,
+      518.0,
+      573.0,
+      595.0,
+      619.0,
+      677.0,
+      684.0,
+      738.0,
+      740.0,
+      778.0,
+      804.0
+     ],
+     "median": 515.5,
+     "median_interval": [
+      449.0,
+      677.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "no-fault-synthetic@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "no-fault-synthetic@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "tokens-input",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "no-fault-synthetic@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "tokens-output",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "no-fault-synthetic@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 640,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 640,
+     "denominator": 640,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 640,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  }
+ ],
+ "other_detectors": [
+  {
+   "scenario": "retrieval-degradation@1",
+   "detector": "latency",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "retrieval-degradation@1",
+   "detector": "tokens-input",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "retrieval-degradation@1",
+   "detector": "tokens-output",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "weaker-model-stub@1",
+   "detector": "latency",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "weaker-model-stub@1",
+   "detector": "tokens-input",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "weaker-model-stub@1",
+   "detector": "tokens-output",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  }
+ ],
+ "limits": [
+  "The result holds for these injected faults, these detector configurations, this data and one laptop. It says nothing about faults that nobody injected.",
+  "It is not a comparison with another product, and no claim of being better than anything follows from it.",
+  "Held-out means held out from the calibration of this phase. The recorded answers were known to Phases 6 and 6A.",
+  "The judge took no part. Its status is ADVISORY, and no human-validated label is used here."
+ ]
+}

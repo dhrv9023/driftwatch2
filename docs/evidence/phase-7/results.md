@@ -16,6 +16,7 @@ Every table is made by `scripts/phase7_facts.py` from the stored runs, and `poe 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `calibration-fixture-1` | fixture | calibration | `127ce51fa56b` | 130 | 130 | 0 | 0 | `5cbca20257f8` |
 | `calibration-synthetic-1` | synthetic | calibration | `127ce51fa56b` | 55 | 55 | 0 | 0 | `1e03b2f114ed` |
+| `held-out-synthetic-1` | synthetic | held-out | `24b05381ee7a` | 280 | 280 | 0 | 0 | `fbcd4d758024` |
 <!-- /7 -->
 
 ## 2. Calibration (all of it; nothing was tuned)
@@ -101,11 +102,29 @@ Not measured yet.
 ## 4. Held-out, synthetic
 
 <!-- 7:verdicts-held-out-synthetic -->
-Not measured yet.
+| Scenario | Detector | Runs detected at levels meant to be found | Share | Share of false windows without a fault | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| `retrieval-degradation@1` | `quality` | 60 of 60 | 1.000 [0.940, 1.000] | 0.000 [0.000, 0.045] | **meets the bar here** |
+| `weaker-model-stub@1` | `quality` | 60 of 60 | 1.000 [0.940, 1.000] | 0.000 [0.000, 0.045] | **meets the bar here** |
 <!-- /7 -->
 
 <!-- 7:levels-held-out-synthetic -->
-Not measured yet.
+| Scenario | Level | Meant to be found | Detector | Runs detected | Median time-to-detect | Alerts | False alerts | Windows TP / FP / FN / TN | Windows not judged |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `retrieval-degradation@1` | 0.1 | no | `quality` | 0 of 20 | none | 0 | 0 | 0 / 0 / 80 / 60 | 0 |
+| `retrieval-degradation@1` | 0.25 | no | `quality` | 17 of 20 | 1006 s [802, 1670] | 23 | 0 | 37 / 0 / 43 / 60 | 0 |
+| `retrieval-degradation@1` | 0.5 | yes | `quality` | 20 of 20 | 784 s [511, 897] | 20 | 0 | 80 / 0 / 0 / 60 | 0 |
+| `retrieval-degradation@1` | 0.75 | yes | `quality` | 20 of 20 | 647 s [602, 726] | 20 | 0 | 80 / 0 / 0 / 60 | 0 |
+| `retrieval-degradation@1` | 1 | yes | `quality` | 20 of 20 | 436 s [352, 509] | 20 | 0 | 80 / 0 / 0 / 60 | 0 |
+| `weaker-model-stub@1` | 0.1 | no | `quality` | 1 of 20 | 2526 s | 1 | 0 | 1 / 0 / 79 / 60 | 0 |
+| `weaker-model-stub@1` | 0.25 | no | `quality` | 15 of 20 | 1101 s [868, 1875] | 21 | 1 | 32 / 1 / 48 / 59 | 0 |
+| `weaker-model-stub@1` | 0.5 | yes | `quality` | 20 of 20 | 564 s [516, 770] | 20 | 0 | 80 / 0 / 0 / 60 | 0 |
+| `weaker-model-stub@1` | 0.75 | yes | `quality` | 20 of 20 | 514 s [375, 624] | 20 | 0 | 80 / 0 / 0 / 60 | 0 |
+| `weaker-model-stub@1` | 1 | yes | `quality` | 20 of 20 | 516 s [449, 677] | 20 | 0 | 80 / 0 / 0 / 60 | 0 |
+| `no-fault-synthetic@1` | none | no fault | `latency` | no fault | none | 0 | 0 | 0 / 0 / 0 / 1280 | 0 |
+| `no-fault-synthetic@1` | none | no fault | `tokens-input` | no fault | none | 0 | 0 | 0 / 0 / 0 / 1280 | 0 |
+| `no-fault-synthetic@1` | none | no fault | `tokens-output` | no fault | none | 0 | 0 | 0 / 0 / 0 / 1280 | 0 |
+| `no-fault-synthetic@1` | none | no fault | `quality` | no fault | none | 0 | 0 | 0 / 0 / 0 / 640 | 0 |
 <!-- /7 -->
 
 ## 5. Live model
