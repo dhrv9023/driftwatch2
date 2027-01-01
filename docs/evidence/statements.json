@@ -331,7 +331,7 @@
   },
   {
    "id": "live held-out, failed questions of all",
-   "words": "(\\d+) of ([\\d,]+) (?:live )?questions (?:of the live session )?failed",
+   "words": "(?<![\\d,])(\\d+) of (6,\\d{3})\\b",
    "sources": [
     {
      "file": "docs/evidence/phase-7/outputs/held-out-live-1/session.json",
