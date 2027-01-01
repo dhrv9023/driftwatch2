@@ -2,6 +2,8 @@
 
 Every output file of this phase, with its kind, its SHA-256 (of the file with LF line endings), the command that made it and the commit it was made at. The commit of a JSON file is the one that the file itself names, `+changes` if the tree was not clean. `poe check-docs` compares all of it. All on machine `home`.
 
+**Note of 2027-01-01 (audit finding A-1).** `outputs/i2/run-1.json` and `outputs/i2/run-2.json`, the records of I2 and I3, hold no start conditions and no samples of power, memory or loaded models. Validity of the I2 and I3 live runs rests on the builder's own flags. Not re-run; owner decision 2027-01-01. The files and their hashes are unchanged.
+
 | File | Kind | SHA-256 | Command | Commit |
 |---|---|---|---|---|
 | [outputs/altered-statements.txt](outputs/altered-statements.txt) | fixture | `bd377867fb588a1c3cef1b89517043d43a4396a898d76c8c4bb512754a427382` | throwaway script outside the repository, on the texts of the commit after it | `532d24d` |

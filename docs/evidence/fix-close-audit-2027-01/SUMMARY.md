@@ -12,4 +12,14 @@ Work of the builder on 2027-01-01, after the independent audit (READY WITH LIMIT
 | Found while fixing: CI scans the history of all branches, so a push to this branch, and `main` after its merge, would be red because of two public hashes in the results of Phase 7 | The same narrow exception as on the Phase 7 branch (P6-D42) | `.gitleaks.toml` |
 | H2: the edited Phase 6 test is as strict as before | Nothing | |
 
+## Phase 6A
+
+| Finding | What was changed | Where |
+|---|---|---|
+| A-1: the records of I2 and I3 hold no start conditions and no samples | The limitation stands in the gate rows 6A-2, 6A-3, 6A-4 and 6A-10, in the results, the report and the manifest. Not re-run (owner) | [results.md](../phase-6a/results.md) section 6, [completion-report.md](../phase-6a/completion-report.md) section 15 |
+| B7: the false alerts of the sweep depend on the seed | Twelve seeds, each of them shown (A6-D29). **With one of them the `quality` detector gives 5 false alerts of 1,000, and its criterion allows 4.** Nothing was changed in a detector | [seed-sweep.md](seed-sweep.md), register row `6A-R1` |
+| O2, O3: what no detector of v1 finds | Written down where the detectors are listed | [live-detection.md](../../phase-6a/live-detection.md) |
+| Mistakes that the stronger check found in the documents of Phase 6A | Two CI runs were missing from the facts; added after their result was read from GitHub | `docs/evidence/phase-6a/facts.json` |
+| False alarms of the stronger check in Phase 6A | One sentence, in two documents: "Using a validated judge to detect: there is none". Let through by name, with the reason | `docs/evidence/statements.json` |
+
 Decisions: [decisions.md](decisions.md).

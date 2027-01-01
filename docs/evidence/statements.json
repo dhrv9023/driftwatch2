@@ -29,6 +29,16 @@
    "document": "README.md",
    "text": "a judge validated by people",
    "why": "stands in the column \"does not exist yet\""
+  },
+  {
+   "document": "docs/phase-6a/PLAN.md",
+   "text": "Using a validated judge to detect",
+   "why": "the rejected alternative of A6-D14; the same row says that there is no such judge"
+  },
+  {
+   "document": "docs/evidence/phase-6a/completion-report.md",
+   "text": "Using a validated judge to detect",
+   "why": "the rejected alternative of A6-D14; the same row says that there is no such judge"
   }
  ],
  "figures": [
@@ -157,6 +167,130 @@
    ],
    "documents": [
     "docs/PROJECT_STATUS.md"
+   ]
+  },
+  {
+   "id": "I3, stale after the stop",
+   "words": "(?:stale|shown)(?: as stale)? (\\d+(?:\\.\\d+)?) s after the stop",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "i3",
+      "stale_after_s"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6a/results.md",
+    "docs/evidence/phase-6a/completion-report.md"
+   ]
+  },
+  {
+   "id": "I3, fresh after the start",
+   "words": "fresh(?: again)? (\\d+(?:\\.\\d+)?) s after the start",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "i3",
+      "fresh_after_s"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6a/results.md",
+    "docs/evidence/phase-6a/completion-report.md"
+   ]
+  },
+  {
+   "id": "I2, windows ok of latency",
+   "words": "(\\d+) of (\\d+) live windows ok",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "verdict_i2",
+      "latency",
+      "states",
+      "ok"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "verdict_i2",
+      "latency",
+      "windows"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6a/completion-report.md"
+   ]
+  },
+  {
+   "id": "I2, windows ok of quality",
+   "words": "live (\\d+) of (\\d+) windows ok",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "verdict_i2",
+      "quality",
+      "states",
+      "ok"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "verdict_i2",
+      "quality",
+      "windows"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6a/completion-report.md"
+   ]
+  },
+  {
+   "id": "sweep, worst seed of quality",
+   "words": "(\\d+) false alerts of 1,000",
+   "sources": [
+    {
+     "file": "docs/evidence/fix-close-audit-2027-01/seed-sweep.json",
+     "where": [
+      "seeds",
+      "driftwatch-6a-seed-check-8",
+      "quality",
+      "false_alerts"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6a/results.md",
+    "docs/evidence/phase-6a/completion-report.md",
+    "docs/PHASE_GATES.md"
+   ]
+  },
+  {
+   "id": "sweep, upper bound of the worst seed",
+   "words": "with an upper bound of (0\\.\\d+)",
+   "sources": [
+    {
+     "file": "docs/evidence/fix-close-audit-2027-01/seed-sweep.json",
+     "where": [
+      "seeds",
+      "driftwatch-6a-seed-check-8",
+      "quality",
+      "false_alert_rate_upper_95"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/fix-close-audit-2027-01/seed-sweep.md"
    ]
   }
  ]

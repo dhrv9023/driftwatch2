@@ -50,6 +50,8 @@ DOCUMENTS: Final = (
     REPORT,
     f"{EVIDENCE}/self-review.md",
 )
+SEEDS: Final = "docs/evidence/fix-close-audit-2027-01/seed-sweep.json"
+RECORD: Final = "docs/evidence/fix-close-audit-2027-01/seed-sweep.md"
 NOT_MEASURED: Final = "Not measured yet.\n"
 Read = Callable[[str], str]
 _BLOCK: Final = re.compile(r"<!-- 6a:([\w-]+) -->\n(.*?)<!-- /6a -->", re.S)
@@ -156,6 +158,23 @@ def levels() -> str:
             shares = [level[s] for s in ("detected", "ok", "insufficient_data", "not_evaluable")]
             rows.append([f"`{name}`", f"{level['level']:g}", *shares])
     head = ["Detector", "Level", "`detected`", "`ok`", "`insufficient_data`", "`not_evaluable`"]
+    return _table(head, rows)
+
+
+def seeds() -> str:
+    """The sweep with twelve seeds (A6-D29). The first one is the one of the tables above."""
+    found = json.loads((ROOT / SEEDS).read_text("utf-8"))["seeds"]
+    rows: list[list[object]] = []
+    for config in load_current():
+        each = [one[config.detector_id] for one in found.values()]
+        false, power = [e["false_alerts"] for e in each], [e["target_detected"] for e in each]
+        most = max(e["false_alert_rate_upper_95"] for e in each)
+        met = sum(e["meets_criterion"] for e in each)
+        told = [", ".join(map(str, false)), f"{min(false)} to {max(false)}", f"{most:.4f}"]
+        cells = [*told, f"{min(power):.1%} to {max(power):.1%}", f"{met} of {len(each)}"]
+        rows.append([f"`{config.detector_id}`", *cells])
+    head = ["Detector", "False alerts of 1,000, seed by seed", "Range"]
+    head += ["Highest upper bound of the rate", "Target detected", "Seeds that meet the criterion"]
     return _table(head, rows)
 
 
@@ -270,15 +289,28 @@ def staleness() -> str:
 BLOCKS: Final[dict[str, Callable[[], str]]] = {
     function.__name__: function
     for function in (
-        *(detectors, states, metrics, sweep, levels, proof, channels, gates, tests, decisions),
+        *(
+            detectors,
+            states,
+            metrics,
+            sweep,
+            levels,
+            seeds,
+            proof,
+            channels,
+            gates,
+            tests,
+            decisions,
+        ),
         *(profile_runs, profile_result, quiet, staleness),
     )
 }
 # Which document must have which tables. One that is not written yet is not asked.
 WHERE: Final = {
     GUIDE: ("detectors", "states", "metrics"),
-    RESULTS: ("sweep", "levels", "profile_runs", "profile_result", "quiet", "staleness"),
-    REPORT: ("gates", "tests", "detectors", "sweep", "proof", "channels", "decisions"),
+    RECORD: ("seeds",),
+    RESULTS: ("sweep", "seeds", "levels", "profile_runs", "profile_result", "quiet", "staleness"),
+    REPORT: ("gates", "tests", "detectors", "sweep", "seeds", "proof", "channels", "decisions"),
 }
 
 

@@ -186,3 +186,18 @@ Only additions, each with a test: `pyproject.toml` and `uv.lock` (two workspace 
 6. "Token usage" means input and output apart: A6-D10.
 7. ARCHITECTURE 5 says "UI shows last-detection time": the status API gives it; no screen is built.
 8. "Prompt/model/retrieval version IDs" are the names and versions that the event contract carries, not the numbers of the Phase 6 registry: live events do not refer to that registry.
+
+## 12. Owner decisions 2027-01-01, and one more delegated decision
+
+Given after the independent audit. They change the state of no gate.
+
+| Id | Decision |
+|---|---|
+| O2 | No rule for failed requests in this phase. A small separate phase after the merges of Phases 6, 6A and 7 and before Phase 10A: "Phase 7B: error-rate detector (proposed)" |
+| O3 | A detector for small prompt changes is deferred to v1.1. The documents say that the live detectors catch large faults only |
+
+The missing start conditions of I2 and I3 (A-1) are stated as a limitation, and the runs are not repeated: also the owner's decision of that day.
+
+| Id | Decision | Alternative rejected, and why | Consequence; reversal | RTM |
+|---|---|---|---|---|
+| A6-D29 | **The sweep is run again with eleven more seeds, fixed in a commit before the first run** (`scripts/detector_seed_sweep.py`), and every seed is shown. Proposed, owner review pending | One larger sweep: it would hide how much one seed can differ from the next, which is the question. A new criterion over all seeds: it would be made after the result was seen | The result of one seed is no longer given as a property of a detector. One seed misses the criterion for `quality`, which is a finding (`6A-R1`). Reversal: remove the program | FX1 |

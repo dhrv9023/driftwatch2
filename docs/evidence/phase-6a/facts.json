@@ -7,15 +7,15 @@
   },
   "6A-2": {
    "state": "evidence ready",
-   "evidence": "increase: tests, proof, sweep. Quiet: replay, and 24 of 24 live windows ok without an alert (I2)"
+   "evidence": "increase: tests, proof, sweep. Quiet: replay, and 24 of 24 live windows ok without an alert (I2). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01"
   },
   "6A-3": {
    "state": "evidence ready",
-   "evidence": "increase: tests, proof, sweep; `unknown` and `estimated` left out and counted. Live: 24 of 24 windows ok for each detector, but only 2 different patterns among them"
+   "evidence": "increase: tests, proof, sweep; `unknown` and `estimated` left out and counted. Live: 24 of 24 windows ok for each detector, but only 2 different patterns among them. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01"
   },
   "6A-4": {
    "state": "limited",
-   "evidence": "tests, proof, sweep; live 12 of 12 windows ok. It compares words, finds a large drop only, and rests on 40 questions of which q21 to q40 are drafts that nobody reviewed; the judge is off and ADVISORY"
+   "evidence": "tests, proof, sweep; live 12 of 12 windows ok. It compares words, finds a large drop only, and rests on 40 questions of which q21 to q40 are drafts that nobody reviewed; the judge is off and ADVISORY. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01. With one of twelve seeds of the sweep it does not meet the criterion (5 false alerts of 1,000)"
   },
   "6A-5": {
    "state": "evidence ready",
@@ -39,7 +39,7 @@
   },
   "6A-10": {
    "state": "evidence ready",
-   "evidence": "tests, proof, and live: stale 101.2 s after the stop, fresh 5.1 s after the start (I3)"
+   "evidence": "tests, proof, and live: stale 101.2 s after the stop, fresh 5.1 s after the start (I3). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01"
   },
   "6A-11": {
    "state": "evidence ready",
@@ -109,7 +109,9 @@
  "ci_runs": {
   "52355203674": "green",
   "52365791648": "green",
-  "52392603872": "green"
+  "52392603872": "green",
+  "52336517173": "green",
+  "52411938678": "green"
  },
  "locked": {
   "docs/phase-6a/PREREGISTRATION.md": "5833b042635563e4171c89c41ee4f0fc46ac64b1f8891f92e40d05d574e106e7"
@@ -158,6 +160,26 @@
   [
    "docs/evidence/phase-6a/completion-report.md",
    "every criterion of the live measurements was met"
+  ],
+  [
+   "docs/evidence/phase-6a/results.md",
+   "validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01"
+  ],
+  [
+   "docs/evidence/phase-6a/completion-report.md",
+   "With one of the twelve seeds the quality detector does not meet the criterion"
+  ],
+  [
+   "docs/phase-6a/live-detection.md",
+   "There is no detector for failed requests"
+  ],
+  [
+   "docs/phase-6a/live-detection.md",
+   "Small prompt changes are not detected live"
+  ],
+  [
+   "docs/phase-6a/live-detection.md",
+   "The live detectors catch large faults only"
   ]
  ]
 }

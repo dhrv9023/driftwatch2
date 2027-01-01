@@ -4,6 +4,14 @@ Four detectors compare the last minutes of a project with a period that somebody
 
 **What it does not do.** Nobody is notified: an alert waits in the API until somebody asks. An alert cannot be acknowledged or closed. Only increases of time and tokens and drops of quality are found. The quality detector compares words with the retrieved passages; it does not know whether an answer is true.
 
+**What no detector of v1 finds** (owner decisions O2 and O3, 2027-01-01):
+
+- **There is no detector for failed requests.** Failed requests are counted in the evidence, and no rule reacts to them. Phase 7B, an error-rate detector, is proposed and not built.
+- **The live detectors catch large faults only.** A change has to reach the limits of the table below.
+- **Small prompt changes are not detected live.** This is deferred to v1.1. The release gate ([release-gate.md](../phase-6/release-gate.md)) is the tool for a change of the prompt, and with 40 questions it has little power itself.
+- **Nothing is judged without a baseline, and a bad baseline is followed** (A6-D5): a fault that was there when the baseline was recorded is the normal state for the detectors.
+- **A fault that lasts gives one alert** (A6-D18). Missing data does not end it, and a change from warning to critical gives no new alert.
+
 ## Start
 
 1. Start the system as README.md, "Run it", says. The service `detector` starts with it.

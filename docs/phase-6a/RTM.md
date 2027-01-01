@@ -112,6 +112,14 @@ One row for each requirement. Status: `planned`, `built` (test or proof exists a
 | AR-25 | owner's prompt for Phase 6A, 1.6 (paraphrase) | The whole unit, contract and integration suites run before every push that changes code, migrations, Compose or schemas. | rule | PLAN 7 | none: the results of the groups before each push are in PROGRESS.md | PROGRESS.md | fixture | built | none |
 | AR-26 | owner's prompt for Phase 6A, 1.6 (paraphrase) | No live trial of variants; parameters are pre-registered and run once. | rule | PLAN 7 | none: PREREGISTRATION.md is locked by its hash, and a result is never replaced | check-docs | fixture | built | none |
 
+## Fix and close, 2027-01-01
+
+| Id | Source | Verbatim text | Type | Design element | Test ids | Proof or measurement | Evidence kind | Status | Owner action |
+|---|---|---|---|---|---|---|---|---|---|
+| FX1 | fix-close prompt 2027-01-01, B7 | The false alerts of the sweep are shown for at least ten seeds. | fix | D29 | `test_the_table_of_the_seeds_is_the_stored_one`, `test_the_builders_seed_gives_the_stored_sweep` | seed-sweep.md | fixture | built | decide 6A-R1 |
+| FX2 | fix-close prompt 2027-01-01, A-1 | Every gate row that cites I2 or I3 states that no start conditions were recorded. | fix | PLAN 12 | `test_the_gates_that_rest_on_the_live_runs_say_what_is_missing` | results.md section 6 | fixture | built | none |
+| FX3 | fix-close prompt 2027-01-01, O2, O3 | The list of live detectors says what no detector finds. | fix | PLAN 12 | `test_the_guide_says_what_no_detector_finds` | none | fixture | built | none |
+
 ## Not in scope
 
 | What | Where it belongs |

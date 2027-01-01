@@ -15,6 +15,19 @@ Made from recorded answers of the sample application, drawn again with a recorde
 | `quality` | 60 and 180 | 0.5 | 97.5% | 0.5 | 0 | 0.0030 | met |
 <!-- /6a -->
 
+**The column of false alerts is the result of one seed.** With twelve seeds (added 2027-01-01, [seed-sweep.md](../fix-close-audit-2027-01/seed-sweep.md)):
+
+<!-- 6a:seeds -->
+| Detector | False alerts of 1,000, seed by seed | Range | Highest upper bound of the rate | Target detected | Seeds that meet the criterion |
+| --- | --- | --- | --- | --- | --- |
+| `latency` | 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0 | 0 to 1 | 0.0047 | 97.6% to 98.8% | 12 of 12 |
+| `tokens-input` | 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 | 0 to 0 | 0.0030 | 99.9% to 100.0% | 12 of 12 |
+| `tokens-output` | 0, 1, 0, 0, 1, 0, 0, 1, 0, 2, 0, 0 | 0 to 2 | 0.0063 | 95.9% to 98.0% | 12 of 12 |
+| `quality` | 0, 2, 0, 1, 1, 0, 2, 0, 5, 0, 0, 1 | 0 to 5 | 0.0105 | 97.1% to 99.1% | 11 of 12 |
+<!-- /6a -->
+
+So "0" in the first table is not "never". With one of the twelve seeds `quality` had 5 false alerts of 1,000, one more than the criterion allows. No detector was changed.
+
 Every level:
 
 <!-- 6a:levels -->
@@ -139,3 +152,8 @@ Measured after I2 on the same system: stale 101.2 s after the stop, because the 
 | I1, runs 0 to 11 | all but run 1 | run 1 repeated as run 11; run 0 not judged |
 | I2, attempt 1 | no | ended early at the owner's request |
 | I2, attempt 2, and I3 | yes | counts |
+
+## 6. Addendum, 2027-01-01: after the independent audit
+
+- **I2 and I3 (audit finding A-1): validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01.** The raw file [run-2.json](outputs/i2/run-2.json) holds `valid` and an empty list `invalid_reasons`, and nothing from which that could be checked. I1 did store its samples. No run file was changed.
+- **The sweep depends on its seed (audit check B7):** section 1 and [seed-sweep.md](../fix-close-audit-2027-01/seed-sweep.md).
