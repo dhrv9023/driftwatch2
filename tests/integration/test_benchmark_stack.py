@@ -323,7 +323,7 @@ def test_one_failing_scenario_does_not_stop_the_others(
 def _recorded(root: Path, name: str, answers: list[dict[str, Any]]) -> dict[str, Any]:
     source = recorded_file(root, answers)
     (root / "recorded.json").rename(root / f"{name}.json")
-    value = quiet(name) | {"kind": "fixture"}
+    value: dict[str, Any] = quiet(name) | {"kind": "fixture"}
     value["injection"] = value["injection"] | {
         "workload": "recorded",
         "sources": [source | {"file": f"{name}.json"}],

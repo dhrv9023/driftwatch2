@@ -1,0 +1,15 @@
+unit,kind,split,scenario,level,expected,detector,runs,evaluable,detected,missed,alerts,false_alerts,missed_share,missed_low,missed_high,ttd_median_s,ttd_low_s,ttd_high_s,ttd_shortest_s,ttd_longest_s,ttd_censored
+scenario run,synthetic,calibration,retrieval-degradation@1,0.1,False,quality,5,5,0,5,0,0,1.0,0.478176,1.0,undefined,undefined,undefined,undefined,undefined,5
+scenario run,synthetic,calibration,retrieval-degradation@1,0.25,False,quality,5,5,5,0,7,0,0.0,0.0,0.521824,1262.0,undefined,undefined,961.0,1614.0,0
+scenario run,synthetic,calibration,retrieval-degradation@1,0.5,True,quality,5,5,5,0,5,0,0.0,0.0,0.521824,863.0,undefined,undefined,646.0,1058.0,0
+scenario run,synthetic,calibration,retrieval-degradation@1,0.75,True,quality,5,5,5,0,5,0,0.0,0.0,0.521824,452.0,undefined,undefined,328.0,734.0,0
+scenario run,synthetic,calibration,retrieval-degradation@1,1,True,quality,5,5,5,0,5,0,0.0,0.0,0.521824,667.0,undefined,undefined,349.0,767.0,0
+scenario run,synthetic,calibration,weaker-model-stub@1,0.1,False,quality,5,5,0,5,0,0,1.0,0.478176,1.0,undefined,undefined,undefined,undefined,undefined,5
+scenario run,synthetic,calibration,weaker-model-stub@1,0.25,False,quality,5,5,4,1,5,0,0.2,0.005051,0.716418,1649.0,undefined,undefined,1111.0,2373.0,1
+scenario run,synthetic,calibration,weaker-model-stub@1,0.5,True,quality,5,5,5,0,5,0,0.0,0.0,0.521824,631.0,undefined,undefined,473.0,1019.0,0
+scenario run,synthetic,calibration,weaker-model-stub@1,0.75,True,quality,5,5,5,0,5,0,0.0,0.0,0.521824,560.0,undefined,undefined,303.0,836.0,0
+scenario run,synthetic,calibration,weaker-model-stub@1,1,True,quality,5,5,5,0,5,0,0.0,0.0,0.521824,323.0,undefined,undefined,206.0,616.0,0
+scenario run,synthetic,calibration,no-fault-synthetic@1,none,False,latency,5,0,0,0,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,0
+scenario run,synthetic,calibration,no-fault-synthetic@1,none,False,tokens-input,5,0,0,0,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,0
+scenario run,synthetic,calibration,no-fault-synthetic@1,none,False,tokens-output,5,0,0,0,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,0
+scenario run,synthetic,calibration,no-fault-synthetic@1,none,False,quality,5,0,0,0,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,0

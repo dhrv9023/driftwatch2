@@ -345,7 +345,7 @@ def decisions() -> str:
 STORED: Final = {
     "calibration-fixture": "calibration-fixture-1",
     "calibration-synthetic": "calibration-synthetic-1",
-    "held-out-fixture": "held-out-fixture-1",
+    "held-out-fixture": "held-out-fixture-2",
     "held-out-synthetic": "held-out-synthetic-1",
     "calibration-live": "calibration-live-1",
     "held-out-live": "held-out-live-1",

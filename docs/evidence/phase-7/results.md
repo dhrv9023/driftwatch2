@@ -15,13 +15,17 @@ Every table is made by `scripts/phase7_facts.py` from the stored runs, and `poe 
 | Result | Kind | Split | Commit | Planned runs | Valid | Invalid | Missing | Hash |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `calibration-fixture-1` | fixture | calibration | `127ce51fa56b` | 130 | 130 | 0 | 0 | `5cbca20257f8` |
+| `calibration-fixture-2` | fixture | calibration | `bd6f1f1deb32` | 130 | 130 | 0 | 0 | `60be57f49eda` |
 | `calibration-synthetic-1` | synthetic | calibration | `127ce51fa56b` | 55 | 55 | 0 | 0 | `1e03b2f114ed` |
+| `calibration-synthetic-2` | synthetic | calibration | `bd6f1f1deb32` | 55 | 55 | 0 | 0 | `d0912a247b39` |
 | `held-out-synthetic-1` | synthetic | held-out | `24b05381ee7a` | 280 | 280 | 0 | 0 | `fbcd4d758024` |
 <!-- /7 -->
 
 ## 2. Calibration (all of it; nothing was tuned)
 
 Each set was calibrated once. No run was invalid, no window of a detector under test was without a judgement, and the harness showed no defect. **By the rule of the pre-registration every level therefore stays, including those that were missed in every run.** What was frozen: [FREEZE.md](../../phase-7/FREEZE.md).
+
+**The calibration ran a second time, as a whole, after a repair of the harness** (`bd6f1f1`): the first held-out run of the fixture set had ended with an error before it wrote or showed anything, because one recorded answer, a failed call, has no duration. **All 185 runs of the second calibration are equal to those of the first**, so the tables below hold for both. Reason and second freeze: [FREEZE-2.md](../../phase-7/FREEZE-2.md).
 
 ### Fixture
 
