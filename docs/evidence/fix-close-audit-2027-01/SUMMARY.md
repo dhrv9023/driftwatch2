@@ -35,4 +35,25 @@ Work of the builder on 2027-01-01, after the independent audit (READY WITH LIMIT
 | Found while fixing: a test of the benchmark left its logging settings behind, so that three tests of `test_monitor.py` failed in one order of the files | The settings are put back after every test | `tests/conftest.py` |
 | Found while fixing: on Windows a second start on the held-out split at the same moment is refused, but sometimes with the wrong error, and its test then failed | The code is pinned and unchanged; the test accepts this refusal on Windows only (P7-D29) | `tests/unit/test_benchmark_guards.py`, register row `P7-R7` |
 
+## Full verification, 2027-01-01 to 2027-01-02
+
+Each branch in a fresh clone of the pushed commit, on the home machine, on mains power, with the stub and a throwaway stack; no model ran. The results of all three branches stand here, on the Phase 7 branch, because recording them on the others would have needed more merges.
+
+| | Phase 6, `6584d2c` | Phase 6A, `74a4c93` | Phase 7, `b383102` |
+|---|---|---|---|
+| Format, lint, types for Windows and Linux, document check | passed | passed | passed |
+| Unit and contract tests | 4,091 passed, 1 skipped | 4,434 passed, 1 skipped | 4,902 passed, 5 skipped |
+| Integration tests, usual order | 262 passed | 310 passed | 322 passed |
+| Integration tests, two random orders (seeds 2701 and 2702) | 262 and 262 passed | 310 and 310 passed | 322 and 322 passed |
+| 30 integration tests chosen at random, each alone | 30 passed | 30 passed | 30 passed |
+| Proofs with the stub or fixtures | 5 passed | 6 passed | 7 passed |
+| Clean start with the documented command, health and API over HTTP | passed | passed | passed |
+| CI run | 53168159761, green | 53170910499, green | 53179395580, green |
+
+- The integration tests ran in two groups of files side by side. A random order shuffles the files of a group and the tests in a file, not tests across the two groups.
+- The clean start listed the alerts of an empty system and asked for an unknown one. A real alert is read over HTTP by `proof-detection`.
+- Skipped tests need what this account or system does not have: links, folders with a read-only mode, and a Linux path. None is marked as an expected failure. Two kinds of unstable test were found and are in the table above.
+- Free memory was 5 GB when the verification of each branch began. Right after an earlier full run it had been about 2 GB, and it was above 4 GB again within ten minutes.
+- The commit that adds this section comes after `b383102` and changes documents only.
+
 Decisions: [decisions.md](decisions.md).
