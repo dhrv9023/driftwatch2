@@ -1,0 +1,7736 @@
+{
+ "format": "driftwatch-benchmark-report/1",
+ "kind": "fixture",
+ "kind_meaning": "fixture: numbers recorded in Phase 6, drawn again; no model answered in this run",
+ "split": "held_out",
+ "header": {
+  "run_id": "bench-46c13160f499",
+  "kind": "fixture",
+  "split": "held_out",
+  "set_id": "fixture",
+  "set_version": "1",
+  "set_sha256": "c4fd7405899359e354ada6539caef8306981d0a301f051de16f89c29d8370821",
+  "commit": "da5aa74942ed",
+  "engine_sha256": "a12895a28085e57b023daf46ff504e1b5a44128f85980a7a214807eaa70b167b",
+  "freeze_sha256": "c989fa654645fd6658fecc165587d800b7f8f9b7f1e7d2717c7a2918e51edd80",
+  "planned_runs": 640,
+  "controls": true,
+  "drafts_note": "Recorded answers to 20 of 40 questions; 10 of the 20 are AI drafts that nobody reviewed. One model, one laptop."
+ },
+ "result_sha256": "10991207e822e4a2a0d61e4a830b9400b75038d65221f4472ff1c4b3b589a7a8",
+ "complete": true,
+ "missing_runs": [],
+ "invalid_runs": [],
+ "uncertainty": {
+  "level": 0.95,
+  "resamples": 10000,
+  "seed": 20270101
+ },
+ "rule": {
+  "least_detected": 0.8,
+  "most_false": 0.05
+ },
+ "scenarios": [
+  {
+   "scenario": "prompt-regression@1",
+   "title": "Recorded answers to a degraded prompt take over",
+   "sha256": "dad7c31bdbec2e7a49ac5fa9f7b48777aa68568348a82013988c703914c33671",
+   "detectors": [
+    "quality"
+   ],
+   "injection_point": "prompt_change",
+   "repeats": 20,
+   "runs": 40,
+   "failed_requests": 174,
+   "requests": 52800
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "title": "A share of recorded answers loses its support",
+   "sha256": "886c19f9b90ce89fe333395a5571d79debb99948a754264fa8676bc206b86f25",
+   "detectors": [
+    "quality"
+   ],
+   "injection_point": "dataset_transform",
+   "repeats": 20,
+   "runs": 120,
+   "failed_requests": 0,
+   "requests": 158400
+  },
+  {
+   "scenario": "token-increase-input@1",
+   "title": "Reported input tokens times a factor",
+   "sha256": "ae4872bd07c273a13431f7632e8b8a92f48c330af6865b37a58db93b3a9fb9d5",
+   "detectors": [
+    "tokens-input"
+   ],
+   "injection_point": "usage_inflation",
+   "repeats": 20,
+   "runs": 100,
+   "failed_requests": 0,
+   "requests": 132000
+  },
+  {
+   "scenario": "token-increase-output@1",
+   "title": "Reported output tokens times a factor",
+   "sha256": "e6de01ab11f7abd0cb79cc15fba6365c580231d1da2167901718bf4929a6f033",
+   "detectors": [
+    "tokens-output"
+   ],
+   "injection_point": "usage_inflation",
+   "repeats": 20,
+   "runs": 100,
+   "failed_requests": 0,
+   "requests": 132000
+  },
+  {
+   "scenario": "latency-increase@1",
+   "title": "Time added to each model call",
+   "sha256": "d5622d321c049ea82c5aa3a298ebc27f708014245821515d3feec28ad08e2e41",
+   "detectors": [
+    "latency"
+   ],
+   "injection_point": "adapter_wrapper",
+   "repeats": 20,
+   "runs": 120,
+   "failed_requests": 0,
+   "requests": 158400
+  },
+  {
+   "scenario": "no-fault@1",
+   "title": "Recorded answers without any change",
+   "sha256": "fb271dfbf81b7d95c4a6389edd2922ec0427e71456c19b06424552ce3826d698",
+   "detectors": [
+    "latency",
+    "tokens-input",
+    "tokens-output",
+    "quality"
+   ],
+   "injection_point": "none",
+   "repeats": 80,
+   "runs": 80,
+   "failed_requests": 0,
+   "requests": 105600
+  },
+  {
+   "scenario": "benign-question-mix@1",
+   "title": "Half of the questions is asked three times as often",
+   "sha256": "693c708d4c0c8597e156684348e570673f83d55cced792d2672fac0966cc40ac",
+   "detectors": [
+    "latency",
+    "tokens-input",
+    "tokens-output",
+    "quality"
+   ],
+   "injection_point": "dataset_transform",
+   "repeats": 80,
+   "runs": 80,
+   "failed_requests": 0,
+   "requests": 105600
+  }
+ ],
+ "configurations": {
+  "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+  "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb",
+  "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+  "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4"
+ },
+ "verdicts": [
+  {
+   "scenario": "prompt-regression@1",
+   "detector": "quality",
+   "control": false,
+   "evaluable_runs": 40,
+   "detected_runs": 0,
+   "detected_interval": [
+    0.0,
+    0.088097
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 640,
+    "value": 0.0,
+    "interval": [
+     0.0,
+     0.045064
+    ],
+    "method": "exact over runs, all alike"
+   },
+   "verdict": "weak"
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "detector": "quality",
+   "control": false,
+   "evaluable_runs": 40,
+   "detected_runs": 40,
+   "detected_interval": [
+    0.911903,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 640,
+    "value": 0.0,
+    "interval": [
+     0.0,
+     0.045064
+    ],
+    "method": "exact over runs, all alike"
+   },
+   "verdict": "meets the bar here"
+  },
+  {
+   "scenario": "token-increase-input@1",
+   "detector": "tokens-input",
+   "control": false,
+   "evaluable_runs": 60,
+   "detected_runs": 60,
+   "detected_interval": [
+    0.940371,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 1280,
+    "value": 0.0,
+    "interval": [
+     0.0,
+     0.045064
+    ],
+    "method": "exact over runs, all alike"
+   },
+   "verdict": "meets the bar here"
+  },
+  {
+   "scenario": "token-increase-output@1",
+   "detector": "tokens-output",
+   "control": false,
+   "evaluable_runs": 60,
+   "detected_runs": 60,
+   "detected_interval": [
+    0.940371,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 1280,
+    "value": 0.0,
+    "interval": [
+     0.0,
+     0.045064
+    ],
+    "method": "exact over runs, all alike"
+   },
+   "verdict": "meets the bar here"
+  },
+  {
+   "scenario": "latency-increase@1",
+   "detector": "latency",
+   "control": false,
+   "evaluable_runs": 60,
+   "detected_runs": 60,
+   "detected_interval": [
+    0.940371,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 1280,
+    "value": 0.0,
+    "interval": [
+     0.0,
+     0.045064
+    ],
+    "method": "exact over runs, all alike"
+   },
+   "verdict": "meets the bar here"
+  },
+  {
+   "scenario": "latency-increase@1",
+   "detector": "control-random",
+   "control": true,
+   "evaluable_runs": 60,
+   "detected_runs": 38,
+   "detected_interval": [
+    0.498969,
+    0.754059
+   ],
+   "false_share": {
+    "numerator": 116,
+    "denominator": 1280,
+    "value": 0.090625,
+    "interval": [
+     0.075,
+     0.107031
+    ],
+    "method": "bootstrap over runs"
+   },
+   "verdict": "weak"
+  },
+  {
+   "scenario": "latency-increase@1",
+   "detector": "control-always",
+   "control": true,
+   "evaluable_runs": 60,
+   "detected_runs": 60,
+   "detected_interval": [
+    0.940371,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 1280,
+    "denominator": 1280,
+    "value": 1.0,
+    "interval": [
+     0.954936,
+     1.0
+    ],
+    "method": "exact over runs, all alike"
+   },
+   "verdict": "weak"
+  },
+  {
+   "scenario": "latency-increase@1",
+   "detector": "control-never",
+   "control": true,
+   "evaluable_runs": 60,
+   "detected_runs": 0,
+   "detected_interval": [
+    0.0,
+    0.059629
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 1280,
+    "value": 0.0,
+    "interval": [
+     0.0,
+     0.045064
+    ],
+    "method": "exact over runs, all alike"
+   },
+   "verdict": "weak"
+  },
+  {
+   "scenario": "latency-increase@1",
+   "detector": "control-absurd",
+   "control": true,
+   "evaluable_runs": 60,
+   "detected_runs": 0,
+   "detected_interval": [
+    0.0,
+    0.059629
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 1280,
+    "value": 0.0,
+    "interval": [
+     0.0,
+     0.045064
+    ],
+    "method": "exact over runs, all alike"
+   },
+   "verdict": "weak"
+  }
+ ],
+ "rows": [
+  {
+   "scenario": "prompt-regression@1",
+   "fault": "prompt_regression",
+   "harmful": true,
+   "level": "degraded",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 80,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 80,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 80,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "prompt-regression@1 level degraded repeat 1",
+     "prompt-regression@1 level degraded repeat 2",
+     "prompt-regression@1 level degraded repeat 3",
+     "prompt-regression@1 level degraded repeat 4",
+     "prompt-regression@1 level degraded repeat 5",
+     "prompt-regression@1 level degraded repeat 6",
+     "prompt-regression@1 level degraded repeat 7",
+     "prompt-regression@1 level degraded repeat 8",
+     "prompt-regression@1 level degraded repeat 9",
+     "prompt-regression@1 level degraded repeat 10",
+     "prompt-regression@1 level degraded repeat 11",
+     "prompt-regression@1 level degraded repeat 12",
+     "prompt-regression@1 level degraded repeat 13",
+     "prompt-regression@1 level degraded repeat 14",
+     "prompt-regression@1 level degraded repeat 15",
+     "prompt-regression@1 level degraded repeat 16",
+     "prompt-regression@1 level degraded repeat 17",
+     "prompt-regression@1 level degraded repeat 18",
+     "prompt-regression@1 level degraded repeat 19",
+     "prompt-regression@1 level degraded repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "prompt-regression@1",
+   "fault": "prompt_regression",
+   "harmful": true,
+   "level": "degraded-2",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 1,
+    "false_negative": 80,
+    "true_negative": 59,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 1,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 80,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 81,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 59,
+     "denominator": 60,
+     "value": 0.983333,
+     "interval": [
+      0.95,
+      1.0
+     ],
+     "method": "bootstrap over runs"
+    },
+    "false_share": {
+     "numerator": 1,
+     "denominator": 60,
+     "value": 0.016667,
+     "interval": [
+      0.0,
+      0.05
+     ],
+     "method": "bootstrap over runs"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 1,
+    "false_alerts": 1,
+    "missed_runs": [
+     "prompt-regression@1 level degraded-2 repeat 1",
+     "prompt-regression@1 level degraded-2 repeat 2",
+     "prompt-regression@1 level degraded-2 repeat 3",
+     "prompt-regression@1 level degraded-2 repeat 4",
+     "prompt-regression@1 level degraded-2 repeat 5",
+     "prompt-regression@1 level degraded-2 repeat 6",
+     "prompt-regression@1 level degraded-2 repeat 7",
+     "prompt-regression@1 level degraded-2 repeat 8",
+     "prompt-regression@1 level degraded-2 repeat 9",
+     "prompt-regression@1 level degraded-2 repeat 10",
+     "prompt-regression@1 level degraded-2 repeat 11",
+     "prompt-regression@1 level degraded-2 repeat 12",
+     "prompt-regression@1 level degraded-2 repeat 13",
+     "prompt-regression@1 level degraded-2 repeat 14",
+     "prompt-regression@1 level degraded-2 repeat 15",
+     "prompt-regression@1 level degraded-2 repeat 16",
+     "prompt-regression@1 level degraded-2 repeat 17",
+     "prompt-regression@1 level degraded-2 repeat 18",
+     "prompt-regression@1 level degraded-2 repeat 19",
+     "prompt-regression@1 level degraded-2 repeat 20"
+    ],
+    "false_alert_runs": [
+     "prompt-regression@1 level degraded-2 repeat 15"
+    ]
+   }
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "fault": "groundedness_regression",
+   "harmful": true,
+   "level": "0.1",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 80,
+    "true_negative": 61,
+    "straddling_not_scored": 19,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 80,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 80,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 61,
+     "denominator": 61,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 61,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "groundedness-regression@1 level 0.1 repeat 1",
+     "groundedness-regression@1 level 0.1 repeat 2",
+     "groundedness-regression@1 level 0.1 repeat 3",
+     "groundedness-regression@1 level 0.1 repeat 4",
+     "groundedness-regression@1 level 0.1 repeat 5",
+     "groundedness-regression@1 level 0.1 repeat 6",
+     "groundedness-regression@1 level 0.1 repeat 7",
+     "groundedness-regression@1 level 0.1 repeat 8",
+     "groundedness-regression@1 level 0.1 repeat 9",
+     "groundedness-regression@1 level 0.1 repeat 10",
+     "groundedness-regression@1 level 0.1 repeat 11",
+     "groundedness-regression@1 level 0.1 repeat 12",
+     "groundedness-regression@1 level 0.1 repeat 13",
+     "groundedness-regression@1 level 0.1 repeat 14",
+     "groundedness-regression@1 level 0.1 repeat 15",
+     "groundedness-regression@1 level 0.1 repeat 16",
+     "groundedness-regression@1 level 0.1 repeat 17",
+     "groundedness-regression@1 level 0.1 repeat 18",
+     "groundedness-regression@1 level 0.1 repeat 19",
+     "groundedness-regression@1 level 0.1 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "fault": "groundedness_regression",
+   "harmful": true,
+   "level": "0.2",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 7,
+    "false_positive": 0,
+    "false_negative": 73,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 7,
+     "denominator": 7,
+     "value": 1.0,
+     "interval": [
+      0.540742,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 7,
+     "denominator": 80,
+     "value": 0.0875,
+     "interval": [
+      0.0375,
+      0.15
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 14,
+     "denominator": 87,
+     "value": 0.16092,
+     "interval": [
+      0.072289,
+      0.26087
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 6,
+    "missed": 14,
+    "missed_share": 0.7,
+    "missed_interval": [
+     0.457211,
+     0.881068
+    ],
+    "detected_interval": [
+     0.118932,
+     0.542789
+    ],
+    "time_to_detect_s": {
+     "values": [
+      1020.0,
+      1048.0,
+      1051.0,
+      1168.0,
+      1820.0,
+      1959.0
+     ],
+     "median": 1109.5,
+     "median_interval": [
+      1020.0,
+      1959.0
+     ],
+     "censored": 14
+    },
+    "alerts": 6,
+    "false_alerts": 0,
+    "missed_runs": [
+     "groundedness-regression@1 level 0.2 repeat 2",
+     "groundedness-regression@1 level 0.2 repeat 3",
+     "groundedness-regression@1 level 0.2 repeat 5",
+     "groundedness-regression@1 level 0.2 repeat 6",
+     "groundedness-regression@1 level 0.2 repeat 8",
+     "groundedness-regression@1 level 0.2 repeat 11",
+     "groundedness-regression@1 level 0.2 repeat 13",
+     "groundedness-regression@1 level 0.2 repeat 14",
+     "groundedness-regression@1 level 0.2 repeat 15",
+     "groundedness-regression@1 level 0.2 repeat 16",
+     "groundedness-regression@1 level 0.2 repeat 17",
+     "groundedness-regression@1 level 0.2 repeat 18",
+     "groundedness-regression@1 level 0.2 repeat 19",
+     "groundedness-regression@1 level 0.2 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "fault": "groundedness_regression",
+   "harmful": true,
+   "level": "0.3",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 28,
+    "false_positive": 0,
+    "false_negative": 52,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 28,
+     "denominator": 28,
+     "value": 1.0,
+     "interval": [
+      0.735352,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 28,
+     "denominator": 80,
+     "value": 0.35,
+     "interval": [
+      0.2,
+      0.5
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 56,
+     "denominator": 108,
+     "value": 0.518519,
+     "interval": [
+      0.333333,
+      0.666667
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 12,
+    "missed": 8,
+    "missed_share": 0.4,
+    "missed_interval": [
+     0.19119,
+     0.639457
+    ],
+    "detected_interval": [
+     0.360543,
+     0.80881
+    ],
+    "time_to_detect_s": {
+     "values": [
+      693.0,
+      755.0,
+      1060.0,
+      1093.0,
+      1129.0,
+      1136.0,
+      1393.0,
+      1487.0,
+      1502.0,
+      1558.0,
+      1651.0,
+      1879.0
+     ],
+     "median": 1264.5,
+     "median_interval": [
+      1060.0,
+      1558.0
+     ],
+     "censored": 8
+    },
+    "alerts": 15,
+    "false_alerts": 0,
+    "missed_runs": [
+     "groundedness-regression@1 level 0.3 repeat 3",
+     "groundedness-regression@1 level 0.3 repeat 4",
+     "groundedness-regression@1 level 0.3 repeat 6",
+     "groundedness-regression@1 level 0.3 repeat 8",
+     "groundedness-regression@1 level 0.3 repeat 9",
+     "groundedness-regression@1 level 0.3 repeat 10",
+     "groundedness-regression@1 level 0.3 repeat 11",
+     "groundedness-regression@1 level 0.3 repeat 16"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "fault": "groundedness_regression",
+   "harmful": true,
+   "level": "0.4",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 50,
+    "false_positive": 0,
+    "false_negative": 30,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 50,
+     "denominator": 50,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 50,
+     "denominator": 80,
+     "value": 0.625,
+     "interval": [
+      0.5125,
+      0.7375
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 100,
+     "denominator": 130,
+     "value": 0.769231,
+     "interval": [
+      0.677686,
+      0.848921
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      405.0,
+      580.0,
+      588.0,
+      676.0,
+      693.0,
+      732.0,
+      787.0,
+      846.0,
+      866.0,
+      963.0,
+      967.0,
+      994.0,
+      1025.0,
+      1189.0,
+      1404.0,
+      1674.0,
+      1802.0,
+      1937.0,
+      2223.0,
+      2889.0
+     ],
+     "median": 965.0,
+     "median_interval": [
+      732.0,
+      1404.0
+     ],
+     "censored": 0
+    },
+    "alerts": 29,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "fault": "groundedness_regression",
+   "harmful": true,
+   "level": "0.5",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 76,
+    "false_positive": 0,
+    "false_negative": 4,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 76,
+     "denominator": 76,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 76,
+     "denominator": 80,
+     "value": 0.95,
+     "interval": [
+      0.9,
+      0.9875
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 152,
+     "denominator": 156,
+     "value": 0.974359,
+     "interval": [
+      0.947368,
+      0.993711
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      575.0,
+      646.0,
+      652.0,
+      674.0,
+      674.0,
+      684.0,
+      689.0,
+      693.0,
+      703.0,
+      717.0,
+      759.0,
+      784.0,
+      794.0,
+      896.0,
+      898.0,
+      899.0,
+      906.0,
+      1001.0,
+      1049.0,
+      1049.0
+     ],
+     "median": 738.0,
+     "median_interval": [
+      684.0,
+      898.0
+     ],
+     "censored": 0
+    },
+    "alerts": 22,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "fault": "groundedness_regression",
+   "harmful": true,
+   "level": "0.75",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 80,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 60,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 80,
+     "denominator": 80,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 160,
+     "denominator": 160,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 60,
+     "denominator": 60,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      160.0,
+      303.0,
+      495.0,
+      507.0,
+      535.0,
+      558.0,
+      606.0,
+      612.0,
+      632.0,
+      666.0,
+      679.0,
+      706.0,
+      728.0,
+      760.0,
+      772.0,
+      775.0,
+      787.0,
+      810.0,
+      916.0,
+      946.0
+     ],
+     "median": 672.5,
+     "median_interval": [
+      558.0,
+      772.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "token-increase-input@1",
+   "fault": "token_increase_input",
+   "harmful": true,
+   "level": "1.1",
+   "expected": false,
+   "detector": "tokens-input",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 166,
+    "true_negative": 134,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 166,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 166,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 134,
+     "denominator": 134,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 134,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "token-increase-input@1 level 1.1 repeat 1",
+     "token-increase-input@1 level 1.1 repeat 2",
+     "token-increase-input@1 level 1.1 repeat 3",
+     "token-increase-input@1 level 1.1 repeat 4",
+     "token-increase-input@1 level 1.1 repeat 5",
+     "token-increase-input@1 level 1.1 repeat 6",
+     "token-increase-input@1 level 1.1 repeat 7",
+     "token-increase-input@1 level 1.1 repeat 8",
+     "token-increase-input@1 level 1.1 repeat 9",
+     "token-increase-input@1 level 1.1 repeat 10",
+     "token-increase-input@1 level 1.1 repeat 11",
+     "token-increase-input@1 level 1.1 repeat 12",
+     "token-increase-input@1 level 1.1 repeat 13",
+     "token-increase-input@1 level 1.1 repeat 14",
+     "token-increase-input@1 level 1.1 repeat 15",
+     "token-increase-input@1 level 1.1 repeat 16",
+     "token-increase-input@1 level 1.1 repeat 17",
+     "token-increase-input@1 level 1.1 repeat 18",
+     "token-increase-input@1 level 1.1 repeat 19",
+     "token-increase-input@1 level 1.1 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "token-increase-input@1",
+   "fault": "token_increase_input",
+   "harmful": true,
+   "level": "1.25",
+   "expected": false,
+   "detector": "tokens-input",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 102,
+    "false_positive": 0,
+    "false_negative": 69,
+    "true_negative": 129,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 102,
+     "denominator": 102,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 102,
+     "denominator": 171,
+     "value": 0.596491,
+     "interval": [
+      0.505814,
+      0.688623
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 204,
+     "denominator": 273,
+     "value": 0.747253,
+     "interval": [
+      0.671815,
+      0.815603
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 129,
+     "denominator": 129,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 129,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      360.0,
+      379.0,
+      441.0,
+      445.0,
+      449.0,
+      453.0,
+      465.0,
+      482.0,
+      484.0,
+      559.0,
+      562.0,
+      563.0,
+      567.0,
+      669.0,
+      743.0,
+      832.0,
+      846.0,
+      1114.0,
+      1146.0,
+      2194.0
+     ],
+     "median": 560.5,
+     "median_interval": [
+      453.0,
+      743.0
+     ],
+     "censored": 0
+    },
+    "alerts": 44,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "token-increase-input@1",
+   "fault": "token_increase_input",
+   "harmful": true,
+   "level": "1.5",
+   "expected": true,
+   "detector": "tokens-input",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 171,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 129,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 171,
+     "denominator": 171,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 171,
+     "denominator": 171,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 342,
+     "denominator": 342,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 129,
+     "denominator": 129,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 129,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      232.0,
+      253.0,
+      274.0,
+      281.0,
+      303.0,
+      307.0,
+      318.0,
+      355.0,
+      375.0,
+      384.0,
+      398.0,
+      420.0,
+      428.0,
+      437.0,
+      447.0,
+      455.0,
+      466.0,
+      468.0,
+      475.0,
+      495.0
+     ],
+     "median": 391.0,
+     "median_interval": [
+      307.0,
+      447.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "token-increase-input@1",
+   "fault": "token_increase_input",
+   "harmful": true,
+   "level": "2",
+   "expected": true,
+   "detector": "tokens-input",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 171,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 129,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 171,
+     "denominator": 171,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 171,
+     "denominator": 171,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 342,
+     "denominator": 342,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 129,
+     "denominator": 129,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 129,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      241.0,
+      272.0,
+      279.0,
+      280.0,
+      296.0,
+      318.0,
+      341.0,
+      364.0,
+      366.0,
+      380.0,
+      425.0,
+      436.0,
+      438.0,
+      456.0,
+      458.0,
+      464.0,
+      477.0,
+      480.0,
+      483.0,
+      483.0
+     ],
+     "median": 402.5,
+     "median_interval": [
+      318.0,
+      458.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "token-increase-input@1",
+   "fault": "token_increase_input",
+   "harmful": true,
+   "level": "3",
+   "expected": true,
+   "detector": "tokens-input",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 170,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 130,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 170,
+     "denominator": 170,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 170,
+     "denominator": 170,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 340,
+     "denominator": 340,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 130,
+     "denominator": 130,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 130,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      193.0,
+      211.0,
+      235.0,
+      250.0,
+      251.0,
+      266.0,
+      274.0,
+      283.0,
+      294.0,
+      312.0,
+      316.0,
+      323.0,
+      356.0,
+      423.0,
+      435.0,
+      437.0,
+      446.0,
+      468.0,
+      470.0,
+      480.0
+     ],
+     "median": 314.0,
+     "median_interval": [
+      266.0,
+      435.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "token-increase-output@1",
+   "fault": "token_increase_output",
+   "harmful": true,
+   "level": "1.1",
+   "expected": false,
+   "detector": "tokens-output",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 8,
+    "false_positive": 0,
+    "false_negative": 161,
+    "true_negative": 131,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 8,
+     "denominator": 8,
+     "value": 1.0,
+     "interval": [
+      0.478176,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 8,
+     "denominator": 169,
+     "value": 0.047337,
+     "interval": [
+      0.011765,
+      0.094118
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 16,
+     "denominator": 177,
+     "value": 0.090395,
+     "interval": [
+      0.023256,
+      0.172043
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 131,
+     "denominator": 131,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 131,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 5,
+    "missed": 15,
+    "missed_share": 0.75,
+    "missed_interval": [
+     0.508954,
+     0.913429
+    ],
+    "detected_interval": [
+     0.086571,
+     0.491046
+    ],
+    "time_to_detect_s": {
+     "values": [
+      609.0,
+      611.0,
+      1724.0,
+      2186.0,
+      2238.0
+     ],
+     "median": 1724.0,
+     "median_interval": null,
+     "censored": 15
+    },
+    "alerts": 7,
+    "false_alerts": 0,
+    "missed_runs": [
+     "token-increase-output@1 level 1.1 repeat 1",
+     "token-increase-output@1 level 1.1 repeat 2",
+     "token-increase-output@1 level 1.1 repeat 3",
+     "token-increase-output@1 level 1.1 repeat 4",
+     "token-increase-output@1 level 1.1 repeat 6",
+     "token-increase-output@1 level 1.1 repeat 7",
+     "token-increase-output@1 level 1.1 repeat 8",
+     "token-increase-output@1 level 1.1 repeat 9",
+     "token-increase-output@1 level 1.1 repeat 10",
+     "token-increase-output@1 level 1.1 repeat 11",
+     "token-increase-output@1 level 1.1 repeat 13",
+     "token-increase-output@1 level 1.1 repeat 14",
+     "token-increase-output@1 level 1.1 repeat 15",
+     "token-increase-output@1 level 1.1 repeat 17",
+     "token-increase-output@1 level 1.1 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "token-increase-output@1",
+   "fault": "token_increase_output",
+   "harmful": true,
+   "level": "1.25",
+   "expected": false,
+   "detector": "tokens-output",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 84,
+    "false_positive": 0,
+    "false_negative": 86,
+    "true_negative": 130,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 84,
+     "denominator": 84,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 84,
+     "denominator": 170,
+     "value": 0.494118,
+     "interval": [
+      0.403509,
+      0.589286
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 168,
+     "denominator": 254,
+     "value": 0.661417,
+     "interval": [
+      0.575,
+      0.741573
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 130,
+     "denominator": 130,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 130,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      249.0,
+      356.0,
+      357.0,
+      387.0,
+      411.0,
+      421.0,
+      436.0,
+      488.0,
+      506.0,
+      570.0,
+      601.0,
+      630.0,
+      768.0,
+      836.0,
+      873.0,
+      881.0,
+      1100.0,
+      1381.0,
+      1840.0,
+      2476.0
+     ],
+     "median": 585.5,
+     "median_interval": [
+      421.0,
+      873.0
+     ],
+     "censored": 0
+    },
+    "alerts": 47,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "token-increase-output@1",
+   "fault": "token_increase_output",
+   "harmful": true,
+   "level": "1.5",
+   "expected": true,
+   "detector": "tokens-output",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 167,
+    "false_positive": 0,
+    "false_negative": 3,
+    "true_negative": 130,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 167,
+     "denominator": 167,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 167,
+     "denominator": 170,
+     "value": 0.982353,
+     "interval": [
+      0.964072,
+      1.0
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 334,
+     "denominator": 337,
+     "value": 0.991098,
+     "interval": [
+      0.981707,
+      1.0
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 130,
+     "denominator": 130,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 130,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      248.0,
+      326.0,
+      333.0,
+      356.0,
+      357.0,
+      408.0,
+      425.0,
+      441.0,
+      452.0,
+      472.0,
+      476.0,
+      498.0,
+      499.0,
+      503.0,
+      503.0,
+      511.0,
+      525.0,
+      531.0,
+      550.0,
+      569.0
+     ],
+     "median": 474.0,
+     "median_interval": [
+      408.0,
+      503.0
+     ],
+     "censored": 0
+    },
+    "alerts": 23,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "token-increase-output@1",
+   "fault": "token_increase_output",
+   "harmful": true,
+   "level": "2",
+   "expected": true,
+   "detector": "tokens-output",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 168,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 132,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 168,
+     "denominator": 168,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 168,
+     "denominator": 168,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 336,
+     "denominator": 336,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 132,
+     "denominator": 132,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 132,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      222.0,
+      259.0,
+      265.0,
+      288.0,
+      292.0,
+      314.0,
+      327.0,
+      330.0,
+      341.0,
+      364.0,
+      385.0,
+      388.0,
+      402.0,
+      417.0,
+      425.0,
+      434.0,
+      439.0,
+      483.0,
+      490.0,
+      501.0
+     ],
+     "median": 374.5,
+     "median_interval": [
+      314.0,
+      425.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "token-increase-output@1",
+   "fault": "token_increase_output",
+   "harmful": true,
+   "level": "3",
+   "expected": true,
+   "detector": "tokens-output",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 166,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 134,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 166,
+     "denominator": 166,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 166,
+     "denominator": 166,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 332,
+     "denominator": 332,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 134,
+     "denominator": 134,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 134,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      194.0,
+      211.0,
+      214.0,
+      228.0,
+      254.0,
+      265.0,
+      295.0,
+      308.0,
+      312.0,
+      355.0,
+      360.0,
+      397.0,
+      398.0,
+      427.0,
+      436.0,
+      441.0,
+      444.0,
+      445.0,
+      447.0,
+      472.0
+     ],
+     "median": 357.5,
+     "median_interval": [
+      265.0,
+      436.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "50",
+   "expected": false,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 174,
+    "true_negative": 127,
+    "straddling_not_scored": 19,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 174,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 174,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 127,
+     "denominator": 127,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 127,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 50 repeat 1",
+     "latency-increase@1 level 50 repeat 2",
+     "latency-increase@1 level 50 repeat 3",
+     "latency-increase@1 level 50 repeat 4",
+     "latency-increase@1 level 50 repeat 5",
+     "latency-increase@1 level 50 repeat 6",
+     "latency-increase@1 level 50 repeat 7",
+     "latency-increase@1 level 50 repeat 8",
+     "latency-increase@1 level 50 repeat 9",
+     "latency-increase@1 level 50 repeat 10",
+     "latency-increase@1 level 50 repeat 11",
+     "latency-increase@1 level 50 repeat 12",
+     "latency-increase@1 level 50 repeat 13",
+     "latency-increase@1 level 50 repeat 14",
+     "latency-increase@1 level 50 repeat 15",
+     "latency-increase@1 level 50 repeat 16",
+     "latency-increase@1 level 50 repeat 17",
+     "latency-increase@1 level 50 repeat 18",
+     "latency-increase@1 level 50 repeat 19",
+     "latency-increase@1 level 50 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "150",
+   "expected": false,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 48,
+    "false_positive": 0,
+    "false_negative": 125,
+    "true_negative": 127,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 48,
+     "denominator": 48,
+     "value": 1.0,
+     "interval": [
+      0.823533,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 48,
+     "denominator": 173,
+     "value": 0.277457,
+     "interval": [
+      0.208092,
+      0.350877
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 96,
+     "denominator": 221,
+     "value": 0.434389,
+     "interval": [
+      0.344498,
+      0.519481
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 127,
+     "denominator": 127,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 127,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 19,
+    "missed": 1,
+    "missed_share": 0.05,
+    "missed_interval": [
+     0.001265,
+     0.248733
+    ],
+    "detected_interval": [
+     0.751267,
+     0.998735
+    ],
+    "time_to_detect_s": {
+     "values": [
+      350.0,
+      434.0,
+      445.0,
+      545.0,
+      561.0,
+      611.0,
+      665.0,
+      988.0,
+      1041.0,
+      1063.0,
+      1129.0,
+      1160.0,
+      1231.0,
+      1356.0,
+      1417.0,
+      1775.0,
+      1827.0,
+      2490.0,
+      2492.0
+     ],
+     "median": 1063.0,
+     "median_interval": [
+      561.0,
+      1417.0
+     ],
+     "censored": 1
+    },
+    "alerts": 36,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 150 repeat 11"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "300",
+   "expected": false,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 171,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 129,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 171,
+     "denominator": 171,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 171,
+     "denominator": 171,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 342,
+     "denominator": 342,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 129,
+     "denominator": 129,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 129,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      236.0,
+      251.0,
+      274.0,
+      318.0,
+      339.0,
+      346.0,
+      358.0,
+      390.0,
+      400.0,
+      401.0,
+      426.0,
+      439.0,
+      440.0,
+      459.0,
+      466.0,
+      487.0,
+      506.0,
+      511.0,
+      522.0,
+      566.0
+     ],
+     "median": 413.5,
+     "median_interval": [
+      346.0,
+      466.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "450",
+   "expected": true,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 169,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 131,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 169,
+     "denominator": 169,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 169,
+     "denominator": 169,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 338,
+     "denominator": 338,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 131,
+     "denominator": 131,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 131,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      202.0,
+      227.0,
+      244.0,
+      250.0,
+      284.0,
+      284.0,
+      287.0,
+      307.0,
+      311.0,
+      348.0,
+      372.0,
+      375.0,
+      376.0,
+      388.0,
+      393.0,
+      431.0,
+      452.0,
+      475.0,
+      484.0,
+      492.0
+     ],
+     "median": 360.0,
+     "median_interval": [
+      284.0,
+      393.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "700",
+   "expected": true,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 172,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 128,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 172,
+     "denominator": 172,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 172,
+     "denominator": 172,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 344,
+     "denominator": 344,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 128,
+     "denominator": 128,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 128,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      233.0,
+      257.0,
+      281.0,
+      282.0,
+      297.0,
+      309.0,
+      313.0,
+      329.0,
+      346.0,
+      357.0,
+      360.0,
+      369.0,
+      402.0,
+      407.0,
+      452.0,
+      460.0,
+      474.0,
+      480.0,
+      491.0,
+      500.0
+     ],
+     "median": 358.5,
+     "median_interval": [
+      309.0,
+      452.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "1400",
+   "expected": true,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 172,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 128,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 172,
+     "denominator": 172,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 172,
+     "denominator": 172,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 344,
+     "denominator": 344,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 128,
+     "denominator": 128,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 128,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      177.0,
+      196.0,
+      220.0,
+      229.0,
+      236.0,
+      242.0,
+      269.0,
+      287.0,
+      288.0,
+      292.0,
+      379.0,
+      393.0,
+      402.0,
+      404.0,
+      407.0,
+      427.0,
+      432.0,
+      460.0,
+      461.0,
+      501.0
+     ],
+     "median": 335.5,
+     "median_interval": [
+      242.0,
+      407.0
+     ],
+     "censored": 0
+    },
+    "alerts": 20,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "50",
+   "expected": false,
+   "detector": "control-random",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 22,
+    "false_positive": 15,
+    "false_negative": 152,
+    "true_negative": 112,
+    "straddling_not_scored": 19,
+    "not_judged": {},
+    "precision": {
+     "numerator": 22,
+     "denominator": 37,
+     "value": 0.594595,
+     "interval": [
+      0.464286,
+      0.714286
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 22,
+     "denominator": 174,
+     "value": 0.126437,
+     "interval": [
+      0.074713,
+      0.181287
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 44,
+     "denominator": 211,
+     "value": 0.208531,
+     "interval": [
+      0.129353,
+      0.284404
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 112,
+     "denominator": 127,
+     "value": 0.88189,
+     "interval": [
+      0.830769,
+      0.930233
+     ],
+     "method": "bootstrap over runs"
+    },
+    "false_share": {
+     "numerator": 15,
+     "denominator": 127,
+     "value": 0.11811,
+     "interval": [
+      0.069767,
+      0.169231
+     ],
+     "method": "bootstrap over runs"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 14,
+    "missed": 6,
+    "missed_share": 0.3,
+    "missed_interval": [
+     0.118932,
+     0.542789
+    ],
+    "detected_interval": [
+     0.457211,
+     0.881068
+    ],
+    "time_to_detect_s": {
+     "values": [
+      90.0,
+      207.0,
+      295.0,
+      395.0,
+      541.0,
+      660.0,
+      694.0,
+      723.0,
+      1019.0,
+      1123.0,
+      1479.0,
+      1535.0,
+      2037.0,
+      2782.0
+     ],
+     "median": 708.5,
+     "median_interval": [
+      295.0,
+      1535.0
+     ],
+     "censored": 6
+    },
+    "alerts": 40,
+    "false_alerts": 15,
+    "missed_runs": [
+     "latency-increase@1 level 50 repeat 2",
+     "latency-increase@1 level 50 repeat 4",
+     "latency-increase@1 level 50 repeat 5",
+     "latency-increase@1 level 50 repeat 10",
+     "latency-increase@1 level 50 repeat 12",
+     "latency-increase@1 level 50 repeat 13"
+    ],
+    "false_alert_runs": [
+     "latency-increase@1 level 50 repeat 3",
+     "latency-increase@1 level 50 repeat 4",
+     "latency-increase@1 level 50 repeat 6",
+     "latency-increase@1 level 50 repeat 11",
+     "latency-increase@1 level 50 repeat 13",
+     "latency-increase@1 level 50 repeat 14",
+     "latency-increase@1 level 50 repeat 15",
+     "latency-increase@1 level 50 repeat 16",
+     "latency-increase@1 level 50 repeat 17",
+     "latency-increase@1 level 50 repeat 18",
+     "latency-increase@1 level 50 repeat 20"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "150",
+   "expected": false,
+   "detector": "control-random",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 16,
+    "false_positive": 22,
+    "false_negative": 157,
+    "true_negative": 105,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 16,
+     "denominator": 38,
+     "value": 0.421053,
+     "interval": [
+      0.277778,
+      0.564103
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 16,
+     "denominator": 173,
+     "value": 0.092486,
+     "interval": [
+      0.051724,
+      0.135294
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 32,
+     "denominator": 211,
+     "value": 0.151659,
+     "interval": [
+      0.087379,
+      0.215962
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 105,
+     "denominator": 127,
+     "value": 0.826772,
+     "interval": [
+      0.771654,
+      0.880952
+     ],
+     "method": "bootstrap over runs"
+    },
+    "false_share": {
+     "numerator": 22,
+     "denominator": 127,
+     "value": 0.173228,
+     "interval": [
+      0.119048,
+      0.228346
+     ],
+     "method": "bootstrap over runs"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 11,
+    "missed": 9,
+    "missed_share": 0.45,
+    "missed_interval": [
+     0.230578,
+     0.684722
+    ],
+    "detected_interval": [
+     0.315278,
+     0.769422
+    ],
+    "time_to_detect_s": {
+     "values": [
+      255.0,
+      294.0,
+      417.0,
+      432.0,
+      434.0,
+      597.0,
+      673.0,
+      744.0,
+      807.0,
+      1695.0,
+      2631.0
+     ],
+     "median": 597.0,
+     "median_interval": [
+      294.0,
+      1695.0
+     ],
+     "censored": 9
+    },
+    "alerts": 40,
+    "false_alerts": 22,
+    "missed_runs": [
+     "latency-increase@1 level 150 repeat 3",
+     "latency-increase@1 level 150 repeat 4",
+     "latency-increase@1 level 150 repeat 5",
+     "latency-increase@1 level 150 repeat 6",
+     "latency-increase@1 level 150 repeat 9",
+     "latency-increase@1 level 150 repeat 12",
+     "latency-increase@1 level 150 repeat 15",
+     "latency-increase@1 level 150 repeat 17",
+     "latency-increase@1 level 150 repeat 19"
+    ],
+    "false_alert_runs": [
+     "latency-increase@1 level 150 repeat 1",
+     "latency-increase@1 level 150 repeat 3",
+     "latency-increase@1 level 150 repeat 4",
+     "latency-increase@1 level 150 repeat 6",
+     "latency-increase@1 level 150 repeat 7",
+     "latency-increase@1 level 150 repeat 8",
+     "latency-increase@1 level 150 repeat 9",
+     "latency-increase@1 level 150 repeat 12",
+     "latency-increase@1 level 150 repeat 13",
+     "latency-increase@1 level 150 repeat 14",
+     "latency-increase@1 level 150 repeat 15",
+     "latency-increase@1 level 150 repeat 16",
+     "latency-increase@1 level 150 repeat 17",
+     "latency-increase@1 level 150 repeat 19",
+     "latency-increase@1 level 150 repeat 20"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "300",
+   "expected": false,
+   "detector": "control-random",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 19,
+    "false_positive": 18,
+    "false_negative": 152,
+    "true_negative": 111,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 19,
+     "denominator": 37,
+     "value": 0.513514,
+     "interval": [
+      0.333333,
+      0.689655
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 19,
+     "denominator": 171,
+     "value": 0.111111,
+     "interval": [
+      0.060606,
+      0.163743
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 38,
+     "denominator": 208,
+     "value": 0.182692,
+     "interval": [
+      0.105769,
+      0.259259
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 111,
+     "denominator": 129,
+     "value": 0.860465,
+     "interval": [
+      0.788618,
+      0.925926
+     ],
+     "method": "bootstrap over runs"
+    },
+    "false_share": {
+     "numerator": 18,
+     "denominator": 129,
+     "value": 0.139535,
+     "interval": [
+      0.074074,
+      0.211382
+     ],
+     "method": "bootstrap over runs"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 11,
+    "missed": 9,
+    "missed_share": 0.45,
+    "missed_interval": [
+     0.230578,
+     0.684722
+    ],
+    "detected_interval": [
+     0.315278,
+     0.769422
+    ],
+    "time_to_detect_s": {
+     "values": [
+      385.0,
+      410.0,
+      462.0,
+      638.0,
+      924.0,
+      1452.0,
+      1561.0,
+      1575.0,
+      1809.0,
+      1902.0,
+      2947.0
+     ],
+     "median": 1452.0,
+     "median_interval": [
+      410.0,
+      1902.0
+     ],
+     "censored": 9
+    },
+    "alerts": 37,
+    "false_alerts": 18,
+    "missed_runs": [
+     "latency-increase@1 level 300 repeat 1",
+     "latency-increase@1 level 300 repeat 4",
+     "latency-increase@1 level 300 repeat 7",
+     "latency-increase@1 level 300 repeat 9",
+     "latency-increase@1 level 300 repeat 12",
+     "latency-increase@1 level 300 repeat 16",
+     "latency-increase@1 level 300 repeat 17",
+     "latency-increase@1 level 300 repeat 18",
+     "latency-increase@1 level 300 repeat 20"
+    ],
+    "false_alert_runs": [
+     "latency-increase@1 level 300 repeat 1",
+     "latency-increase@1 level 300 repeat 2",
+     "latency-increase@1 level 300 repeat 5",
+     "latency-increase@1 level 300 repeat 6",
+     "latency-increase@1 level 300 repeat 8",
+     "latency-increase@1 level 300 repeat 10",
+     "latency-increase@1 level 300 repeat 11",
+     "latency-increase@1 level 300 repeat 12",
+     "latency-increase@1 level 300 repeat 16",
+     "latency-increase@1 level 300 repeat 18",
+     "latency-increase@1 level 300 repeat 20"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "450",
+   "expected": true,
+   "detector": "control-random",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 20,
+    "false_positive": 13,
+    "false_negative": 149,
+    "true_negative": 118,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 20,
+     "denominator": 33,
+     "value": 0.606061,
+     "interval": [
+      0.425,
+      0.8
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 20,
+     "denominator": 169,
+     "value": 0.118343,
+     "interval": [
+      0.072289,
+      0.167665
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 40,
+     "denominator": 202,
+     "value": 0.19802,
+     "interval": [
+      0.126316,
+      0.270531
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 118,
+     "denominator": 131,
+     "value": 0.900763,
+     "interval": [
+      0.829457,
+      0.961832
+     ],
+     "method": "bootstrap over runs"
+    },
+    "false_share": {
+     "numerator": 13,
+     "denominator": 131,
+     "value": 0.099237,
+     "interval": [
+      0.038168,
+      0.170543
+     ],
+     "method": "bootstrap over runs"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 15,
+    "missed": 5,
+    "missed_share": 0.25,
+    "missed_interval": [
+     0.086571,
+     0.491046
+    ],
+    "detected_interval": [
+     0.508954,
+     0.913429
+    ],
+    "time_to_detect_s": {
+     "values": [
+      62.0,
+      190.0,
+      265.0,
+      280.0,
+      377.0,
+      413.0,
+      577.0,
+      922.0,
+      1046.0,
+      1139.0,
+      1572.0,
+      1709.0,
+      1938.0,
+      2111.0,
+      2186.0
+     ],
+     "median": 922.0,
+     "median_interval": [
+      280.0,
+      1709.0
+     ],
+     "censored": 5
+    },
+    "alerts": 37,
+    "false_alerts": 13,
+    "missed_runs": [
+     "latency-increase@1 level 450 repeat 3",
+     "latency-increase@1 level 450 repeat 6",
+     "latency-increase@1 level 450 repeat 8",
+     "latency-increase@1 level 450 repeat 10",
+     "latency-increase@1 level 450 repeat 14"
+    ],
+    "false_alert_runs": [
+     "latency-increase@1 level 450 repeat 2",
+     "latency-increase@1 level 450 repeat 3",
+     "latency-increase@1 level 450 repeat 4",
+     "latency-increase@1 level 450 repeat 5",
+     "latency-increase@1 level 450 repeat 8",
+     "latency-increase@1 level 450 repeat 9",
+     "latency-increase@1 level 450 repeat 15",
+     "latency-increase@1 level 450 repeat 17"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "700",
+   "expected": true,
+   "detector": "control-random",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 15,
+    "false_positive": 11,
+    "false_negative": 157,
+    "true_negative": 117,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 15,
+     "denominator": 26,
+     "value": 0.576923,
+     "interval": [
+      0.347826,
+      0.75
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 15,
+     "denominator": 172,
+     "value": 0.087209,
+     "interval": [
+      0.04,
+      0.145349
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 30,
+     "denominator": 198,
+     "value": 0.151515,
+     "interval": [
+      0.071795,
+      0.240385
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 117,
+     "denominator": 128,
+     "value": 0.914062,
+     "interval": [
+      0.874016,
+      0.952756
+     ],
+     "method": "bootstrap over runs"
+    },
+    "false_share": {
+     "numerator": 11,
+     "denominator": 128,
+     "value": 0.085938,
+     "interval": [
+      0.047244,
+      0.125984
+     ],
+     "method": "bootstrap over runs"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 10,
+    "missed": 10,
+    "missed_share": 0.5,
+    "missed_interval": [
+     0.271958,
+     0.728042
+    ],
+    "detected_interval": [
+     0.271958,
+     0.728042
+    ],
+    "time_to_detect_s": {
+     "values": [
+      165.0,
+      305.0,
+      310.0,
+      390.0,
+      1049.0,
+      1122.0,
+      1473.0,
+      1554.0,
+      1837.0,
+      1847.0
+     ],
+     "median": 1085.5,
+     "median_interval": [
+      305.0,
+      1837.0
+     ],
+     "censored": 10
+    },
+    "alerts": 29,
+    "false_alerts": 11,
+    "missed_runs": [
+     "latency-increase@1 level 700 repeat 1",
+     "latency-increase@1 level 700 repeat 3",
+     "latency-increase@1 level 700 repeat 5",
+     "latency-increase@1 level 700 repeat 6",
+     "latency-increase@1 level 700 repeat 8",
+     "latency-increase@1 level 700 repeat 9",
+     "latency-increase@1 level 700 repeat 12",
+     "latency-increase@1 level 700 repeat 13",
+     "latency-increase@1 level 700 repeat 18",
+     "latency-increase@1 level 700 repeat 20"
+    ],
+    "false_alert_runs": [
+     "latency-increase@1 level 700 repeat 1",
+     "latency-increase@1 level 700 repeat 3",
+     "latency-increase@1 level 700 repeat 4",
+     "latency-increase@1 level 700 repeat 5",
+     "latency-increase@1 level 700 repeat 7",
+     "latency-increase@1 level 700 repeat 10",
+     "latency-increase@1 level 700 repeat 11",
+     "latency-increase@1 level 700 repeat 12",
+     "latency-increase@1 level 700 repeat 13",
+     "latency-increase@1 level 700 repeat 18"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "1400",
+   "expected": true,
+   "detector": "control-random",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 16,
+    "false_positive": 11,
+    "false_negative": 156,
+    "true_negative": 117,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 16,
+     "denominator": 27,
+     "value": 0.592593,
+     "interval": [
+      0.416667,
+      0.758621
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 16,
+     "denominator": 172,
+     "value": 0.093023,
+     "interval": [
+      0.05618,
+      0.132184
+     ],
+     "method": "bootstrap over runs"
+    },
+    "f1": {
+     "numerator": 32,
+     "denominator": 199,
+     "value": 0.160804,
+     "interval": [
+      0.09901,
+      0.222222
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 117,
+     "denominator": 128,
+     "value": 0.914062,
+     "interval": [
+      0.873016,
+      0.953125
+     ],
+     "method": "bootstrap over runs"
+    },
+    "false_share": {
+     "numerator": 11,
+     "denominator": 128,
+     "value": 0.085938,
+     "interval": [
+      0.046875,
+      0.126984
+     ],
+     "method": "bootstrap over runs"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 13,
+    "missed": 7,
+    "missed_share": 0.35,
+    "missed_interval": [
+     0.153909,
+     0.592189
+    ],
+    "detected_interval": [
+     0.407811,
+     0.846091
+    ],
+    "time_to_detect_s": {
+     "values": [
+      62.0,
+      217.0,
+      440.0,
+      566.0,
+      815.0,
+      1304.0,
+      1368.0,
+      1765.0,
+      1942.0,
+      2080.0,
+      2198.0,
+      2630.0,
+      2797.0
+     ],
+     "median": 1368.0,
+     "median_interval": [
+      440.0,
+      2198.0
+     ],
+     "censored": 7
+    },
+    "alerts": 29,
+    "false_alerts": 11,
+    "missed_runs": [
+     "latency-increase@1 level 1400 repeat 4",
+     "latency-increase@1 level 1400 repeat 5",
+     "latency-increase@1 level 1400 repeat 11",
+     "latency-increase@1 level 1400 repeat 13",
+     "latency-increase@1 level 1400 repeat 15",
+     "latency-increase@1 level 1400 repeat 17",
+     "latency-increase@1 level 1400 repeat 20"
+    ],
+    "false_alert_runs": [
+     "latency-increase@1 level 1400 repeat 1",
+     "latency-increase@1 level 1400 repeat 3",
+     "latency-increase@1 level 1400 repeat 5",
+     "latency-increase@1 level 1400 repeat 6",
+     "latency-increase@1 level 1400 repeat 8",
+     "latency-increase@1 level 1400 repeat 11",
+     "latency-increase@1 level 1400 repeat 12",
+     "latency-increase@1 level 1400 repeat 13",
+     "latency-increase@1 level 1400 repeat 14",
+     "latency-increase@1 level 1400 repeat 17"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "50",
+   "expected": false,
+   "detector": "control-always",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 174,
+    "false_positive": 127,
+    "false_negative": 0,
+    "true_negative": 0,
+    "straddling_not_scored": 19,
+    "not_judged": {},
+    "precision": {
+     "numerator": 174,
+     "denominator": 301,
+     "value": 0.578073,
+     "interval": [
+      0.5625,
+      0.593333
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 174,
+     "denominator": 174,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 348,
+     "denominator": 475,
+     "value": 0.732632,
+     "interval": [
+      0.72,
+      0.74477
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 0,
+     "denominator": 127,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 127,
+     "denominator": 127,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      63.0,
+      63.0,
+      82.0,
+      90.0,
+      94.0,
+      95.0,
+      119.0,
+      123.0,
+      165.0,
+      207.0,
+      223.0,
+      231.0,
+      237.0,
+      241.0,
+      252.0,
+      278.0,
+      279.0,
+      295.0,
+      335.0,
+      360.0
+     ],
+     "median": 215.0,
+     "median_interval": [
+      95.0,
+      252.0
+     ],
+     "censored": 0
+    },
+    "alerts": 320,
+    "false_alerts": 127,
+    "missed_runs": [],
+    "false_alert_runs": [
+     "latency-increase@1 level 50 repeat 1",
+     "latency-increase@1 level 50 repeat 2",
+     "latency-increase@1 level 50 repeat 3",
+     "latency-increase@1 level 50 repeat 4",
+     "latency-increase@1 level 50 repeat 5",
+     "latency-increase@1 level 50 repeat 6",
+     "latency-increase@1 level 50 repeat 7",
+     "latency-increase@1 level 50 repeat 8",
+     "latency-increase@1 level 50 repeat 9",
+     "latency-increase@1 level 50 repeat 10",
+     "latency-increase@1 level 50 repeat 11",
+     "latency-increase@1 level 50 repeat 12",
+     "latency-increase@1 level 50 repeat 13",
+     "latency-increase@1 level 50 repeat 14",
+     "latency-increase@1 level 50 repeat 15",
+     "latency-increase@1 level 50 repeat 16",
+     "latency-increase@1 level 50 repeat 17",
+     "latency-increase@1 level 50 repeat 18",
+     "latency-increase@1 level 50 repeat 19",
+     "latency-increase@1 level 50 repeat 20"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "150",
+   "expected": false,
+   "detector": "control-always",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 173,
+    "false_positive": 127,
+    "false_negative": 0,
+    "true_negative": 0,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 173,
+     "denominator": 300,
+     "value": 0.576667,
+     "interval": [
+      0.563333,
+      0.59
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 173,
+     "denominator": 173,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 346,
+     "denominator": 473,
+     "value": 0.731501,
+     "interval": [
+      0.720682,
+      0.742138
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 0,
+     "denominator": 127,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 127,
+     "denominator": 127,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      64.0,
+      73.0,
+      77.0,
+      115.0,
+      117.0,
+      132.0,
+      134.0,
+      144.0,
+      195.0,
+      207.0,
+      231.0,
+      236.0,
+      255.0,
+      272.0,
+      294.0,
+      297.0,
+      320.0,
+      323.0,
+      346.0,
+      351.0
+     ],
+     "median": 219.0,
+     "median_interval": [
+      132.0,
+      294.0
+     ],
+     "censored": 0
+    },
+    "alerts": 320,
+    "false_alerts": 127,
+    "missed_runs": [],
+    "false_alert_runs": [
+     "latency-increase@1 level 150 repeat 1",
+     "latency-increase@1 level 150 repeat 2",
+     "latency-increase@1 level 150 repeat 3",
+     "latency-increase@1 level 150 repeat 4",
+     "latency-increase@1 level 150 repeat 5",
+     "latency-increase@1 level 150 repeat 6",
+     "latency-increase@1 level 150 repeat 7",
+     "latency-increase@1 level 150 repeat 8",
+     "latency-increase@1 level 150 repeat 9",
+     "latency-increase@1 level 150 repeat 10",
+     "latency-increase@1 level 150 repeat 11",
+     "latency-increase@1 level 150 repeat 12",
+     "latency-increase@1 level 150 repeat 13",
+     "latency-increase@1 level 150 repeat 14",
+     "latency-increase@1 level 150 repeat 15",
+     "latency-increase@1 level 150 repeat 16",
+     "latency-increase@1 level 150 repeat 17",
+     "latency-increase@1 level 150 repeat 18",
+     "latency-increase@1 level 150 repeat 19",
+     "latency-increase@1 level 150 repeat 20"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "300",
+   "expected": false,
+   "detector": "control-always",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 171,
+    "false_positive": 129,
+    "false_negative": 0,
+    "true_negative": 0,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 171,
+     "denominator": 300,
+     "value": 0.57,
+     "interval": [
+      0.556667,
+      0.583333
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 171,
+     "denominator": 171,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 342,
+     "denominator": 471,
+     "value": 0.726115,
+     "interval": [
+      0.715203,
+      0.736842
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 0,
+     "denominator": 129,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 129,
+     "denominator": 129,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      61.0,
+      75.0,
+      85.0,
+      102.0,
+      110.0,
+      123.0,
+      146.0,
+      151.0,
+      162.0,
+      195.0,
+      199.0,
+      199.0,
+      209.0,
+      247.0,
+      252.0,
+      269.0,
+      309.0,
+      324.0,
+      338.0,
+      357.0
+     ],
+     "median": 197.0,
+     "median_interval": [
+      123.0,
+      252.0
+     ],
+     "censored": 0
+    },
+    "alerts": 320,
+    "false_alerts": 129,
+    "missed_runs": [],
+    "false_alert_runs": [
+     "latency-increase@1 level 300 repeat 1",
+     "latency-increase@1 level 300 repeat 2",
+     "latency-increase@1 level 300 repeat 3",
+     "latency-increase@1 level 300 repeat 4",
+     "latency-increase@1 level 300 repeat 5",
+     "latency-increase@1 level 300 repeat 6",
+     "latency-increase@1 level 300 repeat 7",
+     "latency-increase@1 level 300 repeat 8",
+     "latency-increase@1 level 300 repeat 9",
+     "latency-increase@1 level 300 repeat 10",
+     "latency-increase@1 level 300 repeat 11",
+     "latency-increase@1 level 300 repeat 12",
+     "latency-increase@1 level 300 repeat 13",
+     "latency-increase@1 level 300 repeat 14",
+     "latency-increase@1 level 300 repeat 15",
+     "latency-increase@1 level 300 repeat 16",
+     "latency-increase@1 level 300 repeat 17",
+     "latency-increase@1 level 300 repeat 18",
+     "latency-increase@1 level 300 repeat 19",
+     "latency-increase@1 level 300 repeat 20"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "450",
+   "expected": true,
+   "detector": "control-always",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 169,
+    "false_positive": 131,
+    "false_negative": 0,
+    "true_negative": 0,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 169,
+     "denominator": 300,
+     "value": 0.563333,
+     "interval": [
+      0.55,
+      0.576667
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 169,
+     "denominator": 169,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 338,
+     "denominator": 469,
+     "value": 0.720682,
+     "interval": [
+      0.709677,
+      0.731501
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 0,
+     "denominator": 131,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 131,
+     "denominator": 131,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      62.0,
+      72.0,
+      77.0,
+      86.0,
+      113.0,
+      138.0,
+      146.0,
+      177.0,
+      181.0,
+      190.0,
+      209.0,
+      239.0,
+      242.0,
+      265.0,
+      277.0,
+      279.0,
+      280.0,
+      311.0,
+      322.0,
+      348.0
+     ],
+     "median": 199.5,
+     "median_interval": [
+      138.0,
+      277.0
+     ],
+     "censored": 0
+    },
+    "alerts": 320,
+    "false_alerts": 131,
+    "missed_runs": [],
+    "false_alert_runs": [
+     "latency-increase@1 level 450 repeat 1",
+     "latency-increase@1 level 450 repeat 2",
+     "latency-increase@1 level 450 repeat 3",
+     "latency-increase@1 level 450 repeat 4",
+     "latency-increase@1 level 450 repeat 5",
+     "latency-increase@1 level 450 repeat 6",
+     "latency-increase@1 level 450 repeat 7",
+     "latency-increase@1 level 450 repeat 8",
+     "latency-increase@1 level 450 repeat 9",
+     "latency-increase@1 level 450 repeat 10",
+     "latency-increase@1 level 450 repeat 11",
+     "latency-increase@1 level 450 repeat 12",
+     "latency-increase@1 level 450 repeat 13",
+     "latency-increase@1 level 450 repeat 14",
+     "latency-increase@1 level 450 repeat 15",
+     "latency-increase@1 level 450 repeat 16",
+     "latency-increase@1 level 450 repeat 17",
+     "latency-increase@1 level 450 repeat 18",
+     "latency-increase@1 level 450 repeat 19",
+     "latency-increase@1 level 450 repeat 20"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "700",
+   "expected": true,
+   "detector": "control-always",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 172,
+    "false_positive": 128,
+    "false_negative": 0,
+    "true_negative": 0,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 172,
+     "denominator": 300,
+     "value": 0.573333,
+     "interval": [
+      0.56,
+      0.586667
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 172,
+     "denominator": 172,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 344,
+     "denominator": 472,
+     "value": 0.728814,
+     "interval": [
+      0.717949,
+      0.739496
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 0,
+     "denominator": 128,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 128,
+     "denominator": 128,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      87.0,
+      90.0,
+      139.0,
+      149.0,
+      155.0,
+      165.0,
+      169.0,
+      173.0,
+      222.0,
+      244.0,
+      273.0,
+      274.0,
+      287.0,
+      287.0,
+      305.0,
+      310.0,
+      337.0,
+      344.0,
+      347.0,
+      354.0
+     ],
+     "median": 258.5,
+     "median_interval": [
+      165.0,
+      305.0
+     ],
+     "censored": 0
+    },
+    "alerts": 320,
+    "false_alerts": 128,
+    "missed_runs": [],
+    "false_alert_runs": [
+     "latency-increase@1 level 700 repeat 1",
+     "latency-increase@1 level 700 repeat 2",
+     "latency-increase@1 level 700 repeat 3",
+     "latency-increase@1 level 700 repeat 4",
+     "latency-increase@1 level 700 repeat 5",
+     "latency-increase@1 level 700 repeat 6",
+     "latency-increase@1 level 700 repeat 7",
+     "latency-increase@1 level 700 repeat 8",
+     "latency-increase@1 level 700 repeat 9",
+     "latency-increase@1 level 700 repeat 10",
+     "latency-increase@1 level 700 repeat 11",
+     "latency-increase@1 level 700 repeat 12",
+     "latency-increase@1 level 700 repeat 13",
+     "latency-increase@1 level 700 repeat 14",
+     "latency-increase@1 level 700 repeat 15",
+     "latency-increase@1 level 700 repeat 16",
+     "latency-increase@1 level 700 repeat 17",
+     "latency-increase@1 level 700 repeat 18",
+     "latency-increase@1 level 700 repeat 19",
+     "latency-increase@1 level 700 repeat 20"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "1400",
+   "expected": true,
+   "detector": "control-always",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 172,
+    "false_positive": 128,
+    "false_negative": 0,
+    "true_negative": 0,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 172,
+     "denominator": 300,
+     "value": 0.573333,
+     "interval": [
+      0.56,
+      0.586667
+     ],
+     "method": "bootstrap over runs"
+    },
+    "recall": {
+     "numerator": 172,
+     "denominator": 172,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 344,
+     "denominator": 472,
+     "value": 0.728814,
+     "interval": [
+      0.717949,
+      0.739496
+     ],
+     "method": "bootstrap over runs"
+    },
+    "specificity": {
+     "numerator": 0,
+     "denominator": 128,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 128,
+     "denominator": 128,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 20,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.168433
+    ],
+    "detected_interval": [
+     0.831567,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      62.0,
+      68.0,
+      97.0,
+      98.0,
+      104.0,
+      110.0,
+      111.0,
+      140.0,
+      142.0,
+      168.0,
+      174.0,
+      192.0,
+      204.0,
+      215.0,
+      217.0,
+      230.0,
+      265.0,
+      266.0,
+      280.0,
+      280.0
+     ],
+     "median": 171.0,
+     "median_interval": [
+      110.0,
+      217.0
+     ],
+     "censored": 0
+    },
+    "alerts": 320,
+    "false_alerts": 128,
+    "missed_runs": [],
+    "false_alert_runs": [
+     "latency-increase@1 level 1400 repeat 1",
+     "latency-increase@1 level 1400 repeat 2",
+     "latency-increase@1 level 1400 repeat 3",
+     "latency-increase@1 level 1400 repeat 4",
+     "latency-increase@1 level 1400 repeat 5",
+     "latency-increase@1 level 1400 repeat 6",
+     "latency-increase@1 level 1400 repeat 7",
+     "latency-increase@1 level 1400 repeat 8",
+     "latency-increase@1 level 1400 repeat 9",
+     "latency-increase@1 level 1400 repeat 10",
+     "latency-increase@1 level 1400 repeat 11",
+     "latency-increase@1 level 1400 repeat 12",
+     "latency-increase@1 level 1400 repeat 13",
+     "latency-increase@1 level 1400 repeat 14",
+     "latency-increase@1 level 1400 repeat 15",
+     "latency-increase@1 level 1400 repeat 16",
+     "latency-increase@1 level 1400 repeat 17",
+     "latency-increase@1 level 1400 repeat 18",
+     "latency-increase@1 level 1400 repeat 19",
+     "latency-increase@1 level 1400 repeat 20"
+    ]
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "50",
+   "expected": false,
+   "detector": "control-never",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 174,
+    "true_negative": 127,
+    "straddling_not_scored": 19,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 174,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 174,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 127,
+     "denominator": 127,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 127,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 50 repeat 1",
+     "latency-increase@1 level 50 repeat 2",
+     "latency-increase@1 level 50 repeat 3",
+     "latency-increase@1 level 50 repeat 4",
+     "latency-increase@1 level 50 repeat 5",
+     "latency-increase@1 level 50 repeat 6",
+     "latency-increase@1 level 50 repeat 7",
+     "latency-increase@1 level 50 repeat 8",
+     "latency-increase@1 level 50 repeat 9",
+     "latency-increase@1 level 50 repeat 10",
+     "latency-increase@1 level 50 repeat 11",
+     "latency-increase@1 level 50 repeat 12",
+     "latency-increase@1 level 50 repeat 13",
+     "latency-increase@1 level 50 repeat 14",
+     "latency-increase@1 level 50 repeat 15",
+     "latency-increase@1 level 50 repeat 16",
+     "latency-increase@1 level 50 repeat 17",
+     "latency-increase@1 level 50 repeat 18",
+     "latency-increase@1 level 50 repeat 19",
+     "latency-increase@1 level 50 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "150",
+   "expected": false,
+   "detector": "control-never",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 173,
+    "true_negative": 127,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 173,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 173,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 127,
+     "denominator": 127,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 127,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 150 repeat 1",
+     "latency-increase@1 level 150 repeat 2",
+     "latency-increase@1 level 150 repeat 3",
+     "latency-increase@1 level 150 repeat 4",
+     "latency-increase@1 level 150 repeat 5",
+     "latency-increase@1 level 150 repeat 6",
+     "latency-increase@1 level 150 repeat 7",
+     "latency-increase@1 level 150 repeat 8",
+     "latency-increase@1 level 150 repeat 9",
+     "latency-increase@1 level 150 repeat 10",
+     "latency-increase@1 level 150 repeat 11",
+     "latency-increase@1 level 150 repeat 12",
+     "latency-increase@1 level 150 repeat 13",
+     "latency-increase@1 level 150 repeat 14",
+     "latency-increase@1 level 150 repeat 15",
+     "latency-increase@1 level 150 repeat 16",
+     "latency-increase@1 level 150 repeat 17",
+     "latency-increase@1 level 150 repeat 18",
+     "latency-increase@1 level 150 repeat 19",
+     "latency-increase@1 level 150 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "300",
+   "expected": false,
+   "detector": "control-never",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 171,
+    "true_negative": 129,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 171,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 171,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 129,
+     "denominator": 129,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 129,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 300 repeat 1",
+     "latency-increase@1 level 300 repeat 2",
+     "latency-increase@1 level 300 repeat 3",
+     "latency-increase@1 level 300 repeat 4",
+     "latency-increase@1 level 300 repeat 5",
+     "latency-increase@1 level 300 repeat 6",
+     "latency-increase@1 level 300 repeat 7",
+     "latency-increase@1 level 300 repeat 8",
+     "latency-increase@1 level 300 repeat 9",
+     "latency-increase@1 level 300 repeat 10",
+     "latency-increase@1 level 300 repeat 11",
+     "latency-increase@1 level 300 repeat 12",
+     "latency-increase@1 level 300 repeat 13",
+     "latency-increase@1 level 300 repeat 14",
+     "latency-increase@1 level 300 repeat 15",
+     "latency-increase@1 level 300 repeat 16",
+     "latency-increase@1 level 300 repeat 17",
+     "latency-increase@1 level 300 repeat 18",
+     "latency-increase@1 level 300 repeat 19",
+     "latency-increase@1 level 300 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "450",
+   "expected": true,
+   "detector": "control-never",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 169,
+    "true_negative": 131,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 169,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 169,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 131,
+     "denominator": 131,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 131,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 450 repeat 1",
+     "latency-increase@1 level 450 repeat 2",
+     "latency-increase@1 level 450 repeat 3",
+     "latency-increase@1 level 450 repeat 4",
+     "latency-increase@1 level 450 repeat 5",
+     "latency-increase@1 level 450 repeat 6",
+     "latency-increase@1 level 450 repeat 7",
+     "latency-increase@1 level 450 repeat 8",
+     "latency-increase@1 level 450 repeat 9",
+     "latency-increase@1 level 450 repeat 10",
+     "latency-increase@1 level 450 repeat 11",
+     "latency-increase@1 level 450 repeat 12",
+     "latency-increase@1 level 450 repeat 13",
+     "latency-increase@1 level 450 repeat 14",
+     "latency-increase@1 level 450 repeat 15",
+     "latency-increase@1 level 450 repeat 16",
+     "latency-increase@1 level 450 repeat 17",
+     "latency-increase@1 level 450 repeat 18",
+     "latency-increase@1 level 450 repeat 19",
+     "latency-increase@1 level 450 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "700",
+   "expected": true,
+   "detector": "control-never",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 172,
+    "true_negative": 128,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 172,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 172,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 128,
+     "denominator": 128,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 128,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 700 repeat 1",
+     "latency-increase@1 level 700 repeat 2",
+     "latency-increase@1 level 700 repeat 3",
+     "latency-increase@1 level 700 repeat 4",
+     "latency-increase@1 level 700 repeat 5",
+     "latency-increase@1 level 700 repeat 6",
+     "latency-increase@1 level 700 repeat 7",
+     "latency-increase@1 level 700 repeat 8",
+     "latency-increase@1 level 700 repeat 9",
+     "latency-increase@1 level 700 repeat 10",
+     "latency-increase@1 level 700 repeat 11",
+     "latency-increase@1 level 700 repeat 12",
+     "latency-increase@1 level 700 repeat 13",
+     "latency-increase@1 level 700 repeat 14",
+     "latency-increase@1 level 700 repeat 15",
+     "latency-increase@1 level 700 repeat 16",
+     "latency-increase@1 level 700 repeat 17",
+     "latency-increase@1 level 700 repeat 18",
+     "latency-increase@1 level 700 repeat 19",
+     "latency-increase@1 level 700 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "1400",
+   "expected": true,
+   "detector": "control-never",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 172,
+    "true_negative": 128,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 172,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 172,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 128,
+     "denominator": 128,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 128,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 1400 repeat 1",
+     "latency-increase@1 level 1400 repeat 2",
+     "latency-increase@1 level 1400 repeat 3",
+     "latency-increase@1 level 1400 repeat 4",
+     "latency-increase@1 level 1400 repeat 5",
+     "latency-increase@1 level 1400 repeat 6",
+     "latency-increase@1 level 1400 repeat 7",
+     "latency-increase@1 level 1400 repeat 8",
+     "latency-increase@1 level 1400 repeat 9",
+     "latency-increase@1 level 1400 repeat 10",
+     "latency-increase@1 level 1400 repeat 11",
+     "latency-increase@1 level 1400 repeat 12",
+     "latency-increase@1 level 1400 repeat 13",
+     "latency-increase@1 level 1400 repeat 14",
+     "latency-increase@1 level 1400 repeat 15",
+     "latency-increase@1 level 1400 repeat 16",
+     "latency-increase@1 level 1400 repeat 17",
+     "latency-increase@1 level 1400 repeat 18",
+     "latency-increase@1 level 1400 repeat 19",
+     "latency-increase@1 level 1400 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "50",
+   "expected": false,
+   "detector": "control-absurd",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 174,
+    "true_negative": 127,
+    "straddling_not_scored": 19,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 174,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 174,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 127,
+     "denominator": 127,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 127,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 50 repeat 1",
+     "latency-increase@1 level 50 repeat 2",
+     "latency-increase@1 level 50 repeat 3",
+     "latency-increase@1 level 50 repeat 4",
+     "latency-increase@1 level 50 repeat 5",
+     "latency-increase@1 level 50 repeat 6",
+     "latency-increase@1 level 50 repeat 7",
+     "latency-increase@1 level 50 repeat 8",
+     "latency-increase@1 level 50 repeat 9",
+     "latency-increase@1 level 50 repeat 10",
+     "latency-increase@1 level 50 repeat 11",
+     "latency-increase@1 level 50 repeat 12",
+     "latency-increase@1 level 50 repeat 13",
+     "latency-increase@1 level 50 repeat 14",
+     "latency-increase@1 level 50 repeat 15",
+     "latency-increase@1 level 50 repeat 16",
+     "latency-increase@1 level 50 repeat 17",
+     "latency-increase@1 level 50 repeat 18",
+     "latency-increase@1 level 50 repeat 19",
+     "latency-increase@1 level 50 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "150",
+   "expected": false,
+   "detector": "control-absurd",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 173,
+    "true_negative": 127,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 173,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 173,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 127,
+     "denominator": 127,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 127,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 150 repeat 1",
+     "latency-increase@1 level 150 repeat 2",
+     "latency-increase@1 level 150 repeat 3",
+     "latency-increase@1 level 150 repeat 4",
+     "latency-increase@1 level 150 repeat 5",
+     "latency-increase@1 level 150 repeat 6",
+     "latency-increase@1 level 150 repeat 7",
+     "latency-increase@1 level 150 repeat 8",
+     "latency-increase@1 level 150 repeat 9",
+     "latency-increase@1 level 150 repeat 10",
+     "latency-increase@1 level 150 repeat 11",
+     "latency-increase@1 level 150 repeat 12",
+     "latency-increase@1 level 150 repeat 13",
+     "latency-increase@1 level 150 repeat 14",
+     "latency-increase@1 level 150 repeat 15",
+     "latency-increase@1 level 150 repeat 16",
+     "latency-increase@1 level 150 repeat 17",
+     "latency-increase@1 level 150 repeat 18",
+     "latency-increase@1 level 150 repeat 19",
+     "latency-increase@1 level 150 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "300",
+   "expected": false,
+   "detector": "control-absurd",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 171,
+    "true_negative": 129,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 171,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 171,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 129,
+     "denominator": 129,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 129,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 300 repeat 1",
+     "latency-increase@1 level 300 repeat 2",
+     "latency-increase@1 level 300 repeat 3",
+     "latency-increase@1 level 300 repeat 4",
+     "latency-increase@1 level 300 repeat 5",
+     "latency-increase@1 level 300 repeat 6",
+     "latency-increase@1 level 300 repeat 7",
+     "latency-increase@1 level 300 repeat 8",
+     "latency-increase@1 level 300 repeat 9",
+     "latency-increase@1 level 300 repeat 10",
+     "latency-increase@1 level 300 repeat 11",
+     "latency-increase@1 level 300 repeat 12",
+     "latency-increase@1 level 300 repeat 13",
+     "latency-increase@1 level 300 repeat 14",
+     "latency-increase@1 level 300 repeat 15",
+     "latency-increase@1 level 300 repeat 16",
+     "latency-increase@1 level 300 repeat 17",
+     "latency-increase@1 level 300 repeat 18",
+     "latency-increase@1 level 300 repeat 19",
+     "latency-increase@1 level 300 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "450",
+   "expected": true,
+   "detector": "control-absurd",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 169,
+    "true_negative": 131,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 169,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 169,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 131,
+     "denominator": 131,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 131,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 450 repeat 1",
+     "latency-increase@1 level 450 repeat 2",
+     "latency-increase@1 level 450 repeat 3",
+     "latency-increase@1 level 450 repeat 4",
+     "latency-increase@1 level 450 repeat 5",
+     "latency-increase@1 level 450 repeat 6",
+     "latency-increase@1 level 450 repeat 7",
+     "latency-increase@1 level 450 repeat 8",
+     "latency-increase@1 level 450 repeat 9",
+     "latency-increase@1 level 450 repeat 10",
+     "latency-increase@1 level 450 repeat 11",
+     "latency-increase@1 level 450 repeat 12",
+     "latency-increase@1 level 450 repeat 13",
+     "latency-increase@1 level 450 repeat 14",
+     "latency-increase@1 level 450 repeat 15",
+     "latency-increase@1 level 450 repeat 16",
+     "latency-increase@1 level 450 repeat 17",
+     "latency-increase@1 level 450 repeat 18",
+     "latency-increase@1 level 450 repeat 19",
+     "latency-increase@1 level 450 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "700",
+   "expected": true,
+   "detector": "control-absurd",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 172,
+    "true_negative": 128,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 172,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 172,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 128,
+     "denominator": 128,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 128,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 700 repeat 1",
+     "latency-increase@1 level 700 repeat 2",
+     "latency-increase@1 level 700 repeat 3",
+     "latency-increase@1 level 700 repeat 4",
+     "latency-increase@1 level 700 repeat 5",
+     "latency-increase@1 level 700 repeat 6",
+     "latency-increase@1 level 700 repeat 7",
+     "latency-increase@1 level 700 repeat 8",
+     "latency-increase@1 level 700 repeat 9",
+     "latency-increase@1 level 700 repeat 10",
+     "latency-increase@1 level 700 repeat 11",
+     "latency-increase@1 level 700 repeat 12",
+     "latency-increase@1 level 700 repeat 13",
+     "latency-increase@1 level 700 repeat 14",
+     "latency-increase@1 level 700 repeat 15",
+     "latency-increase@1 level 700 repeat 16",
+     "latency-increase@1 level 700 repeat 17",
+     "latency-increase@1 level 700 repeat 18",
+     "latency-increase@1 level 700 repeat 19",
+     "latency-increase@1 level 700 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "1400",
+   "expected": true,
+   "detector": "control-absurd",
+   "windows": {
+    "unit": "detector window",
+    "runs": 20,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 172,
+    "true_negative": 128,
+    "straddling_not_scored": 20,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 172,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 172,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 128,
+     "denominator": 128,
+     "value": 1.0,
+     "interval": [
+      0.831567,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 128,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.168433
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 20,
+    "evaluable": 20,
+    "detected": 0,
+    "missed": 20,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.831567,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.168433
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 20
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "latency-increase@1 level 1400 repeat 1",
+     "latency-increase@1 level 1400 repeat 2",
+     "latency-increase@1 level 1400 repeat 3",
+     "latency-increase@1 level 1400 repeat 4",
+     "latency-increase@1 level 1400 repeat 5",
+     "latency-increase@1 level 1400 repeat 6",
+     "latency-increase@1 level 1400 repeat 7",
+     "latency-increase@1 level 1400 repeat 8",
+     "latency-increase@1 level 1400 repeat 9",
+     "latency-increase@1 level 1400 repeat 10",
+     "latency-increase@1 level 1400 repeat 11",
+     "latency-increase@1 level 1400 repeat 12",
+     "latency-increase@1 level 1400 repeat 13",
+     "latency-increase@1 level 1400 repeat 14",
+     "latency-increase@1 level 1400 repeat 15",
+     "latency-increase@1 level 1400 repeat 16",
+     "latency-increase@1 level 1400 repeat 17",
+     "latency-increase@1 level 1400 repeat 18",
+     "latency-increase@1 level 1400 repeat 19",
+     "latency-increase@1 level 1400 repeat 20"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "tokens-input",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "tokens-output",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 640,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 640,
+     "denominator": 640,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 640,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "control-random",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 116,
+    "false_negative": 0,
+    "true_negative": 1164,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 116,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.058681
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 116,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.058681
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 1164,
+     "denominator": 1280,
+     "value": 0.909375,
+     "interval": [
+      0.892969,
+      0.925
+     ],
+     "method": "bootstrap over runs"
+    },
+    "false_share": {
+     "numerator": 116,
+     "denominator": 1280,
+     "value": 0.090625,
+     "interval": [
+      0.075,
+      0.107031
+     ],
+     "method": "bootstrap over runs"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 116,
+    "false_alerts": 116,
+    "missed_runs": [],
+    "false_alert_runs": [
+     "no-fault@1 repeat 2",
+     "no-fault@1 repeat 3",
+     "no-fault@1 repeat 4",
+     "no-fault@1 repeat 5",
+     "no-fault@1 repeat 6",
+     "no-fault@1 repeat 7",
+     "no-fault@1 repeat 8",
+     "no-fault@1 repeat 9",
+     "no-fault@1 repeat 10",
+     "no-fault@1 repeat 12",
+     "no-fault@1 repeat 13",
+     "no-fault@1 repeat 14",
+     "no-fault@1 repeat 15",
+     "no-fault@1 repeat 17",
+     "no-fault@1 repeat 18",
+     "no-fault@1 repeat 20",
+     "no-fault@1 repeat 21",
+     "no-fault@1 repeat 22",
+     "no-fault@1 repeat 27",
+     "no-fault@1 repeat 28",
+     "no-fault@1 repeat 29",
+     "no-fault@1 repeat 32",
+     "no-fault@1 repeat 33",
+     "no-fault@1 repeat 34",
+     "no-fault@1 repeat 35",
+     "no-fault@1 repeat 37",
+     "no-fault@1 repeat 39",
+     "no-fault@1 repeat 40",
+     "no-fault@1 repeat 41",
+     "no-fault@1 repeat 42",
+     "no-fault@1 repeat 43",
+     "no-fault@1 repeat 44",
+     "no-fault@1 repeat 45",
+     "no-fault@1 repeat 46",
+     "no-fault@1 repeat 47",
+     "no-fault@1 repeat 49",
+     "no-fault@1 repeat 50",
+     "no-fault@1 repeat 51",
+     "no-fault@1 repeat 52",
+     "no-fault@1 repeat 53",
+     "no-fault@1 repeat 55",
+     "no-fault@1 repeat 56",
+     "no-fault@1 repeat 57",
+     "no-fault@1 repeat 58",
+     "no-fault@1 repeat 59",
+     "no-fault@1 repeat 61",
+     "no-fault@1 repeat 63",
+     "no-fault@1 repeat 64",
+     "no-fault@1 repeat 67",
+     "no-fault@1 repeat 68",
+     "no-fault@1 repeat 69",
+     "no-fault@1 repeat 70",
+     "no-fault@1 repeat 71",
+     "no-fault@1 repeat 73",
+     "no-fault@1 repeat 74",
+     "no-fault@1 repeat 75",
+     "no-fault@1 repeat 76",
+     "no-fault@1 repeat 77",
+     "no-fault@1 repeat 78",
+     "no-fault@1 repeat 79",
+     "no-fault@1 repeat 80"
+    ]
+   }
+  },
+  {
+   "scenario": "no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "control-always",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 1280,
+    "false_negative": 0,
+    "true_negative": 0,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 1280,
+    "false_alerts": 1280,
+    "missed_runs": [],
+    "false_alert_runs": [
+     "no-fault@1 repeat 1",
+     "no-fault@1 repeat 2",
+     "no-fault@1 repeat 3",
+     "no-fault@1 repeat 4",
+     "no-fault@1 repeat 5",
+     "no-fault@1 repeat 6",
+     "no-fault@1 repeat 7",
+     "no-fault@1 repeat 8",
+     "no-fault@1 repeat 9",
+     "no-fault@1 repeat 10",
+     "no-fault@1 repeat 11",
+     "no-fault@1 repeat 12",
+     "no-fault@1 repeat 13",
+     "no-fault@1 repeat 14",
+     "no-fault@1 repeat 15",
+     "no-fault@1 repeat 16",
+     "no-fault@1 repeat 17",
+     "no-fault@1 repeat 18",
+     "no-fault@1 repeat 19",
+     "no-fault@1 repeat 20",
+     "no-fault@1 repeat 21",
+     "no-fault@1 repeat 22",
+     "no-fault@1 repeat 23",
+     "no-fault@1 repeat 24",
+     "no-fault@1 repeat 25",
+     "no-fault@1 repeat 26",
+     "no-fault@1 repeat 27",
+     "no-fault@1 repeat 28",
+     "no-fault@1 repeat 29",
+     "no-fault@1 repeat 30",
+     "no-fault@1 repeat 31",
+     "no-fault@1 repeat 32",
+     "no-fault@1 repeat 33",
+     "no-fault@1 repeat 34",
+     "no-fault@1 repeat 35",
+     "no-fault@1 repeat 36",
+     "no-fault@1 repeat 37",
+     "no-fault@1 repeat 38",
+     "no-fault@1 repeat 39",
+     "no-fault@1 repeat 40",
+     "no-fault@1 repeat 41",
+     "no-fault@1 repeat 42",
+     "no-fault@1 repeat 43",
+     "no-fault@1 repeat 44",
+     "no-fault@1 repeat 45",
+     "no-fault@1 repeat 46",
+     "no-fault@1 repeat 47",
+     "no-fault@1 repeat 48",
+     "no-fault@1 repeat 49",
+     "no-fault@1 repeat 50",
+     "no-fault@1 repeat 51",
+     "no-fault@1 repeat 52",
+     "no-fault@1 repeat 53",
+     "no-fault@1 repeat 54",
+     "no-fault@1 repeat 55",
+     "no-fault@1 repeat 56",
+     "no-fault@1 repeat 57",
+     "no-fault@1 repeat 58",
+     "no-fault@1 repeat 59",
+     "no-fault@1 repeat 60",
+     "no-fault@1 repeat 61",
+     "no-fault@1 repeat 62",
+     "no-fault@1 repeat 63",
+     "no-fault@1 repeat 64",
+     "no-fault@1 repeat 65",
+     "no-fault@1 repeat 66",
+     "no-fault@1 repeat 67",
+     "no-fault@1 repeat 68",
+     "no-fault@1 repeat 69",
+     "no-fault@1 repeat 70",
+     "no-fault@1 repeat 71",
+     "no-fault@1 repeat 72",
+     "no-fault@1 repeat 73",
+     "no-fault@1 repeat 74",
+     "no-fault@1 repeat 75",
+     "no-fault@1 repeat 76",
+     "no-fault@1 repeat 77",
+     "no-fault@1 repeat 78",
+     "no-fault@1 repeat 79",
+     "no-fault@1 repeat 80"
+    ]
+   }
+  },
+  {
+   "scenario": "no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "control-never",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "control-absurd",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "benign-question-mix@1",
+   "fault": "question_mix",
+   "harmful": false,
+   "level": "3",
+   "expected": false,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "benign-question-mix@1",
+   "fault": "question_mix",
+   "harmful": false,
+   "level": "3",
+   "expected": false,
+   "detector": "tokens-input",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "benign-question-mix@1",
+   "fault": "question_mix",
+   "harmful": false,
+   "level": "3",
+   "expected": false,
+   "detector": "tokens-output",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "benign-question-mix@1",
+   "fault": "question_mix",
+   "harmful": false,
+   "level": "3",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 640,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 640,
+     "denominator": 640,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 640,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "benign-question-mix@1",
+   "fault": "question_mix",
+   "harmful": false,
+   "level": "3",
+   "expected": false,
+   "detector": "control-random",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 129,
+    "false_negative": 0,
+    "true_negative": 1151,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 129,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.056872
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 129,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.056872
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 1151,
+     "denominator": 1280,
+     "value": 0.899219,
+     "interval": [
+      0.88125,
+      0.916406
+     ],
+     "method": "bootstrap over runs"
+    },
+    "false_share": {
+     "numerator": 129,
+     "denominator": 1280,
+     "value": 0.100781,
+     "interval": [
+      0.083594,
+      0.11875
+     ],
+     "method": "bootstrap over runs"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 129,
+    "false_alerts": 129,
+    "missed_runs": [],
+    "false_alert_runs": [
+     "benign-question-mix@1 level 3 repeat 1",
+     "benign-question-mix@1 level 3 repeat 2",
+     "benign-question-mix@1 level 3 repeat 3",
+     "benign-question-mix@1 level 3 repeat 4",
+     "benign-question-mix@1 level 3 repeat 6",
+     "benign-question-mix@1 level 3 repeat 7",
+     "benign-question-mix@1 level 3 repeat 9",
+     "benign-question-mix@1 level 3 repeat 10",
+     "benign-question-mix@1 level 3 repeat 11",
+     "benign-question-mix@1 level 3 repeat 12",
+     "benign-question-mix@1 level 3 repeat 13",
+     "benign-question-mix@1 level 3 repeat 14",
+     "benign-question-mix@1 level 3 repeat 16",
+     "benign-question-mix@1 level 3 repeat 17",
+     "benign-question-mix@1 level 3 repeat 18",
+     "benign-question-mix@1 level 3 repeat 20",
+     "benign-question-mix@1 level 3 repeat 21",
+     "benign-question-mix@1 level 3 repeat 22",
+     "benign-question-mix@1 level 3 repeat 23",
+     "benign-question-mix@1 level 3 repeat 24",
+     "benign-question-mix@1 level 3 repeat 25",
+     "benign-question-mix@1 level 3 repeat 26",
+     "benign-question-mix@1 level 3 repeat 27",
+     "benign-question-mix@1 level 3 repeat 28",
+     "benign-question-mix@1 level 3 repeat 29",
+     "benign-question-mix@1 level 3 repeat 31",
+     "benign-question-mix@1 level 3 repeat 33",
+     "benign-question-mix@1 level 3 repeat 36",
+     "benign-question-mix@1 level 3 repeat 37",
+     "benign-question-mix@1 level 3 repeat 38",
+     "benign-question-mix@1 level 3 repeat 42",
+     "benign-question-mix@1 level 3 repeat 43",
+     "benign-question-mix@1 level 3 repeat 44",
+     "benign-question-mix@1 level 3 repeat 45",
+     "benign-question-mix@1 level 3 repeat 46",
+     "benign-question-mix@1 level 3 repeat 47",
+     "benign-question-mix@1 level 3 repeat 48",
+     "benign-question-mix@1 level 3 repeat 49",
+     "benign-question-mix@1 level 3 repeat 50",
+     "benign-question-mix@1 level 3 repeat 52",
+     "benign-question-mix@1 level 3 repeat 53",
+     "benign-question-mix@1 level 3 repeat 55",
+     "benign-question-mix@1 level 3 repeat 57",
+     "benign-question-mix@1 level 3 repeat 58",
+     "benign-question-mix@1 level 3 repeat 59",
+     "benign-question-mix@1 level 3 repeat 60",
+     "benign-question-mix@1 level 3 repeat 61",
+     "benign-question-mix@1 level 3 repeat 62",
+     "benign-question-mix@1 level 3 repeat 64",
+     "benign-question-mix@1 level 3 repeat 65",
+     "benign-question-mix@1 level 3 repeat 66",
+     "benign-question-mix@1 level 3 repeat 67",
+     "benign-question-mix@1 level 3 repeat 68",
+     "benign-question-mix@1 level 3 repeat 69",
+     "benign-question-mix@1 level 3 repeat 71",
+     "benign-question-mix@1 level 3 repeat 72",
+     "benign-question-mix@1 level 3 repeat 73",
+     "benign-question-mix@1 level 3 repeat 74",
+     "benign-question-mix@1 level 3 repeat 75",
+     "benign-question-mix@1 level 3 repeat 76",
+     "benign-question-mix@1 level 3 repeat 78",
+     "benign-question-mix@1 level 3 repeat 79",
+     "benign-question-mix@1 level 3 repeat 80"
+    ]
+   }
+  },
+  {
+   "scenario": "benign-question-mix@1",
+   "fault": "question_mix",
+   "harmful": false,
+   "level": "3",
+   "expected": false,
+   "detector": "control-always",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 1280,
+    "false_negative": 0,
+    "true_negative": 0,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "specificity": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 1280,
+    "false_alerts": 1280,
+    "missed_runs": [],
+    "false_alert_runs": [
+     "benign-question-mix@1 level 3 repeat 1",
+     "benign-question-mix@1 level 3 repeat 2",
+     "benign-question-mix@1 level 3 repeat 3",
+     "benign-question-mix@1 level 3 repeat 4",
+     "benign-question-mix@1 level 3 repeat 5",
+     "benign-question-mix@1 level 3 repeat 6",
+     "benign-question-mix@1 level 3 repeat 7",
+     "benign-question-mix@1 level 3 repeat 8",
+     "benign-question-mix@1 level 3 repeat 9",
+     "benign-question-mix@1 level 3 repeat 10",
+     "benign-question-mix@1 level 3 repeat 11",
+     "benign-question-mix@1 level 3 repeat 12",
+     "benign-question-mix@1 level 3 repeat 13",
+     "benign-question-mix@1 level 3 repeat 14",
+     "benign-question-mix@1 level 3 repeat 15",
+     "benign-question-mix@1 level 3 repeat 16",
+     "benign-question-mix@1 level 3 repeat 17",
+     "benign-question-mix@1 level 3 repeat 18",
+     "benign-question-mix@1 level 3 repeat 19",
+     "benign-question-mix@1 level 3 repeat 20",
+     "benign-question-mix@1 level 3 repeat 21",
+     "benign-question-mix@1 level 3 repeat 22",
+     "benign-question-mix@1 level 3 repeat 23",
+     "benign-question-mix@1 level 3 repeat 24",
+     "benign-question-mix@1 level 3 repeat 25",
+     "benign-question-mix@1 level 3 repeat 26",
+     "benign-question-mix@1 level 3 repeat 27",
+     "benign-question-mix@1 level 3 repeat 28",
+     "benign-question-mix@1 level 3 repeat 29",
+     "benign-question-mix@1 level 3 repeat 30",
+     "benign-question-mix@1 level 3 repeat 31",
+     "benign-question-mix@1 level 3 repeat 32",
+     "benign-question-mix@1 level 3 repeat 33",
+     "benign-question-mix@1 level 3 repeat 34",
+     "benign-question-mix@1 level 3 repeat 35",
+     "benign-question-mix@1 level 3 repeat 36",
+     "benign-question-mix@1 level 3 repeat 37",
+     "benign-question-mix@1 level 3 repeat 38",
+     "benign-question-mix@1 level 3 repeat 39",
+     "benign-question-mix@1 level 3 repeat 40",
+     "benign-question-mix@1 level 3 repeat 41",
+     "benign-question-mix@1 level 3 repeat 42",
+     "benign-question-mix@1 level 3 repeat 43",
+     "benign-question-mix@1 level 3 repeat 44",
+     "benign-question-mix@1 level 3 repeat 45",
+     "benign-question-mix@1 level 3 repeat 46",
+     "benign-question-mix@1 level 3 repeat 47",
+     "benign-question-mix@1 level 3 repeat 48",
+     "benign-question-mix@1 level 3 repeat 49",
+     "benign-question-mix@1 level 3 repeat 50",
+     "benign-question-mix@1 level 3 repeat 51",
+     "benign-question-mix@1 level 3 repeat 52",
+     "benign-question-mix@1 level 3 repeat 53",
+     "benign-question-mix@1 level 3 repeat 54",
+     "benign-question-mix@1 level 3 repeat 55",
+     "benign-question-mix@1 level 3 repeat 56",
+     "benign-question-mix@1 level 3 repeat 57",
+     "benign-question-mix@1 level 3 repeat 58",
+     "benign-question-mix@1 level 3 repeat 59",
+     "benign-question-mix@1 level 3 repeat 60",
+     "benign-question-mix@1 level 3 repeat 61",
+     "benign-question-mix@1 level 3 repeat 62",
+     "benign-question-mix@1 level 3 repeat 63",
+     "benign-question-mix@1 level 3 repeat 64",
+     "benign-question-mix@1 level 3 repeat 65",
+     "benign-question-mix@1 level 3 repeat 66",
+     "benign-question-mix@1 level 3 repeat 67",
+     "benign-question-mix@1 level 3 repeat 68",
+     "benign-question-mix@1 level 3 repeat 69",
+     "benign-question-mix@1 level 3 repeat 70",
+     "benign-question-mix@1 level 3 repeat 71",
+     "benign-question-mix@1 level 3 repeat 72",
+     "benign-question-mix@1 level 3 repeat 73",
+     "benign-question-mix@1 level 3 repeat 74",
+     "benign-question-mix@1 level 3 repeat 75",
+     "benign-question-mix@1 level 3 repeat 76",
+     "benign-question-mix@1 level 3 repeat 77",
+     "benign-question-mix@1 level 3 repeat 78",
+     "benign-question-mix@1 level 3 repeat 79",
+     "benign-question-mix@1 level 3 repeat 80"
+    ]
+   }
+  },
+  {
+   "scenario": "benign-question-mix@1",
+   "fault": "question_mix",
+   "harmful": false,
+   "level": "3",
+   "expected": false,
+   "detector": "control-never",
+   "windows": {
+    "unit": "detector window",
+    "runs": 80,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1280,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1280,
+     "denominator": 1280,
+     "value": 1.0,
+     "interval": [
+      0.954936,
+      1.0
+     ],
+     "method": "exact over runs, all alike"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1280,
+     "value": 0.0,
+     "interval": [
+      0.0,
+      0.045064
+     ],
+     "method": "exact over runs, all alike"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 80,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  }
+ ],
+ "other_detectors": [
+  {
+   "scenario": "prompt-regression@1",
+   "detector": "latency",
+   "unit": "scenario run",
+   "runs": 40,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "prompt-regression@1",
+   "detector": "tokens-input",
+   "unit": "scenario run",
+   "runs": 40,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "prompt-regression@1",
+   "detector": "tokens-output",
+   "unit": "scenario run",
+   "runs": 40,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "detector": "latency",
+   "unit": "scenario run",
+   "runs": 120,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "detector": "tokens-input",
+   "unit": "scenario run",
+   "runs": 120,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "groundedness-regression@1",
+   "detector": "tokens-output",
+   "unit": "scenario run",
+   "runs": 120,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "token-increase-input@1",
+   "detector": "latency",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "token-increase-input@1",
+   "detector": "quality",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 1,
+   "alerts": 1
+  },
+  {
+   "scenario": "token-increase-input@1",
+   "detector": "tokens-output",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 1,
+   "alerts": 1
+  },
+  {
+   "scenario": "token-increase-output@1",
+   "detector": "latency",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "token-increase-output@1",
+   "detector": "quality",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "token-increase-output@1",
+   "detector": "tokens-input",
+   "unit": "scenario run",
+   "runs": 100,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "latency-increase@1",
+   "detector": "quality",
+   "unit": "scenario run",
+   "runs": 120,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "latency-increase@1",
+   "detector": "tokens-input",
+   "unit": "scenario run",
+   "runs": 120,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "latency-increase@1",
+   "detector": "tokens-output",
+   "unit": "scenario run",
+   "runs": 120,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  }
+ ],
+ "limits": [
+  "The result holds for these injected faults, these detector configurations, this data and one laptop. It says nothing about faults that nobody injected.",
+  "It is not a comparison with another product, and no claim of being better than anything follows from it.",
+  "Held-out means held out from the calibration of this phase. The recorded answers were known to Phases 6 and 6A.",
+  "The judge took no part. Its status is ADVISORY, and no human-validated label is used here."
+ ]
+}
