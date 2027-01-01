@@ -337,6 +337,7 @@ def run(settings: Settings, options: Options) -> Done:
     target = guard_folder(options.output)
     planned = tasks(chosen, scenarios, options.split)
     run_id = f"bench-{secrets.token_hex(6)}"
+    revision = commit(root)  # Before the ledger gets its line, which changes a tracked file.
     freeze = None
     with Server(settings, root):
         pass  # The database and the migrations work, before the ledger says that a run began.
@@ -350,7 +351,7 @@ def run(settings: Settings, options: Options) -> Done:
         set_id=chosen.set_id,
         set_version=chosen.set_version,
         set_sha256=chosen.sha256,
-        commit=commit(root),
+        commit=revision,
         engine_sha256=engine_hash(),
         freeze_sha256=freeze,
         planned_runs=len(planned),

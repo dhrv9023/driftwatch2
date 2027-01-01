@@ -388,6 +388,7 @@ def session_part(split: Split, output: Path, faults: int, reason: str | None) ->
     scenarios += [s for s in found if s.fault is not None][:faults]
     target = benchmark.guard_folder(output)
     run_id = f"bench-{secrets.token_hex(6)}"
+    revision = benchmark.commit(ROOT)  # Before the ledger changes a tracked file.
     freeze = None
     ready = wait_ready(f"session {split}")  # Before the ledger says that a run began.
     if split == "held_out":
@@ -401,7 +402,7 @@ def session_part(split: Split, output: Path, faults: int, reason: str | None) ->
         set_id=chosen.set_id,
         set_version=chosen.set_version,
         set_sha256=chosen.sha256,
-        commit=benchmark.commit(ROOT),
+        commit=revision,
         engine_sha256=engine_hash(),
         freeze_sha256=freeze,
         planned_runs=sum(len(records.planned(s, split)) for s in scenarios),
