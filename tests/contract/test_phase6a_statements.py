@@ -8,6 +8,7 @@ that is left out unless facts.json quotes it, and hours or free memory in the di
 import json
 
 import check_docs
+import detector_seed_sweep
 import phase6a_facts
 import pytest
 
@@ -137,3 +138,41 @@ def test_every_false_statement_of_phase_6a_is_noticed(
     assert before == set()
     assert old in check_docs._read(path)
     assert list(phase6a_facts.mistakes(_with(path, old, new)))
+
+
+# ----- after the audit of 2027-01-01
+
+
+def test_the_table_of_the_seeds_is_the_stored_one() -> None:
+    """Twelve seeds, the builder's first, and a worse figure in the record changes the table."""
+    stored = json.loads(check_docs._read(phase6a_facts.SEEDS))["seeds"]
+    assert tuple(stored) == detector_seed_sweep.SEEDS
+    assert len(stored) >= 10
+    for path in (phase6a_facts.RECORD, RES, REP):
+        assert phase6a_facts.seeds() in check_docs._read(path)
+    told = list(phase6a_facts.mistakes(_with(phase6a_facts.RECORD, "0 to 5", "0 to 2")))
+    assert any("table seeds" in mistake for mistake in told)
+
+
+def test_the_builders_seed_gives_the_stored_sweep() -> None:
+    seeds = json.loads(check_docs._read(phase6a_facts.SEEDS))["seeds"]
+    builder = seeds[detector_seed_sweep.BUILDER]
+    for name, one in phase6a_facts._raw("sweep.json")["detectors"].items():
+        assert builder[name] == {key: one["deciding"][key] for key in builder[name]}
+
+
+def test_the_gates_that_rest_on_the_live_runs_say_what_is_missing() -> None:
+    found = json.loads(check_docs._read(phase6a_facts.FACTS))["gates"]
+    limit = "no start conditions or power, memory and model samples were recorded"
+    told = {name for name, one in found.items() if limit in one["evidence"]}
+    assert told == {"6A-2", "6A-3", "6A-4", "6A-10"}
+    assert not any("state" in one and "closed" in one["state"] for one in found.values())
+
+
+def test_the_guide_says_what_no_detector_finds() -> None:
+    for sentence in (
+        "There is no detector for failed requests",
+        "The live detectors catch large faults only",
+        "Small prompt changes are not detected live",
+    ):
+        assert list(phase6a_facts.mistakes(_with(G, sentence, "x")))

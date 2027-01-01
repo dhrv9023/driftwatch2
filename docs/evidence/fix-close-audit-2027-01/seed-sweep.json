@@ -1,0 +1,367 @@
+{
+ "header": "evidence kind: fixture; recorded answers drawn again, no model was called",
+ "commit": "1ff9e87",
+ "runs_per_level": 1000,
+ "seeds": {
+  "driftwatch-6a-sweep-1": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.981,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.999,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.97,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 0.5,
+    "target_detected": 0.975,
+    "meets_criterion": true
+   }
+  },
+  "driftwatch-6a-seed-check-1": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.985,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 1,
+    "false_alert_rate_upper_95": 0.004735,
+    "target": 1.5,
+    "target_detected": 0.965,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 2,
+    "false_alert_rate_upper_95": 0.006282,
+    "target": 0.5,
+    "target_detected": 0.987,
+    "meets_criterion": true
+   }
+  },
+  "driftwatch-6a-seed-check-2": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.987,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.977,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 0.5,
+    "target_detected": 0.984,
+    "meets_criterion": true
+   }
+  },
+  "driftwatch-6a-seed-check-3": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.986,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.972,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 1,
+    "false_alert_rate_upper_95": 0.004735,
+    "target": 0.5,
+    "target_detected": 0.98,
+    "meets_criterion": true
+   }
+  },
+  "driftwatch-6a-seed-check-4": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.981,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 1,
+    "false_alert_rate_upper_95": 0.004735,
+    "target": 1.5,
+    "target_detected": 0.971,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 1,
+    "false_alert_rate_upper_95": 0.004735,
+    "target": 0.5,
+    "target_detected": 0.986,
+    "meets_criterion": true
+   }
+  },
+  "driftwatch-6a-seed-check-5": {
+   "latency": {
+    "false_alerts": 1,
+    "false_alert_rate_upper_95": 0.004735,
+    "target": 1.5,
+    "target_detected": 0.976,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.969,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 0.5,
+    "target_detected": 0.978,
+    "meets_criterion": true
+   }
+  },
+  "driftwatch-6a-seed-check-6": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.981,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.962,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 2,
+    "false_alert_rate_upper_95": 0.006282,
+    "target": 0.5,
+    "target_detected": 0.986,
+    "meets_criterion": true
+   }
+  },
+  "driftwatch-6a-seed-check-7": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.981,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 1,
+    "false_alert_rate_upper_95": 0.004735,
+    "target": 1.5,
+    "target_detected": 0.98,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 0.5,
+    "target_detected": 0.976,
+    "meets_criterion": true
+   }
+  },
+  "driftwatch-6a-seed-check-8": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.986,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.972,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 5,
+    "false_alert_rate_upper_95": 0.010484,
+    "target": 0.5,
+    "target_detected": 0.988,
+    "meets_criterion": false
+   }
+  },
+  "driftwatch-6a-seed-check-9": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.978,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 2,
+    "false_alert_rate_upper_95": 0.006282,
+    "target": 1.5,
+    "target_detected": 0.959,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 0.5,
+    "target_detected": 0.981,
+    "meets_criterion": true
+   }
+  },
+  "driftwatch-6a-seed-check-10": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.981,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.967,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 0.5,
+    "target_detected": 0.971,
+    "meets_criterion": true
+   }
+  },
+  "driftwatch-6a-seed-check-11": {
+   "latency": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.988,
+    "meets_criterion": true
+   },
+   "tokens-input": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 1.0,
+    "meets_criterion": true
+   },
+   "tokens-output": {
+    "false_alerts": 0,
+    "false_alert_rate_upper_95": 0.002991,
+    "target": 1.5,
+    "target_detected": 0.966,
+    "meets_criterion": true
+   },
+   "quality": {
+    "false_alerts": 1,
+    "false_alert_rate_upper_95": 0.004735,
+    "target": 0.5,
+    "target_detected": 0.991,
+    "meets_criterion": true
+   }
+  }
+ }
+}

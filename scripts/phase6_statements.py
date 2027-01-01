@@ -213,9 +213,14 @@ def _patterns(path: str, text: str, recorded: dict[str, Any]) -> Iterator[str]:
                 yield f"{path}: {match[0]!r}: the judge is ADVISORY, its labels are an AI's"
 
 
+def gate_map(recorded: dict[str, Any]) -> dict[str, str]:
+    """The state of each gate. The owner's record is the only source (P6-D40)."""
+    return dict(recorded["owner_gate_decisions"]["gates"])
+
+
 def _closed(path: str, line: str, recorded: dict[str, Any]) -> Iterator[str]:
     """How many gates are closed. An ADR and a plan may tell of another phase in another line."""
-    closed = sum(state.startswith("closed") for state in recorded["gates"].values())
+    closed = sum(state.startswith("closed") for state in gate_map(recorded).values())
     pattern = r"(?i)\b(\d+|no|one|all|every) gates? (?:is|are|was|were) closed\b"
     for told in re.findall(pattern, line):
         if told.lower() not in (str(closed), "no" if closed == 0 else ""):
@@ -228,7 +233,7 @@ _MET: Final = re.compile(r"\b(P6-\d+)(?: \w+)? is (not met|met|ready|limited|clo
 def _met(path: str, text: str, recorded: dict[str, Any]) -> Iterator[str]:
     """The state of a gate in a sentence. Results of a test keep what that test said."""
     for gate, told in _MET.findall(text):
-        known = {recorded["gate_states"][gate].split(":")[0], recorded["gates"][gate]}
+        known = {recorded["gate_states"][gate].split(":")[0], gate_map(recorded)[gate]}
         known |= {state for name, state in recorded["said"].get(path, []) if name == gate}
         if told not in known:
             yield f"{path}: {gate} is {', '.join(sorted(known))}, not {told}"
@@ -399,6 +404,8 @@ def mistakes(read: Read, facts: dict[str, Any], documents: tuple[str, ...]) -> I
         if not (ROOT / path).exists():
             continue
         text = read(path).replace("**", "")
+        for quotation in recorded["quotations"].get(path, []):
+            text = text.replace(quotation, "")
         yield from _patterns(path, text, recorded)
         yield from _met(path, text, recorded)
         yield from _bounds(path, text, facts["derived"])

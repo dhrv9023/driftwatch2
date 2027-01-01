@@ -10,7 +10,7 @@
 
 **Built, and measured as pre-registered; every criterion of the live measurements was met.** I1 (Compose profile): PASS, so the runner stays in the core profile. I2 (quiet on real traffic): no alert, and every window `ok`. I3 (staleness): shown 101 s after the stop, and fresh again 5 s after the start. Figures, invalid runs and limits: [results.md](results.md) sections 2 to 5.
 
-**This says "quiet here", not "false alerts are rare", and it says nothing about finding a fault.** The model repeats itself so exactly that the 24 windows of the token detectors hold two different patterns only. That small changes are found rests on the sweep with recorded answers. An independent audit and the owner's decision come next.
+**This says "quiet here", not "false alerts are rare", and it says nothing about finding a fault.** The model repeats itself so exactly that the 24 windows of the token detectors hold two different patterns only. That small changes are found rests on the sweep with recorded answers. An independent audit followed on 2027-01-01: section 15.
 
 ## 2. What was built
 
@@ -38,21 +38,21 @@ No dependency from outside, no image and no model was added. The event contract 
 
 ## 4. Gate matrix
 
-States: evidence ready, limited (evidence exists and a limit matters), evidence missing, not met, open. None of them decides a gate. Tests of each gate: [RTM](../../phase-6a/RTM.md), 75 rows. Files with their hashes: [manifest](MANIFEST.md).
+States: evidence ready, limited (evidence exists and a limit matters), evidence missing, not met, open. None of them decides a gate. Tests of each gate: [RTM](../../phase-6a/RTM.md), 78 rows. Files with their hashes: [manifest](MANIFEST.md).
 
 <!-- 6a:gates -->
 | Gate | State | Evidence |
 | --- | --- | --- |
 | 6A-1 | evidence ready | configuration files, tests; values set before the code |
-| 6A-2 | evidence ready | increase: tests, proof, sweep. Quiet: replay, and 24 of 24 live windows ok without an alert (I2) |
-| 6A-3 | evidence ready | increase: tests, proof, sweep; `unknown` and `estimated` left out and counted. Live: 24 of 24 windows ok for each detector, but only 2 different patterns among them |
-| 6A-4 | limited | tests, proof, sweep; live 12 of 12 windows ok. It compares words, finds a large drop only, and rests on 40 questions of which q21 to q40 are drafts that nobody reviewed; the judge is off and ADVISORY |
+| 6A-2 | evidence ready | increase: tests, proof, sweep. Quiet: replay, and 24 of 24 live windows ok without an alert (I2). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
+| 6A-3 | evidence ready | increase: tests, proof, sweep; `unknown` and `estimated` left out and counted. Live: 24 of 24 windows ok for each detector, but only 2 different patterns among them. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
+| 6A-4 | limited | tests, proof, sweep; live 12 of 12 windows ok. It compares words, finds a large drop only, and rests on 40 questions of which q21 to q40 are drafts that nobody reviewed; the judge is off and ADVISORY. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01. With one of twelve seeds of the sweep it does not meet the criterion (5 false alerts of 1,000) |
 | 6A-5 | evidence ready | tests of every state, proof with every service down, and the database refuses an `ok` without a baseline |
 | 6A-6 | evidence ready | statements recorded: none names the content; a database role that cannot read content is enough |
 | 6A-7 | evidence ready | migration, store, suppression, references, kill of the runner at each step |
 | 6A-8 | evidence ready | tests, proof, random queries |
 | 6A-9 | evidence ready | ADR-0023, still Proposed; test of the imports |
-| 6A-10 | evidence ready | tests, proof, and live: stale 101.2 s after the stop, fresh 5.1 s after the start (I3) |
+| 6A-10 | evidence ready | tests, proof, and live: stale 101.2 s after the stop, fresh 5.1 s after the start (I3). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
 | 6A-11 | evidence ready | starts with the stack without an error (proof, README steps). Profile measured: PASS, core (I1) |
 <!-- /6a -->
 
@@ -82,6 +82,17 @@ Kind `fixture`, run once. **It rests on recorded answers with multiplied figures
 | `tokens-input` | 40 and 120 | 1.5 | 99.9% | 1.35 | 0 | 0.0030 | met |
 | `tokens-output` | 40 and 120 | 1.5 | 97.0% | 1.5 | 0 | 0.0030 | met |
 | `quality` | 60 and 180 | 0.5 | 97.5% | 0.5 | 0 | 0.0030 | met |
+<!-- /6a -->
+
+**One seed, and not a property of the detectors.** The sweep with twelve seeds (added 2027-01-01, kind `fixture`, [seed-sweep.md](../fix-close-audit-2027-01/seed-sweep.md)):
+
+<!-- 6a:seeds -->
+| Detector | False alerts of 1,000, seed by seed | Range | Highest upper bound of the rate | Target detected | Seeds that meet the criterion |
+| --- | --- | --- | --- | --- | --- |
+| `latency` | 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0 | 0 to 1 | 0.0047 | 97.6% to 98.8% | 12 of 12 |
+| `tokens-input` | 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 | 0 to 0 | 0.0030 | 99.9% to 100.0% | 12 of 12 |
+| `tokens-output` | 0, 1, 0, 0, 1, 0, 0, 1, 0, 2, 0, 0 | 0 to 2 | 0.0063 | 95.9% to 98.0% | 12 of 12 |
+| `quality` | 0, 2, 0, 1, 1, 0, 2, 0, 5, 0, 0, 1 | 0 to 5 | 0.0105 | 97.1% to 99.1% | 11 of 12 |
 <!-- /6a -->
 
 ## 7. Tests
@@ -237,7 +248,7 @@ All were made under delegation; [ADR-0023](../../ADR/0023-phase-6a-decisions.md)
 
 ## 12. NOT RUN and not verified
 
-- An independent audit.
+- An independent audit (when this was written; it took place on 2027-01-01, section 15).
 - A real fault in a real application; another model, corpus or computer; traffic of real users.
 - Quiet over days: the live run lasted two hours, with 40 questions that return again and again.
 - More than a few hours of running; a database with weeks of detections.
@@ -266,3 +277,13 @@ All were made under delegation; [ADR-0023](../../ADR/0023-phase-6a-decisions.md)
 | The latency detector with a real fault, not a multiplied one | Phase 7, the failure-injection benchmark |
 | Values for traffic below 8 requests a minute | owner |
 | The test suites do not notice that the application image is older than the code (SA-4) | Phase 11A |
+
+## 15. Addendum, 2027-01-01: after the independent audit
+
+An independent audit of `2fc2016` gave the verdict READY WITH LIMITATIONS: no S1, no S2, two S3, three S4. All gates stay open; only the owner closes one.
+
+- **A-1:** validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01. The rows 6A-2, 6A-3, 6A-4 and 6A-10 of section 4 say so. No run file and no hash was changed.
+- **B7:** the false alerts of the sweep depend on the seed. **With one of the twelve seeds the quality detector does not meet the criterion** (5 false alerts of 1,000, at most 4 allowed). Nothing was changed in a detector; register row `6A-R1`.
+- **O2 (owner):** there is no detector for failed requests. A small separate phase is proposed after the merges and before Phase 10A: "Phase 7B: error-rate detector (proposed)".
+- **O3 (owner):** small prompt changes are not detected live; this is deferred to v1.1. The live detectors catch large faults only. The release gate is the tool for prompt changes, and at 40 questions it is underpowered itself.
+- The document check was made stronger (Phase 6, P6-D39 to P6-D41). What it found in the documents of this phase, and what was a false alarm: [SUMMARY.md](../fix-close-audit-2027-01/SUMMARY.md).

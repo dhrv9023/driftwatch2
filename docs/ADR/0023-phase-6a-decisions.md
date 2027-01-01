@@ -37,3 +37,10 @@ A6-D1 to A6-D28, each with the rejected alternative, are in [docs/phase-6a/PLAN.
 ## Migration path
 
 Migration 0008 adds the schema `detection` and changes nothing that exists. Reverting it loses detections, alerts and baselines.
+
+## Addendum, 2027-01-01: after the independent audit
+
+The status stays **Proposed**. Nothing above is changed.
+
+- **Owner decisions.** O2: no detector for failed requests exists in v1 until a proposed Phase 7B, a small phase of its own after the merges and before Phase 10A. O3: small prompt changes are not detected live, deferred to v1.1; the live detectors catch large faults only.
+- **A6-D29** (proposed, owner review pending; [PLAN](../phase-6a/PLAN.md) section 12): the sweep is shown with twelve seeds. With one of them the `quality` detector misses the criterion by one false alert. No value of a detector was changed.

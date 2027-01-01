@@ -1,0 +1,297 @@
+{
+ "about": "What the documents may say, for scripts/statements.py (P6-D41). \"merged\" and \"allowed\" are recorded by hand; every figure names the file and the place that give it.",
+ "merged": {
+  "0": "ca6046a",
+  "1": "e0217c5",
+  "2": "7c03b3a",
+  "3": "03efd7d",
+  "4": "8f6a9e5",
+  "5": "efc34fa"
+ },
+ "passed": [],
+ "allowed": [
+  {
+   "document": "docs/phase-6/PROGRESS.md",
+   "text": "no gate closed",
+   "why": "tells of the day on which it was written"
+  },
+  {
+   "document": "docs/PHASE_GATES.md",
+   "text": "C independent validation (no code",
+   "why": "a step of the process, not a claim"
+  },
+  {
+   "document": "docs/PHASE_GATES.md",
+   "text": "### Phase 5: Evaluation engine and human-validated groundedness (v1)",
+   "why": "the name of the phase in the roadmap"
+  },
+  {
+   "document": "README.md",
+   "text": "a judge validated by people",
+   "why": "stands in the column \"does not exist yet\""
+  },
+  {
+   "document": "docs/phase-6a/PLAN.md",
+   "text": "Using a validated judge to detect",
+   "why": "the rejected alternative of A6-D14; the same row says that there is no such judge"
+  },
+  {
+   "document": "docs/evidence/phase-6a/completion-report.md",
+   "text": "Using a validated judge to detect",
+   "why": "the rejected alternative of A6-D14; the same row says that there is no such judge"
+  }
+ ],
+ "figures": [
+  {
+   "id": "P6-10 test 2, change of groundedness",
+   "words": "(?:lower groundedness: |`groundedness_lexical` was |groundedness did not fall: mean change )\\+(\\d\\.\\d+)",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6/facts.json",
+     "where": [
+      "derived",
+      "v2",
+      "checks",
+      "m2-degraded-2",
+      "rules",
+      0,
+      "value"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6/completion-report.md",
+    "docs/evidence/phase-6/results-v2.md"
+   ]
+  },
+  {
+   "id": "P6-10 test 2, interval",
+   "words": "(?:\\+0\\.\\d+[^|\\n.]{0,20}?interval (?:from )?)-(\\d\\.\\d+) to (\\d\\.\\d+)",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6/facts.json",
+     "where": [
+      "derived",
+      "v2",
+      "checks",
+      "m2-degraded-2",
+      "rules",
+      0,
+      "interval",
+      0
+     ],
+     "times": -1
+    },
+    {
+     "file": "docs/evidence/phase-6/facts.json",
+     "where": [
+      "derived",
+      "v2",
+      "checks",
+      "m2-degraded-2",
+      "rules",
+      0,
+      "interval",
+      1
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6/completion-report.md",
+    "docs/evidence/phase-6/results-v2.md"
+   ]
+  },
+  {
+   "id": "limit of failed answers",
+   "words": "below the limit of (0\\.\\d+)",
+   "sources": [
+    {
+     "file": "release/policies/sample-rag-2.json",
+     "where": [
+      "max_failure_rate"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6/results.md"
+   ]
+  },
+  {
+   "id": "false fails and trials of the A/A test",
+   "words": "(\\d+) false fails? in (\\d+) trials",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6/facts.json",
+     "where": [
+      "derived",
+      "aa",
+      "outcomes",
+      "false fail"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-6/facts.json",
+     "where": [
+      "derived",
+      "aa",
+      "trials"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6/completion-report.md",
+    "docs/evidence/phase-6/results.md",
+    "docs/PROJECT_STATUS.md"
+   ]
+  },
+  {
+   "id": "tolerance of version 2",
+   "words": "tolerance (0\\.\\d+) instead of (0\\.\\d+)",
+   "sources": [
+    {
+     "file": "release/policies/sample-rag-2.json",
+     "where": [
+      "quality",
+      0,
+      "max_regression"
+     ]
+    },
+    {
+     "file": "release/policies/sample-rag-1.json",
+     "where": [
+      "quality",
+      0,
+      "max_regression"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/PROJECT_STATUS.md"
+   ]
+  },
+  {
+   "id": "I3, stale after the stop",
+   "words": "(?:stale|shown)(?: as stale)? (\\d+(?:\\.\\d+)?) s after the stop",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "i3",
+      "stale_after_s"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6a/results.md",
+    "docs/evidence/phase-6a/completion-report.md"
+   ]
+  },
+  {
+   "id": "I3, fresh after the start",
+   "words": "fresh(?: again)? (\\d+(?:\\.\\d+)?) s after the start",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "i3",
+      "fresh_after_s"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6a/results.md",
+    "docs/evidence/phase-6a/completion-report.md"
+   ]
+  },
+  {
+   "id": "I2, windows ok of latency",
+   "words": "(\\d+) of (\\d+) live windows ok",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "verdict_i2",
+      "latency",
+      "states",
+      "ok"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "verdict_i2",
+      "latency",
+      "windows"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6a/completion-report.md"
+   ]
+  },
+  {
+   "id": "I2, windows ok of quality",
+   "words": "live (\\d+) of (\\d+) windows ok",
+   "sources": [
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "verdict_i2",
+      "quality",
+      "states",
+      "ok"
+     ]
+    },
+    {
+     "file": "docs/evidence/phase-6a/outputs/i2/run-2.json",
+     "where": [
+      "verdict_i2",
+      "quality",
+      "windows"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6a/completion-report.md"
+   ]
+  },
+  {
+   "id": "sweep, worst seed of quality",
+   "words": "(\\d+) false alerts of 1,000",
+   "sources": [
+    {
+     "file": "docs/evidence/fix-close-audit-2027-01/seed-sweep.json",
+     "where": [
+      "seeds",
+      "driftwatch-6a-seed-check-8",
+      "quality",
+      "false_alerts"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/phase-6a/results.md",
+    "docs/evidence/phase-6a/completion-report.md",
+    "docs/PHASE_GATES.md"
+   ]
+  },
+  {
+   "id": "sweep, upper bound of the worst seed",
+   "words": "with an upper bound of (0\\.\\d+)",
+   "sources": [
+    {
+     "file": "docs/evidence/fix-close-audit-2027-01/seed-sweep.json",
+     "where": [
+      "seeds",
+      "driftwatch-6a-seed-check-8",
+      "quality",
+      "false_alert_rate_upper_95"
+     ]
+    }
+   ],
+   "documents": [
+    "docs/evidence/fix-close-audit-2027-01/seed-sweep.md"
+   ]
+  }
+ ]
+}
