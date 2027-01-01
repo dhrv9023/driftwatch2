@@ -1,0 +1,15 @@
+unit,kind,split,scenario,level,expected,detector,true_positive,false_positive,false_negative,true_negative,straddling_not_scored,not_judged,precision,precision_low,precision_high,recall,recall_low,recall_high,f1,f1_low,f1_high,specificity,specificity_low,specificity_high
+detector window,synthetic,calibration,retrieval-degradation@1,0.1,False,quality,0,0,20,15,5,0,undefined,undefined,undefined,0.0,0.0,0.521824,0.0,0.0,0.521824,1.0,0.478176,1.0
+detector window,synthetic,calibration,retrieval-degradation@1,0.25,False,quality,12,0,8,15,5,0,1.0,0.478176,1.0,0.6,0.5,0.7,0.75,0.666667,0.823529,1.0,0.478176,1.0
+detector window,synthetic,calibration,retrieval-degradation@1,0.5,True,quality,20,0,0,15,5,0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0
+detector window,synthetic,calibration,retrieval-degradation@1,0.75,True,quality,20,0,0,15,5,0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0
+detector window,synthetic,calibration,retrieval-degradation@1,1,True,quality,20,0,0,15,5,0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0
+detector window,synthetic,calibration,weaker-model-stub@1,0.1,False,quality,0,0,20,15,5,0,undefined,undefined,undefined,0.0,0.0,0.521824,0.0,0.0,0.521824,1.0,0.478176,1.0
+detector window,synthetic,calibration,weaker-model-stub@1,0.25,False,quality,9,0,11,15,5,0,1.0,0.397635,1.0,0.45,0.15,0.75,0.62069,0.26087,0.857143,1.0,0.478176,1.0
+detector window,synthetic,calibration,weaker-model-stub@1,0.5,True,quality,20,0,0,15,5,0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0
+detector window,synthetic,calibration,weaker-model-stub@1,0.75,True,quality,20,0,0,15,5,0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0
+detector window,synthetic,calibration,weaker-model-stub@1,1,True,quality,20,0,0,15,5,0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0,1.0,0.478176,1.0
+detector window,synthetic,calibration,no-fault-synthetic@1,none,False,latency,0,0,0,80,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,0.478176,1.0
+detector window,synthetic,calibration,no-fault-synthetic@1,none,False,tokens-input,0,0,0,80,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,0.478176,1.0
+detector window,synthetic,calibration,no-fault-synthetic@1,none,False,tokens-output,0,0,0,80,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,0.478176,1.0
+detector window,synthetic,calibration,no-fault-synthetic@1,none,False,quality,0,0,0,40,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,0.478176,1.0

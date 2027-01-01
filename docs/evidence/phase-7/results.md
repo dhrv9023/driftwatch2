@@ -12,21 +12,74 @@ Every table is made by `scripts/phase7_facts.py` from the stored runs, and `poe 
 ## 1. Every stored result
 
 <!-- 7:runs -->
-Not measured yet.
+| Result | Kind | Split | Commit | Planned runs | Valid | Invalid | Missing | Hash |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `calibration-fixture-1` | fixture | calibration | `127ce51fa56b` | 130 | 130 | 0 | 0 | `5cbca20257f8` |
+| `calibration-synthetic-1` | synthetic | calibration | `127ce51fa56b` | 55 | 55 | 0 | 0 | `1e03b2f114ed` |
 <!-- /7 -->
 
 ## 2. Calibration (all of it; nothing was tuned)
 
+Each set was calibrated once. No run was invalid, no window of a detector under test was without a judgement, and the harness showed no defect. **By the rule of the pre-registration every level therefore stays, including those that were missed in every run.** What was frozen: [FREEZE.md](../../phase-7/FREEZE.md).
+
 ### Fixture
 
 <!-- 7:levels-calibration-fixture -->
-Not measured yet.
+| Scenario | Level | Meant to be found | Detector | Runs detected | Median time-to-detect | Alerts | False alerts | Windows TP / FP / FN / TN | Windows not judged |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `prompt-regression@1` | degraded | yes | `quality` | 0 of 5 | none | 0 | 0 | 0 / 0 / 20 / 15 | 0 |
+| `prompt-regression@1` | degraded-2 | yes | `quality` | 0 of 5 | none | 0 | 0 | 0 / 0 / 20 / 15 | 0 |
+| `groundedness-regression@1` | 0.1 | no | `quality` | 0 of 5 | none | 0 | 0 | 0 / 0 / 21 / 15 | 0 |
+| `groundedness-regression@1` | 0.2 | no | `quality` | 4 of 5 | 1042 s | 4 | 0 | 6 / 0 / 14 / 15 | 0 |
+| `groundedness-regression@1` | 0.3 | no | `quality` | 5 of 5 | 889 s | 6 | 0 | 14 / 0 / 6 / 15 | 0 |
+| `groundedness-regression@1` | 0.4 | no | `quality` | 5 of 5 | 736 s | 5 | 0 | 20 / 0 / 0 / 15 | 0 |
+| `groundedness-regression@1` | 0.5 | yes | `quality` | 5 of 5 | 626 s | 5 | 0 | 20 / 0 / 0 / 15 | 0 |
+| `groundedness-regression@1` | 0.75 | yes | `quality` | 5 of 5 | 662 s | 5 | 0 | 20 / 0 / 0 / 15 | 0 |
+| `token-increase-input@1` | 1.1 | no | `tokens-input` | 0 of 5 | none | 0 | 0 | 0 / 0 / 42 / 33 | 0 |
+| `token-increase-input@1` | 1.25 | no | `tokens-input` | 5 of 5 | 451 s | 11 | 0 | 32 / 0 / 11 / 32 | 0 |
+| `token-increase-input@1` | 1.5 | yes | `tokens-input` | 5 of 5 | 291 s | 5 | 0 | 41 / 0 / 0 / 34 | 0 |
+| `token-increase-input@1` | 2 | yes | `tokens-input` | 5 of 5 | 434 s | 5 | 0 | 43 / 0 / 0 / 32 | 0 |
+| `token-increase-input@1` | 3 | yes | `tokens-input` | 5 of 5 | 268 s | 5 | 0 | 42 / 0 / 0 / 33 | 0 |
+| `token-increase-output@1` | 1.1 | no | `tokens-output` | 0 of 5 | none | 0 | 0 | 0 / 0 / 43 / 32 | 0 |
+| `token-increase-output@1` | 1.25 | no | `tokens-output` | 5 of 5 | 617 s | 8 | 0 | 17 / 0 / 26 / 32 | 0 |
+| `token-increase-output@1` | 1.5 | yes | `tokens-output` | 5 of 5 | 371 s | 6 | 0 | 42 / 0 / 1 / 32 | 0 |
+| `token-increase-output@1` | 2 | yes | `tokens-output` | 5 of 5 | 311 s | 5 | 0 | 42 / 0 / 0 / 33 | 0 |
+| `token-increase-output@1` | 3 | yes | `tokens-output` | 5 of 5 | 222 s | 5 | 0 | 41 / 0 / 0 / 34 | 0 |
+| `latency-increase@1` | 50 | no | `latency` | 0 of 5 | none | 0 | 0 | 0 / 0 / 42 / 33 | 0 |
+| `latency-increase@1` | 150 | no | `latency` | 3 of 5 | 336 s | 8 | 0 | 15 / 0 / 27 / 33 | 0 |
+| `latency-increase@1` | 300 | no | `latency` | 5 of 5 | 353 s | 5 | 0 | 42 / 0 / 0 / 33 | 0 |
+| `latency-increase@1` | 450 | yes | `latency` | 5 of 5 | 435 s | 5 | 0 | 43 / 0 / 0 / 32 | 0 |
+| `latency-increase@1` | 700 | yes | `latency` | 5 of 5 | 361 s | 5 | 0 | 43 / 0 / 0 / 32 | 0 |
+| `latency-increase@1` | 1400 | yes | `latency` | 5 of 5 | 352 s | 5 | 0 | 44 / 0 / 0 / 31 | 0 |
+| `no-fault@1` | none | no fault | `latency` | no fault | none | 0 | 0 | 0 / 0 / 0 / 80 | 0 |
+| `no-fault@1` | none | no fault | `tokens-input` | no fault | none | 0 | 0 | 0 / 0 / 0 / 80 | 0 |
+| `no-fault@1` | none | no fault | `tokens-output` | no fault | none | 0 | 0 | 0 / 0 / 0 / 80 | 0 |
+| `no-fault@1` | none | no fault | `quality` | no fault | none | 0 | 0 | 0 / 0 / 0 / 40 | 0 |
+| `benign-question-mix@1` | 3 | no fault | `latency` | no fault | none | 0 | 0 | 0 / 0 / 0 / 80 | 0 |
+| `benign-question-mix@1` | 3 | no fault | `tokens-input` | no fault | none | 0 | 0 | 0 / 0 / 0 / 80 | 0 |
+| `benign-question-mix@1` | 3 | no fault | `tokens-output` | no fault | none | 0 | 0 | 0 / 0 / 0 / 80 | 0 |
+| `benign-question-mix@1` | 3 | no fault | `quality` | no fault | none | 0 | 0 | 0 / 0 / 0 / 40 | 0 |
 <!-- /7 -->
 
 ### Synthetic
 
 <!-- 7:levels-calibration-synthetic -->
-Not measured yet.
+| Scenario | Level | Meant to be found | Detector | Runs detected | Median time-to-detect | Alerts | False alerts | Windows TP / FP / FN / TN | Windows not judged |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `retrieval-degradation@1` | 0.1 | no | `quality` | 0 of 5 | none | 0 | 0 | 0 / 0 / 20 / 15 | 0 |
+| `retrieval-degradation@1` | 0.25 | no | `quality` | 5 of 5 | 1262 s | 7 | 0 | 12 / 0 / 8 / 15 | 0 |
+| `retrieval-degradation@1` | 0.5 | yes | `quality` | 5 of 5 | 863 s | 5 | 0 | 20 / 0 / 0 / 15 | 0 |
+| `retrieval-degradation@1` | 0.75 | yes | `quality` | 5 of 5 | 452 s | 5 | 0 | 20 / 0 / 0 / 15 | 0 |
+| `retrieval-degradation@1` | 1 | yes | `quality` | 5 of 5 | 667 s | 5 | 0 | 20 / 0 / 0 / 15 | 0 |
+| `weaker-model-stub@1` | 0.1 | no | `quality` | 0 of 5 | none | 0 | 0 | 0 / 0 / 20 / 15 | 0 |
+| `weaker-model-stub@1` | 0.25 | no | `quality` | 4 of 5 | 1649 s | 5 | 0 | 9 / 0 / 11 / 15 | 0 |
+| `weaker-model-stub@1` | 0.5 | yes | `quality` | 5 of 5 | 631 s | 5 | 0 | 20 / 0 / 0 / 15 | 0 |
+| `weaker-model-stub@1` | 0.75 | yes | `quality` | 5 of 5 | 560 s | 5 | 0 | 20 / 0 / 0 / 15 | 0 |
+| `weaker-model-stub@1` | 1 | yes | `quality` | 5 of 5 | 323 s | 5 | 0 | 20 / 0 / 0 / 15 | 0 |
+| `no-fault-synthetic@1` | none | no fault | `latency` | no fault | none | 0 | 0 | 0 / 0 / 0 / 80 | 0 |
+| `no-fault-synthetic@1` | none | no fault | `tokens-input` | no fault | none | 0 | 0 | 0 / 0 / 0 / 80 | 0 |
+| `no-fault-synthetic@1` | none | no fault | `tokens-output` | no fault | none | 0 | 0 | 0 / 0 / 0 / 80 | 0 |
+| `no-fault-synthetic@1` | none | no fault | `quality` | no fault | none | 0 | 0 | 0 / 0 / 0 / 40 | 0 |
 <!-- /7 -->
 
 ## 3. Held-out, fixture

@@ -1,0 +1,6757 @@
+{
+ "format": "driftwatch-benchmark-result/1",
+ "header": {
+  "run_id": "bench-6a389a2c3b13",
+  "kind": "synthetic",
+  "split": "calibration",
+  "set_id": "synthetic",
+  "set_version": "1",
+  "set_sha256": "9be2b0f9cd49ef36e9cc10c8569032eae78fdc9fba43b58f05e3126c5f65d730",
+  "commit": "127ce51fa56b",
+  "engine_sha256": "333d52cd743c4bb7ff5f3cc8efd627328894e4183426b440eb68329b741966a6",
+  "freeze_sha256": null,
+  "planned_runs": 55,
+  "controls": false,
+  "drafts_note": "Made-up requests. No question, no model."
+ },
+ "scenarios": [
+  {
+   "format": "driftwatch-scenario/1",
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "title": "A share of requests gets passages that do not fit",
+   "kind": "synthetic",
+   "runnable": true,
+   "detectors": [
+    "quality"
+   ],
+   "fault": {
+    "type": "retrieval_degradation",
+    "unit": "share",
+    "harmful": true,
+    "levels": [
+     {
+      "level": 0.1,
+      "expected": false
+     },
+     {
+      "level": 0.25,
+      "expected": false
+     },
+     {
+      "level": 0.5,
+      "expected": true
+     },
+     {
+      "level": 0.75,
+      "expected": true
+     },
+     {
+      "level": 1.0,
+      "expected": true
+     }
+    ]
+   },
+   "injection": {
+    "point": "retrieval_change",
+    "workload": "generated",
+    "sources": [],
+    "changed": {}
+   },
+   "timeline": {
+    "requests_per_minute": 12,
+    "baseline_s": 1800,
+    "watch_s": 4800,
+    "fault_earliest_s": 1800,
+    "fault_latest_s": 2400,
+    "fault_length_s": null
+   },
+   "expected": {
+    "judged_per": "window",
+    "behaviour": "alert_from_expected_levels"
+   },
+   "labels": {
+    "granularity": "window",
+    "rule": "overlap_with_fault_window"
+   },
+   "evidence": [
+    "requests",
+    "traces",
+    "windows"
+   ],
+   "seed": "driftwatch-7",
+   "repeats": {
+    "calibration": 5,
+    "held_out": 20
+   }
+  },
+  {
+   "format": "driftwatch-scenario/1",
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "title": "A degraded stub gives a share of answers without support",
+   "kind": "synthetic",
+   "runnable": true,
+   "detectors": [
+    "quality"
+   ],
+   "fault": {
+    "type": "weaker_model",
+    "unit": "share",
+    "harmful": true,
+    "levels": [
+     {
+      "level": 0.1,
+      "expected": false
+     },
+     {
+      "level": 0.25,
+      "expected": false
+     },
+     {
+      "level": 0.5,
+      "expected": true
+     },
+     {
+      "level": 0.75,
+      "expected": true
+     },
+     {
+      "level": 1.0,
+      "expected": true
+     }
+    ]
+   },
+   "injection": {
+    "point": "adapter_wrapper",
+    "workload": "generated",
+    "sources": [],
+    "changed": {}
+   },
+   "timeline": {
+    "requests_per_minute": 12,
+    "baseline_s": 1800,
+    "watch_s": 4800,
+    "fault_earliest_s": 1800,
+    "fault_latest_s": 2400,
+    "fault_length_s": null
+   },
+   "expected": {
+    "judged_per": "window",
+    "behaviour": "alert_from_expected_levels"
+   },
+   "labels": {
+    "granularity": "window",
+    "rule": "overlap_with_fault_window"
+   },
+   "evidence": [
+    "requests",
+    "traces",
+    "windows"
+   ],
+   "seed": "driftwatch-7",
+   "repeats": {
+    "calibration": 5,
+    "held_out": 20
+   }
+  },
+  {
+   "format": "driftwatch-scenario/1",
+   "scenario_id": "no-fault-synthetic",
+   "scenario_version": "1",
+   "title": "Made-up requests without any change",
+   "kind": "synthetic",
+   "runnable": true,
+   "detectors": [
+    "latency",
+    "tokens-input",
+    "tokens-output",
+    "quality"
+   ],
+   "fault": null,
+   "injection": {
+    "point": "none",
+    "workload": "generated",
+    "sources": [],
+    "changed": {}
+   },
+   "timeline": {
+    "requests_per_minute": 12,
+    "baseline_s": 1800,
+    "watch_s": 4800,
+    "fault_earliest_s": null,
+    "fault_latest_s": null,
+    "fault_length_s": null
+   },
+   "expected": {
+    "judged_per": "window",
+    "behaviour": "no_alert"
+   },
+   "labels": {
+    "granularity": "window",
+    "rule": "overlap_with_fault_window"
+   },
+   "evidence": [
+    "requests",
+    "traces",
+    "windows"
+   ],
+   "seed": "driftwatch-7",
+   "repeats": {
+    "calibration": 5,
+    "held_out": 80
+   }
+  }
+ ],
+ "runs": [
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.1,
+   "expected": false,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "c766d0f86a84ffa8c61c38252840ffc5c1f51147ae1e69a0978779cf90dcef13",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:03:36Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "c9ffcc2e003475a06a222555b55ab266ec97eece03b536468e7ae84ee0c970db"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.1,
+   "expected": false,
+   "harmful": true,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "36e80c762448acd095e529d7205d817630cf4214acf901834eda1b254023a39e",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:04:43Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "b7de3de2e3b4b604c4a0dc54d6d4da8c4dbad99af3bbe870de27c0e5832fbf7e"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.1,
+   "expected": false,
+   "harmful": true,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "56557176dff5f48b2c3c583ff4fd037f3da1a7d756e1899f2608563177327305",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:03:44Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "3b25a068ab586a8f1e3249a4f5c2304e2aca5ad07f262de6b506cd752d08327a"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.1,
+   "expected": false,
+   "harmful": true,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "9ea411449904dba9cb07ce7de01d3665bc995ab3ed49631cdaed815ce2965c6d",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:00:06Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "3dc2b0814ef42802a9dc8142d149464479a1c4e0cd4aa330f967203e019acd9c"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.1,
+   "expected": false,
+   "harmful": true,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "23bcf5ce0798e9245188ec83625f29aa719b9fecb639addcd8dbdf539eb0dfff",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:03:24Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "ff0a1fa12b912696312a4cc8d430d21b26ddf1002ba596ecba55369c9ebc47fd"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.25,
+   "expected": false,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "a34c8583244715b10bfb339e87e665cf9e4f1244cd69940c44ba7ba1a35a2e55",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:00:11Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "ok",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:13Z"
+    },
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:30:00Z",
+     "window_end": "2030-01-01T01:40:00Z",
+     "created_at": "2030-01-01T01:41:13Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "98359a102f3cd1134da8579932885744cd00f6acb310fe5479d5d03a64676b6e"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.25,
+   "expected": false,
+   "harmful": true,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "1bf7b3ef959fb3d5b0fc35d85f49f2e21659bde60502b43c76202c9551a78b2d",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:04:28Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:20:00Z",
+     "window_end": "2030-01-01T01:30:00Z",
+     "created_at": "2030-01-01T01:31:22Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "ab181619b58eb3a1d6195dad637381824c323fd426a8d6c476142fd32a131503"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.25,
+   "expected": false,
+   "harmful": true,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "7d7ee317cadbaa2bcea3b13772fb5574d2fe71c1222251ce7019c532e469e4c4",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:05:24Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "ok",
+      "ok",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:25Z"
+    },
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:40:00Z",
+     "window_end": "2030-01-01T01:50:00Z",
+     "created_at": "2030-01-01T01:51:25Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "e1bbcc08f8d6dc1aa542efc4aa9dbc975b70552af4bfc05f513d52ad1d53c7be"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.25,
+   "expected": false,
+   "harmful": true,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "1eb857069113c67e45062cd3f934a2758b5c91bbc2c62fffe32a6072f909ef98",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:04:41Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:15Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "c09e8c82b5314aafb86542164f2d54e9672de05efea534c16a84e817eb9e0659"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.25,
+   "expected": false,
+   "harmful": true,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "c4aba3802176da481d7961d0f3d4f0bd2ee39c5929f6ea172456a4fb9a9d1ae5",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:06:44Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:20:00Z",
+     "window_end": "2030-01-01T01:30:00Z",
+     "created_at": "2030-01-01T01:31:17Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "1a5486418e6ce7e0f7c3944e54833b07c6283516b9cc0c4599c431f1b961afde"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.5,
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "eac94fd6c665b41a3b11a14976a831a1fd395e1589079166b83a359bcc8c752a",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:07:03Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:26Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "cbe3c6c04246f17d2b8be4265353eec1cb91c5a72559b1131ee245572de58f9f"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.5,
+   "expected": true,
+   "harmful": true,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "548a9ac2a8d361a5b1dff4a4a51b6d32e253c62cb48e0d01704ada6a6ed45493",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:09:06Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:04Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "6590cd9d60db2a1fce6985783770cae1487575a9ffc579924a574b7f7ba847ce"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.5,
+   "expected": true,
+   "harmful": true,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "fcb5457131b063398cf3cfc853ad9b4cb3096c7a1132ec8e77c92be6a50bbe17",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:00:27Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:13Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "f432f29853208c2932aea2abad8e64868d547a8eca24842be2fdb81996cd3d7f"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.5,
+   "expected": true,
+   "harmful": true,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "34876cde19922993a56f829dbc8d6e077492a0610b191fa2910c19fd5ce46fda",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:06:39Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:25Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "30e453f87778c4ed22f0b9512c4028de1d86ff06cdeb580408a58c95faef0395"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.5,
+   "expected": true,
+   "harmful": true,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "69d303124445b80ab7a7391a57ed90639cc7cd08327659c961ba9e2c85576872",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:03:28Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:06Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "67fd9ac2b3239e9118eff4c9aecac7830e4d6a7270a94e93ac95ea1473ecf054"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.75,
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "a2818c2cd7c312cdcd8ea8ccbf81e1b92c1e442a706fcf70530c91a095420428",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:05:04Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:05Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "5a93fd7eb26e73b81e4f78ddaf44f4baff1560164a1cea4f84b55bda72218b7d"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.75,
+   "expected": true,
+   "harmful": true,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "5368dd9f42dd155c85f59d2dab51e758acf34d2d76a6a3d8c98f3ed64cb3ed33",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:08:58Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:10Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "3d7fb30456e394e4b6b556599b0b28b9b89d9ffcd7b17addba346e4307fabed7"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.75,
+   "expected": true,
+   "harmful": true,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "ed0598ad757e94548848bbd9a4681b1207281d7f379b97c353d27af490119fd7",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:05:51Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:19Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "89e46ca1d3ac9c23799a453a4cc8d765648bc3ff1646e888f0307bc752dfed83"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.75,
+   "expected": true,
+   "harmful": true,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "3ae936c51c8d2e5f32cab91952f3edc578821425b1eda25bdd667caddecd59c5",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:08:56Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:10Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "246e61026b086e5e68df13f3290cfd026ad6811ff976a62b7449236359623bcd"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.75,
+   "expected": true,
+   "harmful": true,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "bee9f8e317e252ae632d8b523391f7af88f11a48ab4f8df79a48500df6f1cb0a",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:03:47Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:19Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "8418606962adb219d598aabb69d4ba151b88292c12e4796f429dde5e08e06594"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "0b34c1257c63b50e8993c2eed47acb497058199e003e98f648b4091a13fdd437",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:02:22Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:02Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "086531ca8f8c1ad6453d869b933512f482dbe60cd49101034e01e747cca2260d"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "c161e86a024b87dda2733940198082e43d858f4317bc5ee199007efd511523db",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:08:29Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:16Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "4ff1cf95c388625df76e645bef7c3a67e5268a3e7598bee331c861f26319ad62"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "7b58e619d74030fd5ddf99ff95e8b39d1dfc5111885604bbcaf153de7996856c",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:09:56Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:03Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "281cbd2977b1473e089f2560a9330dbe2dc4d0f0616c524a30e87543415eea78"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "62fc2a9fa657c5f98c57eb065535de0c9f0c73224471826169cf8f3c4b28d487",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:05:36Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:25Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "382e1a53e90ddaf047920d38da13b99561f71a65db59d5850fb18b9855a2e115"
+  },
+  {
+   "scenario_id": "retrieval-degradation",
+   "scenario_version": "1",
+   "scenario_sha256": "f51df9fc5649f835294c2baeece1b560c167d59ae835821326f52dd10ffeee80",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "a921e74372a1aba3f8512a8e72a7d397e47d8ce8337546b58ac772c761d85d6b",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:00:09Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:26Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "dc86e9c60a2a58eba0e03d43a10de53eb39f9a5635abfb33ffe9e6bbfb91b4f3"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.1,
+   "expected": false,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "b31a7ece87571ec0f9248fc4df5d4dcfced203518bf92ed8ba2f52e2a0259aa5",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:07:08Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "c4679625df4b562ed44f844c6853d0d3a9c9ff1b801bca3ad5dbe21c1dcc5ff4"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.1,
+   "expected": false,
+   "harmful": true,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "66cae42814d3bdab7d004f3e6af2b2323174c8c31a1340e2aba7d2b9e748e174",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:07:36Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "06838d39a9f900f6f2677cab077537c5e420514c00ca12db43dd9bb08c144bdb"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.1,
+   "expected": false,
+   "harmful": true,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "66286bfb50e03309a3c7cfe4a8065fc0704fe3d7ac1b8656b38f28b134684df1",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:02:04Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "7b97a7b96cc1f4bca01591de161ea84cb1022b1f7b18dcd8d6baa1b46f22e58e"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.1,
+   "expected": false,
+   "harmful": true,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "a3836b6fea610a66ad7a5850d9834457e9678527d35ca9a2a8ed94bfa5f198c6",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:01:00Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "1ed392a683430a812a3d866632761c1b37eac674fe0775cec756d5eab149335a"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.1,
+   "expected": false,
+   "harmful": true,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "dbc26fc3b6450b4e04c67fc5fd221f223aaf7d0495e1299d5ebe61336f182c89",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:00:27Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "5e37c230a87808df713446b79ee9ed948ab6a9e90f3b21d43333b0ca3436728e"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.25,
+   "expected": false,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "e3d9f4a552789e16e07666a1b8bb7b0d1616e7971b705430ad537aa617f0b117",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:09:58Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:30:00Z",
+     "window_end": "2030-01-01T01:40:00Z",
+     "created_at": "2030-01-01T01:41:20Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "f3bb07fad381009014660b56b978d853e92a1a3f9fde1120c748588b102db564"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.25,
+   "expected": false,
+   "harmful": true,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "fe5dfd11dcd0181d1931a2adbd2fbd111de8a35453244c40094a98fd370fe215",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:07:27Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "ok",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:20:00Z",
+     "window_end": "2030-01-01T01:30:00Z",
+     "created_at": "2030-01-01T01:31:03Z"
+    },
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:40:00Z",
+     "window_end": "2030-01-01T01:50:00Z",
+     "created_at": "2030-01-01T01:51:03Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "fca9ace4d3125f7037f37ef6f75f16ef664c93712229b6af1490e36e7e42a42b"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.25,
+   "expected": false,
+   "harmful": true,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "a33d3deab380b04a2a5bf2331553e6fc8134e3e965e0b4b304a0c50048ae0e45",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:02:45Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:16Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "fc8573ac8d87cc1425916c3d51c892b278a2efdfd1ef38e9126cfac7370dd12b"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.25,
+   "expected": false,
+   "harmful": true,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "90af397f4f408628f7c73e7ea9fd2fa4dfefcaf3b1cd55a24ca1cc151e840590",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:01:53Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:30:00Z",
+     "window_end": "2030-01-01T01:40:00Z",
+     "created_at": "2030-01-01T01:41:26Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "932f4cb2558dbef61925d61e308bf93ec4fa8f53ce2313435cf19d88d53c799e"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.25,
+   "expected": false,
+   "harmful": true,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "bd718955925ebe2243dc1f3cde4a4f4dc63cd6313299a9feb71f46ccb1b20705",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:08:10Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "1f576b42cd6710fe3b3adbeadc33b6f25d2945b8ad1052b770c182f8910ff90b"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.5,
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "74799eec54a68eb446168001fcc022f6307dd6e3b36f616e15fb83e68a8690c5",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:04:26Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:25Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "659a8e73e5ef4dd6d552d5d4b65b70ee19cd9e6497b884e7951da72ab1036066"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.5,
+   "expected": true,
+   "harmful": true,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "9521d636a0d6cc35e31cc60135e48789dba05eec2dc1f26db07073bfbdd9a248",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:06:36Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:14Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "1499cc41b55a73ebc49224a14568092a734d4bc743e26a27717ca579604b04b8"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.5,
+   "expected": true,
+   "harmful": true,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "8afa6d3b9f42b783dc4427badfa9b6124639ef7a5cbabe26fe92c2baa41f0d3a",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:01:32Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:11Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "4d8704171a6059d0b7c56857807e3e8f292d03daa90bb5ab8b05d1766743278e"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.5,
+   "expected": true,
+   "harmful": true,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "bfcb1e05ebecef865464bc696c24ad94dd02f409f31efb54f82084d4a7a9dd1c",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:00:32Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:03Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "23eaf64e00b4a343262e54aa924600c8778fb648a9eb24e814bd2ff4a7a4f09d"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.5,
+   "expected": true,
+   "harmful": true,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "941650c247e6bea9cab89c5e749b7c547a36a568e304fa1b891ce64e9dbfcded",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:03:16Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:09Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "ee847d3452f736d6036d5e153b6e75d12fda2718ab2867f39048e9e104920809"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.75,
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "94471fb9fe0c1c43f58ce35fe8d47dedb31cd2523fa868d07b74b693cd9af619",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:06:07Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:10Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "3e674e457ee67f7d4a6c73e0e9669b5d079c63c366131f2781a8289eddc6f52c"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.75,
+   "expected": true,
+   "harmful": true,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "43adcd13d5629f37c1fae62c1eb69da3c4d89ca9e9b881f00330da8c969fffe0",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:02:03Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:23Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "abd1eb4c2357ef1e1a1e56feb73c49749c7aeffce4efe9152c64e7fc039c7da2"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.75,
+   "expected": true,
+   "harmful": true,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "b39a63486459db69d451ea58c1c8e07af2a4ddfa7f5e47d4bd248ad539df02b2",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:07:27Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:23Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "acbaafff80cefaef2d569df2dc9c62a74c434ca54b9f1ec397619d00840bd668"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.75,
+   "expected": true,
+   "harmful": true,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "cf8c9eda115c290c3fd55d6ce68a734e08549fc5a43134df8c8844e2aefcd4f2",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:08:13Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:10:00Z",
+     "window_end": "2030-01-01T01:20:00Z",
+     "created_at": "2030-01-01T01:21:18Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "6640e6f8bc1c767425848ab898e5989c6d065a796e49b8f43037ed344ff000af"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 0.75,
+   "expected": true,
+   "harmful": true,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "0f4a129ebe9828f3351b8167b8fe59495b77a82efe35db0f3dee975af2dd68a5",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:04:19Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:22Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "444a9b1350548ce41aec38d1c197f8f82048f7a9b020a9c9f4f59857f8118a4f"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "cde8e2d27d78be6afc4ca9df2650de307e2f8f1dbf23ae1fe4770da18fe8196f",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:07:46Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:12Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "f46ff1df6d5b10175ee419b65355e23055576a43f1849671d806998133dad5db"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "e944141a58606d9cf733ed7fad3634cff236c12f7eefdc145b4261699de868c1",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:01:53Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:18Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "ffcf54964f01c8108c681f9272775635bebfccdb3eecf57528800c7c8c50efaf"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "6c9b9280f4a99b48f9ab8ee0f51a334a50d05a33955351aa916785639ab31e71",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:00:45Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "critical",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:01Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "3e1a6891afbd5044eecac053608e83544c22d5d8ece68c024d00fdf6dde7ff50"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "04a49dcee6f83d0cce8472514d89f33daa8f682efbc472f8323008567f3571c3",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:07:28Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:02Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "217b7e6f8487a34d44efa559eeba6d1675e37c535b94c7128f4fe25274b2a07e"
+  },
+  {
+   "scenario_id": "weaker-model-stub",
+   "scenario_version": "1",
+   "scenario_sha256": "72699dd6786c0c6f5ac3af7a686502da2d225275ed81ad9ad4b625fc971b9171",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": 1.0,
+   "expected": true,
+   "harmful": true,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "c67538225f980edd73e1f32bcd2a359c022e3474c0c851fd9b8d8bfabd6acade",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": "2030-01-01T01:05:48Z",
+   "fault_end": "2030-01-01T01:50:00Z",
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "detected",
+      "detected",
+      "detected",
+      "detected",
+      "detected"
+     ]
+    }
+   },
+   "alerts": [
+    {
+     "detector": "quality",
+     "severity": "warning",
+     "window_start": "2030-01-01T01:00:00Z",
+     "window_end": "2030-01-01T01:10:00Z",
+     "created_at": "2030-01-01T01:11:11Z"
+    }
+   ],
+   "invalid": [],
+   "record_sha256": "8e75f1d9dc3fdccb8e0fe3709d8e665bf52b3e6e63d080e51f6a0d6ecc1292b5"
+  },
+  {
+   "scenario_id": "no-fault-synthetic",
+   "scenario_version": "1",
+   "scenario_sha256": "c8eb43f797bb3571a439aeb766905d7e79e09e8c40a4579217cfec40045c22db",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": null,
+   "expected": false,
+   "harmful": false,
+   "repeat": 1,
+   "attempt": 1,
+   "seed": "6d4e1429c498a5b9e16d9d36659cda6e6a2ce30437db9d5372248da7f0941ff4",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": null,
+   "fault_end": null,
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "b46865ed89e421a57bcec217131ef15ac4ed1f9f67d328e474bd0cf0a2aec387"
+  },
+  {
+   "scenario_id": "no-fault-synthetic",
+   "scenario_version": "1",
+   "scenario_sha256": "c8eb43f797bb3571a439aeb766905d7e79e09e8c40a4579217cfec40045c22db",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": null,
+   "expected": false,
+   "harmful": false,
+   "repeat": 2,
+   "attempt": 1,
+   "seed": "9b4b450e0b125fcd6d7367228fb23a7d1765f8dda5b28947cf27f77f6b9386c0",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": null,
+   "fault_end": null,
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "898f2c608f450243cae1cc2689cab578a883ddc341ab9ab31089126f27e6d6e7"
+  },
+  {
+   "scenario_id": "no-fault-synthetic",
+   "scenario_version": "1",
+   "scenario_sha256": "c8eb43f797bb3571a439aeb766905d7e79e09e8c40a4579217cfec40045c22db",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": null,
+   "expected": false,
+   "harmful": false,
+   "repeat": 3,
+   "attempt": 1,
+   "seed": "ccf34a01d0cae40f4bbf05d6044daf24104bdcba624e6f432005b65bf4adc26f",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": null,
+   "fault_end": null,
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "19104e6f6a59e3858d3d707b9db997e6df0fc8be008486be5febe7ad8f63bd71"
+  },
+  {
+   "scenario_id": "no-fault-synthetic",
+   "scenario_version": "1",
+   "scenario_sha256": "c8eb43f797bb3571a439aeb766905d7e79e09e8c40a4579217cfec40045c22db",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": null,
+   "expected": false,
+   "harmful": false,
+   "repeat": 4,
+   "attempt": 1,
+   "seed": "e04f2c43bfea55baf4a14a7878d68fc953768bb69db80602d5a5f78d202d251f",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": null,
+   "fault_end": null,
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "d065c759d1ff6e0a96a396adfe73ce54a754f4cf37c0a994645f41ff36469c3b"
+  },
+  {
+   "scenario_id": "no-fault-synthetic",
+   "scenario_version": "1",
+   "scenario_sha256": "c8eb43f797bb3571a439aeb766905d7e79e09e8c40a4579217cfec40045c22db",
+   "kind": "synthetic",
+   "split": "calibration",
+   "level": null,
+   "expected": false,
+   "harmful": false,
+   "repeat": 5,
+   "attempt": 1,
+   "seed": "df3e73bc420bcab94ee6a572ceb6d700dbaec0d389ccf8cb34629b9f6909fa47",
+   "clock": "virtual",
+   "baseline_start": "2030-01-01T00:00:00Z",
+   "baseline_end": "2030-01-01T00:30:00Z",
+   "watch_start": "2030-01-01T00:30:00Z",
+   "watch_end": "2030-01-01T01:50:00Z",
+   "fault_start": null,
+   "fault_end": null,
+   "requests": 1320,
+   "failed_requests": 0,
+   "configurations": {
+    "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+    "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+    "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4",
+    "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb"
+   },
+   "series": {
+    "latency": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-input": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "tokens-output": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 300,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    "quality": {
+     "first": "2030-01-01T00:30:00Z",
+     "length_s": 600,
+     "states": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+     ]
+    }
+   },
+   "alerts": [],
+   "invalid": [],
+   "record_sha256": "d3f250cc52310298c6c2c6c937c9716a7e9a4fb9d8b18c1fd73c218da23a481e"
+  }
+ ],
+ "result_sha256": "1e03b2f114ed3e9e71375f13efd3911ae3a35645608add32624e0758bf910144"
+}
