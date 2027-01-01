@@ -88,7 +88,10 @@
   "53095981082": "green"
  },
  "locked": {
-  "docs/phase-7/PREREGISTRATION.md": "9404ef8b1184df9cf86673216a48d3579d40603882d6e811ae86254ceff3b654"
+  "docs/phase-7/PREREGISTRATION.md": "9404ef8b1184df9cf86673216a48d3579d40603882d6e811ae86254ceff3b654",
+  "docs/phase-7/FREEZE.md": "ca02b477b0ea7f1d0b8ac90960a89c18f35ec0d1dd9d5dcc1e191174a10f5c98",
+  "docs/phase-7/FREEZE-2.md": "e0c1883a89b86e20064ca42b2d48c673460d323c40c43c298497d19e713df167",
+  "docs/phase-7/FREEZE-LIVE.md": "e7d3b8200320c402f090ec38219a6ed36684ed380da5bf50ae4d0186872b1b6c"
  },
  "must_say": [
   [
