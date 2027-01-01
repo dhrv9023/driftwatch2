@@ -1,7 +1,7 @@
 {
  "format": "driftwatch-benchmark-freeze/1",
  "pre_registration_sha256": "9404ef8b1184df9cf86673216a48d3579d40603882d6e811ae86254ceff3b654",
- "engine_sha256": "333d52cd743c4bb7ff5f3cc8efd627328894e4183426b440eb68329b741966a6",
+ "engine_sha256": "a12895a28085e57b023daf46ff504e1b5a44128f85980a7a214807eaa70b167b",
  "configurations": {
   "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
   "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb",
