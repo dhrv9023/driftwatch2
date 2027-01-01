@@ -544,6 +544,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 
 **Dated note, 2026-12-28 (after the owner's second card).** The owner decided the gates of Phase 6 (table in section 2). New rows: `P6-R9`, the next step for P6-10, and `P6-R10`, a decision that is made. `P6-F8` and `P6-R1` to `P6-R8` stay as they are; for `P6-R8` an independent re-check of the fixes of F1 and F2 is running, and its result is not known here.
 
+**Dated note, 2027-01-01 (owner decisions after the audit of Phases 6A and 7).** O1: P6-10 stays open, new row `P6-R11`. O4: the document check is made stronger (P6-D39 to P6-D41, owner review pending). No gate is changed by this note.
+
 | Parameter | Set in |
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
@@ -677,3 +679,4 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | **P6-R8** (builder). The fixes after the audit of `1df3e98` (F1, F2, F3 and the five uncaught changes) were not audited independently | Owner: before P6-1 and P6-8 are decided |
 | **P6-R9** (owner). P6-10 follow-up: pre-register and run retrieval-level degradation and a truly harmless candidate, with a metric shown to move under the degradation on a fixture first | Phase 7, the failure-injection benchmark |
 | **P6-R10** (owner). The rule that a question which always fails only with the candidate blocks a release (decision O2 of the earlier card) is KEPT | Decided by the owner on 2026-12-28 |
+| **P6-R11** (owner decision O1, 2027-01-01). P6-10 stays OPEN: safe, but underpowered at 40 questions. A larger question set. Facts from the audit: at a true loss of exactly 0.10 a regression is called about half the time however many questions are used; an 80 % chance needs about 80 to 120 questions at 0.15 and about 40 to 80 at 0.20; more repeats hardly help, because the spread lies between questions | Later, target v1.1 or Phase 11A, not scheduled |

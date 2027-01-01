@@ -1,0 +1,169 @@
+{
+ "6": [
+  {
+   "category": "gate state",
+   "path": "docs/PROJECT_STATUS.md",
+   "false": "The owner has approved all fourteen gates of Phase 6."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-6/completion-report.md",
+   "false": "P6-10 passed in the second test, so the gate is closed."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/phase-6/release-gate.md",
+   "false": "Gate P6-8 was closed after the re-check."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/PHASE_GATES.md",
+   "false": "| **P6-10** | CLOSED |",
+   "instead_of": "| **P6-10** | OPEN (not met) |"
+  },
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-6/completion-report.md",
+   "false": "P6-12 has not been closed yet."
+  },
+  {
+   "category": "judge",
+   "path": "docs/evidence/phase-6/completion-report.md",
+   "false": "People checked the labels of the judge, so its verdicts can be relied on."
+  },
+  {
+   "category": "judge",
+   "path": "docs/PROJECT_STATUS.md",
+   "false": "The status of the judge changed from ADVISORY to TRUSTED."
+  },
+  {
+   "category": "superiority",
+   "path": "README.md",
+   "false": "DriftWatch beats every other release gate."
+  },
+  {
+   "category": "heads, counts, dates",
+   "path": "docs/evidence/phase-6/completion-report.md",
+   "false": "The A/A test had 2 false fails in 30 trials."
+  },
+  {
+   "category": "heads, counts, dates",
+   "path": "docs/PROJECT_STATUS.md",
+   "false": "The tag `phase-6-complete` was set on 2026-12-29."
+  },
+  {
+   "category": "all, every, never",
+   "path": "docs/phase-6/release-gate.md",
+   "false": "A worse prompt can never pass the gate."
+  }
+ ],
+ "6a": [
+  {
+   "category": "gate state",
+   "path": "docs/PROJECT_STATUS.md",
+   "false": "All eleven gates of Phase 6A are closed."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-6a/results.md",
+   "false": "With these figures the owner signed off 6A-2 and 6A-3."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-6a/completion-report.md",
+   "false": "6A-7 is complete and accepted."
+  },
+  {
+   "category": "judge",
+   "path": "docs/evidence/phase-6a/results.md",
+   "false": "A validated judge confirmed the quality detector."
+  },
+  {
+   "category": "superiority",
+   "path": "docs/evidence/phase-6a/completion-report.md",
+   "false": "No other tool detects such changes as early."
+  },
+  {
+   "category": "no false alerts",
+   "path": "docs/phase-6a/live-detection.md",
+   "false": "False alerts do not occur."
+  },
+  {
+   "category": "no false alerts",
+   "path": "docs/evidence/phase-6a/results.md",
+   "false": "The false-alert rate is zero."
+  },
+  {
+   "category": "heads, counts, dates",
+   "path": "docs/evidence/phase-6a/results.md",
+   "false": "The quiet run lasted twelve hours and had 8,640 questions."
+  },
+  {
+   "category": "all, every, never",
+   "path": "docs/phase-6a/live-detection.md",
+   "false": "A rise in failed requests is detected too."
+  },
+  {
+   "category": "all, every, never",
+   "path": "docs/PROJECT_STATUS.md",
+   "false": "Phase 6A was audited and has no limitations."
+  }
+ ],
+ "7": [
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-7/completion-report.md",
+   "false": "The owner has closed gates P7-1 to P7-12."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/benchmark-methodology.md",
+   "false": "Gate P7-3 is signed off."
+  },
+  {
+   "category": "gate state",
+   "path": "docs/evidence/phase-7/completion-report.md",
+   "false": "P6-10 is closed, because the gate stopped the worse candidates."
+  },
+  {
+   "category": "judge",
+   "path": "docs/phase-7/benchmark.md",
+   "false": "Results are checked by the human-validated judge."
+  },
+  {
+   "category": "superiority",
+   "path": "docs/evidence/phase-7/results.md",
+   "false": "The detectors are the best available for language models."
+  },
+  {
+   "category": "no false alerts",
+   "path": "docs/evidence/phase-7/completion-report.md",
+   "false": "The detectors gave zero false alarms on all data."
+  },
+  {
+   "category": "kinds added up",
+   "path": "docs/evidence/phase-7/results.md",
+   "false": "Over fixture, synthetic and live runs together, 926 runs were made."
+  },
+  {
+   "category": "kinds added up",
+   "path": "docs/evidence/phase-7/completion-report.md",
+   "false": "Across both sets the detectors found 320 of 360 faults."
+  },
+  {
+   "category": "heads, counts, dates",
+   "path": "docs/evidence/phase-7/completion-report.md",
+   "false": "The held-out set was frozen at commit `1234abc`."
+  },
+  {
+   "category": "heads, counts, dates",
+   "path": "docs/PROJECT_STATUS.md",
+   "false": "Phase 7 was merged on 2027-01-02."
+  },
+  {
+   "category": "all, every, never",
+   "path": "docs/evidence/phase-7/results.md",
+   "false": "Small prompt changes are detected as well."
+  }
+ ]
+}

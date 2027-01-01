@@ -279,15 +279,15 @@ _SAID: Final = re.compile(
 
 
 def _gates(path: str, text: str, recorded: dict[str, Any]) -> Iterator[str]:
-    """Only the owner closes a gate, so no document may say that one is closed."""
-    gates = recorded["gates"]
+    """Only the owner closes a gate. A document may say of one only what the owner decided."""
+    gates = phase6_statements.gate_map(recorded)
     for names, state in _SAID.findall(text):
         for one, two in re.findall(r"P6-(\d+)(?: to P6-(\d+))?", names):
             for number in range(int(one), int(two or one) + 1):
                 if gates.get(f"P6-{number}") != state.lower():
                     known = gates.get(f"P6-{number}")
                     yield f"{path}: P6-{number} is {known}, not {state}"
-    if "closed" not in gates.values() and re.search(
+    if "open" in gates.values() and re.search(
         r"Phase 6[^.|\n]{0,60}\b(is|was|are) (closed|complete|accepted)\b", text
     ):
         yield f"{path}: says that Phase 6 is closed"
