@@ -1,0 +1,1083 @@
+{
+ "format": "driftwatch-benchmark-report/1",
+ "kind": "live-model",
+ "kind_meaning": "live-model: a real local model answered",
+ "split": "held_out",
+ "header": {
+  "run_id": "bench-605978fcb85b",
+  "kind": "live-model",
+  "split": "held_out",
+  "set_id": "live",
+  "set_version": "1",
+  "set_sha256": "a73d5022503fa1796c8da9870e526c3a68cba258f9a74e69c04fa63bf6174e6a",
+  "commit": "406ea8ebe22e",
+  "engine_sha256": "978a95d0bcd307dc3918270e979f3b8fffa93ddc8a730982033144a81ffa63c1",
+  "freeze_sha256": "f1c9fa7eae8d27821cd8923b78e0c17561e78c1b9fa1c73b9201767686afdeca",
+  "planned_runs": 6,
+  "controls": false,
+  "drafts_note": "20 of 40 questions; 10 of the 20 are AI drafts that nobody reviewed. One model, one laptop."
+ },
+ "result_sha256": "f7fe72aec7b0130b6001c3f9d75e045acffcef0107f6cb9d16ef6921debf5795",
+ "complete": true,
+ "missing_runs": [],
+ "invalid_runs": [],
+ "uncertainty": {
+  "level": 0.95,
+  "resamples": 10000,
+  "seed": 20270101
+ },
+ "rule": {
+  "least_detected": 0.8,
+  "most_false": 0.05
+ },
+ "scenarios": [
+  {
+   "scenario": "live-no-fault@1",
+   "title": "The sample application without any change",
+   "sha256": "e9eb89af922517a38c3f646de1f5e104b95d297eccbe64a625c6bb9d934088d5",
+   "detectors": [
+    "latency",
+    "tokens-input",
+    "tokens-output",
+    "quality"
+   ],
+   "injection_point": "none",
+   "repeats": 1,
+   "runs": 1,
+   "failed_requests": 0,
+   "requests": 900
+  },
+  {
+   "scenario": "live-latency-increase@1",
+   "title": "Time added to each chat call",
+   "sha256": "8eca6235a825b32bd66cacdf90afa989fe9e3922968c520f9b839491658e5de5",
+   "detectors": [
+    "latency"
+   ],
+   "injection_point": "adapter_wrapper",
+   "repeats": 1,
+   "runs": 1,
+   "failed_requests": 0,
+   "requests": 900
+  },
+  {
+   "scenario": "live-token-increase@1",
+   "title": "The model reports twice the tokens, input and output",
+   "sha256": "f1f307825981a5989f4d5e6c61d740324da3a21f01bec0b6e5539b41cdc19719",
+   "detectors": [
+    "tokens-input",
+    "tokens-output"
+   ],
+   "injection_point": "usage_inflation",
+   "repeats": 1,
+   "runs": 1,
+   "failed_requests": 0,
+   "requests": 900
+  },
+  {
+   "scenario": "live-retrieval-degradation@1",
+   "title": "Each question gets the passages found for the next one",
+   "sha256": "2865d55d2acf953851fa0bb9146081b74bb1a56ebb096176cbbb8c8ead26c413",
+   "detectors": [
+    "quality"
+   ],
+   "injection_point": "retrieval_change",
+   "repeats": 1,
+   "runs": 1,
+   "failed_requests": 22,
+   "requests": 858
+  },
+  {
+   "scenario": "live-prompt-regression@1",
+   "title": "A degraded prompt of Phase 6 is in use",
+   "sha256": "9a4a467201b5b045e05623e6a59e4b0e97d70ce05e7d97096e411514abfa1f35",
+   "detectors": [
+    "quality"
+   ],
+   "injection_point": "prompt_change",
+   "repeats": 1,
+   "runs": 2,
+   "failed_requests": 25,
+   "requests": 1747
+  }
+ ],
+ "configurations": {
+  "latency": "fc08501910dca25c918501f5029fbccbce90612feb483c2d13a59c99c435b61e",
+  "quality": "b599dd56629a7fdf809a3bfd06b9b86947449413b81d2007db0106b1eb6eddbb",
+  "tokens-input": "8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2",
+  "tokens-output": "974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4"
+ },
+ "verdicts": [
+  {
+   "scenario": "live-latency-increase@1",
+   "detector": "latency",
+   "control": false,
+   "evaluable_runs": 1,
+   "detected_runs": 1,
+   "detected_interval": [
+    0.025,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 6,
+    "value": 0.0,
+    "interval": null,
+    "method": "none"
+   },
+   "verdict": "not formed"
+  },
+  {
+   "scenario": "live-token-increase@1",
+   "detector": "tokens-input",
+   "control": false,
+   "evaluable_runs": 1,
+   "detected_runs": 1,
+   "detected_interval": [
+    0.025,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 6,
+    "value": 0.0,
+    "interval": null,
+    "method": "none"
+   },
+   "verdict": "not formed"
+  },
+  {
+   "scenario": "live-token-increase@1",
+   "detector": "tokens-output",
+   "control": false,
+   "evaluable_runs": 1,
+   "detected_runs": 1,
+   "detected_interval": [
+    0.025,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 6,
+    "value": 0.0,
+    "interval": null,
+    "method": "none"
+   },
+   "verdict": "not formed"
+  },
+  {
+   "scenario": "live-retrieval-degradation@1",
+   "detector": "quality",
+   "control": false,
+   "evaluable_runs": 1,
+   "detected_runs": 1,
+   "detected_interval": [
+    0.025,
+    1.0
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "interval": null,
+    "method": "none"
+   },
+   "verdict": "not formed"
+  },
+  {
+   "scenario": "live-prompt-regression@1",
+   "detector": "quality",
+   "control": false,
+   "evaluable_runs": 2,
+   "detected_runs": 0,
+   "detected_interval": [
+    0.0,
+    0.841886
+   ],
+   "false_share": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "interval": null,
+    "method": "none"
+   },
+   "verdict": "not formed"
+  }
+ ],
+ "rows": [
+  {
+   "scenario": "live-no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 1,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 6,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 6,
+     "denominator": 6,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 6,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 1,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "live-no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "tokens-input",
+   "windows": {
+    "unit": "detector window",
+    "runs": 1,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 6,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 6,
+     "denominator": 6,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 6,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 1,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "live-no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "tokens-output",
+   "windows": {
+    "unit": "detector window",
+    "runs": 1,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 6,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 6,
+     "denominator": 6,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 6,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 1,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "live-no-fault@1",
+   "fault": null,
+   "harmful": false,
+   "level": "none",
+   "expected": false,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 1,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 3,
+    "straddling_not_scored": 0,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 3,
+     "denominator": 3,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 3,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 1,
+    "evaluable": 0,
+    "detected": 0,
+    "missed": 0,
+    "missed_share": null,
+    "missed_interval": null,
+    "detected_interval": null,
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "live-latency-increase@1",
+   "fault": "latency_increase",
+   "harmful": true,
+   "level": "700",
+   "expected": true,
+   "detector": "latency",
+   "windows": {
+    "unit": "detector window",
+    "runs": 1,
+    "true_positive": 3,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 2,
+    "straddling_not_scored": 1,
+    "not_judged": {},
+    "precision": {
+     "numerator": 3,
+     "denominator": 3,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 3,
+     "denominator": 3,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 6,
+     "denominator": 6,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 2,
+     "denominator": 2,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 2,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 1,
+    "evaluable": 1,
+    "detected": 1,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.975
+    ],
+    "detected_interval": [
+     0.025,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      210.876754
+     ],
+     "median": 210.876754,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 1,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "live-token-increase@1",
+   "fault": "token_increase",
+   "harmful": true,
+   "level": "2",
+   "expected": true,
+   "detector": "tokens-input",
+   "windows": {
+    "unit": "detector window",
+    "runs": 1,
+    "true_positive": 3,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 2,
+    "straddling_not_scored": 1,
+    "not_judged": {},
+    "precision": {
+     "numerator": 3,
+     "denominator": 3,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 3,
+     "denominator": 3,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 6,
+     "denominator": 6,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 2,
+     "denominator": 2,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 2,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 1,
+    "evaluable": 1,
+    "detected": 1,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.975
+    ],
+    "detected_interval": [
+     0.025,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      522.908699
+     ],
+     "median": 522.908699,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 1,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "live-token-increase@1",
+   "fault": "token_increase",
+   "harmful": true,
+   "level": "2",
+   "expected": true,
+   "detector": "tokens-output",
+   "windows": {
+    "unit": "detector window",
+    "runs": 1,
+    "true_positive": 3,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 2,
+    "straddling_not_scored": 1,
+    "not_judged": {},
+    "precision": {
+     "numerator": 3,
+     "denominator": 3,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 3,
+     "denominator": 3,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 6,
+     "denominator": 6,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 2,
+     "denominator": 2,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 2,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 1,
+    "evaluable": 1,
+    "detected": 1,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.975
+    ],
+    "detected_interval": [
+     0.025,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      222.930939
+     ],
+     "median": 222.930939,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 1,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "live-retrieval-degradation@1",
+   "fault": "retrieval_degradation",
+   "harmful": true,
+   "level": "1",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 1,
+    "true_positive": 1,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 1,
+    "straddling_not_scored": 1,
+    "not_judged": {},
+    "precision": {
+     "numerator": 1,
+     "denominator": 1,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 1,
+     "denominator": 1,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 2,
+     "denominator": 2,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1,
+     "denominator": 1,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 1,
+    "evaluable": 1,
+    "detected": 1,
+    "missed": 0,
+    "missed_share": 0.0,
+    "missed_interval": [
+     0.0,
+     0.975
+    ],
+    "detected_interval": [
+     0.025,
+     1.0
+    ],
+    "time_to_detect_s": {
+     "values": [
+      1061.750776
+     ],
+     "median": 1061.750776,
+     "median_interval": null,
+     "censored": 0
+    },
+    "alerts": 1,
+    "false_alerts": 0,
+    "missed_runs": [],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "live-prompt-regression@1",
+   "fault": "prompt_regression",
+   "harmful": true,
+   "level": "degraded",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 1,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 1,
+    "true_negative": 1,
+    "straddling_not_scored": 1,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 1,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 1,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1,
+     "denominator": 1,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 1,
+    "evaluable": 1,
+    "detected": 0,
+    "missed": 1,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.025,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.975
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 1
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "live-prompt-regression@1 level degraded repeat 1"
+    ],
+    "false_alert_runs": []
+   }
+  },
+  {
+   "scenario": "live-prompt-regression@1",
+   "fault": "prompt_regression",
+   "harmful": true,
+   "level": "degraded-2",
+   "expected": true,
+   "detector": "quality",
+   "windows": {
+    "unit": "detector window",
+    "runs": 1,
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative": 1,
+    "true_negative": 1,
+    "straddling_not_scored": 1,
+    "not_judged": {},
+    "precision": {
+     "numerator": 0,
+     "denominator": 0,
+     "value": null,
+     "interval": null,
+     "method": "none"
+    },
+    "recall": {
+     "numerator": 0,
+     "denominator": 1,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    },
+    "f1": {
+     "numerator": 0,
+     "denominator": 1,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    },
+    "specificity": {
+     "numerator": 1,
+     "denominator": 1,
+     "value": 1.0,
+     "interval": null,
+     "method": "none"
+    },
+    "false_share": {
+     "numerator": 0,
+     "denominator": 1,
+     "value": 0.0,
+     "interval": null,
+     "method": "none"
+    }
+   },
+   "runs": {
+    "unit": "scenario run",
+    "runs": 1,
+    "evaluable": 1,
+    "detected": 0,
+    "missed": 1,
+    "missed_share": 1.0,
+    "missed_interval": [
+     0.025,
+     1.0
+    ],
+    "detected_interval": [
+     0.0,
+     0.975
+    ],
+    "time_to_detect_s": {
+     "values": [],
+     "median": null,
+     "median_interval": null,
+     "censored": 1
+    },
+    "alerts": 0,
+    "false_alerts": 0,
+    "missed_runs": [
+     "live-prompt-regression@1 level degraded-2 repeat 1"
+    ],
+    "false_alert_runs": []
+   }
+  }
+ ],
+ "other_detectors": [
+  {
+   "scenario": "live-latency-increase@1",
+   "detector": "quality",
+   "unit": "scenario run",
+   "runs": 1,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "live-latency-increase@1",
+   "detector": "tokens-input",
+   "unit": "scenario run",
+   "runs": 1,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "live-latency-increase@1",
+   "detector": "tokens-output",
+   "unit": "scenario run",
+   "runs": 1,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "live-token-increase@1",
+   "detector": "latency",
+   "unit": "scenario run",
+   "runs": 1,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "live-token-increase@1",
+   "detector": "quality",
+   "unit": "scenario run",
+   "runs": 1,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "live-retrieval-degradation@1",
+   "detector": "latency",
+   "unit": "scenario run",
+   "runs": 1,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "live-retrieval-degradation@1",
+   "detector": "tokens-input",
+   "unit": "scenario run",
+   "runs": 1,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "live-retrieval-degradation@1",
+   "detector": "tokens-output",
+   "unit": "scenario run",
+   "runs": 1,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "live-prompt-regression@1",
+   "detector": "latency",
+   "unit": "scenario run",
+   "runs": 2,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "live-prompt-regression@1",
+   "detector": "tokens-input",
+   "unit": "scenario run",
+   "runs": 2,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  },
+  {
+   "scenario": "live-prompt-regression@1",
+   "detector": "tokens-output",
+   "unit": "scenario run",
+   "runs": 2,
+   "runs_with_an_alert": 0,
+   "alerts": 0
+  }
+ ],
+ "limits": [
+  "The result holds for these injected faults, these detector configurations, this data and one laptop. It says nothing about faults that nobody injected.",
+  "It is not a comparison with another product, and no claim of being better than anything follows from it.",
+  "Held-out means held out from the calibration of this phase. The recorded answers were known to Phases 6 and 6A.",
+  "The judge took no part. Its status is ADVISORY, and no human-validated label is used here."
+ ]
+}

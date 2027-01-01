@@ -67,6 +67,7 @@ States: evidence ready, limited (evidence exists and a limit matters), evidence 
 | `calibration-synthetic-1` | synthetic | calibration | `127ce51fa56b` | 55 | 55 | 0 | 0 | `1e03b2f114ed` |
 | `calibration-synthetic-2` | synthetic | calibration | `bd6f1f1deb32` | 55 | 55 | 0 | 0 | `d0912a247b39` |
 | `held-out-fixture-2` | fixture | held-out | `da5aa74942ed` | 640 | 640 | 0 | 0 | `10991207e822` |
+| `held-out-live-1` | live-model | held-out | `406ea8ebe22e` | 6 | 6 | 0 | 0 | `f7fe72aec7b0` |
 | `held-out-synthetic-1` | synthetic | held-out | `24b05381ee7a` | 280 | 280 | 0 | 0 | `fbcd4d758024` |
 <!-- /7 -->
 

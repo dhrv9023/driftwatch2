@@ -20,6 +20,7 @@ Every table is made by `scripts/phase7_facts.py` from the stored runs, and `poe 
 | `calibration-synthetic-1` | synthetic | calibration | `127ce51fa56b` | 55 | 55 | 0 | 0 | `1e03b2f114ed` |
 | `calibration-synthetic-2` | synthetic | calibration | `bd6f1f1deb32` | 55 | 55 | 0 | 0 | `d0912a247b39` |
 | `held-out-fixture-2` | fixture | held-out | `da5aa74942ed` | 640 | 640 | 0 | 0 | `10991207e822` |
+| `held-out-live-1` | live-model | held-out | `406ea8ebe22e` | 6 | 6 | 0 | 0 | `f7fe72aec7b0` |
 | `held-out-synthetic-1` | synthetic | held-out | `24b05381ee7a` | 280 | 280 | 0 | 0 | `fbcd4d758024` |
 <!-- /7 -->
 
@@ -214,7 +215,18 @@ Each fault ran once in each split. **One run is one event: no share and no verdi
 ### Held-out
 
 <!-- 7:levels-held-out-live -->
-Not measured yet.
+| Scenario | Level | Meant to be found | Detector | Runs detected | Median time-to-detect | Alerts | False alerts | Windows TP / FP / FN / TN | Windows not judged |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `live-no-fault@1` | none | no fault | `latency` | no fault | none | 0 | 0 | 0 / 0 / 0 / 6 | 0 |
+| `live-no-fault@1` | none | no fault | `tokens-input` | no fault | none | 0 | 0 | 0 / 0 / 0 / 6 | 0 |
+| `live-no-fault@1` | none | no fault | `tokens-output` | no fault | none | 0 | 0 | 0 / 0 / 0 / 6 | 0 |
+| `live-no-fault@1` | none | no fault | `quality` | no fault | none | 0 | 0 | 0 / 0 / 0 / 3 | 0 |
+| `live-latency-increase@1` | 700 | yes | `latency` | 1 of 1 | 211 s | 1 | 0 | 3 / 0 / 0 / 2 | 0 |
+| `live-token-increase@1` | 2 | yes | `tokens-input` | 1 of 1 | 523 s | 1 | 0 | 3 / 0 / 0 / 2 | 0 |
+| `live-token-increase@1` | 2 | yes | `tokens-output` | 1 of 1 | 223 s | 1 | 0 | 3 / 0 / 0 / 2 | 0 |
+| `live-retrieval-degradation@1` | 1 | yes | `quality` | 1 of 1 | 1062 s | 1 | 0 | 1 / 0 / 0 / 1 | 0 |
+| `live-prompt-regression@1` | degraded | yes | `quality` | 0 of 1 | none | 0 | 0 | 0 / 0 / 1 / 1 | 0 |
+| `live-prompt-regression@1` | degraded-2 | yes | `quality` | 0 of 1 | none | 0 | 0 | 0 / 0 / 1 / 1 | 0 |
 <!-- /7 -->
 
 ## 6. The release gate and worse retrieval (O1, gate P6-10)

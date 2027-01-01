@@ -1,0 +1,11 @@
+unit,kind,split,scenario,level,expected,detector,runs,evaluable,detected,missed,alerts,false_alerts,missed_share,missed_low,missed_high,ttd_median_s,ttd_low_s,ttd_high_s,ttd_shortest_s,ttd_longest_s,ttd_censored
+scenario run,live-model,held_out,live-no-fault@1,none,False,latency,1,0,0,0,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,0
+scenario run,live-model,held_out,live-no-fault@1,none,False,tokens-input,1,0,0,0,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,0
+scenario run,live-model,held_out,live-no-fault@1,none,False,tokens-output,1,0,0,0,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,0
+scenario run,live-model,held_out,live-no-fault@1,none,False,quality,1,0,0,0,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,0
+scenario run,live-model,held_out,live-latency-increase@1,700,True,latency,1,1,1,0,1,0,0.0,0.0,0.975,210.876754,undefined,undefined,210.876754,210.876754,0
+scenario run,live-model,held_out,live-token-increase@1,2,True,tokens-input,1,1,1,0,1,0,0.0,0.0,0.975,522.908699,undefined,undefined,522.908699,522.908699,0
+scenario run,live-model,held_out,live-token-increase@1,2,True,tokens-output,1,1,1,0,1,0,0.0,0.0,0.975,222.930939,undefined,undefined,222.930939,222.930939,0
+scenario run,live-model,held_out,live-retrieval-degradation@1,1,True,quality,1,1,1,0,1,0,0.0,0.0,0.975,1061.750776,undefined,undefined,1061.750776,1061.750776,0
+scenario run,live-model,held_out,live-prompt-regression@1,degraded,True,quality,1,1,0,1,0,0,1.0,0.025,1.0,undefined,undefined,undefined,undefined,undefined,1
+scenario run,live-model,held_out,live-prompt-regression@1,degraded-2,True,quality,1,1,0,1,0,0,1.0,0.025,1.0,undefined,undefined,undefined,undefined,undefined,1

@@ -1,0 +1,11 @@
+unit,kind,split,scenario,level,expected,detector,true_positive,false_positive,false_negative,true_negative,straddling_not_scored,not_judged,precision,precision_low,precision_high,recall,recall_low,recall_high,f1,f1_low,f1_high,specificity,specificity_low,specificity_high
+detector window,live-model,held_out,live-no-fault@1,none,False,latency,0,0,0,6,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,held_out,live-no-fault@1,none,False,tokens-input,0,0,0,6,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,held_out,live-no-fault@1,none,False,tokens-output,0,0,0,6,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,held_out,live-no-fault@1,none,False,quality,0,0,0,3,0,0,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,held_out,live-latency-increase@1,700,True,latency,3,0,0,2,1,0,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,held_out,live-token-increase@1,2,True,tokens-input,3,0,0,2,1,0,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,held_out,live-token-increase@1,2,True,tokens-output,3,0,0,2,1,0,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,held_out,live-retrieval-degradation@1,1,True,quality,1,0,0,1,1,0,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,held_out,live-prompt-regression@1,degraded,True,quality,0,0,1,1,1,0,undefined,undefined,undefined,0.0,undefined,undefined,0.0,undefined,undefined,1.0,undefined,undefined
+detector window,live-model,held_out,live-prompt-regression@1,degraded-2,True,quality,0,0,1,1,1,0,undefined,undefined,undefined,0.0,undefined,undefined,0.0,undefined,undefined,1.0,undefined,undefined
