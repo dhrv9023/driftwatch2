@@ -279,3 +279,9 @@ This matrix replaces those of sections 4 and 14.3, which show what the builder r
 - New register rows in [PHASE_GATES](../../PHASE_GATES.md), section 6: `P6-R9` (next step for P6-10, Phase 7) and `P6-R10` (the rule of O2 is kept).
 - The branch is not merged and `phase-6-complete` is not set; both are the owner's. Phase 6A and Phase 7 have not begun.
 - **Limit of the document check.** These states are compared word for word where they are recorded: section 15 and the tables and status lines of PHASE_GATES, PROJECT_STATUS and the RTM. A free sentence elsewhere is still compared with the states before the decisions (`gates` in `facts.json`), because the check and its tests were not to be changed: with the new states the check would reject the true sentence of ADR-0022 that its own decisions close no gate. 36 of 36 altered statements about the decisions were noticed, and the true text passes: [outputs](outputs/doc-check-owner-decisions.txt).
+
+## 16. Addendum, 2027-01-01
+
+- **P6-10 stays open** (owner, O1). In the live tests the gate was safe, because it let no worse candidate through, and underpowered: with 40 questions none was called a regression. The audit of Phases 6A and 7 computed why more questions help only in part: at a true loss of exactly 0.10, which is the tolerance, the gate calls a regression about half the time however many questions are asked; at 0.15 an 80 % chance needs about 80 to 120 questions, at 0.20 about 40 to 80. More repeats hardly help, because the spread lies between questions. Those figures are the audit's, from a simulation, and were not computed again here.
+- **The limit of the document check named in section 15.3 is removed:** free sentences are now compared with the owner's states (P6-D40). What the check still misses: [mutation-results.md](../fix-close-audit-2027-01/mutation-results.md).
+- No gate changed its state, nothing was measured with a model, and no policy, threshold or result changed.

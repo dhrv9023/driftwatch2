@@ -169,7 +169,23 @@ Added in stage E:
 | Id | Decision | Alternative rejected, and why | Consequence; reversal | RTM |
 |---|---|---|---|---|
 | P6-D38 | **The document check compares in three ways** (`scripts/phase6_statements.py`): sentences with figures are made from the raw results, the policies and the code and must be in the document word for word; known forms (gate states, exit codes, counts, CI runs, commits, judge, ADR status) are compared wherever they are written; tables are compared row by row. What no source can give is recorded in `facts.json` and quoted | More patterns only: that is what missed 24 of the auditor's 28 statements. All documents generated: nobody would read or correct them. A model that reads the documents: not repeatable, and it would judge its own maker | A rewording of a listed sentence needs a change in the source as well. **A wrong sentence of another form is still not noticed.** Reversal: remove the module | FC25 to FC27 |
+| P6-D39 | **The document check is measured with two sets of false statements** (`scripts/doc_mutations.py`), committed before the check was changed (`f53e808`): T may be used while it is improved, H is held back and run once. Numbers are chosen by a hash of their line, sentences are written by hand | Only the list of tests: each of those statements is there because the check knows it, so the list cannot show what is missed. One set: the improvement would be measured on what it was fitted to | The author of both sets and of the check is the same, so H is held back from tuning and not written by somebody else. Reversal: remove the program | FC34 |
+| P6-D40 | **The owner's record is the only source for the state of a gate.** The second map `gates` in `facts.json`, which still said "open" for all 14 gates, is removed, and every check reads `owner_gate_decisions` | Both maps with a test that they agree: two places to change at every decision, and nothing reads the second one. The map made from the record by `--write`: the same copy again | Sentences that tell of an earlier day are recorded as quotations and must stay word for word. Reversal: put the map back | FC35 |
+| P6-D41 | **One check for all phases from 6 on reads every sentence** (`scripts/statements.py`): states of gates, forbidden phrases, a register of headline figures, the kind beside a number of runs, and references. A forbidden phrase is allowed in a denial only, which the module defines | A hash of every document: it would notice every change and say nothing about truth, and the next writer would renew the hash. A model as reader: not repeatable, and it would judge its own maker. More patterns for each phase: a third copy of the same rules | A true sentence can be refused and then needs other words or an entry with a reason. **A false sentence of another form is still not noticed**; the measured misses are in [mutation-results.md](../evidence/fix-close-audit-2027-01/mutation-results.md). Reversal: remove it from `CHECKS` | FC36 |
 
 ### 9.3 Stages
 
 A plan and pre-registration; B two roles; C saved runs; D the five mutants, the owner's rule and policy; E documents; F repeated and hostile tests; G records; H measurement, last.
+
+## 10. Owner decisions 2027-01-01
+
+Given after the independent audit of Phases 6A and 7. They close no gate.
+
+| Id | Decision |
+|---|---|
+| O1 | P6-10 stays OPEN. The gate was safe in the live tests: no worse candidate was let through. It was also underpowered: with 40 questions it called none of them a regression. A larger question set comes later, target v1.1 or Phase 11A, not scheduled |
+| O4 | The document check is made stronger, reads the states of gates from the facts, and the second map of gates is repaired (P6-D39 to P6-D41) |
+
+O2 (failed requests) and O3 (small prompt changes) belong to the live detectors and are recorded with Phases 6A and 7.
+
+P6-D39 to P6-D41 are proposals of the builder; the owner's review is pending.
