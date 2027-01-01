@@ -17,5 +17,7 @@ Evidence kind: fixture (groups 1 to 5) and stub (group 6, a real database).
    In the user's database: nine statements, each already stopped when connecting.
    In its own throwaway database: reading and adding allowed; CREATE TABLE, DROP TABLE, UPDATE and DELETE of alerts
    and ALTER ROLE refused (42501).
-7. The secret scan with its two exceptions. Let through: the known hash, whole or cut off. Found: another 64 digits,
-   the known hash with one digit more, the known hash with another digit among its first ten.
+7. The secret scan with its two exceptions. Let through: the known hash, whole or cut off. Found: the known hash with
+   one digit more, and with another digit among its first ten. 300 random keys of 64 digits in the same place: 299
+   found, and the same 299 with the rules of gitleaks alone. So the exceptions hide nothing else, and the rule itself
+   misses a key now and then.
