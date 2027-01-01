@@ -33,7 +33,11 @@ Id = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
 Version = Annotated[str, StringConstraints(pattern=r"^[1-9][0-9]{0,5}$")]
 Name = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_-]{0,63}$")]
 Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
-Title = Annotated[str, StringConstraints(min_length=1, max_length=200, pattern=r"^[^\x00-\x1f]*$")]
+# Letters of any script, but nothing that Markdown or a screen would treat as more than text.
+Title = Annotated[
+    str,
+    StringConstraints(min_length=1, max_length=200, pattern=r"^[\p{L}\p{M}\p{N} ,.;:()'%/+-]*$"),
+]
 # A place inside the repository, with forward slashes and without a step upwards.
 Place = Annotated[
     str, StringConstraints(pattern=r"^[A-Za-z0-9_-][A-Za-z0-9._/-]*$", max_length=200)
