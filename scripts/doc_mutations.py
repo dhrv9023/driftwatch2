@@ -1,6 +1,6 @@
 """How many false statements does ``poe check-docs`` notice? A measurement, not a test (AR-23).
 
-    uv run --locked python scripts/doc_mutations.py --set T --phase 6 [--part 1/4] [--json FILE]
+    uv run --locked python scripts/doc_mutations.py --set T --phase 6 [--part 1/4] [--json]
 
 Two sets of false statements, committed before the check was changed (P6-D39):
 
@@ -19,7 +19,6 @@ program changes no file; the checks get an altered text in the place of the file
 
 import argparse
 import hashlib
-import importlib
 import json
 import re
 import sys
@@ -27,6 +26,8 @@ import time
 from collections import Counter
 from pathlib import Path
 from typing import Any, Final
+
+import check_docs
 
 SEED: Final = "driftwatch-doc-mutations-1"
 NUMBERS: Final = 40
@@ -103,8 +104,6 @@ def numbers(texts: dict[str, str], which: str) -> list[dict[str, str]]:
 
 def sentences(root: Path, texts: dict[str, str], which: str, phase: str) -> list[dict[str, str]]:
     file = root / f"tests/contract/data/false-statements-{which}.json"
-    if not file.exists():  # A branch that does not have this program yet.
-        file = Path(__file__).resolve().parents[1] / f"tests/contract/data/{file.name}"
     found: list[dict[str, str]] = []
     for one in json.loads(file.read_text("utf-8"))[phase]:
         path, new = one["path"], one["false"]
@@ -124,12 +123,10 @@ def main() -> int:
     parser.add_argument("--set", choices=("T", "H"), required=True)
     parser.add_argument("--phase", choices=tuple(DOCUMENTS), required=True)
     parser.add_argument("--part", default="1/1", help="2/4: the second quarter of the statements")
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--json", type=Path)
+    parser.add_argument("--json", action="store_true", help="every statement, as JSON")
     args = parser.parse_args()
-    root: Path = args.root.resolve()
-    sys.path.insert(0, str(root / "scripts"))
-    check: Any = importlib.import_module("check_docs")
+    root = Path(__file__).resolve().parents[1]
+    check: Any = check_docs
     read, kept = check._read, dict[str, str]()
 
     def unaltered(path: str) -> str:
@@ -152,13 +149,14 @@ def main() -> int:
         except (ValueError, KeyError, IndexError) as error:  # The check stops: noticed as well.
             new = [f"stopped: {type(error).__name__}"]
         results.append({k: one[k] for k in ("path", "category", "what")} | {"noticed_by": new[:1]})
+    if args.json:
+        print(json.dumps(results, indent=1))
+        return 0
     told: Counter[str] = Counter(one["category"] for one in results)
     noticed = Counter(one["category"] for one in results if one["noticed_by"])
     for name in sorted(told):
         print(f"{name}: {noticed[name]} of {told[name]} noticed")
     print(f"{len(before)} mistakes unaltered; the check took {once:.1f} s at first")
-    if args.json:
-        args.json.write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")
     return 0
 
 
