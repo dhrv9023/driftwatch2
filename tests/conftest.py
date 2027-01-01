@@ -8,6 +8,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+import structlog
 
 HERE = Path(__file__).parent
 for helpers in (HERE / "unit", HERE / "integration", HERE.parent / "scripts"):
@@ -54,6 +55,15 @@ def empty_queue(stack: Stack) -> None:
         raise TimeoutError("the entries of an earlier test were not drained")
     finally:
         worker.kill()
+
+
+@pytest.fixture(autouse=True)
+def _logging_as_before() -> Iterator[None]:
+    """A command that a test calls sets the logging of the whole process. Without this, a later
+    test that reads log lines sees none, depending on the order of the files."""
+    yield
+    if structlog.is_configured():
+        structlog.reset_defaults()
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:

@@ -26,3 +26,4 @@ All are **proposed, owner review pending**. Reason, rejected alternative and con
 | P7-D26 | The split of the prompts and the totals by kind are generated tables | the same |
 | P7-D27 | The fault sizes stand in a test as literals | the same |
 | P7-D28 | A row of a table must name the kind of evidence too | the same |
+| P7-D29 | The lock of the held-out ledger is not changed; its test accepts the refusal that Windows gives | the same |

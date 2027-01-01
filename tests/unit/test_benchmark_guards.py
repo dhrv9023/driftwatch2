@@ -101,6 +101,12 @@ def test_two_benchmarks_at_once_cannot_both_be_first(tmp_path: Path) -> None:
             _begin(tmp_path)
         except HeldOutRefused:
             return False
+        except PermissionError:
+            # Windows says this, not "it exists", of a lock that is being deleted (P7-R7). The run
+            # does not begin, which is what counts here; anywhere else it is a mistake.
+            if os.name != "nt":
+                raise
+            return False
         return True
 
     with ThreadPoolExecutor(8) as pool:

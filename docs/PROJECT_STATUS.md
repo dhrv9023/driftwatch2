@@ -91,7 +91,7 @@ Accepted: ADR-0001 to ADR-0008 (owner-approved amendments A1-A8) and ADR-0009 to
 | P6-10: a larger question set (register row `P6-R11`) | Later, target v1.1 or Phase 11A, not scheduled | Owner |
 | Phase 6: merge into `main`, tag `phase-6-complete` | Not done | Owner |
 | Phase 7: new test for P6-10 (register row `P6-R9`) | Open, in Phase 7 | Owner, Claude |
-| Phase 7: independent audit; review of ADR-0024 and P7-D1 to P7-D24; decide P7-1 to P7-12 | Open | Owner |
+| Phase 7: review of ADR-0024 and P7-D1 to P7-D29; decide P7-1 to P7-12 | Open | Owner |
 | Phase 7: merge after Phases 6 and 6A, tag | Not done | Owner |
 | Docker licence applicability (plan is `personal`) | Open | Owner |
 | Confirm policy on installing software on the office laptop | Open (UNVERIFIED) | Owner |

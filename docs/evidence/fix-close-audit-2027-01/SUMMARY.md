@@ -32,5 +32,7 @@ Work of the builder on 2027-01-01, after the independent audit (READY WITH LIMIT
 | B-4: no test failed without the history check of the held-out results | Three tests with a forged result | `tests/unit/test_benchmark_check.py` |
 | B-5: no test fixed the size of a fault | Every value written down a second time (P7-D27) | `tests/unit/test_fault_sizes.py` |
 | O2, O3 | There is no detector for failed requests, and small prompt changes are not detected live: written where detectors are listed, register rows `P7-R5` and `P7-R1` | [benchmark.md](../../phase-7/benchmark.md), `docs/PHASE_GATES.md` |
+| Found while fixing: a test of the benchmark left its logging settings behind, so that three tests of `test_monitor.py` failed in one order of the files | The settings are put back after every test | `tests/conftest.py` |
+| Found while fixing: on Windows a second start on the held-out split at the same moment is refused, but sometimes with the wrong error, and its test then failed | The code is pinned and unchanged; the test accepts this refusal on Windows only (P7-D29) | `tests/unit/test_benchmark_guards.py`, register row `P7-R7` |
 
 Decisions: [decisions.md](decisions.md).
