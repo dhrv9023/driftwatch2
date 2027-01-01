@@ -852,29 +852,14 @@
     "result": "green"
    }
   },
-  "gates": {
-   "P6-1": "open",
-   "P6-2": "open",
-   "P6-3": "open",
-   "P6-4": "open",
-   "P6-5": "open",
-   "P6-6": "open",
-   "P6-7": "open",
-   "P6-8": "open",
-   "P6-9": "open",
-   "P6-10": "open",
-   "P6-11": "open",
-   "P6-12": "open",
-   "P6-13": "open",
-   "P6-14": "open"
-  },
   "figures": {
    "with (\\d+) resamples": 10000,
    "(\\d+) of the 40 (?:questions|cases) (?:were|are) (?:drafted|AI)": 20
   },
   "quotations": {
    "docs/phase-6/audit-triage.md": [
-    "q15 failed 3 of 3 times with the benign candidate"
+    "q15 failed 3 of 3 times with the benign candidate",
+    "No gate is closed by this work."
    ],
    "docs/evidence/phase-6/completion-report.md": [
     "GATES CLOSED BY THE OWNER: P6-2, P6-3, P6-4, P6-7, P6-9, P6-11, P6-12, P6-13, P6-14 are CLOSED. P6-5 and P6-6 are CLOSED AS LIMITED (the model hardly varies, so the A/A test and the repeats say little about quality). P6-1 and P6-8 stay OPEN until the independent re-check of the F1 and F2 fixes has been reported and triaged. P6-10 stays OPEN (\"not met\"): no live run has shown the gate catching a worse prompt (test 1\n  inconclusive, exit 12; test 2\n  inconclusive, exit 12, groundedness did not fall: mean change +0.035, 95% interval -0.090 to 0.160) or passing a harmless one (the reworded prompt, pre-registered as benign, was in fact NOT harmless: it broke question q15 in all 3 repeats and was blocked by the always-failing-question rule, exit 10).",
@@ -883,7 +868,14 @@
     "The always-failing-question rule (owner decision O2 of the earlier card) is KEPT.",
     "The delegated decisions P6-D1 to P6-D25 and ADR-0022 were accepted earlier today by the owner; P6-D26 to P6-D38 (docs/phase-6/PLAN.md section 9.2) stay \"owner review pending\": do NOT mark them accepted.",
     "The owner has not yet supplied the audit's remaining S3 and S4 findings (F8).",
-    "The independent audit and re-check are the only independent checks; the fix-close was the builder's own review."
+    "The independent audit and re-check are the only independent checks; the fix-close was the builder's own review.",
+    "When this table was written, no gate was closed."
+   ],
+   "docs/PROJECT_STATUS.md": [
+    "Gates P6-1 to P6-14 are open: the owner has closed none of them."
+   ],
+   "docs/ADR/0022-phase-6-decisions.md": [
+    "No gate is closed by these decisions."
    ]
   },
   "commits": {
@@ -928,7 +920,10 @@
    "e38cfa6": "fix: audit F1, the application has a database role of its own that cannot change a released version",
    "e73291e": "docs: Phase 5 audited and partly closed; status, owner decisions and completion report",
    "efc34fa": "Merge Phase 5 evaluation and judge validation",
-   "3830bd5": "docs: second live measurements of Phase 6; P6-10 is still not met"
+   "3830bd5": "docs: second live measurements of Phase 6; P6-10 is still not met",
+   "f53e808": "",
+   "2fc2016": "",
+   "b262395": ""
   },
   "counts": {
    "48 of 49": "outputs/kill-self-review.txt",
@@ -1480,7 +1475,7 @@
    ]
   ],
   "rtm": {
-   "rows": 119,
+   "rows": 122,
    "rows_first_report": 86,
    "open": [
     "G10",
@@ -1491,9 +1486,9 @@
     "G8"
    ],
    "planned": [],
-   "built": 112
+   "built": 115
   },
-  "gates_note": "The states before the decisions of the second card. The present ones are in owner_gate_decisions; the check compares those through matrices, quotations and must_say. The check and its tests were not to be changed on 2026-12-28, and with closed gates here the check would reject a sentence of ADR-0022 that one of its tests needs.",
+  "gates_note": "There is one source for the state of a gate: owner_gate_decisions.gates. Until 2027-01-01 a second map here still said \"open\" for all 14 gates (P6-D40). Sentences that tell of an earlier day are in quotations.",
   "owner_gate_decisions": {
    "date": "2026-12-28",
    "decided_by": "the owner",

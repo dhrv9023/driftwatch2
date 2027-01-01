@@ -16,6 +16,7 @@ from typing import Final
 
 import phase5_facts
 import phase6_facts
+import statements
 from driftwatch_api import parameters
 from driftwatch_core.settings import Settings
 from driftwatch_ingest import metrics, pricing, queries
@@ -42,6 +43,7 @@ NEW_TEST_FILES: Final = (  # the test files that Phases 4 to 6 added
     "contract/test_phase5_facts.py",
     "contract/test_phase6_facts.py",
     "contract/test_phase6_statements.py",
+    "contract/test_statements.py",
     "integration/test_dead_letter_retention.py",
     "integration/test_database_roles.py",
     "integration/test_decision_store.py",
@@ -318,6 +320,7 @@ def links() -> Iterator[str]:
     paths += (ROOT / "docs" / "evidence" / "phase-4").glob("*.md")
     paths += (ROOT / "docs" / "evidence" / "phase-5").glob("*.md")
     paths += (ROOT / "docs" / "evidence" / "phase-6").glob("*.md")
+    paths += (ROOT / statements.RECORD).glob("*.md")
     for path in paths:
         for target in _LINK.findall(path.read_text(encoding="utf-8")):
             if not (path.parent / target).exists():
@@ -408,9 +411,15 @@ def facts_of_phase_6() -> Iterator[str]:
     yield from phase6_facts.mistakes(_read)
 
 
+def statements_of_all_phases() -> Iterator[str]:
+    """Gates, forbidden phrases, headline figures, kinds and references of Phases 6 and later."""
+    yield from statements.mistakes(_read)
+
+
 CHECKS: Final = (
     facts,
     facts_of_phase_6,
+    statements_of_all_phases,
     alert_thresholds,
     measured,
     matrix,
