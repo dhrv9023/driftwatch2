@@ -50,7 +50,24 @@
    "evidence": "in progress"
   }
  },
- "tests": {},
+ "tests": {
+  "Unit": [
+   "3,587 passed, 5 skipped (Windows: links, read-only folders, a path case; CI on Linux runs them)",
+   "`8339f6e`"
+  ],
+  "Contract": [
+   "1,047 passed",
+   "`755903f`"
+  ],
+  "Integration, the whole suite in three random orders": [
+   "321 passed, three times",
+   "`755c787`, `755c787`, `8339f6e`"
+  ],
+  "Integration, each test alone": [
+   "321 passed",
+   "`86dc448`"
+  ]
+ },
  "counts": [
   "15 of 15",
   "74 of 85",
@@ -59,7 +76,9 @@
  "ci_runs": {
   "53044349685": "green",
   "53052308698": "red",
-  "53056622916": "green"
+  "53056622916": "green",
+  "53064676570": "cancelled",
+  "53065079561": "green"
  },
  "locked": {
   "docs/phase-7/PREREGISTRATION.md": "9404ef8b1184df9cf86673216a48d3579d40603882d6e811ae86254ceff3b654"

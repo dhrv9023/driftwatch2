@@ -1,0 +1,21 @@
+Own probes of Phase 7: throwaway scripts outside the repository, run on 2027-01-01. No model.
+Evidence kind: fixture (groups 1 to 5) and stub (group 6, a real database).
+
+1. A scenario file with one value replaced: each field of two valid files, 20 hostile values each (null, 1e308,
+   30 digits, NUL, a text-direction character, a path, a list, 5,000 characters and others).
+   1,600 files: 1,569 refused with a fixed text, 31 still valid, 0 other errors, slowest 15 ms.
+   Finding: a text-direction character was valid in a title. Repaired in 127ce51.
+2. 11 raw files (empty, wrong encoding, byte order mark, 100,000 open brackets, a repeated key, 5,000 digits, 1e999,
+   3 MB of blanks and others), read as a scenario, as a set and as a result: 33 of 33 refused.
+3. A stored result with one character changed at a random place: 2,927 of 2,927 refused.
+4. 14 places for the output (device names, NUL, 400 characters, the scenario folder by six spellings, .git, a colon,
+   a wildcard): 14 refused, and the scenario folder was unchanged.
+5. A second held-out use after the ledger was altered by hand: CRLF, a byte order mark, a blank line, a cut line:
+   refused. A scenario renamed in the ledger: accepted here, and found by poe check-benchmark, which compares the
+   ledger with its Git history.
+6. The role that a benchmark run uses. It is no superuser and may create neither databases nor roles.
+   In the user's database: nine statements, each already stopped when connecting.
+   In its own throwaway database: reading and adding allowed; CREATE TABLE, DROP TABLE, UPDATE and DELETE of alerts
+   and ALTER ROLE refused (42501).
+7. The secret scan with its two exceptions: the known hash is let through; another 64 digits, the known hash with one
+   digit more and the known hash with its last digit changed are found.

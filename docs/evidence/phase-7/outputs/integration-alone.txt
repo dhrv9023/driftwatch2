@@ -1,0 +1,335 @@
+Each integration test alone, and the whole suite in random orders (AR-11, AR-19). 2027-01-01, machine home.
+Evidence kind: stub and synthetic (whole systems and real databases, no model).
+
+Whole suite, test files and the tests in each file shuffled by DW_TEST_SEED:
+701 on 755c787: 321 passed in 1109.28s (0:18:29)
+702 on 755c787: 321 passed in 1105.86s (0:18:25)
+703 on 8339f6e: 321 passed in 1105.40s (0:18:25)
+
+Each test in a pytest process and a Docker stack of its own, two at a time, in a clone:
+86dc448 alone: 321 tests, 321 passed, 0 failed, 2397 s
+Failed:
+none
+
+Passed alone:
+tests/integration/test_accept_stack.py::test_redis_runs_with_the_planned_durability_settings
+tests/integration/test_accept_stack.py::test_the_migration_created_the_tables
+tests/integration/test_accept_stack.py::test_an_accepted_event_is_in_the_stream_before_the_202
+tests/integration/test_accept_stack.py::test_a_wrong_token_is_refused
+tests/integration/test_accept_stack.py::test_readiness_is_ready_with_both_stores_up
+tests/integration/test_benchmark_stack.py::test_benchmark_finds_the_fault_and_touches_no_other_data
+tests/integration/test_benchmark_stack.py::test_production_runner_and_store_do_the_work
+tests/integration/test_benchmark_stack.py::test_time_of_an_alert_is_that_of_the_store_and_no_truth_is_stored
+tests/integration/test_benchmark_stack.py::test_window_without_a_state_is_no_quiet_window
+tests/integration/test_benchmark_stack.py::test_clock_of_one_transaction_is_the_clock_of_the_run
+tests/integration/test_benchmark_stack.py::test_held_out_split_is_run_once
+tests/integration/test_benchmark_stack.py::test_killed_benchmark_leaves_its_ledger_line_and_no_result
+tests/integration/test_benchmark_stack.py::test_running_benchmark_is_not_taken_for_a_dead_one
+tests/integration/test_benchmark_stack.py::test_lost_database_makes_a_run_invalid_and_it_is_repeated_once
+tests/integration/test_benchmark_stack.py::test_export_can_be_made_again_from_the_stored_result
+tests/integration/test_benchmark_stack.py::test_one_failing_scenario_does_not_stop_the_others
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[UPDATE {t} SET project_id = project_id-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[UPDATE {t} SET project_id = project_id-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[UPDATE {t} SET project_id = project_id-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DELETE FROM {t}-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DELETE FROM {t}-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DELETE FROM {t}-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[TRUNCATE {t}-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[TRUNCATE {t}-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[TRUNCATE {t}-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} ADD COLUMN more text-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} ADD COLUMN more text-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} ADD COLUMN more text-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} DISABLE TRIGGER USER-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} DISABLE TRIGGER USER-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} DISABLE TRIGGER USER-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} OWNER TO CURRENT_USER-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} OWNER TO CURRENT_USER-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[ALTER TABLE {t} OWNER TO CURRENT_USER-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TRIGGER {t}_append_only ON {t}-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TRIGGER {t}_append_only ON {t}-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TRIGGER {t}_append_only ON {t}-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE TRIGGER mine BEFORE INSERT ON {t} FOR EACH ROW EXECUTE FUNCTION refuse_change()-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE TRIGGER mine BEFORE INSERT ON {t} FOR EACH ROW EXECUTE FUNCTION refuse_change()-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE TRIGGER mine BEFORE INSERT ON {t} FOR EACH ROW EXECUTE FUNCTION refuse_change()-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE RULE mine AS ON INSERT TO {t} DO INSTEAD NOTHING-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE RULE mine AS ON INSERT TO {t} DO INSTEAD NOTHING-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[CREATE RULE mine AS ON INSERT TO {t} DO INSTEAD NOTHING-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TABLE {t}-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TABLE {t}-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[DROP TABLE {t}-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} FROM '/tmp/rows'-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} FROM '/tmp/rows'-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} FROM '/tmp/rows'-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} TO '/tmp/rows'-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} TO '/tmp/rows'-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} TO '/tmp/rows'-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} FROM PROGRAM 'true'-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} FROM PROGRAM 'true'-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[COPY {t} FROM PROGRAM 'true'-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[SET LOCAL session_replication_role = replica; UPDATE {t} SET project_id = project_id-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[SET LOCAL session_replication_role = replica; UPDATE {t} SET project_id = project_id-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[SET LOCAL session_replication_role = replica; UPDATE {t} SET project_id = project_id-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[SELECT * FROM {t} FOR UPDATE-registry_versions]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[SELECT * FROM {t} FOR UPDATE-release_runs]
+tests/integration/test_database_roles.py::test_the_application_cannot_change_an_append_only_table[SELECT * FROM {t} FOR UPDATE-release_decisions]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[UPDATE registry_versions SET content = 'x', content_sha256 = encode(sha256('x'), 'hex')]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[SET session_replication_role = replica]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[SET ROLE driftwatch]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[SET SESSION AUTHORIZATION driftwatch]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[CREATE ROLE another]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[ALTER ROLE CURRENT_USER SUPERUSER]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[ALTER ROLE CURRENT_USER BYPASSRLS]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[GRANT driftwatch TO CURRENT_USER]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[GRANT pg_write_server_files TO CURRENT_USER]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[CREATE SCHEMA mine]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[CREATE TABLE public.mine (a int)]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[CREATE TEMPORARY TABLE mine (a int)]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[CREATE EXTENSION file_fdw]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[statement13]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[ALTER FUNCTION public.refuse_change() RENAME TO other]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[statement15]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[statement16]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[DO $$ BEGIN EXECUTE 'UPDATE registry_versions SET version = 9'; END $$]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[SELECT pg_read_file('/etc/passwd')]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[SELECT lo_import('/etc/passwd')]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[SELECT lo_export(0, '/tmp/x')]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[DELETE FROM projects]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[UPDATE projects SET project_id = project_id]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[DELETE FROM request_observations]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[UPDATE request_observations SET project_id = project_id]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[UPDATE evaluation_runs SET project_id = project_id]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[DELETE FROM evaluation_results]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[UPDATE evaluation_results SET state = state]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[UPDATE evaluation_cases SET case_id = case_id]
+tests/integration/test_database_roles.py::test_the_application_cannot_get_more_power[UPDATE alembic_version SET version_num = '0001']
+tests/integration/test_database_roles.py::test_the_application_cannot_give_itself_a_right
+tests/integration/test_database_roles.py::test_the_application_cannot_make_a_database
+tests/integration/test_database_roles.py::test_a_second_row_with_the_same_id_is_refused
+tests/integration/test_database_roles.py::test_the_role_has_exactly_the_listed_rights
+tests/integration/test_database_roles.py::test_every_table_that_nobody_may_change_has_a_trigger_that_always_fires
+tests/integration/test_database_roles.py::test_the_role_is_set_up_twice_without_a_change
+tests/integration/test_database_roles.py::test_two_migrations_at_the_same_time_take_turns
+tests/integration/test_database_roles.py::test_a_database_from_before_the_roles_keeps_its_rows
+tests/integration/test_database_roles.py::test_a_role_with_too_much_power_is_corrected
+tests/integration/test_database_roles.py::test_a_role_that_is_in_another_role_stops_the_migration
+tests/integration/test_database_roles.py::test_a_new_password_is_taken_over_and_never_sent_as_text
+tests/integration/test_database_roles.py::test_the_application_refuses_to_run_with_a_powerful_role[make_engine0]
+tests/integration/test_database_roles.py::test_the_application_refuses_to_run_with_a_powerful_role[make_query_engine]
+tests/integration/test_database_roles.py::test_the_application_refuses_to_run_with_a_powerful_role[make_engine1]
+tests/integration/test_database_roles.py::test_a_right_that_was_given_by_hand_is_found_at_the_next_connection
+tests/integration/test_database_roles.py::test_the_services_do_not_get_the_password_of_the_owner
+tests/integration/test_database_roles.py::test_the_same_role_or_password_twice_is_a_configuration_error
+tests/integration/test_database_roles.py::test_before_the_fix_a_version_and_its_hash_could_be_rewritten
+tests/integration/test_database_roles.py::test_the_command_finds_a_version_that_the_owner_wrote_anew
+tests/integration/test_dead_letter_retention.py::test_only_old_dead_letters_lose_their_content
+tests/integration/test_dead_letter_retention.py::test_more_than_one_batch_with_entries_that_need_nothing
+tests/integration/test_dead_letter_retention.py::test_workers_at_the_same_time_never_double_an_entry
+tests/integration/test_dead_letter_retention.py::test_a_full_redis_loses_no_dead_letter
+tests/integration/test_dead_letter_retention.py::test_a_new_dead_letter_keeps_content_only_for_an_allowed_project[True]
+tests/integration/test_dead_letter_retention.py::test_a_new_dead_letter_keeps_content_only_for_an_allowed_project[False]
+tests/integration/test_decision_store.py::test_a_decision_is_stored_once_and_read_back
+tests/integration/test_decision_store.py::test_the_same_id_with_other_content_is_refused
+tests/integration/test_decision_store.py::test_a_policy_version_keeps_its_content_once_it_was_used
+tests/integration/test_decision_store.py::test_sql_cannot_change_a_decision[UPDATE release_decisions SET outcome = 'pass' WHERE project_id = :p]
+tests/integration/test_decision_store.py::test_sql_cannot_change_a_decision[DELETE FROM release_decisions WHERE project_id = :p]
+tests/integration/test_decision_store.py::test_sql_cannot_change_a_decision[TRUNCATE release_decisions]
+tests/integration/test_decision_store.py::test_decisions_at_the_same_time_make_one_chain
+tests/integration/test_decision_store.py::test_a_change_behind_the_triggers_breaks_the_chain[UPDATE release_decisions SET outcome = 'invalid' WHERE {w}-chain hash]
+tests/integration/test_decision_store.py::test_a_change_behind_the_triggers_breaks_the_chain[UPDATE release_decisions SET artifact = '{{}}' WHERE {w}-artifact differ]
+tests/integration/test_decision_store.py::test_a_change_behind_the_triggers_breaks_the_chain[UPDATE release_decisions SET previous_sha256 = 'x' WHERE {w}-one before]
+tests/integration/test_decision_store.py::test_a_change_behind_the_triggers_breaks_the_chain[DELETE FROM release_decisions WHERE {w}-one before]
+tests/integration/test_decision_store.py::test_a_change_behind_the_triggers_breaks_the_chain[UPDATE release_decisions SET sequence = 9 WHERE {w}-one before]
+tests/integration/test_decision_store.py::test_a_changed_artifact_is_not_given_out
+tests/integration/test_decision_store.py::test_the_largest_artifact
+tests/integration/test_detection_store.py::test_0008_adds_a_schema_and_changes_nothing_else
+tests/integration/test_detection_store.py::test_the_migration_works_for_a_new_role_and_for_a_known_one
+tests/integration/test_detection_store.py::test_the_role_has_exactly_these_rights_on_the_new_tables
+tests/integration/test_detection_store.py::test_the_application_cannot_change_or_remove_a_record[configurations]
+tests/integration/test_detection_store.py::test_the_application_cannot_change_or_remove_a_record[baselines]
+tests/integration/test_detection_store.py::test_the_application_cannot_change_or_remove_a_record[alerts]
+tests/integration/test_detection_store.py::test_the_application_cannot_change_or_remove_a_record[detections]
+tests/integration/test_detection_store.py::test_the_application_cannot_change_or_remove_a_record[evidence_references]
+tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[configurations]
+tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[baselines]
+tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[alerts]
+tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[detections]
+tests/integration/test_detection_store.py::test_the_owner_is_stopped_by_a_trigger_that_always_fires[evidence_references]
+tests/integration/test_detection_store.py::test_a_role_that_could_change_a_record_gets_no_connection
+tests/integration/test_detection_store.py::test_the_database_refuses_a_state_without_its_reasons
+tests/integration/test_detection_store.py::test_a_version_keeps_its_configuration
+tests/integration/test_detection_store.py::test_the_limits_of_a_declared_baseline
+tests/integration/test_detection_store.py::test_an_increase_gives_alerts_and_a_replay_none
+tests/integration/test_detection_store.py::test_unknown_and_estimated_tokens_are_left_out_and_counted
+tests/integration/test_detection_store.py::test_only_unknown_tokens_cannot_be_evaluated
+tests/integration/test_detection_store.py::test_timeouts_count_as_slow_and_errors_do_not_count
+tests/integration/test_detection_store.py::test_nothing_at_all_and_one_event_are_not_ok
+tests/integration/test_detection_store.py::test_late_events_and_a_new_baseline_are_seen
+tests/integration/test_detection_store.py::test_a_window_is_evaluated_at_most_ten_times
+tests/integration/test_detection_store.py::test_the_sample_of_the_database_is_the_one_of_the_code
+tests/integration/test_detection_store.py::test_the_edges_of_a_window
+tests/integration/test_detection_store.py::test_without_capture_no_statement_touches_content
+tests/integration/test_detection_store.py::test_a_role_that_cannot_read_content_is_enough_without_capture
+tests/integration/test_detection_store.py::test_one_alert_while_the_condition_lasts
+tests/integration/test_detection_store.py::test_the_order_of_evaluation_does_not_matter
+tests/integration/test_detection_store.py::test_another_condition_gives_another_alert
+tests/integration/test_detection_store.py::test_the_fingerprint_names_the_condition_and_nothing_else
+tests/integration/test_detection_store.py::test_two_runners_at_once_make_one_alert
+tests/integration/test_detection_store.py::test_two_windows_stored_at_once_make_one_alert
+tests/integration/test_detection_store.py::test_a_revision_is_stored_once
+tests/integration/test_detection_store.py::test_an_alert_and_its_detection_come_together
+tests/integration/test_detection_store.py::test_a_killed_runner_loses_and_doubles_nothing[before-storing-0]
+tests/integration/test_detection_store.py::test_a_killed_runner_loses_and_doubles_nothing[between-alert-and-detection-0]
+tests/integration/test_detection_store.py::test_a_killed_runner_loses_and_doubles_nothing[after-storing-1]
+tests/integration/test_detection_store.py::test_a_killed_runner_loses_and_doubles_nothing[before-heartbeat-3]
+tests/integration/test_detection_store.py::test_a_changed_alert_is_found
+tests/integration/test_detection_store.py::test_a_changed_baseline_counts_as_none
+tests/integration/test_detection_store.py::test_alerts_of_another_project_do_not_exist
+tests/integration/test_detection_store.py::test_the_list_goes_by_pages_and_filters
+tests/integration/test_detection_store.py::test_the_references_are_bounded
+tests/integration/test_detection_store.py::test_the_heartbeat_counts_the_cycles
+tests/integration/test_detection_store.py::test_only_the_first_hundred_projects_are_watched_and_the_rest_is_counted
+tests/integration/test_detection_store.py::test_the_plain_engine_of_the_application_is_not_the_one_of_the_runner
+tests/integration/test_evaluation_store.py::test_the_api_gives_the_same_figures_as_the_record
+tests/integration/test_evaluation_store.py::test_another_project_sees_nothing
+tests/integration/test_evaluation_store.py::test_a_killed_run_stays_visible_with_what_it_had
+tests/integration/test_evaluation_store.py::test_no_result_is_written_twice_or_out_of_range
+tests/integration/test_evaluation_store.py::test_the_answers_are_bounded
+tests/integration/test_evaluation_store.py::test_no_text_reaches_any_channel[True]
+tests/integration/test_evaluation_store.py::test_no_text_reaches_any_channel[False]
+tests/integration/test_evaluation_store.py::test_a_database_that_stops_during_a_run_is_reported_and_loses_nothing_written
+tests/integration/test_faults.py::test_a_full_redis_is_drained_without_more_memory[True]
+tests/integration/test_faults.py::test_a_full_redis_is_drained_without_more_memory[False]
+tests/integration/test_faults.py::test_a_refused_dead_letter_write_stops_nothing
+tests/integration/test_faults.py::test_clients_keep_sending_through_a_redis_outage
+tests/integration/test_faults.py::test_a_stale_redis_connection_is_replaced_without_an_error
+tests/integration/test_faults.py::test_a_stop_request_ends_the_wait_for_postgres
+tests/integration/test_faults.py::test_a_stop_request_between_commit_and_acknowledgement
+tests/integration/test_faults.py::test_quote_characters_are_stored_as_they_are['; DROP TABLE projects; --]
+tests/integration/test_faults.py::test_quote_characters_are_stored_as_they_are["quoted" and 'single']
+tests/integration/test_faults.py::test_quote_characters_are_stored_as_they_are[a\\' OR 1=1 --]
+tests/integration/test_faults.py::test_quote_characters_are_stored_as_they_are[$1 %s %(x)s :name {0}]
+tests/integration/test_faults.py::test_quote_characters_are_stored_as_they_are[back`tick; SELECT pg_sleep(9)]
+tests/integration/test_faults.py::test_quote_characters_are_stored_as_they_are[\u2019\u02bc\uff07]
+tests/integration/test_faults.py::test_the_usage_example_works_against_the_stack
+tests/integration/test_hostile_body_live.py::test_hostile_bodies_do_not_stall_livez
+tests/integration/test_memory_cap.py::test_a_full_redis_answers_backpressure_not_500
+tests/integration/test_migrations.py::test_the_tables_match_the_code
+tests/integration/test_migrations.py::test_the_indexes_cover_the_planned_queries
+tests/integration/test_migrations.py::test_down_then_up_on_the_database
+tests/integration/test_migrations.py::test_0003_leaves_one_form_of_no_content
+tests/integration/test_migrations.py::test_0004_adds_columns_and_keeps_every_row
+tests/integration/test_migrations.py::test_0005_adds_the_evaluation_tables_and_keeps_every_event
+tests/integration/test_migrations.py::test_0006_adds_the_release_tables_and_keeps_everything_else
+tests/integration/test_observability_stack.py::test_prometheus_reads_the_api_and_the_worker
+tests/integration/test_observability_stack.py::test_prometheus_has_no_admin_or_lifecycle_api
+tests/integration/test_observability_stack.py::test_grafana_reads_prometheus_without_a_login
+tests/integration/test_observability_stack.py::test_grafana_is_read_only_and_has_no_account
+tests/integration/test_observability_stack.py::test_every_port_is_loopback_only
+tests/integration/test_observability_stack.py::test_the_alert_rules_pass_their_own_tests
+tests/integration/test_observability_stack.py::test_a_workload_changes_the_figures
+tests/integration/test_observability_stack.py::test_a_real_backlog_is_visible
+tests/integration/test_observability_stack.py::test_every_panel_of_every_dashboard_can_be_drawn
+tests/integration/test_observability_stack.py::test_real_alerts_fire_and_clear
+tests/integration/test_observability_stack.py::test_no_service_leaves_an_unnamed_volume
+tests/integration/test_privacy_matrix.py::test_with_capture_on_secrets_are_nowhere_and_text_only_in_the_stores
+tests/integration/test_privacy_matrix.py::test_with_capture_off_nothing_is_anywhere
+tests/integration/test_query_stack.py::test_the_figures_equal_an_independent_calculation
+tests/integration/test_query_stack.py::test_a_project_never_sees_another
+tests/integration/test_query_stack.py::test_a_missing_duration_makes_the_local_time_unknown[empty]
+tests/integration/test_query_stack.py::test_a_missing_duration_makes_the_local_time_unknown[single]
+tests/integration/test_query_stack.py::test_a_missing_duration_makes_the_local_time_unknown[single missing]
+tests/integration/test_query_stack.py::test_a_missing_duration_makes_the_local_time_unknown[ties]
+tests/integration/test_query_stack.py::test_a_missing_duration_makes_the_local_time_unknown[all]
+tests/integration/test_query_stack.py::test_a_missing_duration_makes_the_local_time_unknown[one of many]
+tests/integration/test_query_stack.py::test_a_missing_duration_makes_the_local_time_unknown[none]
+tests/integration/test_query_stack.py::test_a_missing_duration_makes_the_local_time_unknown[half]
+tests/integration/test_query_stack.py::test_122_events_of_one_request_have_no_partial_totals
+tests/integration/test_query_stack.py::test_hostile_names_and_the_largest_numbers
+tests/integration/test_query_stack.py::test_times_before_1970_fall_into_the_right_bucket
+tests/integration/test_query_stack.py::test_an_empty_window_and_a_project_without_events
+tests/integration/test_query_stack.py::test_the_event_limit[99-False]
+tests/integration/test_query_stack.py::test_the_event_limit[100-False]
+tests/integration/test_query_stack.py::test_the_event_limit[101-True]
+tests/integration/test_query_stack.py::test_content_beyond_one_mebibyte_is_omitted_and_other_states
+tests/integration/test_query_stack.py::test_the_content_limit_is_exactly_one_mebibyte[-1-available]
+tests/integration/test_query_stack.py::test_the_content_limit_is_exactly_one_mebibyte[0-available]
+tests/integration/test_query_stack.py::test_the_content_limit_is_exactly_one_mebibyte[1-omitted]
+tests/integration/test_query_stack.py::test_the_queries_use_their_indexes
+tests/integration/test_query_stack.py::test_query_connections_cannot_write
+tests/integration/test_query_stack.py::test_a_locked_table_ends_in_a_time_out
+tests/integration/test_query_stack.py::test_without_postgres_the_answer_is_503_and_never_empty[stop]
+tests/integration/test_query_stack.py::test_without_postgres_the_answer_is_503_and_never_empty[pause]
+tests/integration/test_query_stack.py::test_both_versions_in_one_batch_are_queued
+tests/integration/test_query_stack.py::test_summary_and_detail_agree_on_estimated_counts[fields0-9-measured]
+tests/integration/test_query_stack.py::test_summary_and_detail_agree_on_estimated_counts[fields1-8-estimated]
+tests/integration/test_query_stack.py::test_summary_and_detail_agree_on_estimated_counts[fields2-7-estimated]
+tests/integration/test_query_stack.py::test_summary_and_detail_agree_on_estimated_counts[fields3-7-estimated]
+tests/integration/test_query_stack.py::test_summary_and_detail_agree_on_estimated_counts[fields4-7-estimated]
+tests/integration/test_query_stack.py::test_summary_and_detail_agree_on_estimated_counts[fields5-None-unknown]
+tests/integration/test_query_stack.py::test_summary_and_detail_agree_on_estimated_counts[fields6-None-unknown]
+tests/integration/test_query_stack.py::test_the_billed_cost_in_summary_and_detail
+tests/integration/test_query_stack.py::test_a_new_row_without_content_holds_sql_null
+tests/integration/test_registry.py::test_the_registry_numbers_the_versions
+tests/integration/test_registry.py::test_an_unknown_version_and_one_of_another_project_look_the_same
+tests/integration/test_registry.py::test_sql_cannot_change_a_version[UPDATE registry_versions SET content = '{}' WHERE project_id = :p]
+tests/integration/test_registry.py::test_sql_cannot_change_a_version[UPDATE registry_versions SET created_at = now() WHERE project_id = :p]
+tests/integration/test_registry.py::test_sql_cannot_change_a_version[DELETE FROM registry_versions WHERE project_id = :p]
+tests/integration/test_registry.py::test_sql_cannot_change_a_version[TRUNCATE registry_versions]
+tests/integration/test_registry.py::test_sql_cannot_change_a_version[statement4]
+tests/integration/test_registry.py::test_the_database_checks_a_row_itself[prompt-1-{}-0000000000000000000000000000000000000000000000000000000000000000-ck_registry_versions_hash]
+tests/integration/test_registry.py::test_the_database_checks_a_row_itself[other-1-{}-None-ck_registry_versions_kind]
+tests/integration/test_registry.py::test_the_database_checks_a_row_itself[prompt-0-{}-None-ck_registry_versions_version]
+tests/integration/test_registry.py::test_the_database_checks_a_row_itself[prompt-1-content3-None-ck_registry_versions_size]
+tests/integration/test_registry.py::test_the_size_limit_counts_bytes
+tests/integration/test_registry.py::test_text_that_postgresql_cannot_keep_is_refused[a\x00b]
+tests/integration/test_registry.py::test_text_that_postgresql_cannot_keep_is_refused[half \ud800]
+tests/integration/test_registry.py::test_an_unknown_kind_is_refused
+tests/integration/test_registry.py::test_registrations_at_the_same_time_take_turns
+tests/integration/test_registry.py::test_a_row_changed_behind_the_triggers_is_found
+tests/integration/test_registry.py::test_an_unreachable_database_gives_a_name_only
+tests/integration/test_release_stack.py::test_command_and_api_say_the_same
+tests/integration/test_release_stack.py::test_a_release_of_another_project_is_unknown
+tests/integration/test_release_stack.py::test_a_decision_is_made_again_after_a_kill_before_it_was_stored
+tests/integration/test_release_stack.py::test_a_kill_after_storing_and_before_writing_gives_the_same_bytes
+tests/integration/test_release_stack.py::test_the_database_stops_between_run_and_decision
+tests/integration/test_release_stack.py::test_a_relabelled_run_is_invalid_in_the_command_the_store_and_the_api
+tests/integration/test_release_stack.py::test_a_stored_run_stays_in_its_project
+tests/integration/test_release_stack.py::test_the_check_of_the_registry_follows_runs_and_releases
+tests/integration/test_sample_stack.py::test_the_trace_and_the_rows_describe_the_same_request
+tests/integration/test_sample_stack.py::test_a_failure_is_in_the_trace_and_the_rows
+tests/integration/test_sample_stack.py::test_a_restart_uses_the_index_that_is_there
+tests/integration/test_sample_stack.py::test_the_search_equals_an_exact_calculation
+tests/integration/test_sample_stack.py::test_the_collector_is_down
+tests/integration/test_sample_stack.py::test_redis_is_down_then_restarts
+tests/integration/test_sample_stack.py::test_captured_content_is_redacted_everywhere_and_never_traced
+tests/integration/test_sample_stack.py::test_old_content_is_cleared_and_the_row_stays
+tests/integration/test_sample_stack.py::test_capture_for_another_project_leaves_this_one_off
+tests/integration/test_sample_stack.py::test_no_unfinished_or_dead_entries_are_left
+tests/integration/test_sample_stack.py::test_content_over_the_event_limit_is_left_out_and_the_event_is_stored
+tests/integration/test_scenarios.py::test_s01_happy_path
+tests/integration/test_scenarios.py::test_s02_duplicate_delivery
+tests/integration/test_scenarios.py::test_s03_worker_killed[kill-before-commit]
+tests/integration/test_scenarios.py::test_s03_worker_killed[kill-after-commit]
+tests/integration/test_scenarios.py::test_s04_redis_restart_under_load[clean]
+tests/integration/test_scenarios.py::test_s04_redis_restart_under_load[kill]
+tests/integration/test_scenarios.py::test_s04_aof_tail_simulation
+tests/integration/test_scenarios.py::test_s05_redis_unavailable
+tests/integration/test_scenarios.py::test_s06_postgres_down_60_seconds
+tests/integration/test_scenarios.py::test_s07_backpressure_never_trims
+tests/integration/test_scenarios.py::test_s08_poison_event
+tests/integration/test_scenarios.py::test_s09_invalid_inputs
+tests/integration/test_scenarios.py::test_s10_privacy_canaries
+tests/integration/test_scenarios.py::test_s11_load_run[1]
+tests/integration/test_scenarios.py::test_s11_load_run[2]
+tests/integration/test_vm_sampler_live.py::test_it_samples_every_second_and_sees_the_whole_machine
+tests/integration/test_vm_sampler_live.py::test_a_sampler_that_dies_makes_the_run_invalid
+tests/integration/test_vm_sampler_live.py::test_a_sampler_that_cannot_start_says_so
+tests/integration/test_worker_stack.py::test_one_sdk_call_ends_as_one_row
+tests/integration/test_worker_stack.py::test_redelivery_is_idempotent
+tests/integration/test_worker_stack.py::test_a_killed_worker_loses_nothing_and_duplicates_nothing[kill-before-commit]
+tests/integration/test_worker_stack.py::test_a_killed_worker_loses_nothing_and_duplicates_nothing[kill-after-commit]
+tests/integration/test_worker_stack.py::test_a_postgres_outage_spends_no_budget_and_dead_letters_only_poison
+tests/integration/test_worker_stack.py::test_sigterm_finishes_the_batch_and_exits_cleanly
+tests/integration/test_worker_stack.py::test_the_reconcile_command_reports_a_balanced_state
+tests/integration/test_worker_stack.py::test_compose_starts_all_five_services_from_clean
