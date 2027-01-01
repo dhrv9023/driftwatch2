@@ -2,52 +2,52 @@
  "about": "What no file can give again, for Phase 7. Gates are closed by the owner only.",
  "gates": {
   "P7-1": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "evidence ready",
+   "evidence": "schema, ten scenario files and the six example declarations; 1,600 hostile files refused or valid"
   },
   "P7-2": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "limited",
+   "evidence": "scenarios 1 to 6 and 9; 7, 8 and 10 refused. Scenario 3 exists only as a degraded stub, labelled synthetic"
   },
   "P7-3": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "evidence ready",
+   "evidence": "[methodology](../../benchmark-methodology.md), fixed before the first run; one unit in each table"
   },
   "P7-4": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "evidence ready",
+   "evidence": "[results](results.md) and the report of each stored run"
   },
   "P7-5": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "evidence ready",
+   "evidence": "from the declared fault start to `created_at` of the first alert that belongs to the fault"
   },
   "P7-6": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "limited",
+   "evidence": "split files, freeze and ledger against the Git history. The fixture set was started twice; held out from this phase only"
   },
   "P7-7": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "evidence ready",
+   "evidence": "20 repeats for each level, every seed and run stored, intervals at 95 %"
   },
   "P7-8": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "evidence ready",
+   "evidence": "faults found, and false alarms counted in 240 held-out runs without a fault"
   },
   "P7-9": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "evidence ready",
+   "evidence": "40 of 40 missed prompt regressions and every false alert published; four weak controls called weak"
   },
   "P7-10": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "limited",
+   "evidence": "fixture and synthetic results in files and tables of their own; no live result yet"
   },
   "P7-11": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "evidence ready",
+   "evidence": "[schema review](../../phase-7/schema-review.md), a review on paper with example files; Phase 8 is not built"
   },
   "P7-12": {
-   "state": "open",
-   "evidence": "in progress"
+   "state": "evidence ready",
+   "evidence": "exit codes 0, 3 and 20 to 23, tests of the command and `poe proof-benchmark`"
   }
  },
  "tests": {
@@ -69,7 +69,7 @@
   ]
  },
  "counts": [
-  "15 of 15",
+  "61 of 61",
   "74 of 85",
   "85 of 85"
  ],
@@ -79,10 +79,60 @@
   "53056622916": "green",
   "53064676570": "cancelled",
   "53065079561": "green",
-  "53077358460": "red"
+  "53077358460": "red",
+  "53079832831": "green"
  },
  "locked": {
   "docs/phase-7/PREREGISTRATION.md": "9404ef8b1184df9cf86673216a48d3579d40603882d6e811ae86254ceff3b654"
  },
- "must_say": []
+ "must_say": [
+  [
+   "docs/evidence/phase-7/results.md",
+   "The prompt regressions were missed in all 40 runs."
+  ],
+  [
+   "docs/evidence/phase-7/results.md",
+   "Three false alerts."
+  ],
+  [
+   "docs/evidence/phase-7/results.md",
+   "Phases 6 and 6A knew these answers, and the detectors' limits were set with them."
+  ],
+  [
+   "docs/evidence/phase-7/results.md",
+   "10 (from q21 to q40) are drafts by an AI that nobody reviewed."
+  ],
+  [
+   "docs/evidence/phase-7/results.md",
+   "No gate is closed by these results."
+  ],
+  [
+   "docs/evidence/phase-7/results.md",
+   "nothing about a real retrieval or a real weaker model."
+  ],
+  [
+   "docs/evidence/phase-7/completion-report.md",
+   "This is not an independent validation."
+  ],
+  [
+   "docs/evidence/phase-7/completion-report.md",
+   "They missed the two degraded prompts of Phase 6 in all 40 runs"
+  ],
+  [
+   "docs/evidence/phase-7/completion-report.md",
+   "The fixture set was started twice on the held-out split."
+  ],
+  [
+   "docs/evidence/phase-7/completion-report.md",
+   "Merge order: Phase 6, then Phase 6A, then Phase 7."
+  ],
+  [
+   "docs/evidence/phase-7/self-review.md",
+   "It is not an independent audit, and nothing of Phase 7 has been independently audited."
+  ],
+  [
+   "README.md",
+   "not on faults of real operation"
+  ]
+ ]
 }

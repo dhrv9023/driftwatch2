@@ -338,7 +338,8 @@ def decisions() -> str:
     """Section 3 of the plan, so that the report cannot tell another story."""
     text = (ROOT / PLAN).read_text("utf-8")
     section = text[text.index("\n## 3. ") : text.index("\n## 4. ")]
-    return "".join(f"{line}\n" for line in section.splitlines() if line.startswith("|"))
+    found = "".join(f"{line}\n" for line in section.splitlines() if line.startswith("|"))
+    return re.sub(r"\]\((?![./]|https?:|#)", "](../../phase-7/", found)  # Links from the report.
 
 
 # The stored results by the name of their tables. A repeated calibration adds an entry.

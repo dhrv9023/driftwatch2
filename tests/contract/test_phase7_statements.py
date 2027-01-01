@@ -11,8 +11,10 @@ import check_docs
 import phase7_facts
 import pytest
 
-G, RES = phase7_facts.GUIDE, phase7_facts.RESULTS
-README = "README.md"
+G, RES, REP = phase7_facts.GUIDE, phase7_facts.RESULTS, phase7_facts.REPORT
+README, MANIFEST = "README.md", phase7_facts.MANIFEST
+REVIEW = "docs/evidence/phase-7/self-review.md"
+RULES = "docs/phase-7/PREREGISTRATION.md"
 
 FALSE: dict[str, list[tuple[str, str, str]]] = {
     "exit codes": [
@@ -41,6 +43,88 @@ FALSE: dict[str, list[tuple[str, str, str]]] = {
     ],
     "claims": [
         (G, "it is no comparison with another product", "it is better than another product"),
+        (REP, "**What this does not say:**", "It outperforms every other tool."),
+        (README, "not on faults of real operation", "and on faults of real operation"),
+    ],
+    "held-out, fixture": [
+        (RES, "| `quality` | 0 of 40 |", "| `quality` | 4 of 40 |"),
+        (RES, "0.000 [0.000, 0.088]", "0.000 [0.000, 0.045]"),
+        (RES, "missed in all 40 runs", "missed in some of 40 runs"),
+        (RES, "| `quality` | 6 of 20 |", "| `quality` | 16 of 20 |"),
+        (RES, "0 / 1 / 80 / 59", "0 / 0 / 80 / 60"),
+        (RES, "738 s [684, 898]", "73 s [68, 89]"),
+        (RES, "**Three false alerts.**", "**No false alert.**"),
+    ],
+    "held-out, synthetic": [
+        (RES, "| `quality` | 17 of 20 |", "| `quality` | 20 of 20 |"),
+        (RES, "| `quality` | 15 of 20 |", "| `quality` | 20 of 20 |"),
+        (RES, "| 21 | 1 | 32 / 1 / 48 / 59 |", "| 21 | 0 | 32 / 0 / 48 / 60 |"),
+        (RES, "nothing about a real retrieval", "something about a real retrieval"),
+    ],
+    "calibration": [
+        (RES, "| `quality` | 4 of 5 |", "| `quality` | 5 of 5 |"),
+        (RES, "| `latency` | 3 of 5 |", "| `latency` | 5 of 5 |"),
+        (RES, "0 / 0 / 42 / 33", "42 / 0 / 0 / 33"),
+    ],
+    "controls": [
+        (RES, "| `control-random` | 38 of 60 |", "| `control-random` | 0 of 60 |"),
+        (RES, "1.000 [0.955, 1.000] | **weak**", "1.000 [0.955, 1.000] | **meets the bar here**"),
+        (RES, "0.091 [0.075, 0.107]", "0.011 [0.005, 0.017]"),
+    ],
+    "what the gate can see": [
+        (RES, "0.725 of 40 **over**", "0.725 of 40"),
+        (RES, "1.000 of 20 **too few**", "1.000 of 20"),
+        (RES, "| no passages | 100% | undefined of 0", "| no passages | 100% | 0.000 of 0"),
+    ],
+    "stored results": [
+        (RES, "| `da5aa74942ed` | 640 | 640 | 0 |", "| `da5aa74942ed` | 640 | 639 | 1 |"),
+        (RES, "| `held-out-fixture-2` | fixture |", "| `held-out-fixture-2` | live-model |"),
+        (
+            RES,
+            "| `held-out-synthetic-1` | synthetic | held-out | `24b05381ee7a` |",
+            "| `held-out-synthetic-1` | synthetic | held-out | `bd6f1f1deb32` |",
+        ),
+        (
+            REP,
+            "| `calibration-fixture-1` | fixture | calibration |",
+            "| `calibration-fixture-1` | fixture | held-out |",
+        ),
+    ],
+    "manifest": [
+        (MANIFEST, "0eb7c088fffcbd92", "0eb7c088fffcbd93"),
+        (
+            MANIFEST,
+            "(outputs/held-out-fixture-2/results.json) | fixture |",
+            "(outputs/held-out-fixture-2/results.json) | live-model |",
+        ),
+        (MANIFEST, "| [gate-fixture.json](outputs/gate-fixture.json) |", "| gate-fixture.json |"),
+        (MANIFEST, "(outputs/probes.txt)", "(outputs/probes-2.txt)"),
+    ],
+    "rules fixed before": [
+        (RULES, "is invalid", "is valid"),
+        (
+            RULES,
+            "So scenario 1 is expected to be missed.",
+            "So scenario 1 is expected to be found.",
+        ),
+        (RULES, "then the part is not run", "then the part is run"),
+    ],
+    "CI runs and mutations": [
+        ("docs/phase-7/PROGRESS.md", "53052308698 red", "53052308698 green"),
+        (REVIEW, "**74 of 85 mutations**", "**84 of 85 mutations**"),
+        (REVIEW, "**85 of 85 mutations**", "**95 of 95 mutations**"),
+    ],
+    "the report": [
+        (REP, "| P7-2 | limited |", "| P7-2 | evidence ready |"),
+        (REP, "| P7-6 | limited |", "| P7-6 | evidence ready |"),
+        (REP, "## 1. Verdict", "P7-9 was closed."),
+        (REP, "| Integration, each test alone |", "| Integration |"),
+        (REP, "| P7-D24 |", "| P7-D25 |"),
+        (REP, "This is not an independent validation.", "This is an independent validation."),
+        (REP, "missed the two degraded prompts", "found the two degraded prompts"),
+        (REP, "was started twice on the held-out", "was started once on the held-out"),
+        (REP, "Its status is ADVISORY", "The judge was validated by humans"),
+        (REVIEW, "It is not an independent audit", "It is an independent audit"),
     ],
 }
 
@@ -60,6 +144,8 @@ def _with(path: str, old: str, new: str) -> phase7_facts.Read:
 def test_there_are_enough_false_statements_of_phase_7() -> None:
     entries = _all()
     assert len({one[1:] for one in entries}) == len(entries)
+    assert len(entries) >= 50
+    assert len(FALSE) >= 10
     counts = json.loads(check_docs._read(phase7_facts.FACTS))["counts"]
     assert f"{len(entries)} of {len(entries)}" in counts  # The number that the records state.
 

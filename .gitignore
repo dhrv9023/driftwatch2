@@ -41,6 +41,9 @@ pgdata/
 /evaluation-run.json
 /release-check/
 
+# The example of the README, `poe benchmark-fixture --output benchmark-1`
+/benchmark-1/
+
 # Editor and OS
 .idea/
 .DS_Store

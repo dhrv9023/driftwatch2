@@ -24,8 +24,9 @@ Working notes, enough to resume from. **Nothing here closes a gate: only the own
 | 0 Recon, A Documents | done | `928efc8`, `f563443` | 53044349685 green |
 | B Housekeeping, C Schema, D Runner, E Scenarios | done | `916130a` to `755c787` | 53052308698 red (type check), 53056622916 green |
 | F Calibration and freeze | done | `1c16d46`, `8339f6e`, `755903f` | 53064676570 cancelled by the next push, 53065079561 green |
-| G Held-out | running | | |
-| H Integration proof, I Self-review, J Completion, K Live | not started | | |
+| G Held-out | done | `a626bc5`, `bd6f1f1`, `4ff1ed9`, `64ffaf5`, `35ec1e9` | 53077358460 red (secret scan), 53079832831 green |
+| H Integration proof, I Self-review, J Completion | done, except what only the live runs can fill in | this commit | |
+| K Live | next | | |
 
 **Order of files for resuming:** `scripts/benchmark_files.py` compares the scenario files with the pre-registration; `scripts/benchmark_freeze.py` freezes; `poe benchmark-fixture`, `poe benchmark-synthetic` run; `scripts/benchmark_live.py` runs the live part; `scripts/phase7_facts.py --write` makes every table and new rows of the manifest.
 
@@ -50,6 +51,10 @@ Run on the laptop: unit 3,574 passed and 5 skipped (four guards of links and rea
 **Stage G, the held-out split (times in UTC, from the ledger).** 01:43 synthetic set: 280 of 280 runs valid. 01:59 fixture set: **the command ended after 156 s with a `TypeError` of the harness**, without a result and without any figure shown. Cause: one recorded answer to the prompt `degraded-2` is a failed call, for which Phase 6 stored no duration. It belongs to a held-out question, so the calibration could not meet it. Second weakness: one broken run ended the whole set. Both are repaired, with tests that failed before. The ledger keeps its lines, and `benchmarks/held-out-unfinished.json` explains the run. What follows was decided as P7-D24.
 
 **Push `64ffaf5`, CI run 53077358460: red in the scan of the working tree only**; checks, integration and the scan of the history passed. The scan had read one of the two public hashes cut off after 39 digits, because it reads files in pieces. Second repair of this problem: the beginning of the two hashes is let through. Since then both scans of CI are run in a clone without `.venv` before every push.
+
+**The repeat of the fixture set (03:55 to 04:37 UTC, at `da5aa74`):** 640 of 640 runs valid, exit code 0. Both degraded prompts were missed in all 40 runs, as the pre-registration expected.
+
+**A row of PROJECT_STATUS about P6-10 stays word for word**, because the document check of Phase 6 asks for it.
 
 ## Stage 0
 

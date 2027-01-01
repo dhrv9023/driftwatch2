@@ -1,0 +1,29 @@
+A fresh clone of 35ec1e9, 2027-01-01, machine home. The commands as README.md and CONTRIBUTING.md have them.
+Kinds: fixture (check, benchmark, proof) and stub (the whole system, offline evaluation). No model.
+
+README, Set up
+  uv sync --locked --all-packages    exit 0
+  poe check                          exit 0, 433 s: 4637 passed, 5 skipped, 322 deselected (integration)
+  poe build                          exit 0
+  poe verify-wheel                   exit 0
+README, Run it (stub)
+  docker compose up                  exit 0, 41 s
+  question                           200
+  /v1/alerts /v1/detectors /v1/summary   200 200 200
+  Grafana, Prometheus, Jaeger        200 200 200
+README, Evaluate offline             exit 0
+README, Measure the detectors        exit 0, 1490 s: 130 runs, five files written
+README, Try the validator            exit 0, 8 lines
+docker compose down --volumes        exit 0
+CONTRIBUTING
+  gitleaks git --redact              exit 0
+  docker build                       exit 0
+  poe proof-benchmark                exit 0, 160 s: fixture: PASSED
+
+Left over afterwards: 0 containers, 0 volumes.
+Finding: the folder benchmark-1 of the README's example was shown by git status. It is ignored now.
+
+The 130 runs of that benchmark were compared with calibration-fixture-2, made in another folder at
+another commit: 130 of 130 run records have the same hash.
+
+Not run here: "Compare two releases", which needs two registered releases (poe proof-release runs it with a stub).
