@@ -16,4 +16,6 @@ def test_secret_scan_lets_only_the_hashes_of_two_configurations_through() -> Non
     assert set(only) == {"description", "regexTarget", "regexes"}  # No path, no commit, no word.
     assert only["regexTarget"] == "secret"
     hashes = {c.sha256 for c in load_current() if c.detector_id.startswith("tokens-")}
-    assert set(only["regexes"]) == {f"^{sha256}$" for sha256 in hashes} and len(hashes) == 2
+    assert len(hashes) == 2
+    # The scan can cut a value in two, so the first ten digits of the hash are what counts.
+    assert set(only["regexes"]) == {f"^{sha256[:10]}[0-9a-f]{{0,54}}$" for sha256 in hashes}

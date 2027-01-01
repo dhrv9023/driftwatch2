@@ -49,6 +49,8 @@ Run on the laptop: unit 3,574 passed and 5 skipped (four guards of links and rea
 
 **Stage G, the held-out split (times in UTC, from the ledger).** 01:43 synthetic set: 280 of 280 runs valid. 01:59 fixture set: **the command ended after 156 s with a `TypeError` of the harness**, without a result and without any figure shown. Cause: one recorded answer to the prompt `degraded-2` is a failed call, for which Phase 6 stored no duration. It belongs to a held-out question, so the calibration could not meet it. Second weakness: one broken run ended the whole set. Both are repaired, with tests that failed before. The ledger keeps its lines, and `benchmarks/held-out-unfinished.json` explains the run. What follows was decided as P7-D24.
 
+**Push `64ffaf5`, CI run 53077358460: red in the scan of the working tree only**; checks, integration and the scan of the history passed. The scan had read one of the two public hashes cut off after 39 digits, because it reads files in pieces. Second repair of this problem: the beginning of the two hashes is let through. Since then both scans of CI are run in a clone without `.venv` before every push.
+
 ## Stage 0
 
 - **Versions:** Git 2.56.1, uv 0.13.17, Python 3.14.11, Docker 29.10.2, Compose 5.8.1, Ollama 0.40.26.

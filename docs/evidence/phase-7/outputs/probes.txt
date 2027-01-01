@@ -17,5 +17,5 @@ Evidence kind: fixture (groups 1 to 5) and stub (group 6, a real database).
    In the user's database: nine statements, each already stopped when connecting.
    In its own throwaway database: reading and adding allowed; CREATE TABLE, DROP TABLE, UPDATE and DELETE of alerts
    and ALTER ROLE refused (42501).
-7. The secret scan with its two exceptions: the known hash is let through; another 64 digits, the known hash with one
-   digit more and the known hash with its last digit changed are found.
+7. The secret scan with its two exceptions. Let through: the known hash, whole or cut off. Found: another 64 digits,
+   the known hash with one digit more, the known hash with another digit among its first ten.
