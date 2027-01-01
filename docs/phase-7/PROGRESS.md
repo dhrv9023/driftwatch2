@@ -44,6 +44,8 @@ Run on the laptop: unit 3,574 passed and 5 skipped (four guards of links and rea
 
 **Mutation check of the harness, before any calibration run:** 74 of 85 mutations caught at first, 85 of 85 mutations after tests were added. No defect of the code was found; the missing tests were.
 
+**Push of stage F, `86dc448`: the secret scan is red, and it contains no secret.** It counted 376 findings in the results, all of them two public values: the SHA-256 of the configurations of `tokens-input` and `tokens-output`, which the rule for API keys takes for a token. The builder's mistake was to start the push without waiting for the result of the scan. Repaired by letting exactly these two values through (P7-D23); any other value in the same place is still found. The history was not rewritten.
+
 ## Stage 0
 
 - **Versions:** Git 2.56.1, uv 0.13.17, Python 3.14.11, Docker 29.10.2, Compose 5.8.1, Ollama 0.40.26.

@@ -1,0 +1,17 @@
+# The rules of gitleaks as they are, without two values.
+#
+# Benchmark results name each detector and the SHA-256 of its public configuration file. Two of the
+# detectors are called "tokens-input" and "tokens-output", so the rule for API keys takes the hash
+# behind such a name for a token. Only these two values are let through, by their whole text: no
+# file, no folder and no pattern. tests/contract/test_secret_scan.py compares them with the files.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 of two public detector configurations"
+regexTarget = "secret"
+regexes = [
+  '''^8efd8ad171e528229396990bfedd943107296ed8fe40daf73cc3b98533923da2$''',
+  '''^974400972d8acdfbd53f1c77a90fb9054cbb94b96fbfa12affa9fd31d1d134f4$''',
+]

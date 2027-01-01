@@ -60,6 +60,7 @@ scenario files --> schema --> runner (virtual or wall clock)
 | P7-D20 | **Options and exit codes of the benchmark are in a module of their own** and not in the command's list of codes | Adding them there: tests of Phases 5 and 6 fix that list and the list of options with a path, and those tests may not change | The benchmark has its own test of both lists |
 | P7-D21 | **All live faults of a split share one stack and one baseline and follow each other in blocks.** A healthy window between two faults ends an alert, so each block can raise its own | A stack for each fault: 20 minutes of baseline more for each, beyond the time that there is | The blocks are not independent: a disturbance of the laptop can touch several. No interval is formed over them |
 | P7-D22 | **Who makes a run is looked up by the workload of its scenario** | A branch in the runner: Phase 8 would have to change it (P7-11) | [schema-review.md](schema-review.md) |
+| P7-D23 | **The secret scan lets two values through: the SHA-256 of the configurations `tokens-input` and `tokens-output`**, each by its whole text | A list of files or a pattern to skip: a real key in a result would no longer be found. Other names in the results: the detectors' names belong to Phase 6A. Taking the results out of the history: no history is rewritten | The default rule takes a hash behind a name with "token" for a key. A test compares the two values with the configurations; any other value in the same place is still reported, which was tried |
 | P7-D18 | **No new dependency, image, table, endpoint, error code or contract change** | A statistics library: the intervals need about 40 lines | |
 
 ## 4. The scenario schema
@@ -203,6 +204,7 @@ The program that adds the fault works on the text of answers. It may hold it in 
 | `apps/cli/pyproject.toml` | packages of this repository and SQLAlchemy, in the version that is locked already |
 | `apps/cli/src/driftwatch_cli/main.py` | registers `benchmark`: one import, two calls |
 | `scripts/check_docs.py` | the documents, matrix, register, facts and test files of Phase 7 |
+| `.gitleaks.toml` | new: two public hashes, nothing else (P7-D23) |
 | `.github/workflows/ci.yml` | two steps, `poe check-benchmark` and `poe proof-benchmark` |
 | `README.md`, `CONTRIBUTING.md`, `docs/PROJECT_STATUS.md`, `docs/ADR/README.md` | what is new |
 
