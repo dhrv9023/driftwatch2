@@ -11,6 +11,8 @@ STATES = statements.gate_states(check_docs._read)
 SOURCE = json.loads(check_docs._read(statements.FACTS["6"]))["recorded"]
 GATES = check_docs._read(statements.GATES)
 PHASE_6 = [f"P6-{n}" for n in range(1, 15)]
+PHASE_6A = [f"6A-{n}" for n in range(1, 12)]
+DECIDED = [*PHASE_6, *PHASE_6A]
 REPORT = "docs/evidence/phase-6/completion-report.md"
 
 
@@ -38,11 +40,22 @@ def test_there_is_one_source_for_the_state_of_a_gate() -> None:
     assert later[0]["accepted"] == [f"P6-D{n}" for n in range(39, 43)]
 
 
+def test_the_gates_of_phase_6a_are_the_ones_the_owner_decided() -> None:
+    """Ten closed and one limited on 2027-01-02, and one source for them."""
+    recorded = json.loads(check_docs._read(statements.FACTS["6A"]))
+    owner = recorded["owner_gate_decisions"]
+    wanted = dict.fromkeys(PHASE_6A, "closed") | {"6A-4": "closed as limited"}
+    assert (owner["date"], owner["gates"], owner["accepted"]) == ("2027-01-02", wanted, ["A6-D29"])
+    assert {gate: STATES[gate] for gate in PHASE_6A} == wanted
+    assert list(recorded["gates"]) == PHASE_6A
+    assert not any("state" in one for one in recorded["gates"].values())
+
+
 @pytest.mark.parametrize(
     ("gate", "state"),
     [
         (gate, state)
-        for gate in PHASE_6
+        for gate in DECIDED
         for state in ("closed", "closed as limited", "open")
         if state != STATES[gate]
     ],

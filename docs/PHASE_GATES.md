@@ -338,6 +338,24 @@ Decided by the project owner on 2026-12-28 (second card), not by the builder or 
 | 6A-10 | Detector staleness is visible (heartbeat or last-run time) | test |
 | 6A-11 | Compose runs the detector runner | clean-start log |
 
+#### Owner decisions on the Phase 6A gates
+
+Decided by the project owner on 2027-01-02, not by the builder or the auditor, after an independent audit of `2fc2016` (READY WITH LIMITATIONS: no S1, no S2) and the fixes of 2027-01-01, which were reviewed by the builder only. The gate wording above is unchanged. The judge takes no part: it is ADVISORY.
+
+| Gate | Decision | Date | Evidence and limitations |
+|---|---|---|---|
+| **6A-1** | CLOSED | 2027-01-02 | Configuration files, tests; values set before the code |
+| **6A-2** | CLOSED | 2027-01-02 | Increase: tests, proof, sweep. Quiet: replay, and 24 of 24 live windows ok without an alert (I2). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
+| **6A-3** | CLOSED | 2027-01-02 | Increase: tests, proof, sweep; `unknown` and `estimated` left out and counted. Live: 24 of 24 windows ok for each detector, but only 2 different patterns among them. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
+| **6A-4** | CLOSED AS LIMITED | 2027-01-02 | It compares words, not truth. Tests, proof, sweep; live 12 of 12 windows ok. It compares words, finds a large drop only, and rests on 40 questions of which q21 to q40 are drafts that nobody reviewed; the judge is off and ADVISORY. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01. With one of twelve seeds of the sweep it does not meet the criterion (5 false alerts of 1,000). Known limit 6A-R1 (owner, 2027-01-02): across 12 seeds the quality detector gave 0 to 5 false alerts per 1,000 no-fault windows; the pre-registered criterion allows 4; one seed gave 5; nothing was changed |
+| **6A-5** | CLOSED | 2027-01-02 | Tests of every state, proof with every service down, and the database refuses an `ok` without a baseline |
+| **6A-6** | CLOSED | 2027-01-02 | Statements recorded: none names the content; a database role that cannot read content is enough |
+| **6A-7** | CLOSED | 2027-01-02 | Migration, store, suppression, references, kill of the runner at each step |
+| **6A-8** | CLOSED | 2027-01-02 | Tests, proof, random queries |
+| **6A-9** | CLOSED | 2027-01-02 | ADR-0023, still Proposed; test of the imports |
+| **6A-10** | CLOSED | 2027-01-02 | Tests, proof, and live: stale 101.2 s after the stop, fresh 5.1 s after the start (I3). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
+| **6A-11** | CLOSED | 2027-01-02 | Starts with the stack without an error (proof, README steps). Profile measured: PASS, core (I1) |
+
 **Do not build:** alert acknowledge/resolve/reopen, grouping, cooldown, evidence graph, investigation, UI.
 
 ### Phase 7: Failure-injection framework and detector benchmark (v1)
@@ -548,6 +566,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 
 **Dated note, 2027-01-02 (owner decisions after the fixes of 2027-01-01).** The owner accepted P6-D39 to P6-D42. The gates of Phase 6 stay as they were: nine closed, P6-5 and P6-6 closed as limited, and open are P6-1, P6-8 and P6-10. P6-D26 to P6-D38 are not decided by this.
 
+**Dated note, 2027-01-02 (owner decisions on Phase 6A).** Ten gates of Phase 6A are closed, and 6A-4 is closed as limited (table in section 2). `6A-R1` is a known limit. A6-D29 is accepted; A6-D1 to A6-D28 keep the state they have, and ADR-0023 stays Proposed.
+
 | Parameter | Set in |
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
@@ -682,5 +702,5 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | **P6-R9** (owner). P6-10 follow-up: pre-register and run retrieval-level degradation and a truly harmless candidate, with a metric shown to move under the degradation on a fixture first | Phase 7, the failure-injection benchmark |
 | **P6-R10** (owner). The rule that a question which always fails only with the candidate blocks a release (decision O2 of the earlier card) is KEPT | Decided by the owner on 2026-12-28 |
 | **P6-R11** (owner decision O1, 2027-01-01). P6-10 stays OPEN: safe, but underpowered at 40 questions. A larger question set. Facts from the audit: at a true loss of exactly 0.10 a regression is called about half the time however many questions are used; an 80 % chance needs about 80 to 120 questions at 0.15 and about 40 to 80 at 0.20; more repeats hardly help, because the spread lies between questions | Later, target v1.1 or Phase 11A, not scheduled |
-| **6A-R1** (fix and close, 2027-01-01; S3; builder). With one of twelve seeds of the sweep the `quality` detector gives 5 false alerts of 1,000 windows without a change; the criterion allows 4 ([seed-sweep.md](evidence/fix-close-audit-2027-01/seed-sweep.md)). The detector is unchanged | Owner decides |
+| **6A-R1** (fix and close, 2027-01-01; S3; builder). With one of twelve seeds of the sweep the `quality` detector gives 5 false alerts of 1,000 windows without a change; the criterion allows 4 ([seed-sweep.md](evidence/fix-close-audit-2027-01/seed-sweep.md)). The detector is unchanged. Known limit 6A-R1 (owner, 2027-01-02): across 12 seeds the quality detector gave 0 to 5 false alerts per 1,000 no-fault windows; the pre-registered criterion allows 4; one seed gave 5; nothing was changed | **Known limit:** owner decision 2027-01-02. No detector and no threshold is changed |
 | **6A-R2** (audit A-1; S3). Validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded | Stated as a limitation, not re-run: owner decision 2027-01-01 |

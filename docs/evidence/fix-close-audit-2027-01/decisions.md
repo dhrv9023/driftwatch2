@@ -25,4 +25,4 @@ All are **proposed, owner review pending**. Reason, rejected alternative and con
 
 ## Addendum, 2027-01-02
 
-The list above tells of 2027-01-01. The owner accepted P6-D39, P6-D40, P6-D41 and P6-D42 on 2027-01-02, after the report of this work.
+The list above tells of 2027-01-01. The owner accepted P6-D39, P6-D40, P6-D41 and P6-D42 on 2027-01-02, after the report of this work, and A6-D29 with them. The finding `6A-R1` is a known limit by the owner's decision of the same day.

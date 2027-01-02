@@ -44,3 +44,7 @@ The status stays **Proposed**. Nothing above is changed.
 
 - **Owner decisions.** O2: no detector for failed requests exists in v1 until a proposed Phase 7B, a small phase of its own after the merges and before Phase 10A. O3: small prompt changes are not detected live, deferred to v1.1; the live detectors catch large faults only.
 - **A6-D29** (proposed, owner review pending; [PLAN](../phase-6a/PLAN.md) section 12): the sweep is shown with twelve seeds. With one of them the `quality` detector misses the criterion by one false alert. No value of a detector was changed.
+
+## Addendum, 2027-01-02: A6-D29 accepted by the owner
+
+The owner accepted **A6-D29** on 2027-01-02. The line above that calls it proposed tells of 2027-01-01. The finding `6A-R1` is recorded as a known limit: no value of a detector changes. This record as a whole stays **Proposed**, and A6-D1 to A6-D28 keep the state they have. Record: [PLAN](../phase-6a/PLAN.md) section 13.

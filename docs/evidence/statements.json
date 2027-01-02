@@ -39,6 +39,21 @@
    "document": "docs/evidence/phase-6a/completion-report.md",
    "text": "Using a validated judge to detect",
    "why": "the rejected alternative of A6-D14; the same row says that there is no such judge"
+  },
+  {
+   "document": "docs/evidence/phase-6a/completion-report.md",
+   "text": "Gates: all open. Only the owner closes one.",
+   "why": "the day of the report; the line after it tells what the owner decided on 2027-01-02"
+  },
+  {
+   "document": "docs/evidence/phase-6a/completion-report.md",
+   "text": "All gates stay open; only the owner closes one.",
+   "why": "stands in the addendum of 2027-01-01 and tells of that day"
+  },
+  {
+   "document": "docs/evidence/phase-6a/results.md",
+   "text": "No gate is closed by them.",
+   "why": "says what the figures do; the owner closed the gates on 2027-01-02"
   }
  ],
  "figures": [

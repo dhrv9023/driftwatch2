@@ -200,4 +200,14 @@ The missing start conditions of I2 and I3 (A-1) are stated as a limitation, and 
 
 | Id | Decision | Alternative rejected, and why | Consequence; reversal | RTM |
 |---|---|---|---|---|
-| A6-D29 | **The sweep is run again with eleven more seeds, fixed in a commit before the first run** (`scripts/detector_seed_sweep.py`), and every seed is shown. Proposed, owner review pending | One larger sweep: it would hide how much one seed can differ from the next, which is the question. A new criterion over all seeds: it would be made after the result was seen | The result of one seed is no longer given as a property of a detector. One seed misses the criterion for `quality`, which is a finding (`6A-R1`). Reversal: remove the program | FX1 |
+| A6-D29 | **The sweep is run again with eleven more seeds, fixed in a commit before the first run** (`scripts/detector_seed_sweep.py`), and every seed is shown. Accepted by the owner on 2027-01-02 | One larger sweep: it would hide how much one seed can differ from the next, which is the question. A new criterion over all seeds: it would be made after the result was seen | The result of one seed is no longer given as a property of a detector. One seed misses the criterion for `quality`, which is a finding (`6A-R1`). Reversal: remove the program | FX1 |
+
+## 13. Owner decisions 2027-01-02
+
+| About | Decision |
+|---|---|
+| Gates | 6A-1 to 6A-3 and 6A-5 to 6A-11 are closed; 6A-4 is closed as limited, because it compares words, not truth. Table: [PHASE_GATES](../PHASE_GATES.md), section 2 |
+| `6A-R1` | A known limit. No detector and no threshold is changed |
+| A6-D29 | Accepted |
+
+A6-D1 to A6-D28 are not decided by this, and ADR-0023 stays Proposed.
