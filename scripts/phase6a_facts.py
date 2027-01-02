@@ -192,8 +192,11 @@ def channels() -> str:
 
 
 def gates() -> str:
-    found = json.loads((ROOT / FACTS).read_text("utf-8"))["gates"]
-    rows = [[name, one["state"], one["evidence"]] for name, one in found.items()]
+    """The state is the owner's and the evidence is the builder's."""
+    recorded = json.loads((ROOT / FACTS).read_text("utf-8"))
+    states = phase6_statements.gate_map(recorded)
+    who = f"(owner, {recorded['owner_gate_decisions']['date']})"
+    rows = [[g, f"{states[g]} {who}", one["evidence"]] for g, one in recorded["gates"].items()]
     return _table(["Gate", "State", "Evidence"], rows)
 
 
@@ -355,15 +358,10 @@ def sentences() -> Iterator[tuple[str, str]]:
     yield PREREGISTRATION, f"rate {quality.sample.rate:g}, seed `{quality.sample.seed}`"
 
 
-_CLOSED: Final = re.compile(r"(?i)\b6A-\d+\b[^|.\n]{0,40}\b(?:is|are|was|were) closed\b")
-
-
 def _patterns(path: str, text: str, recorded: dict[str, Any]) -> Iterator[str]:
-    """The judge is ADVISORY, nobody closed a gate, and a gate has its recorded state."""
+    """The judge is ADVISORY, and a gate has the state that the owner gave it."""
     for line in text.splitlines():
-        for match in _CLOSED.finditer(line):
-            if not re.search(r"(?i)\b(?:no|not|none|never|nobody)\b", match[0]):
-                yield f"{path}: {match[0]!r}: no gate of Phase 6A is closed"
+        yield from phase6_statements.told_states(path, line, phase6_statements.gate_map(recorded))
         for told in re.findall(r"(?<![\d,.])(\d+ of (?:\d+)) (?:mutations|statements)", line):
             if told not in recorded["counts"]:
                 yield f"{path}: {told}: no such count is recorded"

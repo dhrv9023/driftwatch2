@@ -285,3 +285,9 @@ This matrix replaces those of sections 4 and 14.3, which show what the builder r
 - **P6-10 stays open** (owner, O1). In the live tests the gate was safe, because it let no worse candidate through, and underpowered: with 40 questions none was called a regression. The audit of Phases 6A and 7 computed why more questions help only in part: at a true loss of exactly 0.10, which is the tolerance, the gate calls a regression about half the time however many questions are asked; at 0.15 an 80 % chance needs about 80 to 120 questions, at 0.20 about 40 to 80. More repeats hardly help, because the spread lies between questions. Those figures are the audit's, from a simulation, and were not computed again here.
 - **The limit of the document check named in section 15.3 is removed:** free sentences are now compared with the owner's states (P6-D40). What the check still misses: [mutation-results.md](../fix-close-audit-2027-01/mutation-results.md).
 - No gate changed its state, nothing was measured with a model, and no policy, threshold or result changed.
+
+## 17. Addendum, 2027-01-02
+
+- **The owner accepted P6-D39 to P6-D42**, the last one with the narrow exception of the secret scan for two public hashes. P6-D26 to P6-D38 are not decided by this.
+- No gate of Phase 6 changed its state: P6-1, P6-8 and P6-10 stay open.
+- Documents and the facts source only; nothing was measured.

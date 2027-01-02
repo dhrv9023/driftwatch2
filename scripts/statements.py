@@ -4,7 +4,8 @@ Part of ``poe check-docs``. The older checks compare sentences of one phase that
 reads every document of Phases 6 and later, and the three entry documents, sentence by sentence:
 
 1. **Gates.** A sentence or a table row that gives a gate, or "all gates", a state must agree with
-   the one source of that phase: ``owner_gate_decisions`` or ``gates`` in its ``facts.json``.
+   the one source of that phase: ``owner_gate_decisions`` in its ``facts.json``, or ``gates`` in
+   that of Phase 5.
 2. **Forbidden phrases** (``FORBIDDEN``), such as "signed off", "human-validated" or "superior".
    They are allowed in a *denial* only. A denial is, and nothing else is: a word of ``_DENIES``
    before the phrase in the same sentence; quotation marks around the phrase; or a sentence that is
@@ -89,8 +90,8 @@ def _facts(read: Read) -> dict[str, dict[str, Any]]:
 def gate_states(read: Read) -> dict[str, str]:
     """ "closed", "closed as limited" or "open" for every gate that has a source."""
     states: dict[str, str] = {}
-    for phase, recorded in _facts(read).items():
-        if phase == "6":
+    for recorded in _facts(read).values():
+        if "owner_gate_decisions" in recorded:
             states |= phase6_statements.gate_map(recorded)
             continue
         for gate, told in recorded["gates"].items():

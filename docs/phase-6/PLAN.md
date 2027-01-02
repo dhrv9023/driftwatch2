@@ -189,4 +189,15 @@ Given after the independent audit of Phases 6A and 7. They close no gate.
 
 O2 (failed requests) and O3 (small prompt changes) belong to the live detectors and are recorded with Phases 6A and 7.
 
-P6-D39 to P6-D42 are proposals of the builder; the owner's review is pending.
+P6-D39 to P6-D42 were proposals of the builder on that day. The owner accepted them on 2027-01-02, section 11.
+
+## 11. Owner decisions 2027-01-02
+
+Given after the report of the fixes of 2027-01-01. They change the state of no gate of this phase.
+
+| Id | Decision |
+|---|---|
+| P6-D39 to P6-D41 | ACCEPTED by the owner on 2027-01-02: the measurement of the document check with two sets, one source for the state of a gate, and one check for all phases from 6 on |
+| P6-D42 | ACCEPTED by the owner on 2027-01-02, with the narrow exception of the secret scan for two public hashes |
+
+P6-D26 to P6-D38 are not decided by this; their review stays pending.

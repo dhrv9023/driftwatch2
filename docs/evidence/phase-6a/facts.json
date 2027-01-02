@@ -1,48 +1,76 @@
 {
- "about": "What no file can give again, for Phase 6A. Gates are closed by the owner only.",
+ "about": "What no file can give again, for Phase 6A. Gates are closed by the owner only: owner_gate_decisions.gates is the one source of their states, and gates.*.builder is what the builder had stated before.",
+ "owner_gate_decisions": {
+  "date": "2027-01-02",
+  "decided_by": "the owner",
+  "source": "the owner's prompt P-CLOSE-RECORDS-6A-7",
+  "gates": {
+   "6A-1": "closed",
+   "6A-2": "closed",
+   "6A-3": "closed",
+   "6A-4": "closed as limited",
+   "6A-5": "closed",
+   "6A-6": "closed",
+   "6A-7": "closed",
+   "6A-8": "closed",
+   "6A-9": "closed",
+   "6A-10": "closed",
+   "6A-11": "closed"
+  },
+  "limited_because": {
+   "6A-4": "compares words, not truth"
+  },
+  "accepted": [
+   "A6-D29"
+  ],
+  "not_decided": "A6-D1 to A6-D28 keep the state they have, and ADR-0023 stays Proposed",
+  "known_limits": {
+   "6A-R1": "Known limit 6A-R1 (owner, 2027-01-02): across 12 seeds the quality detector gave 0 to 5 false alerts per 1,000 no-fault windows; the pre-registered criterion allows 4; one seed gave 5; nothing was changed"
+  }
+ },
  "gates": {
   "6A-1": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "configuration files, tests; values set before the code"
   },
   "6A-2": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "increase: tests, proof, sweep. Quiet: replay, and 24 of 24 live windows ok without an alert (I2). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01"
   },
   "6A-3": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "increase: tests, proof, sweep; `unknown` and `estimated` left out and counted. Live: 24 of 24 windows ok for each detector, but only 2 different patterns among them. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01"
   },
   "6A-4": {
-   "state": "limited",
-   "evidence": "tests, proof, sweep; live 12 of 12 windows ok. It compares words, finds a large drop only, and rests on 40 questions of which q21 to q40 are drafts that nobody reviewed; the judge is off and ADVISORY. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01. With one of twelve seeds of the sweep it does not meet the criterion (5 false alerts of 1,000)"
+   "builder": "limited",
+   "evidence": "tests, proof, sweep; live 12 of 12 windows ok. It compares words, finds a large drop only, and rests on 40 questions of which q21 to q40 are drafts that nobody reviewed; the judge is off and ADVISORY. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01. With one of twelve seeds of the sweep it does not meet the criterion (5 false alerts of 1,000). Known limit 6A-R1 (owner, 2027-01-02): across 12 seeds the quality detector gave 0 to 5 false alerts per 1,000 no-fault windows; the pre-registered criterion allows 4; one seed gave 5; nothing was changed"
   },
   "6A-5": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "tests of every state, proof with every service down, and the database refuses an `ok` without a baseline"
   },
   "6A-6": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "statements recorded: none names the content; a database role that cannot read content is enough"
   },
   "6A-7": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "migration, store, suppression, references, kill of the runner at each step"
   },
   "6A-8": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "tests, proof, random queries"
   },
   "6A-9": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "ADR-0023, still Proposed; test of the imports"
   },
   "6A-10": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "tests, proof, and live: stale 101.2 s after the stop, fresh 5.1 s after the start (I3). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01"
   },
   "6A-11": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "starts with the stack without an error (proof, README steps). Profile measured: PASS, core (I1)"
   }
  },
@@ -180,6 +208,14 @@
   [
    "docs/phase-6a/live-detection.md",
    "The live detectors catch large faults only"
+  ],
+  [
+   "docs/PHASE_GATES.md",
+   "Known limit 6A-R1 (owner, 2027-01-02): across 12 seeds the quality detector gave 0 to 5 false alerts per 1,000 no-fault windows; the pre-registered criterion allows 4; one seed gave 5; nothing was changed"
+  ],
+  [
+   "docs/evidence/phase-6a/completion-report.md",
+   "It compares words, not truth"
   ]
  ]
 }

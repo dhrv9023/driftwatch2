@@ -5,6 +5,7 @@
 - **Machines:** `home` (Windows 11, about 15 GB of memory, a GPU with 4 GB) and `ci`. **Kinds:** `stub`, `fixture` and `live-model`, named per item.
 - **Author:** Claude (AI), which wrote the plan, the values, the code and the tests. **This is not an independent validation.**
 - **Gates:** all open. Only the owner closes one.
+- **Addendum to the line above, 2027-01-02:** it tells of the day of this report. The owner has since closed ten gates, and 6A-4 as limited: section 16.
 
 ## 1. Verdict
 
@@ -38,22 +39,22 @@ No dependency from outside, no image and no model was added. The event contract 
 
 ## 4. Gate matrix
 
-States: evidence ready, limited (evidence exists and a limit matters), evidence missing, not met, open. None of them decides a gate. Tests of each gate: [RTM](../../phase-6a/RTM.md), 78 rows. Files with their hashes: [manifest](MANIFEST.md).
+The states are the owner's decisions of 2027-01-02 (section 16). Before them the builder had stated "evidence ready" for ten gates and "limited" for 6A-4, which decides no gate. Every limitation stays in its row. Tests of each gate: [RTM](../../phase-6a/RTM.md), 78 rows. Files with their hashes: [manifest](MANIFEST.md).
 
 <!-- 6a:gates -->
 | Gate | State | Evidence |
 | --- | --- | --- |
-| 6A-1 | evidence ready | configuration files, tests; values set before the code |
-| 6A-2 | evidence ready | increase: tests, proof, sweep. Quiet: replay, and 24 of 24 live windows ok without an alert (I2). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
-| 6A-3 | evidence ready | increase: tests, proof, sweep; `unknown` and `estimated` left out and counted. Live: 24 of 24 windows ok for each detector, but only 2 different patterns among them. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
-| 6A-4 | limited | tests, proof, sweep; live 12 of 12 windows ok. It compares words, finds a large drop only, and rests on 40 questions of which q21 to q40 are drafts that nobody reviewed; the judge is off and ADVISORY. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01. With one of twelve seeds of the sweep it does not meet the criterion (5 false alerts of 1,000) |
-| 6A-5 | evidence ready | tests of every state, proof with every service down, and the database refuses an `ok` without a baseline |
-| 6A-6 | evidence ready | statements recorded: none names the content; a database role that cannot read content is enough |
-| 6A-7 | evidence ready | migration, store, suppression, references, kill of the runner at each step |
-| 6A-8 | evidence ready | tests, proof, random queries |
-| 6A-9 | evidence ready | ADR-0023, still Proposed; test of the imports |
-| 6A-10 | evidence ready | tests, proof, and live: stale 101.2 s after the stop, fresh 5.1 s after the start (I3). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
-| 6A-11 | evidence ready | starts with the stack without an error (proof, README steps). Profile measured: PASS, core (I1) |
+| 6A-1 | closed (owner, 2027-01-02) | configuration files, tests; values set before the code |
+| 6A-2 | closed (owner, 2027-01-02) | increase: tests, proof, sweep. Quiet: replay, and 24 of 24 live windows ok without an alert (I2). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
+| 6A-3 | closed (owner, 2027-01-02) | increase: tests, proof, sweep; `unknown` and `estimated` left out and counted. Live: 24 of 24 windows ok for each detector, but only 2 different patterns among them. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
+| 6A-4 | closed as limited (owner, 2027-01-02) | tests, proof, sweep; live 12 of 12 windows ok. It compares words, finds a large drop only, and rests on 40 questions of which q21 to q40 are drafts that nobody reviewed; the judge is off and ADVISORY. Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01. With one of twelve seeds of the sweep it does not meet the criterion (5 false alerts of 1,000). Known limit 6A-R1 (owner, 2027-01-02): across 12 seeds the quality detector gave 0 to 5 false alerts per 1,000 no-fault windows; the pre-registered criterion allows 4; one seed gave 5; nothing was changed |
+| 6A-5 | closed (owner, 2027-01-02) | tests of every state, proof with every service down, and the database refuses an `ok` without a baseline |
+| 6A-6 | closed (owner, 2027-01-02) | statements recorded: none names the content; a database role that cannot read content is enough |
+| 6A-7 | closed (owner, 2027-01-02) | migration, store, suppression, references, kill of the runner at each step |
+| 6A-8 | closed (owner, 2027-01-02) | tests, proof, random queries |
+| 6A-9 | closed (owner, 2027-01-02) | ADR-0023, still Proposed; test of the imports |
+| 6A-10 | closed (owner, 2027-01-02) | tests, proof, and live: stale 101.2 s after the stop, fresh 5.1 s after the start (I3). Limitation: validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded for these runs; not re-run; owner decision 2027-01-01 |
+| 6A-11 | closed (owner, 2027-01-02) | starts with the stack without an error (proof, README steps). Profile measured: PASS, core (I1) |
 <!-- /6a -->
 
 ## 5. The values of the detectors
@@ -287,3 +288,13 @@ An independent audit of `2fc2016` gave the verdict READY WITH LIMITATIONS: no S1
 - **O2 (owner):** there is no detector for failed requests. A small separate phase is proposed after the merges and before Phase 10A: "Phase 7B: error-rate detector (proposed)".
 - **O3 (owner):** small prompt changes are not detected live; this is deferred to v1.1. The live detectors catch large faults only. The release gate is the tool for prompt changes, and at 40 questions it is underpowered itself.
 - The document check was made stronger (Phase 6, P6-D39 to P6-D41). What it found in the documents of this phase, and what was a false alarm: [SUMMARY.md](../fix-close-audit-2027-01/SUMMARY.md).
+
+## 16. Addendum, 2027-01-02: the owner's decisions
+
+Given by the owner after the report of the fixes. Nothing was measured again, and no detector, threshold or frozen file changed.
+
+- **Closed:** 6A-1, 6A-2, 6A-3, 6A-5, 6A-6, 6A-7, 6A-8, 6A-9, 6A-10 and 6A-11. **Closed as limited:** 6A-4. It compares words, not truth.
+- The limitations in the rows of section 4 stay, among them the one on the live runs I2 and I3.
+- **6A-R1 is a known limit:** across 12 seeds the quality detector gave 0 to 5 false alerts per 1,000 no-fault windows; the pre-registered criterion allows 4; one seed gave 5 ([seed-sweep.md](../fix-close-audit-2027-01/seed-sweep.md)).
+- **A6-D29 is accepted.** A6-D1 to A6-D28 keep the state they have, and ADR-0023 stays Proposed.
+- The branch is not merged and not tagged; both are the owner's.

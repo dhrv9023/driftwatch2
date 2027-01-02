@@ -75,6 +75,21 @@
    "document": "docs/evidence/phase-7/completion-report.md",
    "text": "Exit codes: 0 report written, 20 scenario or configuration refused, 21 run incomplete or invalid, 22 refused by the held-out guard, 23 output place refused;",
    "why": "21 is an exit code"
+  },
+  {
+   "document": "docs/evidence/phase-6a/completion-report.md",
+   "text": "Gates: all open. Only the owner closes one.",
+   "why": "the day of the report; the line after it tells what the owner decided on 2027-01-02"
+  },
+  {
+   "document": "docs/evidence/phase-6a/completion-report.md",
+   "text": "All gates stay open; only the owner closes one.",
+   "why": "stands in the addendum of 2027-01-01 and tells of that day"
+  },
+  {
+   "document": "docs/evidence/phase-6a/results.md",
+   "text": "No gate is closed by them.",
+   "why": "says what the figures do; the owner closed the gates on 2027-01-02"
   }
  ],
  "figures": [

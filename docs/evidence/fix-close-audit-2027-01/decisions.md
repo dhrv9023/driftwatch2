@@ -27,3 +27,7 @@ All are **proposed, owner review pending**. Reason, rejected alternative and con
 | P7-D27 | The fault sizes stand in a test as literals | the same |
 | P7-D28 | A row of a table must name the kind of evidence too | the same |
 | P7-D29 | The lock of the held-out ledger is not changed; its test accepts the refusal that Windows gives | the same |
+
+## Addendum, 2027-01-02
+
+The list above tells of 2027-01-01. The owner accepted P6-D39, P6-D40, P6-D41 and P6-D42 on 2027-01-02, after the report of this work, and A6-D29 with them. The finding `6A-R1` is a known limit by the owner's decision of the same day.

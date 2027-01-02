@@ -58,3 +58,7 @@ The attempt of the night before is **"not started: start rule unmet"**. It was n
 | I3 staleness, on the same stack after I2 | the same command | in the same file, every look | the same |
 
 An invalid run is repeated once. Everything else counts as it comes out.
+
+## Owner decisions, 2027-01-02
+
+Recorded from the owner's prompt "P-CLOSE-RECORDS-6A-7": ten gates closed, 6A-4 closed as limited, `6A-R1` a known limit, A6-D29 accepted ([completion report](../evidence/phase-6a/completion-report.md), section 16). Documents, the facts source and its tests only; no detector, threshold or measurement. Next: the owner merges Phase 6, then this branch.

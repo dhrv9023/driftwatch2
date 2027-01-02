@@ -65,3 +65,7 @@ Written by the builder after the owner's decision O4. The text above is unchange
 
 - **The last sentence of the decisions O1 to O4**, above, about the gates, tells of 2026-12-28 before the owner's second card. That card decided the gates; [PHASE_GATES](../PHASE_GATES.md) holds the states. Until this day the document check compared that sentence with a second, outdated map of gates. That map is gone, and the sentence is now recorded as a quotation with its date (P6-D40).
 - P6-D39 to P6-D41 in [PLAN.md](../phase-6/PLAN.md) section 9.2 are **proposed, owner review pending**. They change the check of the documents only: no rule, threshold, policy or exit code of the release gate.
+
+## Addendum, 2027-01-02: P6-D39 to P6-D42 accepted by the owner
+
+The owner accepted P6-D39, P6-D40, P6-D41 and P6-D42 on 2027-01-02, the last one with the narrow exception of the secret scan for two public hashes. The line above that calls the first three proposed tells of 2027-01-01. P6-D26 to P6-D38 keep the state they had, and no gate of Phase 6 changes. Record: [PLAN.md](../phase-6/PLAN.md) section 11.

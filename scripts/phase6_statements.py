@@ -218,6 +218,23 @@ def gate_map(recorded: dict[str, Any]) -> dict[str, str]:
     return dict(recorded["owner_gate_decisions"]["gates"])
 
 
+_TOLD: Final = re.compile(
+    r"(?i)\b((?:P\d+|6A)-\d+)\b[^|.\n]{0,40}?\b(?:is|are|was|were)\b( (?:not|never|still))?"
+    r" (closed|open)\b"
+)
+
+
+def told_states(path: str, line: str, states: dict[str, str]) -> Iterator[str]:
+    """ "6A-1 is closed" against the owner's record, for the checks of the later phases."""
+    for match in _TOLD.finditer(line):
+        state = states.get(match[1].upper())
+        denied = re.search(r"(?i)\b(?:no|not|none|never|nobody)\b", match[0]) is not None
+        if state is not None and state.startswith("closed") == (
+            (match[3].lower() == "closed") == denied
+        ):
+            yield f"{path}: {match[0]!r}: {match[1]} is {state}"
+
+
 def _closed(path: str, line: str, recorded: dict[str, Any]) -> Iterator[str]:
     """How many gates are closed. An ADR and a plan may tell of another phase in another line."""
     closed = sum(state.startswith("closed") for state in gate_map(recorded).values())

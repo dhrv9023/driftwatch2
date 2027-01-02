@@ -84,13 +84,13 @@ FALSE = {
         (RES, "One model, one collection", "q21 to q40 were reviewed. One model, one collection"),
     ],
     "gates": [
-        (RES, "No gate is closed by them.", "6A-2 is closed by them."),
-        (README, "**Phase 6A (live", "Gate 6A-1 is closed. **Phase 6A (live"),
-        (ADR, "## Context", "6A-7 was closed on 2026-12-28.\n\n## Context"),
-        (G, "**What it does not do.**", "6A-10 is closed. **What it does not do.**"),
+        (RES, "No gate is closed by them.", "6A-2 is not closed."),
+        (README, "**Phase 6A (live", "Gate 6A-1 is open. **Phase 6A (live"),
+        (ADR, "## Context", "6A-7 was never closed.\n\n## Context"),
+        (G, "**What it does not do.**", "6A-10 is still open. **What it does not do.**"),
     ],
     "report and manifest": [
-        (REP, "| 6A-4 | limited |", "| 6A-4 | ready |"),
+        (REP, "| 6A-4 | closed as limited (", "| 6A-4 | closed ("),
         (REP, "310 passed each time", "320 passed each time"),
         (REP, "78 of 80 caught at first", "80 of 80 caught at first"),
         (REP, "without a second alert | pass |", "without a second alert | **fail** |"),
@@ -166,7 +166,25 @@ def test_the_gates_that_rest_on_the_live_runs_say_what_is_missing() -> None:
     limit = "no start conditions or power, memory and model samples were recorded"
     told = {name for name, one in found.items() if limit in one["evidence"]}
     assert told == {"6A-2", "6A-3", "6A-4", "6A-10"}
-    assert not any("state" in one and "closed" in one["state"] for one in found.values())
+    gates = check_docs._read("docs/PHASE_GATES.md")
+    for name in told:  # Closing a gate removes no limitation.
+        row = next(line for line in gates.splitlines() if line.startswith(f"| **{name}** | CLOSED"))
+        assert limit in row
+
+
+def test_the_known_limit_of_the_quality_detector_is_in_its_gate_row() -> None:
+    """6A-R1: the figures of the owner's decision are those of the stored sweep."""
+    seeds = json.loads(check_docs._read(phase6a_facts.SEEDS))["seeds"].values()
+    false = [one["quality"]["false_alerts"] for one in seeds]
+    assert (len(false), min(false), max(false), false.count(5)) == (12, 0, 5, 1)
+    assert [one["quality"]["meets_criterion"] for one in seeds].count(False) == 1
+    recorded = json.loads(check_docs._read(phase6a_facts.FACTS))
+    limit = recorded["owner_gate_decisions"]["known_limits"]["6A-R1"]
+    assert "0 to 5 false alerts per 1,000" in limit
+    assert limit in recorded["gates"]["6A-4"]["evidence"]
+    lines = check_docs._read("docs/PHASE_GATES.md").splitlines()
+    for start in ("| **6A-4** | CLOSED AS LIMITED |", "| **6A-R1** "):
+        assert any(line.startswith(start) and limit in line for line in lines)
 
 
 def test_the_guide_says_what_no_detector_finds() -> None:
