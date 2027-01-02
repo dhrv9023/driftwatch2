@@ -42,6 +42,7 @@ GATES: Final = "docs/PHASE_GATES.md"
 STATUS: Final = "docs/PROJECT_STATUS.md"
 # mutation-results.md beside these quotes false sentences, so it is not read.
 RECORD: Final = "docs/evidence/fix-close-audit-2027-01"
+CLOSED: Final = "docs/evidence/close-records-2027-01/SUMMARY.md"
 METHODOLOGY: Final = "docs/benchmark-methodology.md"
 FACTS: Final = {p: f"docs/evidence/phase-{p.lower()}/facts.json" for p in ("5", "6", "6A", "7")}
 FOLDERS: Final = ("6", "6a", "7")
@@ -66,6 +67,7 @@ def documents() -> list[str]:
         paths += sorted((ROOT / f"docs/phase-{phase}").glob("*.md"))
         paths += sorted((ROOT / f"docs/evidence/phase-{phase}").glob("*.md"))
     paths += [ROOT / RECORD / name for name in ("SUMMARY.md", "decisions.md", "seed-sweep.md")]
+    paths.append(ROOT / CLOSED)
     return [
         path.relative_to(ROOT).as_posix()
         for path in paths

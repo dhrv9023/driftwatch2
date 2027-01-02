@@ -6,6 +6,7 @@
 - **Machines:** `home` (Windows 11, about 15 GB of memory, a GPU with 4 GB) and `ci`. **Kinds:** `synthetic`, `fixture`, `stub` and `live-model`, named per item and never added up.
 - **Author:** Claude (AI), which wrote the plan, the values, the code and the tests. **This is not an independent validation.**
 - **Gates:** all open. Only the owner closes one.
+- **Addendum to the line above, 2027-01-02:** it tells of the day of this report. The owner has since closed nine gates, and P7-2, P7-6 and P7-7 as limited: section 17.
 
 ## 1. Verdict
 
@@ -38,23 +39,23 @@ No dependency from outside, no image, no model, no table, no endpoint and no err
 
 ## 4. Gate matrix
 
-States: evidence ready, limited (evidence exists and a limit matters), evidence missing, not met, open. None of them decides a gate. Tests of each gate: [RTM](../../phase-7/RTM.md). Files with their hashes: [manifest](MANIFEST.md).
+The states are the owner's decisions of 2027-01-02 (section 17). Before them the builder had stated "evidence ready" for nine gates and "limited" for P7-2, P7-6 and P7-7, which decides no gate. Every limitation and correction stays in its row. Tests of each gate: [RTM](../../phase-7/RTM.md). Files with their hashes: [manifest](MANIFEST.md).
 
 <!-- 7:gates -->
 | Gate | State | Evidence |
 | --- | --- | --- |
-| P7-1 | evidence ready | schema, ten scenario files and the six example declarations; 1,600 hostile files refused or valid |
-| P7-2 | limited | scenarios 1 to 6 and 9; 7, 8 and 10 refused. Scenario 3 exists only as a degraded stub, labelled synthetic |
-| P7-3 | evidence ready | [methodology](../../benchmark-methodology.md), fixed before the first run; one unit in each table |
-| P7-4 | evidence ready | [results](results.md) and the report of each stored run |
-| P7-5 | evidence ready | from the declared fault start to `created_at` of the first alert that belongs to the fault |
-| P7-6 | limited | split files, freeze and ledger against the Git history. The fixture set was started twice; held out from this phase only. The freezes do not cover the code of detectors, runner and planner; a list of its hashes was made afterwards |
-| P7-7 | limited | 20 repeats for each level of recorded and made-up data, every seed and run stored, intervals at 95 %. Live: one run of each fault, no interval |
-| P7-8 | evidence ready | faults found; no false alarm in the held-out runs without a fault: 80 fixture and 80 synthetic runs, and 80 fixture runs with a harmless change. Live, three faults found once each, and a quiet half hour |
-| P7-9 | evidence ready | missed prompts published: `degraded` 20 of 20 fixture runs, `degraded-2` 20 of 20 fixture runs, and only the first lowers groundedness. Every false alert published: three in fixture runs, one in synthetic runs. Four weak controls called weak |
-| P7-10 | evidence ready | one kind in each file and table; fixture, synthetic and live results are never added up; three sums in the report were corrected after the audit |
-| P7-11 | evidence ready | [schema review](../../phase-7/schema-review.md), a review on paper with example files; Phase 8 is not built |
-| P7-12 | evidence ready | exit codes 0, 3 and 20 to 23, tests of the command and `poe proof-benchmark` |
+| P7-1 | closed (owner, 2027-01-02) | schema, ten scenario files and the six example declarations; 1,600 hostile files refused or valid |
+| P7-2 | closed as limited (owner, 2027-01-02) | scenarios 1 to 6 and 9; 7, 8 and 10 refused. Scenario 3 exists only as a degraded stub, labelled synthetic |
+| P7-3 | closed (owner, 2027-01-02) | [methodology](../../benchmark-methodology.md), fixed before the first run; one unit in each table |
+| P7-4 | closed (owner, 2027-01-02) | [results](results.md) and the report of each stored run |
+| P7-5 | closed (owner, 2027-01-02) | from the declared fault start to `created_at` of the first alert that belongs to the fault |
+| P7-6 | closed as limited (owner, 2027-01-02) | split files, freeze and ledger against the Git history. The fixture set was started twice; held out from this phase only. The freezes do not cover the code of detectors, runner and planner; a list of its hashes was made afterwards |
+| P7-7 | closed as limited (owner, 2027-01-02) | 20 repeats for each level of recorded and made-up data, every seed and run stored, intervals at 95 %. Live: one run of each fault, no interval |
+| P7-8 | closed (owner, 2027-01-02) | faults found; no false alarm in the held-out runs without a fault: 80 fixture and 80 synthetic runs, and 80 fixture runs with a harmless change. Live, three faults found once each, and a quiet half hour |
+| P7-9 | closed (owner, 2027-01-02) | missed prompts published: `degraded` 20 of 20 fixture runs, `degraded-2` 20 of 20 fixture runs, and only the first lowers groundedness. Every false alert published: three in fixture runs, one in synthetic runs. Four weak controls called weak |
+| P7-10 | closed (owner, 2027-01-02) | one kind in each file and table; fixture, synthetic and live results are never added up; three sums in the report were corrected after the audit |
+| P7-11 | closed (owner, 2027-01-02) | [schema review](../../phase-7/schema-review.md), a review on paper with example files; Phase 8 is not built |
+| P7-12 | closed (owner, 2027-01-02) | exit codes 0, 3 and 20 to 23, tests of the command and `poe proof-benchmark` |
 <!-- /7 -->
 
 ## 5. Every stored result
@@ -244,6 +245,7 @@ Made under the standing delegation; the values are in the [pre-registration](../
 - **Repeats draw other answers and another start.** They are not other days, models or users, and the intervals cover only what was drawn.
 - **Events do not arrive late or in the wrong order here.** Phase 6A tests that; the benchmark does not model it.
 - **The guard of the held-out split finds changes and does not prevent them.** It cannot see a run in a private copy.
+- **`P7-R7`, added on 2027-01-02.** Known limit; Windows concurrent-benchmark refusal can carry the wrong error; nothing is counted twice; fix needs a pinned-file change; target Phase 7B (proposed).
 
 ## 13. NOT RUN and not verified
 
@@ -284,3 +286,14 @@ An independent audit of `b262395` gave the verdict READY WITH LIMITATIONS: no S1
 - **B-4, B-5:** tests for a forged held-out result, and for the exact size of every injected fault.
 - **O2:** there is no detector for failed requests in v1 until a proposed Phase 7B. **O3:** small prompt changes are not detected live; deferred to v1.1. The live detectors catch large faults only, and the release gate, which is the tool for a changed prompt, is underpowered itself.
 - The document check was made stronger in Phase 6 (P6-D39 to P6-D41). What it found here, and what was a false alarm: [SUMMARY.md](../fix-close-audit-2027-01/SUMMARY.md).
+
+## 17. Addendum, 2027-01-02: the owner's decisions
+
+Given by the owner after the report of the fixes. Nothing was measured again, and no detector, threshold, frozen or pinned file changed.
+
+- **Closed:** P7-1, P7-3, P7-4, P7-5, P7-8, P7-9, P7-10, P7-11 and P7-12.
+- **Closed as limited:** P7-2, because scenario 3 exists only as a deterministic stub; P7-6, because the recorded held-out set was started twice (P7-D24); P7-7, because there is one live run of each fault.
+- The corrections B-1 (`degraded-2` did not lower groundedness) and B-2 (figures by kind, no sums) stay in the rows of section 4.
+- **`P7-R7` is a known limit**, target Phase 7B (proposed). On Windows a second benchmark that starts at the same moment is refused, sometimes with the wrong error. Nothing was changed for it.
+- **P7-D25 to P7-D29 are accepted**, with the list of 63 pinned files. P7-D1 to P7-D24 keep the state they have, and ADR-0024 stays Proposed.
+- The branch is not merged and not tagged; both are the owner's.

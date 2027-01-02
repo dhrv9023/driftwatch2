@@ -90,6 +90,7 @@ Scenarios 7, 8 and 10 of the roadmap belong to classical models and come in Phas
 - One fault at a time. The scenario schema has one fault, so overlapping faults cannot be declared.
 - Events do not arrive late or out of order in a virtual run. How the detectors handle that is tested in Phase 6A.
 - The detectors are not tuned here, and no result changes them.
+- Known limit; Windows concurrent-benchmark refusal can carry the wrong error; nothing is counted twice; fix needs a pinned-file change; target Phase 7B (proposed) (`P7-R7`, 2027-01-02).
 
 ## What no live detector of v1 finds
 

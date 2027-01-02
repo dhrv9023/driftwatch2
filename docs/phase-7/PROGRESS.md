@@ -99,3 +99,7 @@ Sample stack with `qwen2.5:1.5b`, the 40 questions back to back for four minutes
 | Output tokens: 10 %, median, 90 % | 24, 41.5, 59 |
 
 At 30 questions a minute a window of 5 minutes has 150 (least count 40) and a sampled quality window of 10 minutes about 225 (least count 60), so live runs can be evaluated. One virtual run of about two hours takes about 10 s.
+
+## Owner decisions, 2027-01-02
+
+Recorded from the owner's prompt "P-CLOSE-RECORDS-6A-7": nine gates closed, P7-2, P7-6 and P7-7 closed as limited, `P7-R7` a known limit, P7-D25 to P7-D29 accepted ([completion report](../evidence/phase-7/completion-report.md), section 17; [what was recorded where](../evidence/close-records-2027-01/SUMMARY.md)). No run, no detector, no pinned file. Next: the owner merges Phase 6, then Phase 6A, then Phase 7.

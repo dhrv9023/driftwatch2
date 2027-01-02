@@ -215,7 +215,7 @@ The program that adds the fault works on the text of answers. It may hold it in 
 
 They change the state of no gate. Owner: **O2**, `P7-R5` becomes a small separate phase, "Phase 7B: error-rate detector (proposed)", after the merges of Phases 6, 6A and 7 and before Phase 10A. **O3**, `P7-R1` is deferred to v1.1.
 
-Delegated, all of them **proposed, owner review pending**:
+Delegated, proposed on that day and **accepted by the owner on 2027-01-02** (section 17):
 
 | Id | Decision | Alternative rejected, and why | Consequence; reversal | RTM |
 |---|---|---|---|---|
@@ -224,3 +224,13 @@ Delegated, all of them **proposed, owner review pending**:
 | P7-D27 | **The fault sizes stand in the test a second time, as literals**, and are compared with the pre-registration, the scenario files and the code | Reading them from the scenario files: a wrong file would then agree with itself | A new scenario of these sets has to be written down in the test. Reversal: remove the test | FX7 |
 | P7-D28 | **A row of a table, too, must name the kind of a number of runs or of false alerts**, in the documents that hold several kinds | Prose only, as P6-D41 had it: one of the three sums stood in the gate matrix | Applies from this branch on. Reversal: one condition in `scripts/statements.py` | FX6 |
 | P7-D29 | **The lock of the held-out ledger stays as it is, and its test accepts the refusal that Windows gives** ("permission denied" for a lock that is being deleted). It is accepted on Windows only, and the test still requires that exactly one of 24 starts gets through | Correcting `ledger.py` now: the file is one of the pinned ones, and the fault is on the safe side, because the second start does not begin. Running the test again until it passes: it would hide the cause | On Windows a second start at the same moment can end with an unexpected error and not with the sentence that explains it: register row `P7-R7`. Reversal: remove the branch from the test | FX9 |
+
+## 17. Owner decisions 2027-01-02
+
+| About | Decision |
+|---|---|
+| Gates | P7-1, P7-3 to P7-5 and P7-8 to P7-12 are closed; P7-2, P7-6 and P7-7 are closed as limited. Table: [PHASE_GATES](../PHASE_GATES.md), section 2 |
+| `P7-R7` | A known limit, target Phase 7B (proposed), where pinned files get a new version anyway. Nothing is changed now |
+| P7-D25 to P7-D29 | Accepted, with the list of 63 pinned files |
+
+P7-D1 to P7-D24 are not decided by this, and ADR-0024 stays Proposed.

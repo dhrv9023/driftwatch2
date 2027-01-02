@@ -377,6 +377,25 @@ Decided by the project owner on 2027-01-02, not by the builder or the auditor, a
 | P7-11 | The scenario schema and runner need no change to host the Phase 8 scenarios | schema review |
 | P7-12 | `driftwatch benchmark run` runs a scenario set and writes the report (F-33); stable exit codes (values TBD, Phase 7) | CLI tests |
 
+#### Owner decisions on the Phase 7 gates
+
+Decided by the project owner on 2027-01-02, not by the builder or the auditor, after an independent audit of `b262395` (READY WITH LIMITATIONS: no S1, no S2) and the fixes of 2027-01-01, which were reviewed by the builder only. The gate wording above is unchanged. The judge takes no part: it is ADVISORY.
+
+| Gate | Decision | Date | Evidence and limitations |
+|---|---|---|---|
+| **P7-1** | CLOSED | 2027-01-02 | Schema, ten scenario files and the six example declarations; 1,600 hostile files refused or valid |
+| **P7-2** | CLOSED AS LIMITED | 2027-01-02 | Scenario 3 exists only as a deterministic stub. Scenarios 1 to 6 and 9; 7, 8 and 10 refused. Scenario 3 exists only as a degraded stub, labelled synthetic |
+| **P7-3** | CLOSED | 2027-01-02 | [methodology](benchmark-methodology.md), fixed before the first run; one unit in each table |
+| **P7-4** | CLOSED | 2027-01-02 | [results](evidence/phase-7/results.md) and the report of each stored run |
+| **P7-5** | CLOSED | 2027-01-02 | From the declared fault start to `created_at` of the first alert that belongs to the fault |
+| **P7-6** | CLOSED AS LIMITED | 2027-01-02 | The recorded held-out set was started twice (P7-D24). Split files, freeze and ledger against the Git history. The fixture set was started twice; held out from this phase only. The freezes do not cover the code of detectors, runner and planner; a list of its hashes was made afterwards |
+| **P7-7** | CLOSED AS LIMITED | 2027-01-02 | One live run of each fault. 20 repeats for each level of recorded and made-up data, every seed and run stored, intervals at 95 %. Live: one run of each fault, no interval |
+| **P7-8** | CLOSED | 2027-01-02 | Faults found; no false alarm in the held-out runs without a fault: 80 fixture and 80 synthetic runs, and 80 fixture runs with a harmless change. Live, three faults found once each, and a quiet half hour |
+| **P7-9** | CLOSED | 2027-01-02 | Missed prompts published: `degraded` 20 of 20 fixture runs, `degraded-2` 20 of 20 fixture runs, and only the first lowers groundedness. Every false alert published: three in fixture runs, one in synthetic runs. Four weak controls called weak |
+| **P7-10** | CLOSED | 2027-01-02 | One kind in each file and table; fixture, synthetic and live results are never added up; three sums in the report were corrected after the audit |
+| **P7-11** | CLOSED | 2027-01-02 | [schema review](phase-7/schema-review.md), a review on paper with example files; Phase 8 is not built |
+| **P7-12** | CLOSED | 2027-01-02 | Exit codes 0, 3 and 20 to 23, tests of the command and `poe proof-benchmark` |
+
 **Do not build:** leaderboard or superiority claims; ML scenarios.
 
 ### Phase 10A: v1 UI, three screens (v1; new)
@@ -570,6 +589,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 
 **Dated note, 2027-01-02 (owner decisions on Phase 6A).** Ten gates of Phase 6A are closed, and 6A-4 is closed as limited (table in section 2). `6A-R1` is a known limit. A6-D29 is accepted; A6-D1 to A6-D28 keep the state they have, and ADR-0023 stays Proposed.
 
+**Dated note, 2027-01-02 (owner decisions on Phase 7).** Nine gates of Phase 7 are closed, and P7-2, P7-6 and P7-7 are closed as limited (table in section 2). `P7-R7` is a known limit, target Phase 7B (proposed). P7-D25 to P7-D29 are accepted; P7-D1 to P7-D24 keep the state they have, and ADR-0024 stays Proposed.
+
 | Parameter | Set in |
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
@@ -708,4 +729,4 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 | **6A-R2** (audit A-1; S3). Validity of the I2 and I3 live runs rests on the builder's own flags; no start conditions or power, memory and model samples were recorded | Stated as a limitation, not re-run: owner decision 2027-01-01 |
 | **P7-R1** (Phase 7). A detector for prompt changes as small as those of Phase 6. Small prompt changes are not detected live | **Deferred to v1.1:** owner decision O3, 2027-01-01. The release gate is the tool for a changed prompt |
 | **P7-R5** (Phase 7). There is no detector for failed requests: 47 of 6,023 live questions failed, and no rule reacts to that | **"Phase 7B: error-rate detector (proposed)"**, a small separate phase after the merges of Phases 6, 6A and 7 and before Phase 10A: owner decision O2, 2027-01-01. Not started |
-| **P7-R7** (fix and close, 2027-01-01; builder). On Windows, two benchmarks that begin on the held-out split at the same moment: the second is refused, but sometimes with an unexpected "permission denied" and not with the explanation. Nothing is counted twice. To correct it, `ledger.py` changes, which needs the next list of pinned files | Owner decides |
+| **P7-R7** (fix and close, 2027-01-01; builder). On Windows, two benchmarks that begin on the held-out split at the same moment: the second is refused, but sometimes with an unexpected "permission denied" and not with the explanation. Nothing is counted twice. To correct it, `ledger.py` changes, which needs the next list of pinned files. Known limit; Windows concurrent-benchmark refusal can carry the wrong error; nothing is counted twice; fix needs a pinned-file change; target Phase 7B (proposed) | **Phase 7B (proposed)**, where pinned files get a new version anyway: owner decision 2027-01-02. Nothing is changed now |

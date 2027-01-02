@@ -411,8 +411,11 @@ def rule() -> str:
 
 
 def gates() -> str:
-    found = json.loads((ROOT / FACTS).read_text("utf-8"))["gates"]
-    rows = [[name, one["state"], one["evidence"]] for name, one in found.items()]
+    """The state is the owner's and the evidence is the builder's."""
+    recorded = json.loads((ROOT / FACTS).read_text("utf-8"))
+    states = phase6_statements.gate_map(recorded)
+    who = f"(owner, {recorded['owner_gate_decisions']['date']})"
+    rows = [[g, f"{states[g]} {who}", one["evidence"]] for g, one in recorded["gates"].items()]
     return _table(["Gate", "State", "Evidence"], rows)
 
 
@@ -498,7 +501,6 @@ def exports() -> Iterator[str]:
 # ----- sentences
 
 
-_CLOSED: Final = re.compile(r"(?i)\bP7-\d+\b[^|.\n]{0,40}\b(?:is|are|was|were) closed\b")
 _BEST: Final = re.compile(
     r"(?i)\b(?:better than|superior to|outperforms?|state[- ]of[- ]the[- ]art"
     r"|best[- ]in[- ]class)\b"
@@ -506,11 +508,9 @@ _BEST: Final = re.compile(
 
 
 def _patterns(path: str, text: str, recorded: dict[str, Any]) -> Iterator[str]:
-    """The judge is ADVISORY, nobody closed a gate, and no product is worse than this one."""
+    """The judge is ADVISORY, a gate has the owner's state, and no product is worse than this."""
     for line in text.splitlines():
-        for match in _CLOSED.finditer(line):
-            if not re.search(r"(?i)\b(?:no|not|none|never|nobody)\b", match[0]):
-                yield f"{path}: {match[0]!r}: no gate of Phase 7 is closed"
+        yield from phase6_statements.told_states(path, line, phase6_statements.gate_map(recorded))
         for match in _BEST.finditer(line) if "phase-7" in path or path == GUIDE else ():
             just_before = line[max(0, match.start() - 25) : match.start()]
             if not re.search(r"(?i)\b(?:no|not|never|nothing)\b", just_before):

@@ -1,52 +1,87 @@
 {
- "about": "What no file can give again, for Phase 7. Gates are closed by the owner only.",
+ "about": "What no file can give again, for Phase 7. Gates are closed by the owner only: owner_gate_decisions.gates is the one source of their states, and gates.*.builder is what the builder had stated before.",
+ "owner_gate_decisions": {
+  "date": "2027-01-02",
+  "decided_by": "the owner",
+  "source": "the owner's prompt P-CLOSE-RECORDS-6A-7",
+  "gates": {
+   "P7-1": "closed",
+   "P7-2": "closed as limited",
+   "P7-3": "closed",
+   "P7-4": "closed",
+   "P7-5": "closed",
+   "P7-6": "closed as limited",
+   "P7-7": "closed as limited",
+   "P7-8": "closed",
+   "P7-9": "closed",
+   "P7-10": "closed",
+   "P7-11": "closed",
+   "P7-12": "closed"
+  },
+  "limited_because": {
+   "P7-2": "Scenario 3 exists only as a deterministic stub",
+   "P7-6": "The recorded held-out set was started twice (P7-D24)",
+   "P7-7": "One live run of each fault"
+  },
+  "accepted": [
+   "P7-D25",
+   "P7-D26",
+   "P7-D27",
+   "P7-D28",
+   "P7-D29"
+  ],
+  "not_decided": "P7-D1 to P7-D24 keep the state they have, and ADR-0024 stays Proposed",
+  "known_limits": {
+   "P7-R7": "Known limit; Windows concurrent-benchmark refusal can carry the wrong error; nothing is counted twice; fix needs a pinned-file change; target Phase 7B (proposed)"
+  }
+ },
  "gates": {
   "P7-1": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "schema, ten scenario files and the six example declarations; 1,600 hostile files refused or valid"
   },
   "P7-2": {
-   "state": "limited",
+   "builder": "limited",
    "evidence": "scenarios 1 to 6 and 9; 7, 8 and 10 refused. Scenario 3 exists only as a degraded stub, labelled synthetic"
   },
   "P7-3": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "[methodology](../../benchmark-methodology.md), fixed before the first run; one unit in each table"
   },
   "P7-4": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "[results](results.md) and the report of each stored run"
   },
   "P7-5": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "from the declared fault start to `created_at` of the first alert that belongs to the fault"
   },
   "P7-6": {
-   "state": "limited",
+   "builder": "limited",
    "evidence": "split files, freeze and ledger against the Git history. The fixture set was started twice; held out from this phase only. The freezes do not cover the code of detectors, runner and planner; a list of its hashes was made afterwards"
   },
   "P7-7": {
-   "state": "limited",
+   "builder": "limited",
    "evidence": "20 repeats for each level of recorded and made-up data, every seed and run stored, intervals at 95 %. Live: one run of each fault, no interval"
   },
   "P7-8": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "faults found; no false alarm in the held-out runs without a fault: 80 fixture and 80 synthetic runs, and 80 fixture runs with a harmless change. Live, three faults found once each, and a quiet half hour"
   },
   "P7-9": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "missed prompts published: `degraded` 20 of 20 fixture runs, `degraded-2` 20 of 20 fixture runs, and only the first lowers groundedness. Every false alert published: three in fixture runs, one in synthetic runs. Four weak controls called weak"
   },
   "P7-10": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "one kind in each file and table; fixture, synthetic and live results are never added up; three sums in the report were corrected after the audit"
   },
   "P7-11": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "[schema review](../../phase-7/schema-review.md), a review on paper with example files; Phase 8 is not built"
   },
   "P7-12": {
-   "state": "evidence ready",
+   "builder": "evidence ready",
    "evidence": "exit codes 0, 3 and 20 to 23, tests of the command and `poe proof-benchmark`"
   }
  },
@@ -202,6 +237,18 @@
   [
    "docs/phase-7/benchmark.md",
    "The live detectors catch large faults only"
+  ],
+  [
+   "docs/PHASE_GATES.md",
+   "Known limit; Windows concurrent-benchmark refusal can carry the wrong error; nothing is counted twice; fix needs a pinned-file change; target Phase 7B (proposed)"
+  ],
+  [
+   "docs/evidence/phase-7/completion-report.md",
+   "Known limit; Windows concurrent-benchmark refusal can carry the wrong error; nothing is counted twice; fix needs a pinned-file change; target Phase 7B (proposed)"
+  ],
+  [
+   "docs/phase-7/benchmark.md",
+   "Known limit; Windows concurrent-benchmark refusal can carry the wrong error; nothing is counted twice; fix needs a pinned-file change; target Phase 7B (proposed)"
   ]
  ]
 }

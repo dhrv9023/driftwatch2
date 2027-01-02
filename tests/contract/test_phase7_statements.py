@@ -39,7 +39,7 @@ FALSE: dict[str, list[tuple[str, str, str]]] = {
     ],
     "gates": [
         (RES, "No gate is closed by these results.", "P7-4 is closed by these results."),
-        (G, "**What a result means.**", "P7-12 was closed. **What a result means.**"),
+        (G, "**What a result means.**", "P7-12 is not closed. **What a result means.**"),
     ],
     "claims": [
         (G, "it is no comparison with another product", "it is better than another product"),
@@ -140,9 +140,9 @@ FALSE: dict[str, list[tuple[str, str, str]]] = {
         (REVIEW, "**85 of 85 mutations**", "**95 of 95 mutations**"),
     ],
     "the report": [
-        (REP, "| P7-2 | limited |", "| P7-2 | evidence ready |"),
-        (REP, "| P7-6 | limited |", "| P7-6 | evidence ready |"),
-        (REP, "## 1. Verdict", "P7-9 was closed."),
+        (REP, "| P7-2 | closed as limited (", "| P7-2 | closed ("),
+        (REP, "| P7-6 | closed as limited (", "| P7-6 | closed ("),
+        (REP, "## 1. Verdict", "P7-9 is still open."),
         (REP, "| Integration, each test alone |", "| Integration |"),
         (REP, "| P7-D24 |", "| P7-D25 |"),
         (REP, "This is not an independent validation.", "This is an independent validation."),

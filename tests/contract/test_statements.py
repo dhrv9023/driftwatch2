@@ -12,7 +12,8 @@ SOURCE = json.loads(check_docs._read(statements.FACTS["6"]))["recorded"]
 GATES = check_docs._read(statements.GATES)
 PHASE_6 = [f"P6-{n}" for n in range(1, 15)]
 PHASE_6A = [f"6A-{n}" for n in range(1, 12)]
-DECIDED = [*PHASE_6, *PHASE_6A]
+PHASE_7 = [f"P7-{n}" for n in range(1, 13)]
+DECIDED = [*PHASE_6, *PHASE_6A, *PHASE_7]
 REPORT = "docs/evidence/phase-6/completion-report.md"
 
 
@@ -49,6 +50,29 @@ def test_the_gates_of_phase_6a_are_the_ones_the_owner_decided() -> None:
     assert {gate: STATES[gate] for gate in PHASE_6A} == wanted
     assert list(recorded["gates"]) == PHASE_6A
     assert not any("state" in one for one in recorded["gates"].values())
+
+
+def test_the_gates_of_phase_7_are_the_ones_the_owner_decided() -> None:
+    """Nine closed and three limited on 2027-01-02, and no limitation left its row."""
+    recorded = json.loads(check_docs._read(statements.FACTS["7"]))
+    owner = recorded["owner_gate_decisions"]
+    limited = dict.fromkeys(("P7-2", "P7-6", "P7-7"), "closed as limited")
+    wanted = dict.fromkeys(PHASE_7, "closed") | limited
+    assert (owner["date"], owner["gates"]) == ("2027-01-02", wanted)
+    assert owner["accepted"] == [f"P7-D{n}" for n in range(25, 30)]
+    assert {gate: STATES[gate] for gate in PHASE_7} == wanted
+    assert list(recorded["gates"]) == PHASE_7
+    assert not any("state" in one for one in recorded["gates"].values())
+    rows = {line.split("**")[1]: line for line in GATES.splitlines() if line.startswith("| **P7-")}
+    for gate, reason in owner["limited_because"].items():
+        assert reason in rows[gate]
+    for gate, text in (
+        ("P7-6", "The fixture set was started twice"),
+        ("P7-8", "80 fixture and 80 synthetic runs"),  # B-2
+        ("P7-9", "only the first lowers groundedness"),  # B-1
+        ("P7-R7", owner["known_limits"]["P7-R7"]),
+    ):
+        assert text in rows[gate]
 
 
 @pytest.mark.parametrize(
