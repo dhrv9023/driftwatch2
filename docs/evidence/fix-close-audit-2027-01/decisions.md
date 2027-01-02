@@ -21,3 +21,7 @@ All are **proposed, owner review pending**. Reason, rejected alternative and con
 | P6-D40 | The owner's record is the only source for the state of a gate | the same |
 | P6-D41 | One check for all phases from 6 on reads every sentence | the same |
 | P6-D42 | The exception of the secret scan for two public hashes is copied from the Phase 7 branch | the same |
+
+## Addendum, 2027-01-02
+
+The list above tells of 2027-01-01. The owner accepted P6-D39, P6-D40, P6-D41 and P6-D42 on 2027-01-02, after the report of this work.

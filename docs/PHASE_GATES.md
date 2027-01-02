@@ -546,6 +546,8 @@ Check: 42 v1 features (F-01 to F-39 and F-45 to F-47), 5 v1.1 features (F-40 to 
 
 **Dated note, 2027-01-01 (owner decisions after the audit of Phases 6A and 7).** O1: P6-10 stays open, new row `P6-R11`. O4: the document check is made stronger (P6-D39 to P6-D41, owner review pending). No gate is changed by this note.
 
+**Dated note, 2027-01-02 (owner decisions after the fixes of 2027-01-01).** The owner accepted P6-D39 to P6-D42. The gates of Phase 6 stay as they were: nine closed, P6-5 and P6-6 closed as limited, and open are P6-1, P6-8 and P6-10. P6-D26 to P6-D38 are not decided by this.
+
 | Parameter | Set in |
 |---|---|
 | Python version, package manager, lint/type tools, contract format, migration tool | Phase 1: **closed 2026-12-20 by ADR-0017** (D1-D4, D7, D9) |
