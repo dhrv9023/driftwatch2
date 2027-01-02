@@ -1522,7 +1522,22 @@
     "D-E": "The delegated decisions P6-D1 to P6-D25 and ADR-0022 were accepted earlier today by the owner; P6-D26 to P6-D38 (docs/phase-6/PLAN.md section 9.2) stay \"owner review pending\": do NOT mark them accepted.",
     "D-F": "The owner has not yet supplied the audit's remaining S3 and S4 findings (F8).",
     "D-G": "The independent audit and re-check are the only independent checks; the fix-close was the builder's own review."
-   }
+   },
+   "later": [
+    {
+     "date": "2027-01-02",
+     "decided_by": "the owner",
+     "source": "the owner's prompt P-CLOSE-RECORDS-6A-7",
+     "gates": "unchanged",
+     "accepted": [
+      "P6-D39",
+      "P6-D40",
+      "P6-D41",
+      "P6-D42"
+     ],
+     "not_decided": "P6-D26 to P6-D38 keep the state they have"
+    }
+   ]
   }
  }
 }

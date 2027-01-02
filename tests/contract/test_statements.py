@@ -32,6 +32,10 @@ def test_there_is_one_source_for_the_state_of_a_gate() -> None:
         "closed as limited": {"P6-5", "P6-6"},
         "open": {"P6-1", "P6-8", "P6-10"},
     }
+    # The owner's later decisions accept four decisions and change no gate.
+    later = SOURCE["owner_gate_decisions"]["later"]
+    assert [(one["date"], one["gates"]) for one in later] == [("2027-01-02", "unchanged")]
+    assert later[0]["accepted"] == [f"P6-D{n}" for n in range(39, 43)]
 
 
 @pytest.mark.parametrize(
